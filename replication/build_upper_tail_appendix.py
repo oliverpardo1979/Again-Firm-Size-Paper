@@ -202,10 +202,13 @@ def dynamic_table(annual, changes):
 
 def scenarios_table(data, small_firm_support):
     rows = []
+    local_label = r'\quad\textit{Local destination observed}'
+    assignments = [(sc, name, small_firm_support if sc == SMALL_FIRM else 'unrestricted')
+                   for sc, name in SCENARIOS.items()]
+    assignments.append((SMALL_FIRM, local_label, 'both_present_2025'))
     for cls, label in [('collapsed', 'Top category of 101+ workers'), ('detailed', 'Top category of 201+ workers')]:
         rows.append(panel(label, 6))
-        for scenario, name in SCENARIOS.items():
-            rule = small_firm_support if scenario == SMALL_FIRM else 'unrestricted'
+        for scenario, name, rule in assignments:
             base = data[(cls, scenario, rule, 'predicted')]
             obs = data[(cls, scenario, rule, 'observed')]
             additional = ['--', '--'] if scenario == SMALL_FIRM else [
@@ -216,7 +219,7 @@ def scenarios_table(data, small_firm_support):
         line(['', '', r'\multicolumn{3}{c}{Predicted baseline income}', r'\shortstack{Observed}']),
         r'\cmidrule(lr){3-5}',
         line(['Assignment', 'Movers', 'All', r'\shortstack{Pooled\\\(n\geq30\)}', r'\shortstack{2025\\\(n\geq30\)}','baseline'])], rows,
-        r'Both panels use the same 2025 workers, hours, and expansion weights. Movers gives the share of workers reassigned. All gives the change in total predicted weekly income. The last column uses observed baseline earnings for the same assignment. The two additional restrictions require 30 observations of the destination job in the same sector and department over the indicated period. In the last row of each panel, all estimates already require 30 destination observations in 2025. Dashes mark redundant restrictions. Brackets give 95 percent delta-method intervals clustered by sector-department, conditional on baseline earnings, hours, weights, and assignments.')
+        r'Both panels use the same 2025 workers, hours, and expansion weights. Movers gives the share of workers reassigned and All gives the change in total predicted weekly income. The last column uses observed baseline earnings. For size and formalization assignments, the two count columns require 30 observations of the destination job in the same sector and department over the indicated period. The small-firm assignment includes all informal own-account workers. Its indented row requires at least one destination employee in the same sector and department in 2025. Brackets give 95 percent delta-method intervals clustered by sector-department, conditional on baseline earnings, hours, weights, and assignments.')
 
 
 def main():

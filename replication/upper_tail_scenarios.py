@@ -17,8 +17,10 @@ LOCATION = ["sector_hom_cod", "depto"]
 CELL = ["occupation", "size", "formal"]
 LOCAL = LOCATION + CELL
 DESIGNS = {"collapsed": (9, "101+"), "detailed": (10, "201+")}
+SMALL_FIRM = "informal_own_to_formal_private_2_3"
+LOCAL_CHECK = "both_present_2025"
 SCENARIOS = ("formalize_same_size", "formal_to_top", "informal_to_top", "all_to_top_same_formality",
-             "combined_formal_top", "own_account_to_private", "informal_own_to_formal_private_2_3")
+             "combined_formal_top", "own_account_to_private", SMALL_FIRM)
 MODEL_TERMS = r"osf::o(\d+)_g(\d{2})_f([01])"
 
 
@@ -74,7 +76,7 @@ def scenario_destination(origin, scenario, top):
         destination["formal"] = 1
     elif scenario == "own_account_to_private":
         destination.loc[origin.occupation.eq(4), "occupation"] = 1
-    elif scenario == "informal_own_to_formal_private_2_3":
+    elif scenario == SMALL_FIRM:
         eligible = origin.occupation.eq(4) & origin.formal.eq(0)
         destination.loc[eligible, ["occupation", "size", "formal"]] = [1, 2, 1]
     else:
@@ -254,6 +256,9 @@ def evaluate(design, top, label, people, cells, coefficients, covariances, criti
         rules = {"unrestricted": np.ones(len(strata), dtype=bool), "pooled_n30": pooled_n >= 30,
                  "target_n10": now_n >= 10, "target_n30": now_n >= 30, "target_n50": now_n >= 50,
                  "target_neff30": now_neff >= 30}
+        if scenario == SMALL_FIRM:
+            # Every origin is observed in 2025 by construction.
+            rules[LOCAL_CHECK] = now_n > 0
         for rule, allow_local in rules.items():
             if rules_to_check is not None and rule not in rules_to_check:
                 continue
@@ -290,17 +295,19 @@ def check_long_panel(people, cells, output_names):
     historical = people.assign(eta_collapsed=reconstruct_2025_eta(people, coefficients, top=9))
     checked = {name: [] for name in output_names}
     # These screens depend only on 2025. Prior years enter the long-panel pooled_n30 screen.
-    comparable = {"unrestricted", "target_n30"}
+    common_rules = {"unrestricted", "target_n30"}
     published = pd.read_csv(archive / "income_scenarios.csv").rename(columns={"support": "rule"})
-    published = published.loc[published.rule.isin(comparable)]
+    published = published.loc[published.rule.isin(common_rules) |
+                              (published.scenario.eq(SMALL_FIRM) & published.rule.eq(LOCAL_CHECK))]
     published_scenarios = published.scenario.str.replace("_101", "_top", regex=False).unique()
     evaluate("collapsed", 9, "101+", historical, cells, coefficients, covariances,
-             np.nan, checked, rules_to_check=comparable, scenarios=published_scenarios)
+             np.nan, checked, rules_to_check=common_rules | {LOCAL_CHECK}, scenarios=published_scenarios)
     rebuilt = pd.DataFrame(checked["results"])
     rebuilt["scenario"] = rebuilt.scenario.str.replace("_top", "_101", regex=False)
-    compare = rebuilt.merge(published, on=["scenario", "rule", "method"], validate="one_to_one")
+    compare = rebuilt.merge(published, on=["scenario", "rule", "method"], how="outer", indicator=True, validate="one_to_one")
     expected_scenarios = set(SCENARIOS) - {"all_to_top_same_formality"}
-    if set(published_scenarios) != expected_scenarios or len(compare) != len(expected_scenarios) * len(comparable) * 2:
+    expected_rows = 2 * (len(expected_scenarios) * len(common_rules) + 1)
+    if set(published_scenarios) != expected_scenarios or len(compare) != expected_rows or not compare._merge.eq("both").all():
         raise ValueError("Incomplete historical M2 scenario comparison")
     for fresh, old in (("gain_all_pct", "gain_pct"), ("gain_movers_pct", "mover_gain_pct"),
                        ("effective_movers_share_pct", "moved_pct"), ("effective_movers", "moved_workers")):
@@ -308,7 +315,8 @@ def check_long_panel(people, cells, output_names):
     return {"long_panel_benchmark_rows": len(compare),
             "max_long_panel_gain_difference_pp": (compare.gain_all_pct-compare.gain_pct).abs().max(),
             "long_panel_check": "Archived 2008–25 M2 slopes and 2025 microdata reproduce the published gains and "
-                                "movers under the nationally estimable and 2025 minimum-30 rules, for both baselines."}
+                                "movers for both baselines under the nationally estimable and 2025 minimum-30 rules, "
+                                "as well as the observed-local-destination check for small firms."}
 
 
 def check_size_only(results):
@@ -369,7 +377,8 @@ def main():
     historical_check = check_long_panel(people, cells, outputs)
     frames = {name: pd.DataFrame(rows) for name, rows in outputs.items()}
     results = frames["results"]
-    expected_rows = len(DESIGNS) * len(SCENARIOS) * 6 * 2  # Six support rules and two income baselines.
+    # Six general support rules plus one local-destination check for small firms, with two income baselines.
+    expected_rows = len(DESIGNS) * (len(SCENARIOS) * 6 + 1) * 2
     if len(results) != expected_rows or results.duplicated(["classification", "scenario", "rule", "method"]).any():
         raise ValueError("Incomplete or repeated scenario evaluations")
     if results.groupby(["classification", "method"]).baseline_weekly_income.nunique().ne(1).any():
@@ -396,7 +405,9 @@ def main():
                     "cancels. The observed sensitivity uses the same observed weekly income in both models and "
                     "preserves each worker's residual.",
         "destinations": "The small-firm assignment moves only informal own-account workers to formal private "
-                        "salaried work in firms of 2–3. A separate occupational comparison preserves size and "
+                        "salaried work in firms of 2–3. The main assignment includes all such workers. The local "
+                        "check requires one observed destination worker in their sector and department in 2025. "
+                        "A separate occupational comparison preserves size and "
                         "formality. The remaining scenarios fix occupation. Unidentified national cells and locally screened-out destinations "
                         "leave intended movers in their origin with their baseline income. They remain in every "
                         "all-worker denominator. Local screens count sector × department × occupation × size × "
@@ -409,7 +420,7 @@ def main():
                     "the aggregate predicted gain sum in percentage points."
     }
     (args.output / "scenario_validation.json").write_text(json.dumps(checks, indent=2, ensure_ascii=False) + "\n")
-    print(results.loc[results.method.eq("predicted") & results.rule.isin(["unrestricted", "target_n30"]),
+    print(results.loc[results.method.eq("predicted") & results.rule.isin(["unrestricted", "target_n30", LOCAL_CHECK]),
                       ["classification", "scenario", "rule", "gain_all_pct", "effective_movers_share_pct"]].to_string(index=False))
 
 
