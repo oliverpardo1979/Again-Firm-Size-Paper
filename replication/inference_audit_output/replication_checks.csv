@@ -1,7 +1,7 @@
 model,check,max_error
-preferred,coefficients,3.377101376322855e-11
-preferred,Sector-department covariance,3.1408577995384324e-13
-preferred,Sector covariance,1.7929865491622676e-12
-preferred,compressed coefficient equivalence,3.643974011424689e-12
-endpoints,compressed coefficient equivalence,2.3085866551753043e-11
-elasticity,compressed coefficient equivalence,5.33695310167559e-12
+preferred,coefficients,2.446677582756962e-11
+preferred,Sector-department covariance,2.0239994576176645e-13
+preferred,Sector covariance,1.405330712911379e-12
+preferred,compressed coefficient equivalence,4.927169783286445e-12
+endpoints,compressed coefficient equivalence,2.5928481584003293e-11
+elasticity,compressed coefficient equivalence,3.211653165635653e-12

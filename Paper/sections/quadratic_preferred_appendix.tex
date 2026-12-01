@@ -2,29 +2,23 @@ We also ask whether two parameters per formality group can summarize the
 eight size contrasts in M0.
 \citet{FairDominguez1991} restrict coefficients on age-group population
 shares to a quadratic polynomial and normalize them to sum to zero.
-We adapt their polynomial restriction to firm-size coefficients, using log
-assigned size rather than a category index. We retain solo work as the
-reference instead of imposing a sum-zero normalization. This changes the
-functional form, not the identification of the wage relationship.
+We adapt their polynomial restriction to firm-size coefficients, using log assigned size and evaluating each earnings gap relative to the size assigned to 101+.
 
 Let \(z_i=\ln(\widetilde{Size}_i)\), using the assigned sizes in
-Section~\ref{sec:methodology}. Write \(a_1\) and \(a_2\) for the informal
+Section~\ref{sec:methodology}, and let \(z_0\) be the log size assigned to 101+. Write \(a_1\) and \(a_2\) for the informal
 coefficients on log assigned size and its square. The corresponding
 formal-minus-informal differences are \(b_1\) and \(b_2\), with \(k\)
 indexing these two powers. The quadratic model is
 \begin{equation}\label{eq:polynomial-size-profile}
   \ln(w_{iosdt})=\alpha+\phi F_i
-  +\sum_{k=1}^{2}(a_k+b_k F_i)z_i^k
+  +\sum_{k=1}^{2}(a_k+b_k F_i)(z_i^k-z_0^k)
   +X_i'\gamma+\rho_o+\lambda_{s\times d\times t}
   +\varepsilon_{iosdt}.
 \end{equation}
 The sample, worker and status-in-employment controls, fixed effects, weights,
 and baseline clustering are the same as in Equation~(\ref{eq:main}). For status
 \(f\in\{0,1\}\), write \(a_{kf}=a_k+b_k f\). The log-wage contrast
-relative to solo work is \(q_f(z)=a_{1f}z+a_{2f}z^2\), which is zero at
-the assigned solo size of one. Its implied elasticity is
-\(a_{1f}+2a_{2f}z\), not a constant elasticity. The curve between assigned
-sizes is imposed by the quadratic rather than observed in the data.
+relative to 101+ is \(a_{1f}(z-z_0)+a_{2f}(z^2-z_0^2)\). It equals zero at \(z=z_0\). The implied elasticity is \(a_{1f}+2a_{2f}z\). The quadratic interpolates between the observed categories.
 
 \input{Paper/sections/regression_preferred_quadratic_table}
 
@@ -33,16 +27,16 @@ when 101+ is assigned 150 workers. Figure~\ref{fig:polynomial-size-profile}
 overlays the resulting curves and pointwise 95 percent confidence bands on
 the M0 categorical estimates and their intervals. The informal curve
 rises rapidly at small sizes and then bends downward, while the formal curve
-has a much smaller initial decline followed by an increase. The quadratic
-does not reproduce every categorical comparison. For formal 2--3 workers,
-it predicts a gap of approximately zero relative to solo work, compared with -7.2 percent
-in the categorical model. Its informal 101+/solo premium is 41.9 percent,
-compared with 37.0 percent in the categorical model. The corresponding formal
-101+/solo estimates are 19.8 and 17.2 percent.
+has a much smaller initial decline followed by an increase. The fitted formal earnings shortfall for 2--3 workers is
+16.6 percent, compared with 20.8
+percent under the categorical specification. For informal solo workers the
+quadratic gives a shortfall of 29.5 percent and M0 gives
+27.0 percent. The corresponding estimates for formal
+solo workers are 16.5 and 14.7 percent.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{preferred_quadratic_\figurelang.png}
+  \includegraphics[width=0.95\textwidth]{preferred_quadratic_101_\figurelang.png}
   \caption{Quadratic and categorical firm-size profiles with M0 controls}
   \label{fig:polynomial-size-profile}
 \end{figure}
@@ -61,8 +55,7 @@ test.
 \input{Paper/sections/regression_preferred_quadratic_sensitivity_table}
 
 Assigning 101, 150, or 250 workers to the open-ended category gives formal
-101+/solo premiums of 18.7, 19.8, and 20.8 percent, respectively.
-The informal counterparts are 43.2, 41.9, and 40.5 percent. The quadratic
+solo earnings shortfalls of 15.8, 16.5, and 17.2 percent, respectively. The corresponding informal shortfalls are 30.2, 29.5, and 28.8 percent. The quadratic
 restrictions are rejected at 1 percent under every assignment with either
 sector-department or sector clustering. The latter tests use only 17 clusters
 and should be read as approximate sensitivity checks. The shallow formal dip

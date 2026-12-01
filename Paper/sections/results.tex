@@ -1,23 +1,23 @@
 \section{Results}
 
-\subsection{Raw Premium and Conditional Premium}
+\subsection{Raw and Conditional Wage Gaps}
 \label{subsec:sequential-results}
 
-Table~\ref{tab:firm-size-wage-premium-regressions} begins with the simplest
-specification and adds controls in successive columns. Column (4) corresponds
-to Equation~(\ref{eq:common-premium}). In column (1), which
-contains only firm-size indicators, the 101+/solo coefficient is 1.028 log
-points. Adding sector-year fixed effects lowers it to 0.832 in column (2).
-Adding sex, age, age squared, and education lowers it to 0.613 in column (3),
-and adding formality lowers it to 0.372 in column (4). The final coefficient
-corresponds to a conditional premium of 45.1 percent. All four estimates are
-statistically significant, and all four columns use the same sample.
+Table~\ref{tab:firm-size-wage-premium-regressions} compares workers in each
+size category with workers in firms with 101 or more workers (101+).
+Successive columns add controls, ending with Equation~(\ref{eq:common-premium}).
+For solo workers, the estimated gap is \(-1.028\) log points
+without controls, \(-0.832\) with sector-year effects,
+and \(-0.613\) after adding sex, age, age squared, and education.
+Adding formality brings the gap to \(-0.372\) log points.
+Solo workers thus earn an estimated 31.1 percent less per hour
+than comparable 101+ workers in the final specification. All four solo gaps
+are statistically significant, and all four columns use the same sample.
 
 \input{Paper/sections/regression_firm_size_table}
 
 Observed worker characteristics, sector-year conditions, and formality account
-for a substantial part of the raw association between size and pay. A positive
-conditional gap remains. This pattern is consistent with evidence that worker
+for a substantial part of the raw association between size and pay. Solo workers still earn less per hour than workers in 101+ firms after adjustment. This pattern is consistent with evidence that worker
 composition accounts for part, but not all, of size-related wage differences
 \citep{BrownMedoff1989,troske1999evidence,Schaffner1998,
 SoderbomTealWambugu2005,reed2019large,iregui2012diferenciales}.
@@ -25,26 +25,25 @@ Adding formality as a control allows a level difference between formal
 and informal workers, but does not allow their firm-size premiums to differ.
 
 Table~\ref{tab:firm-size-local-geography-robustness} keeps that restriction
-and adds geographic and status-in-employment controls. The 101+/solo
-coefficient is 0.372 with sector-year effects, 0.352 after adding department-year
-effects, and 0.337 with sector-department-year effects. The specification in
-Equation~(\ref{eq:common-premium-geography}) also controls for status in employment, giving a coefficient of 0.343 in
-column (4), equivalent to a 41.0 percent premium. %Thus, more detailed controls do not eliminate the common-premium estimate, although it does not decline at every step.
+and adds geographic and status-in-employment controls. The solo coefficient
+is \(-0.372\) with sector-year effects,
+\(-0.352\) after adding department-year effects, and
+\(-0.337\) with sector-department-year effects.
+Equation~(\ref{eq:common-premium-geography}) also controls for status in
+employment. Its coefficient of \(-0.343\) in column (4)
+corresponds to a solo earnings shortfall of 29.1 percent.
 
 \input{Paper/sections/regression_local_geography_robustness_table}
 \FloatBarrier
 
-The 101+/11--19 coefficient falls from 0.394 log points without controls to
-0.071 with the controls in Equation~(\ref{eq:common-premium-geography}).
-The resulting conditional premium of approximately
-7.3 percent is much smaller than the 41.0 percent premium relative to solo
-workers. Thus, the large gap between the extremes coexists with smaller gaps
-between 101+ and intermediate-size firms. Appendix
-Tables~\ref{tab:firm-size-wage-premium-regressions-101-reference}--\ref{tab:firm-size-local-geography-robustness-11-19-reference}
-report the full control sequences using 101+ and 11--19 workers as
-alternative reference categories.
+For workers in firms with 11--19 workers, the gap relative to 101+ narrows
+from \(-0.394\) log points without controls to
+\(-0.071\) under Equation~(\ref{eq:common-premium-geography}).
+The latter implies a shortfall of 6.8 percent,
+considerably smaller than the 29.1 percent shortfall
+for solo work.
 
-\subsection{Premium Within Formal and Informal Employment}
+\subsection{Firm-Size Wage Gaps Within Formal and Informal Employment}
 \label{subsec:preferred-results}
 
 Table~\ref{tab:firm-size-local-geography-formality-robustness} relaxes the
@@ -54,76 +53,52 @@ Table~\ref{tab:firm-size-local-geography-robustness}. Column (4) is the M0 bench
 
 \input{Paper/sections/regression_local_geography_formality_robustness_table}
 
-In column (4), the premium relative to informal solo workers is
-11.9 percent in firms with 2--3 workers, 29.3 percent in firms with 4--5 workers,
-and 38.3 percent in firms with 6--10 workers. It reaches 42.5--45.5 percent
-across the 11--100 categories and is 37.0 percent in 101+ firms. All these
-comparisons with informal solo work are statistically significant. The premium
-therefore rises sharply across the smallest categories, but does not increase
-monotonically through the largest category.
+Within informal employment, Table~\ref{tab:firm-size-local-geography-formality-robustness},
+column (4), puts solo earnings 27.0 percent
+below the 101+ level. The shortfall falls to 18.3 percent
+for 2--3 workers and 5.6 percent for 4--5.
+The point estimates for firms with 6--100 workers are all above the 101+ level.
+Workers in 11--19 firms, for example, earn an estimated 4.0
+percent more than 101+ workers.
 
-Formal workers in 101+ firms earn an estimated
-17.2 percent more than observably comparable formal solo workers. The 51--100
-category has a 9.3 percent premium over formal solo work. Formal workers in
-the 2--3 category earn 7.2 percent less than formal solo workers.
-The estimates for 4--50 workers range from -2.2 to 6.6 percent.
-
-Figure~\ref{fig:preferred-formality-premium} displays the within-formality
-contrasts from Equation~(\ref{eq:main}).
-The informal estimates flatten across intermediate categories and fall at
-101+, whereas the formal 101+ estimate is the largest in its panel.
+All smaller formal categories have lower estimated earnings than the formal
+101+ category. Earnings are 14.7 percent lower in solo
+work, 20.8 percent lower for 2--3 workers,
+and 6.8 percent lower for 51--100 workers.
+Figure~\ref{fig:preferred-formality-premium} displays both within-formality
+profiles. The lowest formal point estimate is in the 2--3 category.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{status_M0_comparison_en.png}
-  \caption{M0 firm-size premiums by formality}
+  \caption{M0 firm-size wage gaps relative to 101+ workers, by formality}
   \label{fig:preferred-formality-premium}
   \begin{minipage}{0.95\textwidth}
     \footnotesize
-    Notes: Confidence intervals use sector-department clustering.
+    Notes: Zero denotes the 101+ category within each formality group. Confidence intervals use sector-department clustering.
   \end{minipage}
 \end{figure}
 
-Appendix Table~\ref{tab:preferred-clustering-sensitivity} compares the
-specifications in columns (1), (3), and (4) of
+Appendix Table~\ref{tab:preferred-clustering-sensitivity} compares
+inference for columns (1), (3), and (4) of
 Table~\ref{tab:firm-size-local-geography-formality-robustness} on a common
-sample under both clustering conventions. The formal 101+/solo estimate
-is 18.2 percent with sector-year effects and 17.2 percent with the M0
-controls. The underlying estimated log-wage contrast,
-\(\widehat\beta_{101+}+\widehat\theta_{101+}\), has a standard error of 0.037 log points
-under sector-department clustering, compared with 0.090 under sector
-clustering. The corresponding two-sided \(p\)-values are below 0.001 and
-0.096. Appendix Table~\ref{tab:preferred-clustering-comparison} extends this
-check to department and two-way clustering. The formal 101+/solo contrast
-is also insignificant at 5 percent with two-way clustering (\(p=0.074\)),
-but remains significant with department clustering. All eight informal
-size-to-solo contrasts remain significant under every clustering procedure.
+sample. The estimated shortfall for formal solo workers is 15.4
+percent with sector-year effects and 14.7 percent
+under M0. In M0, the standard error of the formal solo log-wage gap,
+\(\widehat\beta_{\mathrm{Solo}}+\widehat\theta_{\mathrm{Solo}}\), is 0.037
+with sector-department clustering and 0.090 with sector clustering.
+The corresponding two-sided \(p\)-values are below 0.001 and 0.096.
+Appendix Table~\ref{tab:preferred-clustering-comparison} extends this
+comparison to department and two-way clustering. With two-way clustering,
+the formal solo contrast has \(p=0.074\). For the seven formal categories
+from 2--3 through 51--100, earnings are significantly below 101+ under all
+four clustering procedures.
 
-With 101+ workers as the reference, column (4) of Appendix
-Table~\ref{tab:firm-size-local-geography-formality-robustness-101-reference}
-shows that every smaller formal
-category has a lower point estimate than formal 101+ workers.
-All seven comparisons with formal
-categories from 2--3 through 51--100 remain significant at 5 percent under
-the alternative clustering procedures, unlike the solo comparison.
-Expressed with the smaller category as the denominator, the 101+ premium is
-approximately 7.2 percent relative to 51--100 workers and 26.3 percent relative
-to 2--3 workers. Among informal workers, by contrast, the point estimates in the same column
-put 101+ workers above solo workers and workers in firms with 2--5 workers, but not above
-every intermediate category.
-
-Column (4) of Appendix
-Table~\ref{tab:firm-size-local-geography-formality-robustness-11-19-reference}
-uses 11--19 workers as the reference. Formal 101+ workers
-earn 0.118 log points, or approximately 12.5 percent, more than formal workers
-in firms with 11--19 workers. Informal 101+ workers, however, earn 0.040 log
-points, or approximately 3.9 percent, less than informal workers in that
-reference category. The formal contrast remains significant with two-way
-clustering (\(p<0.001\)), whereas the informal contrast does not
-(\(p=0.151\)), despite its significance under sector-department clustering.
-Changing the
-reference category leaves fitted log incomes and any given pairwise contrast
-and its standard error unchanged.
+At 11--19 workers, the formal earnings shortfall is
+11.1 percent and remains significant with two-way
+clustering (\(p<0.001\)). The informal contrast points in the opposite direction.
+Its \(p\)-value is 0.151 with two-way clustering, although it is significant
+at 5 percent with sector-department clustering.
 
 Table~\ref{tab:preferred-formality-gap} reports formal-informal wage gaps
 from Equation~(\ref{eq:main}). Formal workers earn 59.6 percent more
@@ -137,11 +112,8 @@ Figure~\ref{fig:preferred-formality-premium} holds formality fixed.
 
 \citet{BalkanTumen2016} find a more pronounced firm-size wage gap among informal
 than formal jobs in Turkey. Their largest-to-smallest comparison is 500+ versus
-1--9 workers, so the comparison with our 101+/solo estimates is qualitative.
-The M0 estimates show a similar contrast
-when larger categories are compared with solo work. They also show a
-statistically significant wage advantage for formal workers in 101+ firms
-over formal workers in the other non-solo size categories. This distinction complements evidence that firm
+1--9 workers, so the comparison with our solo gap relative to 101+ is qualitative.
+In M0, solo earnings fall further below 101+ earnings among informal workers than among formal workers. Formal workers in all non-solo categories below 101+ also earn significantly less than formal workers in 101+ firms. This distinction complements evidence that firm
 size and formality are closely related in Colombia
 \citep{OteroCortesEtAl2025,DazaGamboa2013,GutierrezRodriguezLesmes2023} and the
 Ecuadorian evidence that controlling for firm size can eliminate an apparent
@@ -155,10 +127,7 @@ Appendix Table~\ref{tab:formality-interaction-coefficients} and
 Figure~\ref{fig:firm-size-formality-premium} report the simpler interacted
 model in Equation~(\ref{eq:formality-interaction}), with sector-year controls.
 Table~\ref{tab:formal-101-contrasts} reports its
-formal 101+ comparisons, and Table~\ref{tab:formal-wage-gap-by-size} its
-formal-informal gaps. Tables~\ref{tab:formality-interaction-coefficients-101-reference}
-and \ref{tab:formality-interaction-coefficients-11-19-reference} show its
-alternative normalizations.
+within-formal comparisons against 101+, and Table~\ref{tab:formal-wage-gap-by-size} reports its formal-informal gaps.
 
 \input{Paper/sections/status_results}
 

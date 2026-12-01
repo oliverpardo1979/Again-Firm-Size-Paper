@@ -1,7 +1,7 @@
 \section{Additional Tables and Figures}
 \label{app:additional-tables}
 
-Table~\ref{tab:minimum-wage-bunching-2025} complements Figure~\ref{fig:minwage-distribution-formality-size} by quantifying the share of workers below, near, and above the hourly minimum-wage benchmark in 2025. Table~\ref{tab:minimum-wage-monthly-bunching-2025} reports the analogous exercise using monthly labor income relative to the monthly minimum wage. The alternative-reference tables use workers in firms with 101 or more workers or with 11--19 workers as the reference category. In the trend tables, the sign indicates whether the relative wage ratio rises or falls over time. The interaction-coefficient tables separately report informal size gaps, the formal-minus-informal difference in those gaps, and formal size gaps. Their middle column is not itself a wage gap relative to the reference size.
+Table~\ref{tab:minimum-wage-bunching-2025} complements Figure~\ref{fig:minwage-distribution-formality-size} by quantifying the share of workers below, near, and above the hourly minimum-wage benchmark in 2025. Table~\ref{tab:minimum-wage-monthly-bunching-2025} reports the analogous exercise using monthly labor income relative to the monthly minimum wage.
 
 \input{Paper/sections/minimum_wage_bunching_2025_table}
 
@@ -14,13 +14,11 @@ The observed status-size-formality cells cover 127 of the 162 possible
 combinations. Empty cells are not assigned coefficients. The reporting
 thresholds flag small comparisons rather than establish sufficient overlap
 between workers. In particular, government and employer solo records require
-year-specific checking against questionnaire instructions. They remain in
-the estimation sample but do not serve as published reference categories.
+year-specific checking against questionnaire instructions. The estimation sample retains these records. The tables omit the corresponding solo contrasts.
 
 \input{Paper/sections/status_cells_table}
 \FloatBarrier
-\input{Paper/sections/status_profiles_solo_table}
-\input{Paper/sections/status_profiles_11-19_table}
+\input{Paper/sections/status_profiles_101_table}
 \input{Paper/sections/status_clustering_table}
 \FloatBarrier
 
@@ -30,10 +28,10 @@ the estimation sample but do not serve as published reference categories.
   \caption{Additional M2 size profiles by employment and formality group}
   \label{fig:status-other-profiles}
   \begin{minipage}{0.97\textwidth}\footnotesize
-  Notes: Each panel identifies its reference size. Bars are 95 percent
+  Notes: Worker groups are compared with 101+ workers of the same employment status and formality. Bars are 95 percent
   confidence intervals with sector-department clustering. Comparisons with
   fewer than 30 observations or 10 sector-department clusters at either
-  endpoint are omitted. Vertical scales differ between panels.
+  endpoint are omitted. The domestic-work panel has insufficient support in 101+. Vertical scales differ between panels.
   \end{minipage}
 \end{figure}
 \FloatBarrier
@@ -42,9 +40,7 @@ Table~\ref{tab:status-endpoint-clustering} tests M2 endpoint changes from
 Equation~(\ref{eq:preferred-dynamics}). The reported private-employee and
 own-account changes remain insignificant at 5 percent across
 clustering procedures. The full covariance matrices and annual contrasts
-are available in the replication files. Where a clustered covariance matrix
-is not positive semidefinite, the reported M2 intervals and tests use the
-eigenvalue correction implemented by \texttt{fixest}.
+are available in the replication files. For the two-way M2 endpoint covariance, \texttt{fixest} applies its eigenvalue correction before the covariance is expressed in the reported 101+ contrasts. We use fixed coordinates for this correction, omitting the formal private-employee cell with 11--19 workers in each year. The order matters because the eigenvalue correction depends on the parameterization.
 \input{Paper/sections/status_endpoint_clustering_table}
 \FloatBarrier
 

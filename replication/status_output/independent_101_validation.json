@@ -1,0 +1,98 @@
+{
+  "result": "PASS",
+  "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "reference": "101+",
+  "records": 5426316,
+  "estimation_observations": 5426174,
+  "relative_tolerance": 1e-07,
+  "absolute_tolerance": 1e-08,
+  "comparison": "Independent WLS from annual individual records against R estimates",
+  "checks": {
+    "contrasts": {
+      "rows": 368,
+      "maximum_absolute_error": {
+        "log_gap": 1.700029006457271e-14,
+        "se": 1.9897278269453977e-14,
+        "df": 0.0,
+        "p": 4.982680934517703e-13,
+        "ci_low": 3.943512183468556e-12,
+        "ci_high": 5.5706550483591855e-12,
+        "premium": 1.766586876783549e-12,
+        "n_origin": 0.0,
+        "n_destination": 0.0,
+        "clusters_origin": 0.0,
+        "clusters_destination": 0.0
+      }
+    },
+    "annual_profiles": {
+      "rows": 1490,
+      "maximum_absolute_error": {
+        "log_gap": 5.926370505449086e-13,
+        "se": 1.127986593019159e-13,
+        "df": 0.0,
+        "p": 7.557954262438216e-12,
+        "ci_low": 2.701199264265597e-10,
+        "ci_high": 9.688392310636118e-10,
+        "premium": 3.658442437881604e-10,
+        "n_origin": 0.0,
+        "n_destination": 0.0,
+        "clusters_origin": 0.0,
+        "clusters_destination": 0.0
+      }
+    },
+    "endpoint_changes": {
+      "rows": 336,
+      "maximum_absolute_error": {
+        "log_gap": 1.8962609260597674e-13,
+        "se": 4.444777879086814e-13,
+        "df": 0.0,
+        "p": 8.234524173644786e-13,
+        "ci_low": 3.1658231591791264e-11,
+        "ci_high": 5.593392415903509e-10,
+        "premium": 1.5518253349000588e-11,
+        "premium_2008": 1.269029326067539e-11,
+        "premium_2025": 9.599432360118954e-12
+      }
+    },
+    "model_statistics": {
+      "rows": 3,
+      "maximum_absolute_error": {
+        "n": 0.0,
+        "coefficients": 0.0,
+        "r2": 1.0658141036401503e-13,
+        "within_r2": 5.3013149425851225e-15,
+        "weighted_rmse": 2.9976021664879227e-15
+      }
+    },
+    "coefficients": {
+      "rows": 247,
+      "maximum_absolute_error": {
+        "coefficient": 2.6173507805538065e-13
+      }
+    },
+    "covariances": {
+      "rows": 51110,
+      "maximum_absolute_error": {
+        "covariance": 2.5699928296596397e-14
+      }
+    }
+  }
+}
