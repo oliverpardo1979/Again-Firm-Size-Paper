@@ -4,6 +4,8 @@
   "pooled_max_error": 2.2026824808563106e-12,
   "endpoint_max_error": 8.739675649849232e-13,
   "income_max_error": 3.91155481338501e-08,
+  "occupational_cell_contrasts": 18,
+  "occupational_unrestricted_intervals": 4,
   "N": 5426174,
   "nonempty_cells": 127,
   "scope": "Checks of exported pooled and joint regressions and income assignments against fitted coefficients, covariance matrices and population aggregates."

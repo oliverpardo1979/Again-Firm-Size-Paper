@@ -106,19 +106,33 @@ and ten sector-department clusters at both sizes. Dynamic figures compare
 The percentages are `100 * expm1(log_income_at_size - log_income_at_101_plus)`.
 Confidence intervals use the covariance of the two estimated log incomes.
 
-Income scenarios use pooled M2 coefficients and the 2025 sample. Status in
-employment, other covariates, hours, weights, and absorbed effects stay fixed.
+Income scenarios use pooled M2 coefficients and the 2025 sample. Worker
+characteristics, hours, weights, and absorbed effects stay fixed. The
+occupational assignment moves own-account workers (code 4) to private-sector
+salaried employment (code 1) at the same reported size and formality.
+The other assignments preserve status in employment.
 All actual 2025 destinations exist in the pooled status-size-formality grid.
 More detailed sector-department destination cells need not exist. Support
 screens leave workers at origin and keep the all-worker denominator unchanged.
 Predicted weekly income is hours times exponentiated fitted log hourly income.
 A common retransformation factor cancels from percentage changes.
 
+The full-period occupational contrasts, confidence intervals and 2025 survey
+counts at both positions are in [the cell estimates](status_output/own_account_private_cells.csv).
+[The occupational scenarios](status_output/own_account_private_scenarios.csv)
+report changes for all workers and for the original own-account groups. Within
+each group, the denominator includes workers kept at their original position.
+The joint delta-method intervals condition on baseline income and assignments
+and use sector-department clustering. In addition to the usual destination
+screens, this file reports local cells containing both positions in 2025
+and local cells with at least 30 observations in each position, pooled or
+in 2025 alone. Local cells also match on size, formality, sector and department.
+
 The extension script reconstructs fitted values using the pooled coefficients
 and weighted residual means within fixed-effect cells. Its weighted RMSE must
 match the original pooled M2 fit. It independently checks individual and
 origin-destination aggregation. The Python validator reconstructs 368 estimable pooled
-contrasts, endpoint tests, and all four unrestricted scenarios directly from
+contrasts, endpoint tests, and all five unrestricted scenarios directly from
 the exported coefficients, covariances, and income aggregates. These checks
 use the exported estimates. The earlier local Stata input had MD5
 `9c8532a90e3ec255de1ff3b9b292ed0d`. The 101+ revision rebuilt the input
@@ -292,7 +306,9 @@ The income scenarios use the 2025 population and the pooled coefficients
 from each classification. The size-only assignment moves both formal and informal
 workers to the top size while preserving their formality. Its all-worker gain
 equals the sum of the two separate moves. Its interval uses the full M2 cell
-covariance for the joint assignment. Workers whose destination fails a support rule
+covariance for the joint assignment. The own-account to private employee
+assignment uses each worker's current size and pension-contribution status
+in both classifications. Workers whose destination fails a support rule
 keep their baseline earnings and stay in the all-worker denominator.
 The population, hours and weights are common to both classifications.
 Each model supplies its own baseline fitted income. The observed-income

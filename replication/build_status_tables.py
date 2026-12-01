@@ -131,7 +131,8 @@ table("status_clustering_table","M2 income gaps relative to 101+ under alternati
 
 S=read("income_scenarios"); P=read("income_population")[0]
 SC={"formalize_same_size":"Informal to formal, same size","formal_to_101":"Formal to formal 101+",
-    "informal_to_101":"Informal to informal 101+","combined_formal_101":"All workers to formal 101+"}
+    "informal_to_101":"Informal to informal 101+","combined_formal_101":"All workers to formal 101+",
+    "own_account_to_private":"Own-account to private employee"}
 rows=[]
 for sc,label in SC.items():
     r=one(S,scenario=sc,support="unrestricted",method="predicted")
@@ -141,7 +142,7 @@ table("income_counterfactuals_2025_table","Illustrative income changes under M2,
       "p{0.38\\textwidth}rrr",["Assignment",r"\shortstack{Reassigned\\workers\\(millions)}",r"\shortstack{Reassigned workers\\Mean income\\change (\%)}",r"\shortstack{All workers\\Total income\\change (\%)}"],rows,
       r"Equation~(\ref{eq:income-counterfactual}) with pooled M2 coefficients. The sample represents "
       +f'{float(P["workers"])/1e6:.2f} million workers. '+
-      r"Income is predicted weekly labor income. Hours, employment category, other covariates, coefficients, and fixed effects are unchanged. "
+      r"Income is predicted weekly labor income. Only the last assignment changes status in employment. It preserves each worker's firm size and formality. All assignments keep hours and other worker characteristics fixed. "
       r"Workers already at the destination are not counted as reassigned. The common retransformation factor cancels.")
 rows=[]
 for sc,label in SC.items():
@@ -163,6 +164,24 @@ table("income_counterfactual_support_table","M2 scenarios and destination-cell s
       r"The first column is the percentage of intended movers with no observed destination cell in 2025. "
       r"The remaining columns are changes in total predicted weekly income across all workers. "
       r"Restricted scenarios keep workers at origin if the destination fails the stated count. Coefficients and the workforce denominator remain unchanged.")
+
+pairs = read("own_account_private_cells")
+rows = []
+for size in SIZES:
+    values = [size.replace("-", "--")]
+    for formal in (1, 0):
+        p = one(pairs, size=size, formal=formal)
+        values.append(rf'\({num(p["gap_pct"])}\;[{num(p["ci_low"])},{num(p["ci_high"])}]\)')
+        values.append(f'{int(p["n_private_2025"]):,} / {int(p["n_own_2025"]):,}')
+    rows.append(line(values))
+table("own_account_private_table", "Hourly earnings of private-sector employees relative to own-account workers",
+      "tab:own-account-private", "lrrrr",
+      ["Firm size", r"\shortstack{Formal\\Gap (\%)}", r"\shortstack{Formal\\2025 counts}",
+       r"\shortstack{Informal\\Gap (\%)}", r"\shortstack{Informal\\2025 counts}"], rows,
+      r"Each estimate compares a private-sector employee with an own-account worker in the same firm-size and pension-contribution category. "
+      r"Estimates use pooled M2 coefficients for 2008--2019 and 2021--2025. Brackets give 95 percent intervals clustered by sector-department. "
+      r"The counts give the numbers of private-sector employees and own-account workers observed in 2025, in that order.", placement="!htbp")
+
 rows=[]
 for r in read("income_by_status"):
     if r["scenario"]=="combined_formal_101":
