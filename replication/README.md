@@ -58,6 +58,7 @@ Rscript replication/status_interactions.R
 Rscript replication/status_extensions.R
 python replication/build_status_tables.py
 Rscript replication/plot_status_results.R
+Rscript replication/plot_employment_size_heatmap.R
 python replication/validate_status_results.py
 ```
 
@@ -73,6 +74,10 @@ two-year `feols` fit.
 The full `run_primary_revision.py` runner now executes these steps last so that
 legacy M0 scenario generators cannot overwrite the published M2 tables.
 It does not run the historical salaried-worker scripts.
+
+The heatmap can also be rebuilt directly from `status_output/cells_by_year.csv`.
+Its 2025 row percentages divide each cell's expanded worker count by the total
+for its employment category and formality. Rows with zero total weight are omitted.
 
 Current pooled coefficients, covariance matrices, contrasts, cell counts, M2
 annual and joint-endpoint estimates, income aggregates, and validation results
@@ -284,7 +289,10 @@ of 201 and 300 for the open category. The categorical regressions use only
 the reported ranges.
 
 The income scenarios use the 2025 population and the pooled coefficients
-from each classification. Workers whose destination fails a support rule
+from each classification. The size-only assignment moves both formal and informal
+workers to the top size while preserving their formality. Its all-worker gain
+equals the sum of the two separate moves. Its interval uses the full M2 cell
+covariance for the joint assignment. Workers whose destination fails a support rule
 keep their baseline earnings and stay in the all-worker denominator.
 The population, hours and weights are common to both classifications.
 Each model supplies its own baseline fitted income. The observed-income
