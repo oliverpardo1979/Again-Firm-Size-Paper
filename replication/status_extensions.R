@@ -113,12 +113,22 @@ occupational_change <- function(group, selected, moved, mult, dest, rule) {
              gain_pct = change, ci_low = change - critical * se, ci_high = change + critical * se)
 }
 
+own_account <- t$occupation == 4L
+informal_own <- own_account & t$formal == 0L
+small_size <- match("2-3", sizes)
+stopifnot(!is.na(small_size))
 scenario_defs <- list(formalize_same_size = list(g = t$size_id, f = rep(1L,nrow(t))),
   formal_to_101 = list(g = ifelse(t$formal == 1, 9L, t$size_id), f = t$formal),
   informal_to_101 = list(g = ifelse(t$formal == 0, 9L, t$size_id), f = t$formal),
   combined_formal_101 = list(g = rep(9L,nrow(t)), f = rep(1L,nrow(t))),
-  own_account_to_private = list(o = ifelse(t$occupation == 4L, 1L, t$occupation), g = t$size_id, f = t$formal))
+  own_account_to_private = list(o = ifelse(own_account, 1L, t$occupation), g = t$size_id, f = t$formal),
+  informal_own_to_formal_private_2_3 = list(o = ifelse(informal_own, 1L, t$occupation),
+    g = ifelse(informal_own, small_size, t$size_id), f = ifelse(informal_own, 1L, t$formal)))
 results <- list(); diagnostics <- list(); breakdown <- list()
+groups <- list(workforce = rep(TRUE, nrow(t)), own_account = own_account,
+               informal_own_account = informal_own, formal_own_account = own_account & t$formal == 1L)
+occupational_groups <- list(own_account_to_private = names(groups),
+                            informal_own_to_formal_private_2_3 = c("workforce", "informal_own_account"))
 occupation_results <- list()
 for (sc in names(scenario_defs)) {
   a <- scenario_defs[[sc]]
@@ -134,7 +144,7 @@ for (sc in names(scenario_defs)) {
     absent_2025_pct = 100*sum(t$fex[move & nt==0])/denom_w,
     under30_2025_pct = 100*sum(t$fex[move & nt<30])/denom_w)
   rules <- list(unrestricted = rep(TRUE,nrow(t)), pooled_n30 = np >= 30, target_n30 = nt >= 30)
-  if (sc == "own_account_to_private") {
+  if (sc %in% names(occupational_groups)) {
     orig_idx <- match(key(t$sector,t$depto,t$occupation,t$size_id,t$formal), support$key)
     stopifnot(!anyNA(orig_idx), all(support$n2025[orig_idx] > 0))
     rules$both_present_2025 <- nt > 0
@@ -146,11 +156,8 @@ for (sc in names(scenario_defs)) {
     final <- ifelse(allow,dest,t$origin)
     moved <- final != t$origin
     mult <- exp(cell_value[final]-cell_value[t$origin])
-    if (sc == "own_account_to_private") {
-      groups <- list(workforce = rep(TRUE, nrow(t)), own_account = t$occupation == 4L,
-                     informal_own_account = t$occupation == 4L & t$formal == 0L,
-                     formal_own_account = t$occupation == 4L & t$formal == 1L)
-      occupation_results[[rule]] <- bind_rows(lapply(names(groups), function(group)
+    if (sc %in% names(occupational_groups)) {
+      occupation_results[[sc]][[rule]] <- bind_rows(lapply(occupational_groups[[sc]], function(group)
         occupational_change(group, groups[[group]], moved, mult, final, rule)))
     }
     for (method in c("predicted","observed")) {
@@ -174,7 +181,8 @@ for (sc in names(scenario_defs)) {
 write_csv(bind_rows(results),"income_scenarios")
 write_csv(bind_rows(diagnostics),"income_support")
 write_csv(bind_rows(breakdown),"income_by_status")
-write_csv(bind_rows(occupation_results), "own_account_private_scenarios")
+write_csv(bind_rows(occupation_results$own_account_to_private), "own_account_private_scenarios")
+write_csv(bind_rows(occupation_results$informal_own_to_formal_private_2_3), "informal_own_to_formal_private_2_3")
 message("M2 income scenarios completed")
 print(bind_rows(results) %>% filter(support=="unrestricted",method=="predicted"))
 rm(t,support,origin); invisible(gc())
@@ -298,7 +306,7 @@ writeLines(c(paste("Input MD5:",input_md5),paste("R:",R.version.string),paste("f
   "All size gaps compare the indicated group with 101+ within year, employment status and formality.",
   "The joint two-way covariance retains the historical fixest eigenvalue repair in fixed coordinates and is expressed on the 101+ basis.",
   "Endpoint tests: joint 2008/2025 regression retaining cross-year cluster covariance, with four clustering procedures.",
-  "M2 scenarios: same 2025 workers, weights, hours and other covariates. Only the own-account to private-employee scenario changes status in employment. Fixed pooled coefficients and absorbed FE.",
+  "M2 scenarios: same 2025 workers, weights, hours, covariates, pooled coefficients and absorbed FE. The small-firm scenario assigns only informal own-account workers to formal private salaried jobs in firms of 2-3 workers. The fixed-size, fixed-formality occupational comparison is retained separately.",
   "Predicted baseline reconstructed using weighted within-FE residual means and verified against pooled M2 RMSE.",
   "No unavailable pooled destination cell is assigned a coefficient. All actual 2025 destinations must exist.",
   "Support restrictions leave ineligible movers at origin and keep the entire workforce denominator.",
