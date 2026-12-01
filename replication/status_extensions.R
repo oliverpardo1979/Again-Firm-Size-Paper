@@ -117,6 +117,11 @@ own_account <- t$occupation == 4L
 informal_own <- own_account & t$formal == 0L
 small_size <- match("2-3", sizes)
 stopifnot(!is.na(small_size))
+small_destinations_2025 <- t %>%
+  filter(occupation == 1L, formal == 1L, size_id == small_size) %>%
+  group_by(sector, depto) %>%
+  summarise(records = n(), workers = sum(fex), .groups = "drop") %>%
+  filter(records >= 30L)
 scenario_defs <- list(formalize_same_size = list(g = t$size_id, f = rep(1L,nrow(t))),
   formal_to_101 = list(g = ifelse(t$formal == 1, 9L, t$size_id), f = t$formal),
   informal_to_101 = list(g = ifelse(t$formal == 0, 9L, t$size_id), f = t$formal),
@@ -124,6 +129,8 @@ scenario_defs <- list(formalize_same_size = list(g = t$size_id, f = rep(1L,nrow(
   own_account_to_private = list(o = ifelse(own_account, 1L, t$occupation), g = t$size_id, f = t$formal),
   informal_own_to_formal_private_2_3 = list(o = ifelse(informal_own, 1L, t$occupation),
     g = ifelse(informal_own, small_size, t$size_id), f = ifelse(informal_own, 1L, t$formal)))
+reported_support <- setNames(rep("unrestricted", length(scenario_defs)), names(scenario_defs))
+reported_support["informal_own_to_formal_private_2_3"] <- "target_n30"
 results <- list(); diagnostics <- list(); breakdown <- list()
 groups <- list(workforce = rep(TRUE, nrow(t)), own_account = own_account,
                informal_own_account = informal_own, formal_own_account = own_account & t$formal == 1L)
@@ -142,7 +149,8 @@ for (sc in names(scenario_defs)) {
   diagnostics[[sc]] <- data.frame(scenario = sc, intended_workers = denom_w,
     absent_pooled_pct = 100*sum(t$fex[move & np==0])/denom_w,
     absent_2025_pct = 100*sum(t$fex[move & nt==0])/denom_w,
-    under30_2025_pct = 100*sum(t$fex[move & nt<30])/denom_w)
+    under30_2025_pct = 100*sum(t$fex[move & nt<30])/denom_w,
+    reported_support = reported_support[[sc]])
   rules <- list(unrestricted = rep(TRUE,nrow(t)), pooled_n30 = np >= 30, target_n30 = nt >= 30)
   if (sc %in% names(occupational_groups)) {
     orig_idx <- match(key(t$sector,t$depto,t$occupation,t$size_id,t$formal), support$key)
@@ -172,7 +180,7 @@ for (sc in names(scenario_defs)) {
         gain_pct=gain,mover_gain_pct=mover_gain,workers=sum(t$fex),moved_workers=sum(t$fex[moved]),
         moved_pct=100*sum(t$fex[moved])/sum(t$fex),aggregation_error=agg-gain)
     }
-    if(rule=="unrestricted") breakdown[[sc]] <- t %>% mutate(mult=mult,moved=moved) %>% group_by(occupation) %>%
+    if(rule == reported_support[[sc]]) breakdown[[sc]] <- t %>% mutate(mult=mult,moved=moved) %>% group_by(occupation) %>%
       summarise(workers=sum(fex),moved_workers=sum(fex[moved]),baseline_income=sum(fex*baseline),
         gain_pct=100*sum(fex*baseline*(mult-1))/sum(fex*baseline),
         contribution_pp=100*sum(fex*baseline*(mult-1))/sum(t$fex*t$baseline),.groups="drop") %>% mutate(scenario=sc)
@@ -184,7 +192,7 @@ write_csv(bind_rows(breakdown),"income_by_status")
 write_csv(bind_rows(occupation_results$own_account_to_private), "own_account_private_scenarios")
 write_csv(bind_rows(occupation_results$informal_own_to_formal_private_2_3), "informal_own_to_formal_private_2_3")
 message("M2 income scenarios completed")
-print(bind_rows(results) %>% filter(support=="unrestricted",method=="predicted"))
+print(bind_rows(results) %>% filter(support == reported_support[scenario], method == "predicted"))
 rm(t,support,origin); invisible(gc())
 
 fit_model <- function(name, rhs, dat, joint = FALSE) {
@@ -307,6 +315,7 @@ writeLines(c(paste("Input MD5:",input_md5),paste("R:",R.version.string),paste("f
   "The joint two-way covariance retains the historical fixest eigenvalue repair in fixed coordinates and is expressed on the 101+ basis.",
   "Endpoint tests: joint 2008/2025 regression retaining cross-year cluster covariance, with four clustering procedures.",
   "M2 scenarios: same 2025 workers, weights, hours, covariates, pooled coefficients and absorbed FE. The small-firm scenario assigns only informal own-account workers to formal private salaried jobs in firms of 2-3 workers. The fixed-size, fixed-formality occupational comparison is retained separately.",
+  sprintf("Published small-firm assignment (target_n30): at least 30 destination records in the same sector and department in 2025. The %d qualifying sector-department cells contain %.0f expanded workers already in the destination job.", nrow(small_destinations_2025), sum(small_destinations_2025$workers)),
   "Predicted baseline reconstructed using weighted within-FE residual means and verified against pooled M2 RMSE.",
   "No unavailable pooled destination cell is assigned a coefficient. All actual 2025 destinations must exist.",
   "Support restrictions leave ineligible movers at origin and keep the entire workforce denominator.",

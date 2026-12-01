@@ -130,40 +130,50 @@ table("status_clustering_table","M2 income gaps relative to 101+ under alternati
       r"Day laborers are concentrated in agriculture. Their size groups span few sectors, limiting the informativeness of sector-clustered inference.")
 
 S=read("income_scenarios"); P=read("income_population")[0]
+support_by_scenario = {r["scenario"]: r for r in read("income_support")}
 SC={"formalize_same_size":"Informal to formal, same size","formal_to_101":"Formal to formal 101+",
     "informal_to_101":"Informal to informal 101+","combined_formal_101":"All workers to formal 101+",
     "informal_own_to_formal_private_2_3":r"Informal own-account to formal private employee, 2--3 workers"}
+
+def reported_income(scenario, method):
+    support = support_by_scenario[scenario]["reported_support"]
+    return one(S, scenario=scenario, support=support, method=method)
+
 rows=[]
 for sc,label in SC.items():
-    r=one(S,scenario=sc,support="unrestricted",method="predicted")
+    r=reported_income(sc, "predicted")
     if sc=="combined_formal_101":rows.append(r"\midrule")
     rows.append(line([label,f'{float(r["moved_workers"])/1e6:.2f}',num(r["mover_gain_pct"]),num(r["gain_pct"])]))
 table("income_counterfactuals_2025_table","Illustrative income changes under M2, 2025","tab:income-counterfactuals-2025",
       "p{0.38\\textwidth}rrr",["Assignment",r"\shortstack{Reassigned\\workers\\(millions)}",r"\shortstack{Reassigned workers\\Mean income\\change (\%)}",r"\shortstack{All workers\\Total income\\change (\%)}"],rows,
       r"Equation~(\ref{eq:income-counterfactual}) with pooled M2 coefficients. The sample represents "
       +f'{float(P["workers"])/1e6:.2f} million workers. '+
-      r"Income is predicted weekly labor income. The last assignment includes informal own-account workers from every original size category. All assignments keep hours and other worker characteristics fixed. "
+      r"Income is predicted weekly labor income. In the last row, workers move only if their sector and department contain at least 30 surveyed formal private employees in firms of 2--3 in 2025. All assignments keep hours and other worker characteristics fixed. "
       r"Workers already at the destination are not counted as reassigned. The common retransformation factor cancels.")
 rows=[]
 for sc,label in SC.items():
-    p=one(S,scenario=sc,support="unrestricted",method="predicted");o=one(S,scenario=sc,support="unrestricted",method="observed")
+    p=reported_income(sc, "predicted");o=reported_income(sc, "observed")
     rows.append(line([label,num(p["gain_pct"]),num(o["gain_pct"])]))
 table("income_counterfactual_sensitivity_table","M2 scenarios under alternative income baselines","tab:income-counterfactual-sensitivity",
       r"p{0.46\textwidth}rr",["Assignment","Predicted baseline", "Observed baseline"],rows,
       r"Percentage changes in weekly labor income across all workers. Both columns apply M2 destination-to-origin wage ratios. "
-      r"The observed baseline preserves each worker's log-income residual.")
+      r"The observed baseline preserves each worker's log-income residual. Both columns impose the 2025 minimum of 30 destination observations in the last row.")
 rows=[]
-SUP=read("income_support")
 for sc,label in SC.items():
-    r=one(SUP,scenario=sc)
-    rows.append(line([label,num(r["absent_2025_pct"]),num(one(S,scenario=sc,support="unrestricted",method="predicted")["gain_pct"]),
-      num(one(S,scenario=sc,support="pooled_n30",method="predicted")["gain_pct"]),num(one(S,scenario=sc,support="target_n30",method="predicted")["gain_pct"])]))
+    r=support_by_scenario[sc]
+    gains = []
+    for rule in ("unrestricted", "pooled_n30", "target_n30"):
+        if r["reported_support"] != "unrestricted" and rule != r["reported_support"]:
+            gains.append("--")
+        else:
+            gains.append(num(one(S, scenario=sc, support=rule, method="predicted")["gain_pct"]))
+    rows.append(line([label,num(r["absent_2025_pct"]),*gains]))
 table("income_counterfactual_support_table","M2 scenarios and destination-cell support","tab:income-counterfactual-support",
       "p{0.36\\textwidth}rrrr",["Assignment",r"\shortstack{No destination\\in 2025 (\%)}",r"\shortstack{Unrestricted\\gain (\%)}",r"\shortstack{Pooled\\$n\geq30$\\gain (\%)}",r"\shortstack{2025\\$n\geq30$\\gain (\%)}"],rows,
       r"Destination cells combine sector, department, status in employment, firm size, and formality. "
-      r"The first column is the percentage of intended movers with no observed destination cell in 2025. "
+      r"The first column is the percentage of the target group with no observed destination in 2025, before any restriction. "
       r"The remaining columns are changes in total predicted weekly income across all workers. "
-      r"Restricted scenarios keep workers at origin if the destination fails the stated count. Coefficients and the workforce denominator remain unchanged.")
+      r"Workers stay at origin if the local count falls below the minimum. The last assignment uses the 2025 minimum by definition and therefore appears only in the final gain column.")
 
 pairs = read("own_account_private_cells")
 rows = []

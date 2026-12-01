@@ -16,13 +16,14 @@ STATUS = {
     7: 'Unpaid workers in other households', 8: 'Day laborers', 9: 'Other workers',
 }
 FORMALITIES = ('Formal', 'Informal')
+SMALL_FIRM = 'informal_own_to_formal_private_2_3'
 SCENARIOS = {
     'formalize_same_size': 'Formalize at current size',
     'formal_to_top': 'Formal to formal top size',
     'informal_to_top': 'Informal to informal top size',
     'all_to_top_same_formality': 'All to top size, same formality',
     'combined_formal_top': 'All to formal top size',
-    'informal_own_to_formal_private_2_3': r'\shortstack[l]{Informal own-account to formal\\private employee, 2--3 workers}',
+    SMALL_FIRM: r'\shortstack[l]{Informal own-account to formal\\private employee, 2--3 workers}',
 }
 
 
@@ -199,26 +200,30 @@ def dynamic_table(annual, changes):
         r'Each annual estimate compares earnings with the reference in the same year, employment category and formality group. The change row reports the percentage change in that earnings ratio, \(100[\exp(\widehat\delta_{2025}-\widehat\delta_{2021})-1]\), from a joint fit allowing coefficients to differ by year. Brackets give 95 percent sector-department-clustered intervals. Each size must have at least 30 observations in at least 10 clusters in the year shown and in both years for a change. A dash marks insufficient support. Replication files supply all five annual estimates in the last panel and endpoint tests under four clustering procedures.', placement='!ht')
 
 
-def scenarios_table(data):
+def scenarios_table(data, small_firm_support):
     rows = []
     for cls, label in [('collapsed', 'Top category of 101+ workers'), ('detailed', 'Top category of 201+ workers')]:
         rows.append(panel(label, 6))
         for scenario, name in SCENARIOS.items():
-            base = data[(cls, scenario, 'unrestricted', 'predicted')]
-            pri = [number(data[(cls, scenario, rule, 'predicted')]['gain_all_pct']) for rule in ('pooled_n30', 'target_n30')]
-            obs = data[(cls, scenario, 'unrestricted', 'observed')]
-            rows.append(line([name, number(base['effective_movers_share_pct']), interval(base, 'gain_all_pct','ci_low_pct','ci_high_pct'), *pri, number(obs['gain_all_pct'])]))
+            rule = small_firm_support if scenario == SMALL_FIRM else 'unrestricted'
+            base = data[(cls, scenario, rule, 'predicted')]
+            obs = data[(cls, scenario, rule, 'observed')]
+            additional = ['--', '--'] if scenario == SMALL_FIRM else [
+                number(data[(cls, scenario, screen, 'predicted')]['gain_all_pct'])
+                for screen in ('pooled_n30', 'target_n30')]
+            rows.append(line([name, number(base['effective_movers_share_pct']), interval(base, 'gain_all_pct','ci_low_pct','ci_high_pct'), *additional, number(obs['gain_all_pct'])]))
     return table('scenarios', 'Illustrative income changes in 2025 using the 2021--2025 M2 estimates (\\%)', 'lrrrrr', [
         line(['', '', r'\multicolumn{3}{c}{Predicted baseline income}', r'\shortstack{Observed}']),
         r'\cmidrule(lr){3-5}',
         line(['Assignment', 'Movers', 'All', r'\shortstack{Pooled\\\(n\geq30\)}', r'\shortstack{2025\\\(n\geq30\)}','baseline'])], rows,
-        r'Both panels use the same 2025 workers, hours, and expansion weights. Movers gives the percentage who change size, formality, or employment category under the unrestricted assignment. The last assignment in each panel includes informal own-account workers from every original size category. All gives the percentage change in total weekly income for the whole workforce. The two restricted columns require 30 observations in the destination employment, size, and formality cell in the same sector and department over the indicated period. Workers without an eligible destination keep their baseline income. The last column applies unrestricted M2 wage ratios to observed earnings. Brackets give 95 percent delta-method intervals clustered by sector-department, conditional on baseline earnings, hours, weights, and assignments.')
+        r'Both panels use the same 2025 workers, hours, and expansion weights. Movers gives the share of workers reassigned. All gives the change in total predicted weekly income. The last column uses observed baseline earnings for the same assignment. The two additional restrictions require 30 observations of the destination job in the same sector and department over the indicated period. In the last row of each panel, all estimates already require 30 destination observations in 2025. Dashes mark redundant restrictions. Brackets give 95 percent delta-method intervals clustered by sector-department, conditional on baseline earnings, hours, weights, and assignments.')
 
 
 def main():
     keys = ('model', 'occupation', 'formality', 'reference', 'size', 'clustering')
     old = index(read(FULL, 'contrasts'), *keys)
     recent = index(read(RECENT, 'pooled_contrasts'), 'classification', *keys)
+    support = index(read(FULL, 'income_support'), 'scenario')
     dynamic_keys = ('specification', 'occupation', 'formal', 'reference', 'size', 'clustering')
     tables = {
         'period': period_table(old, recent, index(read(RECENT, 'pooled_statistics'), 'classification', 'model')),
@@ -228,7 +233,8 @@ def main():
         'profiles': profiles_table(recent),
         'dynamics': dynamic_table(index(read(RECENT, 'annual_profiles'), 'year', *dynamic_keys),
                                   index(read(RECENT, 'dynamic_endpoint_changes'), *dynamic_keys)),
-        'scenarios': scenarios_table(index(read(RECENT, 'scenario_results'), 'classification', 'scenario', 'rule', 'method')),
+        'scenarios': scenarios_table(index(read(RECENT, 'scenario_results'), 'classification', 'scenario', 'rule', 'method'),
+                                     support[(SMALL_FIRM,)]['reported_support']),
     }
     for name, contents in tables.items():
         (SECTIONS / f'upper_tail_{name}_table.tex').write_text(contents, encoding='utf-8')
