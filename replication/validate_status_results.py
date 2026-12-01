@@ -130,7 +130,8 @@ origin=read("income_origin_aggregates")
 scenarios=read("income_scenarios")
 b,_,_=models["M2"]
 income_errors=[]
-for sc in ("formalize_same_size","formal_to_101","informal_to_101","combined_formal_101","own_account_to_private"):
+small_firm = "informal_own_to_formal_private_2_3"
+for sc in ("formalize_same_size","formal_to_101","informal_to_101","combined_formal_101","own_account_to_private",small_firm):
     for method in ("predicted","observed"):
         denominator=0;change=0;mover_base=0;moved_workers=0;workers=0
         for r in origin:
@@ -138,6 +139,8 @@ for sc in ("formalize_same_size","formal_to_101","informal_to_101","combined_for
             destg=9 if sc=="combined_formal_101" or (sc=="formal_to_101" and f==1) or (sc=="informal_to_101" and f==0) else g
             destf=1 if sc in ("combined_formal_101","formalize_same_size") else f
             desto=1 if sc=="own_account_to_private" and o==4 else o
+            if sc == small_firm and (o, f) == (4, 0):
+                desto, destg, destf = 1, 2, 1
             z=profile("M2",desto,SIZES[destg-1],destf)-profile("M2",o,SIZES[g-1],f)
             mass=float(r[method+"_income"]);w=float(r["workers"])
             change+=mass*np.expm1(z@b);denominator+=mass;workers+=w
@@ -177,21 +180,43 @@ for pair in pairs:
     for name in ("workforce","own_account","formal_own_account" if f else "informal_own_account"):
         gradients[name] += mass * np.exp(delta) * z
         increments[name] += mass * np.expm1(delta)
-occupational = read("own_account_private_scenarios")
-for row in occupational:
-    name = row["group"]
-    denom = sum(float(r["predicted_income"]) for r in groups[name])
-    np.testing.assert_allclose(float(row["baseline_income"]), denom, rtol=1e-12)
-    if row["support"] == "unrestricted":
-        change = 100 * increments[name] / denom
-        width = 100 * critical * np.sqrt(gradients[name] @ V @ gradients[name]) / denom
-        np.testing.assert_allclose([float(row[k]) for k in ("gain_pct","ci_low","ci_high")],
-                                   [change, change-width, change+width], atol=1e-9)
-    if name == "workforce":
-        scenario = next(r for r in scenarios if r["scenario"] == "own_account_to_private"
-                        and r["method"] == "predicted" and r["support"] == row["support"])
-        for key in ("gain_pct","workers","moved_workers"):
-            np.testing.assert_allclose(float(row[key]), float(scenario[key]), rtol=1e-12, atol=1e-10)
+
+def check_occupational_summary(scenario_name, rows, populations, changes, slopes):
+    rules = {"unrestricted", "pooled_n30", "target_n30", "both_present_2025", "both_pooled_n30", "both_2025_n30"}
+    expected = {(rule, name) for rule in rules for name in populations}
+    assert len(rows) == len(expected) and {(r["support"], r["group"]) for r in rows} == expected
+    for row in rows:
+        name = row["group"]
+        denom = sum(float(r["predicted_income"]) for r in populations[name])
+        np.testing.assert_allclose(float(row["baseline_income"]), denom, rtol=1e-12)
+        if row["support"] == "unrestricted":
+            change = 100 * changes[name] / denom
+            width = 100 * critical * np.sqrt(slopes[name] @ V @ slopes[name]) / denom
+            np.testing.assert_allclose([float(row[k]) for k in ("gain_pct","ci_low","ci_high")],
+                                       [change, change-width, change+width], atol=1e-9)
+        if name == "workforce":
+            scenario = next(r for r in scenarios if r["scenario"] == scenario_name
+                            and r["method"] == "predicted" and r["support"] == row["support"])
+            for key in ("gain_pct","workers","moved_workers"):
+                np.testing.assert_allclose(float(row[key]), float(scenario[key]), rtol=1e-12, atol=1e-10)
+
+
+check_occupational_summary("own_account_to_private", read("own_account_private_scenarios"),
+                           groups, increments, gradients)
+
+# The same income increment enters each population's numerator. The denominator differs.
+small_grad = np.zeros_like(b)
+small_increment = 0.0
+source = groups["informal_own_account"]
+dest = profile("M2", 1, "2-3", 1)
+for row in source:
+    z = dest - profile("M2", 4, SIZES[int(row["size_id"])-1], 0)
+    mass = float(row["predicted_income"])
+    small_increment += mass * np.expm1(z @ b)
+    small_grad += mass * np.exp(z @ b) * z
+small_groups = {"workforce": origin, "informal_own_account": source}
+check_occupational_summary(small_firm, read(small_firm), small_groups,
+                           dict.fromkeys(small_groups, small_increment), dict.fromkeys(small_groups, small_grad))
 stats=read("model_statistics")
 assert {int(r["n"]) for r in stats}=={5426174}
 assert sum(int(r["n"]) for r in read("cells_pooled"))==5426174
@@ -200,6 +225,7 @@ assert {r["anio"] for r in read("cells_by_year")}=={str(y) for y in range(2008,2
 result={"status":"PASS","pooled_contrasts_checked":checks,"pooled_max_error":max(errors),
         "endpoint_max_error":max(endpoint_errors),"income_max_error":max(income_errors),
         "occupational_cell_contrasts":len(pairs),"occupational_unrestricted_intervals":len(groups),
+        "small_firm_unrestricted_intervals":len(small_groups),
         "N":5426174,"nonempty_cells":127,
         "scope":"Checks of exported pooled and joint regressions and income assignments against fitted coefficients, covariance matrices and population aggregates."}
 (OUT/"validation.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

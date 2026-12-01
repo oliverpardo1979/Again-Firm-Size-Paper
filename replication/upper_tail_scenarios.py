@@ -18,7 +18,7 @@ CELL = ["occupation", "size", "formal"]
 LOCAL = LOCATION + CELL
 DESIGNS = {"collapsed": (9, "101+"), "detailed": (10, "201+")}
 SCENARIOS = ("formalize_same_size", "formal_to_top", "informal_to_top", "all_to_top_same_formality",
-             "combined_formal_top", "own_account_to_private")
+             "combined_formal_top", "own_account_to_private", "informal_own_to_formal_private_2_3")
 MODEL_TERMS = r"osf::o(\d+)_g(\d{2})_f([01])"
 
 
@@ -74,6 +74,9 @@ def scenario_destination(origin, scenario, top):
         destination["formal"] = 1
     elif scenario == "own_account_to_private":
         destination.loc[origin.occupation.eq(4), "occupation"] = 1
+    elif scenario == "informal_own_to_formal_private_2_3":
+        eligible = origin.occupation.eq(4) & origin.formal.eq(0)
+        destination.loc[eligible, ["occupation", "size", "formal"]] = [1, 2, 1]
     else:
         raise ValueError(f"Unknown scenario {scenario}")
     return destination
@@ -392,8 +395,9 @@ def main():
                     "Predicted income uses each model's exp(fitted log hourly income) times hours. A common smear "
                     "cancels. The observed sensitivity uses the same observed weekly income in both models and "
                     "preserves each worker's residual.",
-        "destinations": "The own-account to private-employee assignment fixes size and formality. All other "
-                        "assignments fix occupation. Unidentified national cells and locally screened-out destinations "
+        "destinations": "The small-firm assignment moves only informal own-account workers to formal private "
+                        "salaried work in firms of 2–3. A separate occupational comparison preserves size and "
+                        "formality. The remaining scenarios fix occupation. Unidentified national cells and locally screened-out destinations "
                         "leave intended movers in their origin with their baseline income. They remain in every "
                         "all-worker denominator. Local screens count sector × department × occupation × size × "
                         "formality among estimation records. Target denotes 2025. Kish n is (sum w)^2/sum(w^2).",

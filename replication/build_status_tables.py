@@ -132,7 +132,7 @@ table("status_clustering_table","M2 income gaps relative to 101+ under alternati
 S=read("income_scenarios"); P=read("income_population")[0]
 SC={"formalize_same_size":"Informal to formal, same size","formal_to_101":"Formal to formal 101+",
     "informal_to_101":"Informal to informal 101+","combined_formal_101":"All workers to formal 101+",
-    "own_account_to_private":"Own-account to private employee"}
+    "informal_own_to_formal_private_2_3":r"Informal own-account to formal private employee, 2--3 workers"}
 rows=[]
 for sc,label in SC.items():
     r=one(S,scenario=sc,support="unrestricted",method="predicted")
@@ -142,14 +142,14 @@ table("income_counterfactuals_2025_table","Illustrative income changes under M2,
       "p{0.38\\textwidth}rrr",["Assignment",r"\shortstack{Reassigned\\workers\\(millions)}",r"\shortstack{Reassigned workers\\Mean income\\change (\%)}",r"\shortstack{All workers\\Total income\\change (\%)}"],rows,
       r"Equation~(\ref{eq:income-counterfactual}) with pooled M2 coefficients. The sample represents "
       +f'{float(P["workers"])/1e6:.2f} million workers. '+
-      r"Income is predicted weekly labor income. Only the last assignment changes status in employment. It preserves each worker's firm size and formality. All assignments keep hours and other worker characteristics fixed. "
+      r"Income is predicted weekly labor income. The last assignment includes informal own-account workers from every original size category. All assignments keep hours and other worker characteristics fixed. "
       r"Workers already at the destination are not counted as reassigned. The common retransformation factor cancels.")
 rows=[]
 for sc,label in SC.items():
     p=one(S,scenario=sc,support="unrestricted",method="predicted");o=one(S,scenario=sc,support="unrestricted",method="observed")
     rows.append(line([label,num(p["gain_pct"]),num(o["gain_pct"])]))
 table("income_counterfactual_sensitivity_table","M2 scenarios under alternative income baselines","tab:income-counterfactual-sensitivity",
-      "lrr",["Assignment","Predicted baseline", "Observed baseline"],rows,
+      r"p{0.46\textwidth}rr",["Assignment","Predicted baseline", "Observed baseline"],rows,
       r"Percentage changes in weekly labor income across all workers. Both columns apply M2 destination-to-origin wage ratios. "
       r"The observed baseline preserves each worker's log-income residual.")
 rows=[]
