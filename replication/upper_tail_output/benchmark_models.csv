@@ -1,0 +1,25 @@
+"classification","reference","model","formula","clustering","n","r2"
+"collapsed","101+","raw","i(firm, ref = '101+')","Sector",1679365,0.247130102119606
+"collapsed","101+","sector_year","i(firm, ref = '101+') | sy","Sector",1679365,0.307507673731584
+"collapsed","101+","worker","i(firm, ref = '101+') + mujer + edad + edad2 + i(edu, ref = '4') | sy","Sector",1679365,0.402852828224108
+"collapsed","101+","formality","i(firm, ref = '101+') + mujer + edad + edad2 + i(edu, ref = '4') + formal | sy","Sector",1679365,0.418549304635944
+"collapsed","101+","geo_common_1","i(firm, ref = '101+') + mujer + edad + edad2 + i(edu, ref = '4') + formal | sy","Sector-department",1679365,0.418549304635944
+"collapsed","101+","geo_common_2","i(firm, ref = '101+') + mujer + edad + edad2 + i(edu, ref = '4') + formal | sy + dy","Sector-department",1679365,0.442555019525686
+"collapsed","101+","geo_common_3","i(firm, ref = '101+') + mujer + edad + edad2 + i(edu, ref = '4') + formal | sdy","Sector-department",1679365,0.450411945871807
+"collapsed","101+","geo_common_4","i(firm, ref = '101+') + mujer + edad + edad2 + i(edu, ref = '4') + formal + i(occ, ref = '1') | sdy","Sector-department",1679365,0.462125183513918
+"collapsed","101+","geo_interacted_1","i(firm, ref = '101+') * formal + mujer + edad + edad2 + i(edu, ref = '4') | sy","Sector-department",1679365,0.422382599950001
+"collapsed","101+","geo_interacted_2","i(firm, ref = '101+') * formal + mujer + edad + edad2 + i(edu, ref = '4') | sy + dy","Sector-department",1679365,0.445410694069109
+"collapsed","101+","geo_interacted_3","i(firm, ref = '101+') * formal + mujer + edad + edad2 + i(edu, ref = '4') | sdy","Sector-department",1679365,0.453340473286271
+"collapsed","101+","M0","i(firm, ref = '101+') * formal + mujer + edad + edad2 + i(edu, ref = '4') + i(occ, ref = '1') | sdy","Sector-department",1679365,0.465017900495816
+"detailed","201+","raw","i(firm, ref = '201+')","Sector",1679365,0.248545319551103
+"detailed","201+","sector_year","i(firm, ref = '201+') | sy","Sector",1679365,0.307999727016373
+"detailed","201+","worker","i(firm, ref = '201+') + mujer + edad + edad2 + i(edu, ref = '4') | sy","Sector",1679365,0.403155205377231
+"detailed","201+","formality","i(firm, ref = '201+') + mujer + edad + edad2 + i(edu, ref = '4') + formal | sy","Sector",1679365,0.418848545217093
+"detailed","201+","geo_common_1","i(firm, ref = '201+') + mujer + edad + edad2 + i(edu, ref = '4') + formal | sy","Sector-department",1679365,0.418848545217093
+"detailed","201+","geo_common_2","i(firm, ref = '201+') + mujer + edad + edad2 + i(edu, ref = '4') + formal | sy + dy","Sector-department",1679365,0.442847596115423
+"detailed","201+","geo_common_3","i(firm, ref = '201+') + mujer + edad + edad2 + i(edu, ref = '4') + formal | sdy","Sector-department",1679365,0.450666636296543
+"detailed","201+","geo_common_4","i(firm, ref = '201+') + mujer + edad + edad2 + i(edu, ref = '4') + formal + i(occ, ref = '1') | sdy","Sector-department",1679365,0.462303589755786
+"detailed","201+","geo_interacted_1","i(firm, ref = '201+') * formal + mujer + edad + edad2 + i(edu, ref = '4') | sy","Sector-department",1679365,0.422692384504851
+"detailed","201+","geo_interacted_2","i(firm, ref = '201+') * formal + mujer + edad + edad2 + i(edu, ref = '4') | sy + dy","Sector-department",1679365,0.445714972927127
+"detailed","201+","geo_interacted_3","i(firm, ref = '201+') * formal + mujer + edad + edad2 + i(edu, ref = '4') | sdy","Sector-department",1679365,0.453605331636985
+"detailed","201+","M0","i(firm, ref = '201+') * formal + mujer + edad + edad2 + i(edu, ref = '4') + i(occ, ref = '1') | sdy","Sector-department",1679365,0.465203260678303

@@ -78,8 +78,8 @@ def panel(title, columns):
     return rf'\addlinespace[.3em]\multicolumn{{{columns}}}{{l}}{{\textit{{{title}}}}}\\*'
 
 
-def table(label, caption, spec, header, rows, notes):
-    return '\n'.join([r'\begin{table}[!htbp]', r'\centering\footnotesize',
+def table(label, caption, spec, header, rows, notes, placement='!htbp'):
+    return '\n'.join([rf'\begin{{table}}[{placement}]', r'\centering\footnotesize',
         rf'\caption{{{caption}}}\label{{tab:upper-tail-{label}}}',
         r'\setlength{\tabcolsep}{3.5pt}', rf'\begin{{tabular}}{{{spec}}}',
         r'\toprule', *header, r'\midrule', *rows, r'\bottomrule', r'\end{tabular}',
@@ -194,7 +194,7 @@ def dynamic_table(annual, changes):
     return table('dynamics', 'Annual M2 earnings gaps and the change from 2021 to 2025 (\\%)', 'lrrrr', [
         line(['', r'\multicolumn{2}{c}{Private-sector employees}', r'\multicolumn{2}{c}{Own-account workers}']),
         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}', line(['', 'Formal', 'Informal', 'Formal', 'Informal'])], rows,
-        r'Each annual estimate compares earnings with the reference in the same year, employment category and formality group. The change row reports the percentage change in that earnings ratio, \(100[\exp(\widehat\delta_{2025}-\widehat\delta_{2021})-1]\), from a joint fit allowing coefficients to differ by year. Brackets give 95 percent sector-department-clustered intervals. Each size must have at least 30 observations in at least 10 clusters in the year shown and in both years for a change. A dash marks insufficient support. Replication files supply all five annual estimates in the last panel and endpoint tests under four clustering procedures.')
+        r'Each annual estimate compares earnings with the reference in the same year, employment category and formality group. The change row reports the percentage change in that earnings ratio, \(100[\exp(\widehat\delta_{2025}-\widehat\delta_{2021})-1]\), from a joint fit allowing coefficients to differ by year. Brackets give 95 percent sector-department-clustered intervals. Each size must have at least 30 observations in at least 10 clusters in the year shown and in both years for a change. A dash marks insufficient support. Replication files supply all five annual estimates in the last panel and endpoint tests under four clustering procedures.', placement='!ht')
 
 
 def scenarios_table(data):

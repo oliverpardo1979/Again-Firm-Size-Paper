@@ -1,0 +1,15 @@
+{
+  "pooled_M0_contrasts_checked": 34,
+  "same_estimation_sample_n": 1679365,
+  "native_fixest_categorical_models": 24,
+  "elasticity_models": 18,
+  "quadratic_models": 6,
+  "quadratic_Wald_tests": 36,
+  "maximum_absolute_errors": {
+    "log_gap": 2.005499932788979e-12,
+    "se": 1.2359557821639555e-13,
+    "p": 5.054801022197353e-11,
+    "ci_low": 1.8419488156951047e-10,
+    "ci_high": 2.2472157468200749e-10
+  }
+}

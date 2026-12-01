@@ -1,0 +1,225 @@
+{
+  "result": "PASS",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "reference_by_classification": {
+    "collapsed": "101+",
+    "detailed": "201+"
+  },
+  "inputs": [
+    {
+      "year": 2021,
+      "archives_verified": 2,
+      "modules": 12,
+      "matched_rows": 311787,
+      "unmatched_rows": 0,
+      "original_weight_max_absolute_error": 2.2737367544323206e-13,
+      "observations_101_200": 10958,
+      "observations_201_plus": 46547
+    },
+    {
+      "year": 2022,
+      "archives_verified": 12,
+      "modules": 12,
+      "matched_rows": 354027,
+      "unmatched_rows": 0,
+      "original_weight_max_absolute_error": 2.2737367544323206e-13,
+      "observations_101_200": 11631,
+      "observations_201_plus": 67436
+    },
+    {
+      "year": 2023,
+      "archives_verified": 12,
+      "modules": 12,
+      "matched_rows": 342719,
+      "unmatched_rows": 0,
+      "original_weight_max_absolute_error": 2.2737367544323206e-13,
+      "observations_101_200": 11629,
+      "observations_201_plus": 68165
+    },
+    {
+      "year": 2024,
+      "archives_verified": 12,
+      "modules": 12,
+      "matched_rows": 329823,
+      "unmatched_rows": 0,
+      "original_weight_max_absolute_error": 2.2737367544323206e-13,
+      "observations_101_200": 11051,
+      "observations_201_plus": 68943
+    },
+    {
+      "year": 2025,
+      "archives_verified": 12,
+      "modules": 12,
+      "matched_rows": 341066,
+      "unmatched_rows": 0,
+      "original_weight_max_absolute_error": 2.2737367544323206e-13,
+      "observations_101_200": 10586,
+      "observations_201_plus": 72934
+    }
+  ],
+  "method": "Independent individual WLS with weighted sector-department-year centering",
+  "relative_tolerance": 1e-07,
+  "absolute_tolerance": 1e-08,
+  "checks": {
+    "pooled_coefficients": {
+      "rows": 502,
+      "excluded_unestimable_rows": 0,
+      "max_absolute_error": {
+        "coefficient": 4.19303480825306e-13
+      }
+    },
+    "pooled_covariances": {
+      "rows": 106124,
+      "excluded_unestimable_rows": 0,
+      "max_absolute_error": {
+        "covariance": 1.5825006235981043e-12
+      }
+    },
+    "pooled_statistics": {
+      "rows": 6,
+      "excluded_unestimable_rows": 0,
+      "max_absolute_error": {
+        "n": 0.0,
+        "coefficients": 0.0,
+        "n_singletons": 0.0,
+        "fe_groups": 0.0,
+        "clusters_sd": 0.0,
+        "clusters_sector": 0.0,
+        "worker_years": 1.6391277313232422e-07,
+        "r2": 1.1524114995609125e-13,
+        "within_r2": 9.270362255620057e-15,
+        "weighted_rmse": 7.438494264988549e-15
+      }
+    },
+    "pooled_cells": {
+      "rows": 342,
+      "excluded_unestimable_rows": 0,
+      "max_absolute_error": {
+        "n": 0.0,
+        "years": 0.0,
+        "clusters_sd": 0.0,
+        "clusters_sector": 0.0,
+        "weight_sum": 4.842877388000488e-08,
+        "kish_n": 2.9103830456733704e-10
+      }
+    },
+    "pooled_contrasts": {
+      "rows": 764,
+      "excluded_unestimable_rows": 222,
+      "max_absolute_error": {
+        "log_gap": 4.691802502065912e-13,
+        "se": 2.4409085863652535e-12,
+        "df": 0.0,
+        "p": 1.6718848527830232e-12,
+        "premium": 5.735500963055529e-11,
+        "ci_low": 3.6422420635062736e-10,
+        "ci_high": 6.880327418912202e-10,
+        "n_origin": 0.0,
+        "n_destination": 0.0,
+        "clusters_origin": 0.0,
+        "clusters_destination": 0.0,
+        "reportable": 0.0
+      }
+    },
+    "pooled_formality_tests": {
+      "rows": 12,
+      "excluded_unestimable_rows": 6,
+      "max_absolute_error": {
+        "log_difference": 1.1546319456101628e-14,
+        "se": 7.93809462606987e-15,
+        "df": 0.0,
+        "p": 2.170486013142181e-14,
+        "ci_low_log": 2.5979218776228663e-14,
+        "ci_high_log": 3.2862601528904634e-14,
+        "reportable": 0.0
+      }
+    },
+    "annual_profiles": {
+      "rows": 3756,
+      "excluded_unestimable_rows": 0,
+      "max_absolute_error": {
+        "log_gap": 3.4372504842394846e-13,
+        "se": 5.206945985491984e-13,
+        "df": 0.0,
+        "p": 1.350719536219458e-11,
+        "premium": 1.7826096154749393e-10,
+        "ci_low": 1.5165824152063578e-10,
+        "ci_high": 6.71207089908421e-10,
+        "n_origin": 0.0,
+        "n_destination": 0.0,
+        "clusters_origin": 0.0,
+        "clusters_destination": 0.0,
+        "workers_origin": 4.423782229423523e-09,
+        "workers_destination": 4.6566128730773926e-09,
+        "reportable": 0.0
+      }
+    },
+    "dynamic_endpoint_changes": {
+      "rows": 684,
+      "excluded_unestimable_rows": 0,
+      "max_absolute_error": {
+        "log_gap": 2.6334490144108713e-13,
+        "se": 2.5346391652192324e-13,
+        "df": 0.0,
+        "p": 7.772005261585946e-12,
+        "premium": 1.0186340659856796e-10,
+        "ci_low": 1.6552803572267294e-09,
+        "ci_high": 8.003553375601768e-09,
+        "premium_2021": 6.421032594516873e-10,
+        "premium_2025": 1.3460521586239338e-10,
+        "change_pp": 6.498339644167572e-10,
+        "reportable": 0.0,
+        "var_log_2021": 4.776179451937423e-13,
+        "var_log_2025": 1.7319479184152442e-13,
+        "cov_log_2021_2025": 1.3280349042688044e-13,
+        "n_origin_2021": 0.0,
+        "n_destination_2021": 0.0,
+        "clusters_origin_2021": 0.0,
+        "clusters_destination_2021": 0.0,
+        "workers_origin_2021": 4.423782229423523e-09,
+        "workers_destination_2021": 3.725290298461914e-09,
+        "n_origin_2025": 0.0,
+        "n_destination_2025": 0.0,
+        "clusters_origin_2025": 0.0,
+        "clusters_destination_2025": 0.0,
+        "workers_origin_2025": 2.7939677238464355e-09,
+        "workers_destination_2025": 9.313225746154785e-10
+      }
+    },
+    "annual_cell_support": {
+      "rows": 1710,
+      "excluded_unestimable_rows": 0,
+      "max_absolute_error": {
+        "n": 0.0,
+        "weight_sum": 4.6566128730773926e-09,
+        "clusters_sd": 0.0,
+        "clusters_sector": 0.0,
+        "kish_n": 5.275069270282984e-11,
+        "departments": 0.0,
+        "adequate_support": 0.0
+      }
+    },
+    "published_101_annual_bridge": {
+      "rows": 445,
+      "max_absolute_error": {
+        "log_gap": 3.4372504842394846e-13,
+        "se": 9.309220061481938e-14,
+        "df": 0.0,
+        "p": 7.645661881383603e-12,
+        "premium": 1.7826096154749393e-10,
+        "ci_low": 5.0590642786119133e-11,
+        "ci_high": 6.093614501878619e-10,
+        "n_origin": 0.0,
+        "n_destination": 0.0,
+        "clusters_origin": 0.0,
+        "clusters_destination": 0.0
+      }
+    }
+  }
+}
