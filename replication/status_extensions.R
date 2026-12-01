@@ -6,7 +6,8 @@ paper <- dirname(dirname(normalizePath(script, winslash = "/")))
 suppressPackageStartupMessages({library(haven); library(dplyr); library(fixest)})
 source(file.path(paper, "replication/harmonize_occupation.R"))
 setFixest_nthreads(2)
-out <- file.path(paper, "replication/status_output")
+out <- if (length(args) >= 2L) args[2] else file.path(paper, "replication/status_output")
+dir.create(out, recursive=TRUE, showWarnings=FALSE)
 cache <- file.path(paper, "build/status_extensions")
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)
 input <- if (length(args)) args[1] else file.path(paper, "data/GEIH_primary_income_2008_2025.dta")
@@ -22,6 +23,8 @@ write_csv <- function(x, name) {
   } else write.csv(x, path, row.names = FALSE)
 }
 sizes <- c("Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+")
+reference_id <- match("101+", sizes)
+reference_cell <- "o1_g09_f1"
 cols <- c("anio", "depto", "edad", "sector", "tamano_empresa", "educacion", "posicion_ocupacional",
   "posicion_ocupacional_label", "mujer", "formal", "fex", "horas", "log_ingreso_hora_real")
 message("Reading current primary-income data")
@@ -41,7 +44,8 @@ stopifnot(pooled$n == nrow(d))
 # Recover absorbed FE from weighted residual means without materializing a large dummy matrix.
 b <- pooled$b
 cell_value <- setNames(c(0, b[startsWith(names(b), "osf::")]),
-  c("o1_g05_f1", sub("^osf::", "", names(b)[startsWith(names(b), "osf::")])))
+  c(pooled$reference, sub("^osf::", "", names(b)[startsWith(names(b), "osf::")])))
+stopifnot(identical(pooled$reference, reference_cell))
 xb <- unname(cell_value[as.character(d$osf)])
 for (term in c("mujer", "edad", "edad2")) xb <- xb + b[term]*d[[term]]
 for (term in names(b)[startsWith(names(b), "educacion::")]) xb <- xb + b[term]*(as.character(d$educacion) == sub("^educacion::", "", term))
@@ -116,17 +120,19 @@ message("M2 income scenarios completed")
 print(bind_rows(results) %>% filter(support=="unrestricted",method=="predicted"))
 rm(t,support,origin); invisible(gc())
 
-fit_model <- function(name, rhs, dat) {
+fit_model <- function(name, rhs, dat, joint = FALSE) {
   path <- file.path(cache,paste0(name,".rds"))
-  signature <- list(version=1L,md5=input_md5,rhs=rhs,n=nrow(dat),fixest=as.character(packageVersion("fixest")))
+  signature <- list(version=2L,md5=input_md5,rhs=rhs,n=nrow(dat),fixest=as.character(packageVersion("fixest")),joint=joint)
   saved <- if(file.exists(path)) readRDS(path) else NULL
   if(!is.null(saved) && identical(saved$signature,signature)) return(saved$model)
   message("Estimating ", name, " on ", nrow(dat), " observations")
   m <- feols(as.formula(paste("log_ingreso_hora_real ~",rhs)),data=dat,weights=~fex,cluster=~sector_depto,mem.clean=TRUE)
-  cls <- list(`Sector-department`=~sector_depto,Sector=~sector,Department=~depto,`Sector and department`=~sector+depto)
+  cls <- list(`Sector-department`=~sector_depto)
+  if (joint) cls <- c(cls, list(Sector=~sector,Department=~depto,`Sector and department`=~sector+depto))
   V <- lapply(cls,function(cl) vcov(m,vcov=cl))
   dfs <- sapply(cls,function(cl) degrees_freedom(m,"t",vcov=cl))
   ans <- list(b=coef(m),V=V,dfs=dfs,n=nobs(m),dropped=m$collin.var)
+  if (joint) ans$raw_two_way <- vcov(m, vcov=~sector+depto, vcov_fix=FALSE)
   saveRDS(list(signature=signature,model=ans),path)
   rm(m); invisible(gc()); ans
 }
@@ -135,7 +141,7 @@ vec <- function(m,o,g,f,year=NULL) {
   prefix <- if(is.null(year)) "osf::" else "cell_year::"
   if(!is.null(year)) code <- paste0("y",year,"_",code)
   z <- setNames(numeric(length(m$b)),names(m$b))
-  base <- if(is.null(year)) "o1_g05_f1" else paste0("y",year,"_o1_g05_f1")
+  base <- if(is.null(year)) reference_cell else paste0("y",year,"_",reference_cell)
   if(code==base) return(z)
   term <- paste0(prefix,code)
   if(!term %in% names(m$b)) return(NULL)
@@ -151,17 +157,24 @@ estimate <- function(m,z,cl="Sector-department") {
   data.frame(log_gap=est,se=se,p=2*pt(abs(est/se),df,lower.tail=FALSE),df=unname(df),
     premium=100*expm1(est),ci_low=100*expm1(est-q*se),ci_high=100*expm1(est+q*se))
 }
-rhs <- paste("i(osf, ref = 'o1_g05_f1') +",controls,"| sector_depto_year")
+rhs <- paste0("i(osf, ref = '",reference_cell,"') + ",controls," | sector_depto_year")
 annual <- list(); fits <- list()
 for(yr in levels(d$anio)) {
   dat <- droplevels(d[d$anio==yr,])
   m <- fit_model(paste0("year",yr),rhs,dat); fits[[yr]] <- m
-  for(o in c(1:5,8:9)) for(f in 0:1) for(ref in c(1L,5L)) for(g in setdiff(1:9,ref)) {
+  ref <- reference_id
+  cell_counts <- dat %>% group_by(occupation, formal, size_id) %>%
+    summarise(n = n(), clusters = n_distinct(sector_depto), .groups="drop")
+  cell_counts$key <- with(cell_counts, sprintf("o%d_g%02d_f%d", occupation, size_id, formal))
+  for(o in c(1:5,8:9)) for(f in 0:1) for(g in setdiff(seq_along(sizes),ref)) {
     z<-diffvec(m,o,g,f,ref); e<-estimate(m,z)
     if(is.null(e)) next
-    nref<-sum(dat$occupation==o & dat$formal==f & dat$size_id==ref)
-    ndest<-sum(dat$occupation==o & dat$formal==f & dat$size_id==g)
-    annual[[length(annual)+1L]]<-cbind(year=as.integer(yr),occupation=o,formal=f,reference=sizes[ref],size=sizes[g],n_origin=nref,n_destination=ndest,e)
+    origin <- match(sprintf("o%d_g%02d_f%d",o,ref,f),cell_counts$key)
+    target <- match(sprintf("o%d_g%02d_f%d",o,g,f),cell_counts$key)
+    stopifnot(!is.na(origin), !is.na(target))
+    annual[[length(annual)+1L]]<-cbind(year=as.integer(yr),occupation=o,formal=f,reference=sizes[ref],size=sizes[g],
+      n_origin=cell_counts$n[origin],n_destination=cell_counts$n[target],
+      clusters_origin=cell_counts$clusters[origin],clusters_destination=cell_counts$clusters[target],e)
   }
   write_csv(bind_rows(annual),"annual_profiles")
   rm(dat); invisible(gc())
@@ -169,11 +182,40 @@ for(yr in levels(d$anio)) {
 ep<-droplevels(d[as.character(d$anio)%in%c("2008","2025"),]); rm(d); invisible(gc())
 ep$post<-as.integer(ep$anio=="2025")
 ep$cell_year<-factor(paste0("y",ep$anio,"_",ep$osf))
-erhs<-paste0("i(cell_year,ref=c('y2008_o1_g05_f1','y2025_o1_g05_f1')) + ",controls,
+erhs<-paste0("i(cell_year,ref=c('y2008_", reference_cell, "','y2025_", reference_cell, "')) + ",controls,
   " + mujer:post + edad:post + edad2:post + i(educacion,post,ref='",edu,"') | sector_depto_year")
-em<-fit_model("endpoints",erhs,ep)
+em<-fit_model("endpoints",erhs,ep,joint=TRUE)
+
+# An eigenvalue repair of an indefinite two-way sandwich depends on its coordinates.
+# Apply the original fixest repair in a fixed set of coordinates and express that
+# covariance in the reported 101+ coefficients. Verify the raw, uncorrected
+# sandwich and the point estimates under both actual fits before using the repair.
+cov_reference <- "o1_g05_f1"
+canonical <- fit_model("endpoint_covariance_reference",gsub(reference_cell,cov_reference,erhs,fixed=TRUE),ep,joint=TRUE)
+transform <- matrix(0,length(em$b),length(canonical$b),dimnames=list(names(em$b),names(canonical$b)))
+for (term in rownames(transform)) {
+  if (!startsWith(term,"cell_year::")) {
+    transform[term,term] <- 1
+    next
+  }
+  year <- sub("^cell_year::(y[0-9]{4})_.*", "\\1", term)
+  anchor <- paste0("cell_year::",year,"_",reference_cell)
+  if (term %in% colnames(transform)) transform[term,term] <- 1
+  else stopifnot(term == paste0("cell_year::",year,"_",cov_reference))
+  transform[term,anchor] <- -1
+}
+stopifnot(max(abs(em$b - transform %*% canonical$b)) < 1e-7)
+mapped_raw <- transform %*% canonical$raw_two_way %*% t(transform)
+raw_error <- max(abs(em$raw_two_way - mapped_raw))
+stopifnot(raw_error < 1e-7)
+fixed_two_way <- transform %*% canonical$V[["Sector and department"]] %*% t(transform)
+write_csv(data.frame(raw_covariance_error=raw_error,
+  coordinate_repair_difference=max(abs(em$V[["Sector and department"]]-fixed_two_way))),
+  "endpoint_covariance_check")
+em$V[["Sector and department"]] <- fixed_two_way
 changes<-list();checks<-list()
-for(o in c(1:5,8:9)) for(f in 0:1) for(ref in c(1L,5L)) for(g in setdiff(1:9,ref)) {
+ref <- reference_id
+for(o in c(1:5,8:9)) for(f in 0:1) for(g in setdiff(seq_along(sizes),ref)) {
   early<-diffvec(em,o,g,f,ref,2008);late<-diffvec(em,o,g,f,ref,2025)
   if(is.null(early)||is.null(late)) next
   for(yr in c(2008,2025)) {
@@ -194,6 +236,8 @@ cv<-bind_rows(lapply(names(em$V),function(cl){v<-as.data.frame(as.table(em$V[[cl
 write_csv(cv,"endpoint_covariances")
 writeLines(c(paste("Input MD5:",input_md5),paste("R:",R.version.string),paste("fixest:",packageVersion("fixest")),
   "M2 dynamics: separate annual observed status-size-formality cell intercepts and all worker-control slopes.",
+  "All size gaps compare the indicated group with 101+ within year, employment status and formality.",
+  "The joint two-way covariance retains the historical fixest eigenvalue repair in fixed coordinates and is expressed on the 101+ basis.",
   "Endpoint tests: joint 2008/2025 regression retaining cross-year cluster covariance, with four clustering procedures.",
   "M2 scenarios: same 2025 workers, weights, hours, employment status and covariates. Fixed pooled coefficients and absorbed FE.",
   "Predicted baseline reconstructed using weighted within-FE residual means and verified against pooled M2 RMSE.",

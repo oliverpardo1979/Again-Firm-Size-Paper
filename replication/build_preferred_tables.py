@@ -64,7 +64,7 @@ for group in ("Formal", "Informal"):
             rows.append(line([r["size"], f"{early:.1f}", f"{late:.1f}", f"{late-early:.1f}", pvalue(r)]))
 table("regression_preferred_endpoint_changes_table.tex", "Changes in within-formality firm-size premiums, 2008--2025",
       "tab:preferred-endpoint-changes", "lrrrr", ["Firm size", "2008 (\\%)", "2025 (\\%)", "Change (pp)", "$p$-value"], rows,
-      r"Estimates from Equation~(\ref{eq:benchmark-dynamics}), with solo work as the reference within each formality-year group. "
+      r"Estimates from Equation~(\ref{eq:benchmark-dynamics}), relative to workers in 101+ firms within each formality-year group. "
       r"Changes are in percentage points and calculated before rounding. Two-sided $p$-values test equality of the endpoint "
       r"log-wage contrasts using joint estimation and sector-department clustering. Tests are pointwise, not adjusted for multiple comparisons.")
 
@@ -92,16 +92,16 @@ for group in ("Formal", "Informal"):
         s = select(sensitivity, model=model, group=group, clustering="Sector")
         assert abs(float(sd["estimate"])-float(s["estimate"])) < 1e-12
         rows.append(line([label, f'{float(sd["premium"]):.1f}', f'{float(sd["std.error"]):.3f}', pvalue(sd), f'{float(s["std.error"]):.3f}', pvalue(s)]))
-table("regression_preferred_clustering_table.tex", "Separating controls from clustering in the 101+/solo comparison",
+table("regression_preferred_clustering_table.tex", "Solo work relative to 101+ firms under alternative controls and clustering",
       "tab:preferred-clustering-sensitivity", "lrrrrr",
-      ["Controls", "Premium (\\%)", "S.E. (SD)", "$p$ (SD)", "S.E. (S)", "$p$ (S)"], rows,
+      ["Controls", "Gap (\\%)", "S.E. (SD)", "$p$ (SD)", "S.E. (S)", "$p$ (S)"], rows,
       r"Specifications from columns (1), (3), and (4) of Table~\ref{tab:firm-size-local-geography-formality-robustness}, "
-      r"estimated on the same 5,426,174 observations. The reference is solo work within each formality group. SD denotes "
+      r"estimated on the same 5,426,174 observations. The reference is workers in 101+ firms within each formality group. SD denotes "
       r"sector-department clustering and S denotes sector clustering. Standard errors are in log points. Two-sided tests "
       r"use 558 and 16 degrees of freedom, respectively.", size="scriptsize")
 rows = []
 extension_sensitivity = read("extension_clustering_sensitivity")
-for exercise, title in [("Endpoint change, 101+/solo", "Change in the 101+/solo log-wage gap, 2008--2025"), ("Elasticity", "Approximate firm-size elasticity")]:
+for exercise, title in [("Endpoint change, solo/101+", "Change in the solo/101+ log-wage gap, 2008--2025"), ("Elasticity", "Approximate firm-size elasticity")]:
     if rows:
         rows.append(r"    \midrule")
     rows.append(r"    \multicolumn{6}{l}{\textit{" + title + r"}} \\")

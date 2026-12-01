@@ -41,7 +41,7 @@ def profile(name, occupation, size, formal):
     b, idx, _ = models[name]
     z = np.zeros(len(b))
     if name == "M0":
-        if size != "Solo":
+        if size != "101+":
             term = "tamano_empresa::"+size
             z[idx[term]] = 1
             if formal:
@@ -51,14 +51,17 @@ def profile(name, occupation, size, formal):
     else:
         code = f"o{occupation}_g{SIZES.index(size)+1:02d}"
         if name == "M2": code += f"_f{formal}"
-        ref = "o1_g05" if name == "M1" else "o1_g05_f1"
+        ref = "o1_g09" if name == "M1" else "o1_g09_f1"
         if code != ref: z[idx[("os::" if name == "M1" else "osf::")+code]] = 1
     return z
 
 
 checks = 0
 errors = []
-for r in read("contrasts"):
+contrasts = read("contrasts")
+assert {r["reference"] for r in contrasts} == {"101+"}
+assert {r["size"] for r in contrasts} == set(SIZES[:-1])
+for r in contrasts:
     if r["log_gap"] == "NA": continue
     name = r["model"]; o = int(r["occupation"]); f = int(r["formality"] == "Formal")
     b, _, V = models[name]
@@ -71,18 +74,27 @@ for r in read("contrasts"):
     checks += 1
 assert max(errors) < 1e-7
 
-between = []
-for ref in ("Solo", "11-19"):
-    for f in (0, 1):
-        b, _, Vs = models["M2"]
-        z = (profile("M2",4,"101+",f)-profile("M2",4,ref,f)
-             -profile("M2",1,"101+",f)+profile("M2",1,ref,f))
-        for cl,df in (("Sector-department",558),("Sector",16)):
-            est=z@b;se=np.sqrt(z@Vs[cl]@z)
-            between.append(dict(reference=ref,formal=f,clustering=cl,
-                                log_difference=est,se=se,p=2*t.sf(abs(est/se),df)))
-with (OUT/"between_status_tests.csv").open("w",newline="",encoding="utf-8") as f:
-    writer=csv.DictWriter(f,fieldnames=list(between[0]));writer.writeheader();writer.writerows(between)
+between = read("between_status_tests")
+assert len(between)==8*2*2
+b, _, Vs = models["M2"]
+for r in between:
+    size,ref,f,cl=r["size"],r["reference"],int(r["formal"]),r["clustering"]
+    assert ref=="101+"
+    z=(profile("M2",4,size,f)-profile("M2",4,ref,f)
+       -profile("M2",1,size,f)+profile("M2",1,ref,f))
+    est=z@b;se=np.sqrt(z@Vs[cl]@z)
+    df=558 if cl=="Sector-department" else 16
+    for k,v in {"log_difference":est,"se":se,"p":2*t.sf(abs(est/se),df)}.items():
+        assert abs(float(r[k])-v)<1e-7
+
+for r in read("formal_minus_informal_101_contrasts"):
+    if r["log_gap"]=="NA": continue
+    o,size,ref,cl=int(r["occupation"]),r["size"],r["reference"],r["clustering"]
+    assert ref=="101+"
+    z=(profile("M2",o,size,1)-profile("M2",o,ref,1)
+       -profile("M2",o,size,0)+profile("M2",o,ref,0))
+    assert abs(float(r["log_gap"])-z@b)<1e-7
+    assert abs(float(r["se"])-np.sqrt(z@Vs[cl]@z))<1e-7
 
 ep = read("endpoint_coefficients")
 terms = [r["term"] for r in ep]; idx={v:k for k,v in enumerate(terms)}
@@ -95,12 +107,13 @@ for r in read("endpoint_covariances"):
 
 def endpoint(o,g,f,year):
     z=np.zeros(len(terms));code=f"y{year}_o{o}_g{SIZES.index(g)+1:02d}_f{f}"
-    if code != f"y{year}_o1_g05_f1": z[idx["cell_year::"+code]]=1
+    if code != f"y{year}_o1_g09_f1": z[idx["cell_year::"+code]]=1
     return z
 
 
 endpoint_errors=[]
 for r in read("endpoint_changes"):
+    assert r["reference"]=="101+"
     o=int(r["occupation"]); f=int(r["formal"])
     early=endpoint(o,r["size"],f,2008)-endpoint(o,r["reference"],f,2008)
     late=endpoint(o,r["size"],f,2025)-endpoint(o,r["reference"],f,2025)
@@ -110,6 +123,7 @@ for r in read("endpoint_changes"):
     endpoint_errors.extend(abs(v-float(r[k])) for k,v in vals.items())
 assert max(endpoint_errors)<1e-7
 assert max(abs(float(r["error"])) for r in read("endpoint_replication_check"))<1e-7
+assert float(read("endpoint_covariance_check")[0]["raw_covariance_error"])<1e-7
 assert abs(float(read("prediction_check")[0]["error"]))<1e-9
 
 origin=read("income_origin_aggregates")
@@ -140,6 +154,6 @@ assert {r["anio"] for r in read("cells_by_year")}=={str(y) for y in range(2008,2
 result={"status":"PASS","pooled_contrasts_checked":checks,"pooled_max_error":max(errors),
         "endpoint_max_error":max(endpoint_errors),"income_max_error":max(income_errors),
         "N":5426174,"nonempty_cells":127,
-        "scope":"Independent aggregate reconstruction, not a new raw-microdata reconstruction."}
+        "scope":"Checks of exported pooled and joint regressions and income assignments against fitted coefficients, covariance matrices and population aggregates."}
 (OUT/"validation.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
 print(json.dumps(result,indent=2))

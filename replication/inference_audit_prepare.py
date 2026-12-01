@@ -153,7 +153,7 @@ def build_model(name, columns, endpoint=False):
         return z
     def profile(size, formal, year=None):
         prefix = f"{year}:" if year else ""
-        if size == "Solo":
+        if size == "101+":
             return np.zeros(k)
         z = unit(prefix+"tamano_empresa::"+size)
         if formal:
@@ -162,18 +162,18 @@ def build_model(name, columns, endpoint=False):
     tests = {}
     if endpoint:
         for f in [0, 1]:
-            tests[f"{'Formal' if f else 'Informal'} change 101+/solo 2008-2025"] = profile("101+",f,2025)-profile("101+",f,2008)
+            tests[f"{'Formal' if f else 'Informal'} change solo/101+ 2008-2025"] = profile("Solo",f,2025)-profile("Solo",f,2008)
     elif name == "elasticity":
         tests = {"Informal elasticity": unit("log_size"), "Formal elasticity": unit("log_size")+unit("formal:log_size"),
                  "Formal-minus-informal elasticity": unit("formal:log_size")}
     else:
         for f in [0, 1]:
             label = "Formal" if f else "Informal"
-            for size in sizes[1:]:
-                tests[f"{label} {size}/solo"] = profile(size, f)
-            for ref in sizes[1:-1]:
-                tests[f"{label} 101+/{ref}"] = profile("101+", f)-profile(ref, f)
-        tests["Formal-minus-informal 101+/solo"] = profile("101+",1)-profile("101+",0)
+            for size in sizes[:-1]:
+                tests[f"{label} {size}/101+"] = profile(size, f)
+            for size in sizes[1:-1]:
+                tests[f"{label} {size}/solo"] = profile(size, f)-profile("Solo", f)
+        tests["Formal-minus-informal solo/101+"] = profile("Solo",1)-profile("Solo",0)
         for size in sizes:
             tests[f"Formal-informal at {size}"] = unit("formal")+profile(size,1)-profile(size,0)
     gframe = pd.DataFrame(group_keys, columns=["sector", "depto"])

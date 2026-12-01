@@ -23,11 +23,51 @@ def digest(path):
     return h.hexdigest()
 
 
+def compare_worker_records(baseline, rebuilt, n):
+    original = pd.read_stata(baseline, convert_categoricals=False, chunksize=200000)
+    replica = pd.read_stata(rebuilt, convert_categoricals=False, chunksize=200000)
+    rows = chunks = 0
+    for x, y in zip(original, replica, strict=True):
+        pd.testing.assert_frame_equal(x, y, check_exact=False, rtol=1e-12, atol=1e-10)
+        rows += len(x)
+        chunks += 1
+    assert rows == n
+    return {'records_compared': rows, 'chunks_compared': chunks,
+            'baseline_sha256': digest(baseline), 'all_columns_equal_rtol': 1e-12,
+            'all_columns_equal_atol': 1e-10}
+
+
+def compare_published_coverage(published, coverage, rebuilt):
+    keys = ['year', 'month']
+    expected = pd.read_csv(published).set_index(keys).sort_index()
+    actual = coverage.set_index(keys).sort_index()
+    weight = 'annualized_workers'
+    pd.testing.assert_frame_equal(actual.drop(columns=weight), expected.drop(columns=weight), check_exact=True)
+    np.testing.assert_allclose(actual[weight], expected[weight], rtol=1e-12, atol=1e-10)
+
+    # Check the estimation input itself as well as the upstream reconstruction logs.
+    chunks = pd.read_stata(rebuilt, columns=['anio', 'MES', 'fex'], chunksize=200000)
+    totals = [chunk.groupby(['anio', 'MES']).fex.agg(['size', 'sum']) for chunk in chunks]
+    totals = pd.concat(totals).groupby(level=[0, 1]).sum()
+    totals.index = totals.index.set_names(keys)
+    assert set(totals.index) == set(expected.index), 'Estimation input has different survey months'
+    totals = totals.reindex(expected.index)
+    np.testing.assert_array_equal(totals['size'], expected.n)
+    np.testing.assert_allclose(totals['sum'], expected[weight], rtol=1e-12, atol=1e-10)
+    return {'comparison': 'Published monthly sample counts and expansion weights',
+            'source_coverage_sha256': digest(published), 'records_checked': int(expected.n.sum()),
+            'monthly_count_fields': list(expected.drop(columns=weight)),
+            'max_abs_published_minus_reconstructed_workers': float((actual[weight] - expected[weight]).abs().max()),
+            'max_abs_published_minus_stata_workers': float((totals['sum'] - expected[weight]).abs().max())}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--records', type=Path, required=True)
     parser.add_argument('--rebuilt', type=Path, required=True)
-    parser.add_argument('--baseline', type=Path, required=True)
+    comparator = parser.add_mutually_exclusive_group(required=True)
+    comparator.add_argument('--baseline', type=Path, help='Previously adopted Stata input for a record-by-record check')
+    comparator.add_argument('--published-coverage', type=Path, help='Previously published monthly_coverage.csv')
     parser.add_argument('--source-dir', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -53,16 +93,10 @@ def main():
     pd.concat(attrition, ignore_index=True).to_csv(args.output / 'sample_attrition.csv', index=False)
     pd.DataFrame(annual).to_csv(args.output / 'annual_reconstruction.csv', index=False)
 
-    # Compare every record and every column, not only 2025 or aggregate counts.
-    current = pd.read_stata(args.baseline, convert_categoricals=False, chunksize=200000)
-    rebuilt = pd.read_stata(args.rebuilt, convert_categoricals=False, chunksize=200000)
-    rows = 0
-    chunks = 0
-    for x, y in zip(current, rebuilt, strict=True):
-        pd.testing.assert_frame_equal(x, y, check_exact=False, rtol=1e-12, atol=1e-10)
-        rows += len(x)
-        chunks += 1
-    assert rows == int(coverage.n.sum())
+    if args.baseline:
+        comparison = compare_worker_records(args.baseline, args.rebuilt, int(coverage.n.sum()))
+    else:
+        comparison = compare_published_coverage(args.published_coverage, coverage, args.rebuilt)
     files = []
     manifest_path = ROOT / 'replication/primary_income_output/raw_source_manifest.json'
     manifest = json.loads(manifest_path.read_text())
@@ -77,10 +111,9 @@ def main():
     assert files, 'No original archives found'
     assert set(expected_hashes).issubset({x['filename'] for x in files}), 'Missing required source archives'
     pd.DataFrame(files).to_csv(args.output / 'source_archive_hashes.csv', index=False)
-    summary = {'records_compared': rows, 'chunks_compared': chunks,
+    summary = {**comparison,
                'months_rebuilt': len(coverage), 'years_rebuilt': YEARS,
-               'baseline_sha256': digest(args.baseline), 'rebuilt_sha256': digest(args.rebuilt),
-               'all_columns_equal_rtol': 1e-12, 'all_columns_equal_atol': 1e-10,
+               'rebuilt_sha256': digest(args.rebuilt),
                'source_archives': len(files),
                'note': 'Stata file byte hashes can differ because of creation timestamps.'}
     (args.output / 'reconstruction_validation.json').write_text(json.dumps(summary, indent=2) + '\n')

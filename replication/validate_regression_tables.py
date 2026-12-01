@@ -70,47 +70,47 @@ def check_model_stats(text, family):
         assert abs(float(r2s[j])-float(model["r2"])) <= .000500001, (family, j, r2s)
 
 
-for ref, suffix in [("Solo", ""), ("101+", "_101_reference"), ("11-19", "_11_19_reference")]:
-    for family in ["common", "geo_common"]:
-        file = f"regression_firm_size_table{suffix}.tex" if family == "common" else f"regression_local_geography_robustness{suffix}_table.tex"
-        text = lines(file)
-        check_model_stats(text, family)
-        for size in (s for s in SIZES if s != ref):
-            index = row_at(text, f"Firm size: {size}")
-            cs, ses = cells(text[index]), cells(text[index+1])
-            for j in range(1, 5):
-                r = contrasts[f"{family}{j}", ref, size, "common"]
-                check_coef(cs[j], r)
-                check_se(ses[j], r)
-    text = lines("regression_formality_interaction_coefficients"+("_table" if ref == "Solo" else suffix)+".tex")
+ref = "101+"
+for family in ["common", "geo_common"]:
+    file = "regression_firm_size_table.tex" if family == "common" else "regression_local_geography_robustness_table.tex"
+    text = lines(file)
+    check_model_stats(text, family)
     for size in (s for s in SIZES if s != ref):
-        index = row_at(text, size)
+        index = row_at(text, f"Firm size: {size}")
         cs, ses = cells(text[index]), cells(text[index+1])
-        for j, parameter in enumerate(["informal", "interaction", "formal"], 1):
-            r = contrasts["simple", ref, size, parameter]
+        for j in range(1, 5):
+            r = contrasts[f"{family}{j}", ref, size, "common"]
             check_coef(cs[j], r)
             check_se(ses[j], r)
-    text = lines(f"regression_local_geography_formality_robustness{suffix}_table.tex")
-    check_model_stats(text, "geo_interacted")
-    group = "informal"
-    for line in text:
-        if r"\textit{Formal workers}" in line:
-            group = "formal"
-        if line.strip().startswith("Firm size:"):
-            cs = cells(line)
-            size = cs[0].split(": ")[1]
-            for j in range(1, 5):
-                r = contrasts[f"geo_interacted{j}", ref, size, group]
-                check_coef(cs[j], r)
-                check_se(cs[j], r)
-    text = lines(f"regression_firm_size_trend_test{suffix}.tex")
-    for size in (s for s in SIZES if s != ref):
-        cs = cells(text[row_at(text, size)])
-        r = contrasts["trend", ref, size, "common"]
-        assert abs(float(cs[1])-float(r["estimate"])) <= .000050001
-        assert abs(float(cs[2].strip("()"))-float(r["std.error"])) <= .000050001
-        check_p(cs[3], r)
-        assert abs(float(cs[4].replace(r"\%", ""))-100*math.expm1(17*float(r["estimate"]))) <= .050001
+text = lines("regression_formality_interaction_coefficients_table.tex")
+for size in (s for s in SIZES if s != ref):
+    index = row_at(text, size)
+    cs, ses = cells(text[index]), cells(text[index+1])
+    for j, parameter in enumerate(["informal", "interaction", "formal"], 1):
+        r = contrasts["simple", ref, size, parameter]
+        check_coef(cs[j], r)
+        check_se(ses[j], r)
+text = lines("regression_local_geography_formality_robustness_table.tex")
+check_model_stats(text, "geo_interacted")
+group = "informal"
+for line in text:
+    if r"\textit{Formal workers}" in line:
+        group = "formal"
+    if line.strip().startswith("Firm size:"):
+        cs = cells(line)
+        size = cs[0].split(": ")[1]
+        for j in range(1, 5):
+            r = contrasts[f"geo_interacted{j}", ref, size, group]
+            check_coef(cs[j], r)
+            check_se(cs[j], r)
+text = lines("regression_firm_size_trend_test.tex")
+for size in (s for s in SIZES if s != ref):
+    cs = cells(text[row_at(text, size)])
+    r = contrasts["trend", ref, size, "common"]
+    assert abs(float(cs[1])-float(r["estimate"])) <= .000050001
+    assert abs(float(cs[2].strip("()"))-float(r["std.error"])) <= .000050001
+    check_p(cs[3], r)
+    assert abs(float(cs[4].replace(r"\%", ""))-100*math.expm1(17*float(r["estimate"]))) <= .050001
 text = lines("regression_formal_101_contrasts_table.tex")
 for r in read("formal_101_contrasts"):
     cs = cells(text[row_at(text, "Solo workers" if r["size"] == "Solo" else r["size"])])
@@ -154,7 +154,9 @@ for size in SIZES+["All workers"]:
     for j, year in enumerate(["2008", "2025"]):
         assert abs(float(cs[1+j].replace(r"\%", ""))-100*float(r["employment_share_"+year])) <= .050001
         assert abs(float(cs[3+j].replace(",", ""))-float(r["mean_income_"+year])) <= .50001
-        assert abs(float(cs[5+j])-float(r["wage_ratio_"+year])) <= .050001
+        expected_ratio = float(r["mean_income_"+year]) / float(desc["101+"]["mean_income_"+year])
+        assert abs(float(r["wage_ratio_"+year])-expected_ratio) < 1e-8
+        assert abs(float(cs[5+j])-expected_ratio) <= .005001
     cagr = 100*((float(r["mean_income_2025"])/float(r["mean_income_2008"]))**(1/17)-1)
     assert abs(float(cs[7].replace(r"\%", ""))-cagr) <= .050001
-print(f"PASS: {count} coefficient/SE/significance cells, all 19 regression tables, and the descriptive endpoint table.")
+print(f"PASS: {count} coefficient/SE/significance cells, the benchmark regression tables, and the descriptive endpoint table.")

@@ -50,12 +50,12 @@ tests = read("restriction_tests")
 rows = []
 for term, label in [("linear", r"Log assigned size ($\widehat{a}_{1f}$)"), ("quadratic", r"Squared log assigned size ($\widehat{a}_{2f}$)")]:
     rows.append(line([label] + [coefficient(select(coefficients, top=150, group=g, term=term)) for g in ("Formal", "Informal")]))
-rows.extend([r"    \midrule", line([r"Implied 101+/solo premium (\%)"] + [
-    f'{float(select(predictions, top=150, group=g, size="101+")["premium"]):.1f}' for g in ("Formal", "Informal")])])
+rows.extend([r"    \midrule", line([r"Implied solo/101+ gap (\%)"] + [
+    f'{float(select(predictions, top=150, group=g, size="Solo")["premium"]):.1f}' for g in ("Formal", "Informal")])])
 table("regression_preferred_quadratic_table.tex", "Quadratic size profiles with M0 controls",
       "tab:polynomial-size-profile", "lcc", ["Term", "Formal workers", "Informal workers"], rows,
       r"Both columns come from Equation~(\ref{eq:polynomial-size-profile}) on the common estimation sample, with 101+ assigned "
-      r"150 workers. The last row reports percentage premiums relative to solo work within each formality group. "
+      r"150 workers. The last row reports percentage premiums of solo workers relative to 101+ workers within each formality group. "
       r"Parentheses contain sector-department-clustered standard errors. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
 
 rows = []
@@ -64,13 +64,13 @@ for clustering in ("Sector-department", "Sector"):
         rows.append(r"    \midrule")
     rows.append(r"    \multicolumn{6}{l}{\textit{" + clustering + r" clustering}} \\")
     for top in (101, 150, 250):
-        premiums = [f'{float(select(predictions, top=top, group=g, size="101+")["premium"]):.1f}' for g in ("Formal", "Informal")]
+        premiums = [f'{float(select(predictions, top=top, group=g, size="Solo")["premium"]):.1f}' for g in ("Formal", "Informal")]
         pvalues = [pvalue(select(tests, top=top, group=g, clustering=clustering)) for g in ("Formal", "Informal", "Joint")]
         rows.append(line([str(top)] + premiums + pvalues))
 table("regression_preferred_quadratic_sensitivity_table.tex", "Top-bin sensitivity and tests of the quadratic restriction",
       "tab:quadratic-preferred-sensitivity", "rrrrrr",
       [r"Size for 101+", r"Formal (\%)", r"Informal (\%)", r"$p_F$", r"$p_I$", r"$p_{Joint}$"], rows,
-      r"Formal and informal percentages are the implied 101+/solo premiums from Equation~(\ref{eq:polynomial-size-profile}), re-estimated for "
+      r"Formal and informal percentages are the implied solo/101+ gaps from Equation~(\ref{eq:polynomial-size-profile}), re-estimated for "
       r"each assigned top-bin size. All other size assignments, observations, controls, and weights remain fixed. The "
       r"$p$-values test whether the unrestricted categorical profiles from Equation~(\ref{eq:main}) lie on the specified "
       r"quadratic. Wald tests use an $F_{q,G-1}$ reference distribution, with $q=6$ within each formality group and "

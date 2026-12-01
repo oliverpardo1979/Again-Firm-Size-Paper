@@ -51,10 +51,16 @@ for size in ["2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+"]:
 
 for row in read("reference_invariance_check"):
     assert max(abs(float(row[k])) for k in ["coef_error", "se_error"]) < 1e-7
+for row in read("dynamic_fit_check"):
+    assert int(row["n"]) == 634043
+    assert max(abs(float(row[k])) for k in ["coefficient_error", "covariance_error", "r2_error"]) < 1e-7
 for row in read("preferred_replication_check"):
     assert max(abs(float(v)) for k, v in row.items() if k.endswith("error")) < 1e-7
 
 models = {r["model"]: r for r in read("models")}
+assert all("ref = '101+'" in models[m]["formula"] for m in ["common1", "simple", "geo_interacted4", "trend"])
+assert "ref2 = '101+'" in models["dynamic"]["formula"]
+assert all(r["reference"] == "101+" and r["size"] != "101+" for r in read("annual_profiles"))
 assert models["simple"]["sample_hash"] == models["geo_interacted1"]["sample_hash"]
 assert int(models["common1"]["n"]) == int(models["simple"]["n"]) == 5426316
 assert int(models["geo_interacted4"]["n"]) == 5426174

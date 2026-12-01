@@ -56,7 +56,7 @@ contrast <- function(m, v) {
     conf.low = b-critical*se, conf.high = b+critical*se,
     premium = 100*expm1(b), ci_low = 100*expm1(b-critical*se), ci_high = 100*expm1(b+critical*se))
 }
-cat_map <- function(f) do.call(rbind, lapply(sizes[-1], function(size) {
+cat_map <- function(f) do.call(rbind, lapply(setdiff(sizes, "101+"), function(size) {
   term <- paste0("tamano_empresa::", size)
   v <- unit(preferred, term)
   if (f) v <- v + unit(preferred, c(paste0(term, ":formal"), paste0("formal:", term)))
@@ -99,11 +99,12 @@ for (top in assignments) {
     }
     for (term in c("linear", "quadratic")) coefficients[[length(coefficients)+1L]] <-
       cbind(top = top, group = group, term = term, contrast(m, if (term == "linear") a1 else a2))
+    gap <- function(z) contrast(m, (z - log(top))*a1 + (z^2 - log(top)^2)*a2)
     for (z in seq(0, log(top), length.out = 201)) curves[[length(curves)+1L]] <-
-      cbind(top = top, group = group, z = z, size_value = exp(z), contrast(m, z*a1+z^2*a2))
+      cbind(top = top, group = group, reference = "101+", z = z, size_value = exp(z), gap(z))
     for (j in seq_along(sizes)) points[[length(points)+1L]] <-
-      cbind(top = top, group = group, size = sizes[j], size_value = assigned[j],
-        contrast(m, log(assigned[j])*a1+log(assigned[j])^2*a2))
+      cbind(top = top, group = group, reference = "101+", size = sizes[j], size_value = assigned[j],
+        gap(log(assigned[j])))
     b1 <- sum(a1*m$b)
     b2 <- sum(a2*m$b)
     turn <- -b1/(2*b2)
@@ -112,8 +113,8 @@ for (top in assignments) {
       elasticity_solo = b1, elasticity_top = b1+2*b2*log(top), n = m$n, r2 = m$r2)
   }
   # Orthogonal complements impose six restrictions per eight-category profile.
-  z <- log(assigned[-1])
-  M <- cbind(z, z^2)
+  z <- log(assigned[sizes != "101+"])
+  M <- cbind(z - log(top), z^2 - log(top)^2)
   Q <- qr.Q(qr(M), complete = TRUE)
   L <- t(Q[, 3:8, drop = FALSE])
   stopifnot(max(abs(L %*% M)) < 1e-10)
