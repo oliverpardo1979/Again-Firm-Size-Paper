@@ -1,65 +1,65 @@
 term,original_term,estimate
-v00,2008:tamano_empresa::2-3,0.07224140428490057
-v01,2008:tamano_empresa::4-5,0.20974077024488633
-v02,2008:tamano_empresa::6-10,0.2574431100842559
-v03,2008:tamano_empresa::11-19,0.3163962201063336
-v04,2008:tamano_empresa::20-30,0.3678011205778418
-v05,2008:tamano_empresa::31-50,0.33520654966348495
-v06,2008:tamano_empresa::51-100,0.3620226386565817
-v07,2008:tamano_empresa::101+,0.28701307529396836
-v08,2008:formal,0.41533483168542906
-v09,2008:mujer,-0.21362912189592592
-v10,2008:edad,4.033728789641207
-v11,2008:edad2,-3.9269887599305475
-v12,2008:educacion::Básica primaria,-0.13522332404432125
-v13,2008:educacion::Media,0.13856107681746022
-v14,2008:educacion::Ninguno,-0.30443206021904085
-v15,"2008:educacion::No sabe, no informa",-0.2375212728885911
-v16,2008:educacion::Preescolar,-0.21993519893594143
-v17,2008:educacion::Superior o universitaria,0.6743974127758425
-v18,2008:posicion_ocupacional_label::Jornalero o peón,-0.1271139303261748
-v19,2008:posicion_ocupacional_label::Obrero o empleado de empresa particular,-0.17274373617888017
-v20,2008:posicion_ocupacional_label::Obrero o empleado del gobierno,0.057960975381945445
-v21,2008:posicion_ocupacional_label::Otro,-0.3851409560138599
-v22,2008:posicion_ocupacional_label::Patrón o empleador,0.4711562521283845
-v23,2008:posicion_ocupacional_label::Trabajador familiar sin remuneración,-0.687447613967386
-v24,2008:posicion_ocupacional_label::Trabajador por cuenta propia,-0.1202343458776447
-v25,2008:formal:tamano_empresa::2-3,-0.1519451622659178
-v26,2008:formal:tamano_empresa::4-5,-0.2365753131124344
-v27,2008:formal:tamano_empresa::6-10,-0.21773255788543078
-v28,2008:formal:tamano_empresa::11-19,-0.2628693617348047
-v29,2008:formal:tamano_empresa::20-30,-0.3139879784331776
-v30,2008:formal:tamano_empresa::31-50,-0.2746829098972256
-v31,2008:formal:tamano_empresa::51-100,-0.3061756531949906
-v32,2008:formal:tamano_empresa::101+,-0.13304655514784014
-v33,2025:tamano_empresa::2-3,0.16700114383526082
-v34,2025:tamano_empresa::4-5,0.31369703626784173
-v35,2025:tamano_empresa::6-10,0.3866599754187706
-v36,2025:tamano_empresa::11-19,0.4030788281281563
-v37,2025:tamano_empresa::20-30,0.36797947939462716
-v38,2025:tamano_empresa::31-50,0.35421116193041247
-v39,2025:tamano_empresa::51-100,0.3875256426192659
-v40,2025:tamano_empresa::101+,0.4516132203280012
-v41,2025:formal,0.5676232401457791
-v42,2025:mujer,-0.17653122992447118
-v43,2025:edad,2.8525264339920735
-v44,2025:edad2,-2.93358856289316
-v45,2025:educacion::Básica primaria,-0.0913746515027131
-v46,2025:educacion::Media,0.06255980547535767
-v47,2025:educacion::Ninguno,-0.21265590940163606
-v48,2025:educacion::Preescolar,-0.5268219103997661
-v49,2025:educacion::Superior o universitaria,0.46006869114790283
-v50,2025:posicion_ocupacional_label::Jornalero o peón,0.30599378716260617
-v51,2025:posicion_ocupacional_label::Obrero o empleado de empresa particular,0.21292551288934192
-v52,2025:posicion_ocupacional_label::Obrero o empleado del gobierno,0.5668245831154763
-v53,2025:posicion_ocupacional_label::Otro,-0.11039046722862622
-v54,2025:posicion_ocupacional_label::Patrón o empleador,0.75975163203384
-v55,2025:posicion_ocupacional_label::Trabajador por cuenta propia,0.24500726557130292
-v56,2025:formal:tamano_empresa::2-3,-0.2858608440890196
-v57,2025:formal:tamano_empresa::4-5,-0.345702053997787
-v58,2025:formal:tamano_empresa::6-10,-0.404451457032738
-v59,2025:formal:tamano_empresa::11-19,-0.37915410479290357
-v60,2025:formal:tamano_empresa::20-30,-0.3593019795772676
-v61,2025:formal:tamano_empresa::31-50,-0.31489042981404847
-v62,2025:formal:tamano_empresa::51-100,-0.3265777453993821
-v63,2025:formal:tamano_empresa::101+,-0.32531494726643473
+v00,2008:tamano_empresa::Solo,-0.2870130752940091
+v01,2008:tamano_empresa::2-3,-0.21477167100908834
+v02,2008:tamano_empresa::4-5,-0.07727230504909699
+v03,2008:tamano_empresa::6-10,-0.029569965209726712
+v04,2008:tamano_empresa::11-19,0.029383144812358375
+v05,2008:tamano_empresa::20-30,0.0807880452838613
+v06,2008:tamano_empresa::31-50,0.048193474369512934
+v07,2008:tamano_empresa::51-100,0.07500956336260545
+v08,2008:formal,0.28228827653759203
+v09,2008:mujer,-0.21362912189592487
+v10,2008:edad,4.033728789640819
+v11,2008:edad2,-3.9269887599301088
+v12,2008:educacion::Básica primaria,-0.1352233240443227
+v13,2008:educacion::Media,0.13856107681745805
+v14,2008:educacion::Ninguno,-0.30443206021904534
+v15,"2008:educacion::No sabe, no informa",-0.23752127288859398
+v16,2008:educacion::Preescolar,-0.21993519893594704
+v17,2008:educacion::Superior o universitaria,0.6743974127758406
+v18,2008:posicion_ocupacional_label::Jornalero o peón,-0.12711393032666507
+v19,2008:posicion_ocupacional_label::Obrero o empleado de empresa particular,-0.1727437361793882
+v20,2008:posicion_ocupacional_label::Obrero o empleado del gobierno,0.05796097538144096
+v21,2008:posicion_ocupacional_label::Otro,-0.38514095601435017
+v22,2008:posicion_ocupacional_label::Patrón o empleador,0.47115625212788714
+v23,2008:posicion_ocupacional_label::Trabajador familiar sin remuneración,-0.6874476139678798
+v24,2008:posicion_ocupacional_label::Trabajador por cuenta propia,-0.12023434587813142
+v25,2008:formal:tamano_empresa::Solo,0.13304655514784636
+v26,2008:formal:tamano_empresa::2-3,-0.018898607118076782
+v27,2008:formal:tamano_empresa::4-5,-0.10352875796459116
+v28,2008:formal:tamano_empresa::6-10,-0.08468600273758997
+v29,2008:formal:tamano_empresa::11-19,-0.12982280658695977
+v30,2008:formal:tamano_empresa::20-30,-0.1809414232853337
+v31,2008:formal:tamano_empresa::31-50,-0.14163635474938419
+v32,2008:formal:tamano_empresa::51-100,-0.17312909804714693
+v33,2025:tamano_empresa::Solo,-0.4516132203273724
+v34,2025:tamano_empresa::2-3,-0.28461207649236364
+v35,2025:tamano_empresa::4-5,-0.13791618405939987
+v36,2025:tamano_empresa::6-10,-0.0649532449088337
+v37,2025:tamano_empresa::11-19,-0.04853439219946587
+v38,2025:tamano_empresa::20-30,-0.08363374093259557
+v39,2025:tamano_empresa::31-50,-0.09740205839741733
+v40,2025:tamano_empresa::51-100,-0.0640875777081864
+v41,2025:formal,0.24230829287935185
+v42,2025:mujer,-0.17653122992446443
+v43,2025:edad,2.852526433992276
+v44,2025:edad2,-2.933588562893254
+v45,2025:educacion::Básica primaria,-0.09137465150272947
+v46,2025:educacion::Media,0.06255980547534312
+v47,2025:educacion::Ninguno,-0.2126559094016681
+v48,2025:educacion::Preescolar,-0.5268219103996382
+v49,2025:educacion::Superior o universitaria,0.4600686911479022
+v50,2025:posicion_ocupacional_label::Jornalero o peón,0.3059937871328202
+v51,2025:posicion_ocupacional_label::Obrero o empleado de empresa particular,0.2129255128602381
+v52,2025:posicion_ocupacional_label::Obrero o empleado del gobierno,0.5668245830865999
+v53,2025:posicion_ocupacional_label::Otro,-0.11039046725841217
+v54,2025:posicion_ocupacional_label::Patrón o empleador,0.759751632004054
+v55,2025:posicion_ocupacional_label::Trabajador por cuenta propia,0.2450072655412896
+v56,2025:formal:tamano_empresa::Solo,0.3253149472664312
+v57,2025:formal:tamano_empresa::2-3,0.03945410317741338
+v58,2025:formal:tamano_empresa::4-5,-0.02038710673135169
+v59,2025:formal:tamano_empresa::6-10,-0.07913650976630304
+v60,2025:formal:tamano_empresa::11-19,-0.053839157526472725
+v61,2025:formal:tamano_empresa::20-30,-0.033987032310829335
+v62,2025:formal:tamano_empresa::31-50,0.01042451745238715
+v63,2025:formal:tamano_empresa::51-100,-0.001262798132933618

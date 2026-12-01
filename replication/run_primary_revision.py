@@ -19,7 +19,7 @@ steps = [
     'plot_reconciled_regressions.R', 'plot_preferred_extensions.R',
     'plot_quadratic_preferred.R',
     'descriptive_statistics.R', 'minimum_wage_distributions.R',
-    'update_descriptive_assets.py', 'plot_sector_income.R',
+    'update_descriptive_assets.py', 'check_descriptive_reference.R', 'plot_sector_income.R',
     'status_interactions.R', 'status_extensions.R',
     'build_status_tables.py', 'plot_status_results.R', 'validate_status_results.py',
 ]

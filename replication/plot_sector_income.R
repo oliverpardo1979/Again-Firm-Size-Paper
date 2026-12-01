@@ -28,7 +28,7 @@ stopifnot(nrow(shares) == 32L, all(abs(shares$total - 1) < 1e-8))
 # Export the endpoint comparisons for the accompanying paragraph.
 ratios <- dat %>% filter(tamano_empresa %in% c("Solo", "101+")) %>%
   group_by(year, sector_code) %>% summarise(
-    ratio = mean_income[tamano_empresa == "101+"] / mean_income[tamano_empresa == "Solo"], .groups = "drop")
+    ratio = mean_income[tamano_empresa == "Solo"] / mean_income[tamano_empresa == "101+"], .groups = "drop")
 stopifnot(nrow(ratios) == 32L, all(is.finite(ratios$ratio)), all(ratios$ratio > 0))
 write.csv(ratios, file.path(paper, "Paper/tables/sector_endpoint_ratios.csv"), row.names = FALSE)
 

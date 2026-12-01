@@ -1,9 +1,7 @@
 Appendix Table~\ref{tab:preferred-clustering-sensitivity} holds the sample
 fixed across three control sets. Its two inference columns use exactly the
 same coefficients and different clustering levels. In M0,
-sector clustering changes the standard error of the formal 101+/solo
-estimated log-wage contrast from 0.037 to 0.090 log points, without changing
-the corresponding 17.2 percent premium.
+the formal solo earnings shortfall is 14.7 percent relative to 101+. Its log-point standard error rises from 0.037 with sector-department clustering to 0.090 with sector clustering.
 \input{Paper/sections/regression_preferred_clustering_table}
 \FloatBarrier
 
@@ -12,39 +10,14 @@ the corresponding 17.2 percent premium.
 The common-premium model in Equation~(\ref{eq:common-premium}) is estimated
 with sequential controls in Section~\ref{subsec:sequential-results}.
 Figure~\ref{fig:firm-size-wage-premium} expresses the final column of
-Table~\ref{tab:firm-size-wage-premium-regressions} as percentage premiums.
-The following alternative-reference tables retain the same estimates and
-change only their normalization.
+Table~\ref{tab:firm-size-wage-premium-regressions} as percentage earnings gaps relative to the 101+ category.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.9\textwidth]{fig57_\figurelang.png}
-  \caption{Common-premium benchmark relative to solo workers}
+  \includegraphics[width=0.9\textwidth]{fig57_101_\figurelang.png}
+  \caption{Firm-size wage gaps relative to 101+ in the common-premium benchmark}
   \label{fig:firm-size-wage-premium}
 \end{figure}
-\input{Paper/sections/regression_firm_size_table_101_reference}
-\input{Paper/sections/regression_firm_size_table_11_19_reference}
-
-Tables~\ref{tab:firm-size-local-geography-robustness-101-reference} and
-\ref{tab:firm-size-local-geography-robustness-11-19-reference} change the
-reference category in the common-premium models with geographic and
-status-in-employment controls reported in
-Table~\ref{tab:firm-size-local-geography-robustness}. Unlike M0, these regressions do not allow formal and informal size profiles
-to differ.
-
-\input{Paper/sections/regression_local_geography_robustness_101_reference_table}
-\input{Paper/sections/regression_local_geography_robustness_11_19_reference_table}
-\FloatBarrier
-
-Tables~\ref{tab:firm-size-local-geography-formality-robustness-101-reference} and
-\ref{tab:firm-size-local-geography-formality-robustness-11-19-reference}
-report the four specifications in
-Table~\ref{tab:firm-size-local-geography-formality-robustness} using 101+ and
-11--19 workers as the respective reference categories within each formality
-group. Column (4) corresponds to Equation~(\ref{eq:main}).
-
-\input{Paper/sections/regression_local_geography_formality_robustness_101_reference_table}
-\input{Paper/sections/regression_local_geography_formality_robustness_11_19_reference_table}
 \FloatBarrier
 
 The simpler interacted comparison model includes worker characteristics and
@@ -59,31 +32,31 @@ coefficients from M0's coefficients. The regression is
        \widetilde{\theta}_g F_i)D_{ig}
   + X_i'\gamma+\lambda_{s\times t}+\varepsilon_{ist}.
 \end{equation}
-Its inference clusters by
-sector. The informal 101+/solo premium is 40.6 percent, and the formal
-premium is 18.2 percent, with a sector-clustered \(p\)-value of 0.074 for the
-latter. Formal 101+ workers nevertheless earn 9.2--15.6 percent more than
-workers in the smaller non-solo formal categories, with significant direct
-contrasts. The associated formal-informal gaps and alternative normalizations
-are reported below.
+Inference clusters by sector. Solo earnings fall 28.9
+percent below 101+ earnings in informal employment and
+15.4 percent below in formal employment. The
+sector-clustered test for the formal solo contrast gives \(p=0.074\).
+For the formal categories from 2--3 to 51--100 workers, the shortfalls range
+from 8.4 to 13.5 percent and are
+statistically significant. Table~\ref{tab:formality-interaction-coefficients}
+gives the informal size gap, the formal-minus-informal difference in size
+gaps, and the formal size gap for each category.
 
 \input{Paper/sections/regression_formality_interaction_coefficients_table}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{fig74_\figurelang.png}
-  \caption{Firm-size premiums by formality in the sector-year comparison model}
+  \includegraphics[width=0.95\textwidth]{fig74_101_\figurelang.png}
+  \caption{Earnings gaps relative to 101+ by formality in the sector-year comparison model}
   \label{fig:firm-size-formality-premium}
 \end{figure}
 \input{Paper/sections/regression_formal_101_contrasts_table}
 \input{Paper/sections/regression_formality_gap_by_size_table}
-\input{Paper/sections/regression_formality_interaction_coefficients_101_reference}
-\input{Paper/sections/regression_formality_interaction_coefficients_11_19_reference}
 \FloatBarrier
 
 The dynamic comparison model interacts size with year but constrains the
 premium to be common across formality groups. Let \(\tau\) index survey
 years. The coefficient \(\beta_{g\tau}\) is the
-size-to-solo log-wage gap for category \(g\) in that year. The model is
+log-wage gap relative to 101+ for category \(g\) in that year. The model is
 \begin{equation}\label{eq:dynamic-benchmark}
   \ln(w_{ist}) = \alpha
   + \sum_{\tau}\sum_{g\neq g_0} \beta_{g\tau}D_{ig}\mathbf{1}\{t=\tau\}
@@ -91,7 +64,7 @@ size-to-solo log-wage gap for category \(g\) in that year. The model is
   + \lambda_{s\times t}+\varepsilon_{ist}.
 \end{equation}
 For the linear-trend version, define \(Trend_t=t-2008\) and let \(\delta_g\)
-be the annual change in category \(g\)'s log-wage gap relative to solo work.
+be the annual change in category \(g\)'s log-wage gap relative to 101+.
 This gives
 \begin{equation}\label{eq:trend-benchmark}
   \ln(w_{ist}) = \alpha
@@ -99,39 +72,37 @@ This gives
   + X_i'\gamma+\phi F_i
   + \lambda_{s\times t}+\varepsilon_{ist}.
 \end{equation}
-Two-sided tests of \(H_0:\delta_g=0\) do not reject
-zero trends at 5 percent. These trends constrain premiums to be common across
-formality groups, unlike the M2 2008--2025 comparisons. The remaining
-trend tables use 101+ and 11--19 workers as reference categories.
+Table~\ref{tab:firm-size-premium-trend-test} tests \(H_0:\delta_g=0\) for
+each of the eight categories below 101+. The 20--30-to-101+ wage ratio
+declined by an estimated 4.0 percent between 2008 and
+2025 (\(p=0.020\)). The remaining individual trend tests
+are insignificant at 5 percent. These comparisons pool formal and informal
+workers and constrain the log-wage ratio to change at a constant annual rate.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{fig59_\figurelang.png}
-  \caption{Common-premium benchmark over time}
+  \includegraphics[width=0.95\textwidth]{fig59_101_\figurelang.png}
+  \caption{Common-profile wage gaps relative to 101+ over time}
   \label{fig:firm-size-wage-premium-over-time}
 \end{figure}
 \input{Paper/sections/regression_firm_size_trend_test}
-\input{Paper/sections/regression_firm_size_trend_test_101_reference}
-\input{Paper/sections/regression_firm_size_trend_test_11_19_reference}
 
 The next two figures estimate Equation~(\ref{eq:formality-interaction})
 separately by year, replacing sector-year effects with sector effects.
 They omit status-in-employment and department controls and use
-sector-clustered inference. The 2025 formal 101+/solo estimate is
-11.9 percent and its interval includes zero, whereas the informal estimate
-is 54.3 percent.
+sector-clustered inference. In 2025 formal solo workers earned an estimated 10.6 percent less than their 101+ counterparts, with a confidence interval that includes zero. The corresponding informal shortfall was 35.2 percent.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{fig76_\figurelang.png}
-  \caption{Sector-control comparison of formality-specific premiums, 2008 and 2025}
+  \includegraphics[width=0.95\textwidth]{fig76_101_\figurelang.png}
+  \caption{Wage gaps relative to 101+ by formality with sector controls, 2008 and 2025}
   \label{fig:adjusted-formality-endpoints}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{fig75_\figurelang.png}
-  \caption{Sector-control comparison of large-firm premiums by formality over time}
+  \includegraphics[width=0.95\textwidth]{fig75_101_\figurelang.png}
+  \caption{Solo wage gaps relative to 101+ by formality over time, with sector controls}
   \label{fig:large-firm-formality-premium-over-time}
 \end{figure}
 \FloatBarrier

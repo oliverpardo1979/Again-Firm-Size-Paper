@@ -304,7 +304,7 @@ income_size <- geih_model %>%
     .groups = "drop"
   ) %>%
   mutate(
-    raw_premium = 100 * (mean_income / mean_income[tamano_empresa == "Solo"] - 1)
+    raw_premium = 100 * (mean_income / mean_income[tamano_empresa == "101+"] - 1)
   ) %>%
   arrange(tamano_empresa)
 
@@ -341,7 +341,7 @@ write_latex_table(
     "  \\small",
     "  \\begin{tabular}{lrrrrrr}",
     "    \\toprule",
-    "    Firm size & Mean & P25 & Median & P75 & S.D. & Raw premium \\\\",
+    "    Firm size & Mean & P25 & Median & P75 & S.D. & Gap to 101+ \\\\",
     "    \\midrule",
     income_rows,
     "    \\bottomrule",
@@ -349,7 +349,7 @@ write_latex_table(
     "  \\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}",
     "  \\footnotesize",
-    "  Notes: Incomes are pooled over 2008--2019 and 2021--2025 and expressed as real hourly labor income in constant 2025 pesos. All statistics are weighted by GEIH expansion weights. The raw premium is the percent difference in the weighted mean relative to solo workers.",
+    "  Notes: Incomes are pooled over 2008--2019 and 2021--2025 and expressed as real hourly labor income in constant 2025 pesos. All statistics are weighted by GEIH expansion weights. The raw gap is the percent difference in the weighted mean relative to workers in firms with 101 or more workers.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
@@ -368,7 +368,7 @@ income_size_2025 <- geih_model %>%
     .groups = "drop"
   ) %>%
   mutate(
-    raw_premium = 100 * (mean_income / mean_income[tamano_empresa == "Solo"] - 1)
+    raw_premium = 100 * (mean_income / mean_income[tamano_empresa == "101+"] - 1)
   ) %>%
   arrange(tamano_empresa)
 
@@ -405,7 +405,7 @@ write_latex_table(
     "  \\small",
     "  \\begin{tabular}{lrrrrrr}",
     "    \\toprule",
-    "    Firm size & Mean & P25 & Median & P75 & S.D. & Raw premium \\\\",
+    "    Firm size & Mean & P25 & Median & P75 & S.D. & Gap to 101+ \\\\",
     "    \\midrule",
     income_rows_2025,
     "    \\bottomrule",
@@ -413,7 +413,7 @@ write_latex_table(
     "  \\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}",
     "  \\footnotesize",
-    "  Notes: Incomes use only 2025 observations and are expressed as real hourly labor income in constant 2025 pesos. All statistics are weighted by GEIH expansion weights. The raw premium is the percent difference in the weighted mean relative to solo workers in 2025.",
+    "  Notes: Incomes use only 2025 observations and are expressed as real hourly labor income in constant 2025 pesos. All statistics are weighted by GEIH expansion weights. The raw gap is the percent difference in the weighted mean relative to workers in firms with 101 or more workers in 2025.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
@@ -473,7 +473,7 @@ write_latex_table(
     "  \\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}",
     "  \\footnotesize",
-    "  Notes: Pooled statistics use 2008--2019 and 2021--2025. All income values are real hourly labor income in constant 2025 pesos and use GEIH expansion weights. Premiums are percent differences in weighted means relative to solo workers within each column.",
+    "  Notes: Pooled statistics use 2008--2019 and 2021--2025. All income values are real hourly labor income in constant 2025 pesos and use GEIH expansion weights. Gaps are percent differences in weighted means relative to the 101+ category within each column.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
@@ -581,8 +581,8 @@ core_size_2008_2025 <- employment_size %>%
     )
   ) %>%
   mutate(
-    wage_ratio_2008 = mean_income_2008 / mean_income_2008[firm_size == "Solo"],
-    wage_ratio_2025 = mean_income_2025 / mean_income_2025[firm_size == "Solo"],
+    wage_ratio_2008 = mean_income_2008 / mean_income_2008[firm_size == "101+"],
+    wage_ratio_2025 = mean_income_2025 / mean_income_2025[firm_size == "101+"],
     annualized_change = 100 * ((mean_income_2025 / mean_income_2008)^(1 / (2025 - 2008)) - 1)
   )
 
@@ -610,9 +610,9 @@ core_size_rows <- paste0(
   " & ",
   format_money(core_size_2008_2025$mean_income_2025),
   " & ",
-  format_number(core_size_2008_2025$wage_ratio_2008, 1),
+  format_number(core_size_2008_2025$wage_ratio_2008, 2),
   " & ",
-  format_number(core_size_2008_2025$wage_ratio_2025, 1),
+  format_number(core_size_2008_2025$wage_ratio_2025, 2),
   " & ",
   format_pct_value(core_size_2008_2025$annualized_change),
   " \\\\"
@@ -622,12 +622,12 @@ write_latex_table(
   c(
     "\\begin{table}[htbp]",
     "  \\centering",
-    "  \\caption{Employment shares, mean real hourly income, and wage growth by firm size, 2008 and 2025}",
+    "  \\caption{Employment shares and mean real hourly income by firm size, 2008 and 2025}",
     "  \\label{tab:descriptive-core-size-2008-2025}",
     "  \\small",
     "  \\begin{tabular}{lrrrrrrr}",
     "    \\toprule",
-    "    & \\multicolumn{2}{c}{Employment share} & \\multicolumn{2}{c}{Mean hourly income} & \\multicolumn{2}{c}{Wage ratio to solo} & \\multicolumn{1}{c}{Wage growth} \\\\",
+    "    & \\multicolumn{2}{c}{Employment share} & \\multicolumn{2}{c}{Mean hourly income} & \\multicolumn{2}{c}{Wage ratio to 101+} & \\multicolumn{1}{c}{Wage growth} \\\\",
     "    \\cmidrule(lr){2-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-7} \\cmidrule(lr){8-8}",
     "    Firm size & 2008 & 2025 & 2008 & 2025 & 2008 & 2025 & Annualized \\\\",
     "    \\midrule",
@@ -637,7 +637,7 @@ write_latex_table(
     "  \\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}",
     "  \\footnotesize",
-    "  Notes: Employment shares and wages use GEIH expansion weights. Mean hourly income is expressed in constant 2025 pesos. Wage ratios divide each firm-size mean by the solo-worker mean in the same year. Annualized change is the compound annual change in mean hourly income between 2008 and 2025.",
+    "  Notes: Employment shares and wages use GEIH expansion weights. Mean hourly income is expressed in constant 2025 pesos. Wage ratios divide each firm-size mean by the 101+ mean in the same year. Annualized change is the compound annual change in mean hourly income between 2008 and 2025.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
@@ -1553,8 +1553,8 @@ sex_income_2025_table <- sex_income_comparison %>%
   tidyr::pivot_wider(names_from = sex, values_from = mean_income) %>%
   arrange(tamano_empresa) %>%
   mutate(
-    men_ratio = Men / Men[tamano_empresa == "Solo"],
-    women_ratio = Women / Women[tamano_empresa == "Solo"]
+    men_ratio = Men / Men[tamano_empresa == "101+"],
+    women_ratio = Women / Women[tamano_empresa == "101+"]
   )
 
 write.csv(
@@ -1571,9 +1571,9 @@ sex_income_2025_rows <- paste0(
   " & ",
   format_money(sex_income_2025_table$Women),
   " & ",
-  format_number(sex_income_2025_table$men_ratio, 1),
+  format_number(sex_income_2025_table$men_ratio, 2),
   " & ",
-  format_number(sex_income_2025_table$women_ratio, 1),
+  format_number(sex_income_2025_table$women_ratio, 2),
   " \\\\"
 )
 
@@ -1586,7 +1586,7 @@ write_latex_table(
     "  \\small",
     "  \\begin{tabular}{lrrrr}",
     "    \\toprule",
-    "    & \\multicolumn{2}{c}{Mean hourly income} & \\multicolumn{2}{c}{Wage ratio to solo} \\\\",
+    "    & \\multicolumn{2}{c}{Mean hourly income} & \\multicolumn{2}{c}{Wage ratio to 101+} \\\\",
     "    \\cmidrule(lr){2-3} \\cmidrule(lr){4-5}",
     "    Firm size & Men & Women & Men & Women \\\\",
     "    \\midrule",
@@ -1596,7 +1596,7 @@ write_latex_table(
     "  \\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}",
     "  \\footnotesize",
-    "  Notes: Values are weighted mean real hourly labor income in constant 2025 pesos. Men and women are defined from the worker's reported sex. Wage ratios divide each firm-size mean by the solo-worker mean for the same sex.",
+    "  Notes: Values are weighted mean real hourly labor income in constant 2025 pesos. Men and women are defined from the worker's reported sex. Wage ratios divide each firm-size mean by the 101+ mean for the same sex.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
@@ -1815,7 +1815,7 @@ education_income_2025_table <- education_income_comparison %>%
     values_from = c(worker_share, mean_income),
     names_glue = "{.value}_{tamano_empresa}"
   ) %>%
-  mutate(wage_ratio = `mean_income_101+` / mean_income_Solo) %>%
+  mutate(wage_ratio = mean_income_Solo / `mean_income_101+`) %>%
   arrange(education_en)
 
 write.csv(
@@ -1836,7 +1836,7 @@ education_income_2025_rows <- paste0(
   " & ",
   format_money(education_income_2025_table$`mean_income_101+`),
   " & ",
-  format_number(education_income_2025_table$wage_ratio, 1),
+  format_number(education_income_2025_table$wage_ratio, 2),
   " \\\\"
 )
 
@@ -1859,7 +1859,7 @@ write_latex_table(
     "  \\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}",
     "  \\footnotesize",
-    "  Notes: Statistics use 2025 observations and GEIH expansion weights. Employment shares are computed within education group. Mean hourly income is expressed in constant 2025 pesos. The wage ratio divides the 101+ mean by the solo-worker mean within education group.",
+    "  Notes: Statistics use 2025 observations and GEIH expansion weights. Employment shares are computed within education group. Mean hourly income is expressed in constant 2025 pesos. The wage ratio divides the solo-worker mean by the 101+ mean within each education group.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
@@ -2785,14 +2785,14 @@ income_year_size <- geih_model %>%
     .groups = "drop"
   )
 
-solo_income_year <- income_year_size %>%
-  filter(tamano_empresa == "Solo") %>%
-  select(anio, solo_mean_income = mean_income)
+top_income_year <- income_year_size %>%
+  filter(tamano_empresa == "101+") %>%
+  select(anio, top_mean_income = mean_income)
 
 raw_premium_year <- income_year_size %>%
-  left_join(solo_income_year, by = "anio") %>%
-  mutate(raw_premium = 100 * (mean_income / solo_mean_income - 1)) %>%
-  filter(tamano_empresa != "Solo")
+  left_join(top_income_year, by = "anio") %>%
+  mutate(raw_premium = 100 * (mean_income / top_mean_income - 1)) %>%
+  filter(tamano_empresa != "101+")
 
 write.csv(
   raw_premium_year,
@@ -2820,20 +2820,20 @@ g_raw_premium_time <- ggplot(
   scale_x_continuous(breaks = seq(min(years), max(years), by = 4)) +
   scale_y_continuous(labels = function(x) paste0(x, "%")) +
   labs(
-    title = "Raw firm-size wage premium over time",
-    subtitle = "Weighted mean real hourly income relative to solo workers",
+    title = "Raw firm-size wage gaps over time",
+    subtitle = "Weighted mean real hourly income relative to 101+ workers",
     x = "Year",
-    y = "Raw premium relative to solo workers",
+    y = "Wage gap relative to 101+ workers",
     color = "Firm size"
   ) +
   theme_paper
 
 g_raw_premium_time_es <- g_raw_premium_time +
   labs(
-    title = "Premium salarial bruto por tama\u00f1o de empresa en el tiempo",
-    subtitle = "Ingreso laboral horario real promedio ponderado frente a trabajadores solos",
+    title = "Brechas salariales brutas por tama\u00f1o de empresa en el tiempo",
+    subtitle = "Ingreso laboral horario real promedio ponderado respecto al de quienes trabajan en empresas de 101 personas o m\u00e1s",
     x = "A\u00f1o",
-    y = "Premium bruto frente a trabajadores solos",
+    y = "Brecha salarial respecto al grupo de 101 personas o m\u00e1s",
     color = "Tama\u00f1o de empresa"
   )
 

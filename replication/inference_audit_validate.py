@@ -22,12 +22,12 @@ def compare(label, clustering, old):
         checks.append(dict(contrast=label, clustering=clustering, field=current, error=error))
 
 for _, row in pd.read_csv(OLD / "extension_clustering_sensitivity.csv").iterrows():
-    label = (row["group"] + " change 101+/solo 2008-2025"
+    label = (row["group"] + " change solo/101+ 2008-2025"
              if row.exercise.startswith("Endpoint") else row["group"] + " elasticity")
     compare(label, row.clustering, row)
 for _, row in pd.read_csv(OLD / "profiles.csv").iterrows():
-    if row.reference == "Solo":
-        compare(row["group"] + " " + row["size"] + "/solo", "Sector-department", row)
+    if row.reference == "101+":
+        compare(row["group"] + " " + row["size"] + "/101+", "Sector-department", row)
 for _, row in pd.read_csv(OLD / "formal_informal_gaps.csv").iterrows():
     compare("Formal-informal at " + row["size"], "Sector-department", row)
 pd.DataFrame(checks).to_csv(OUT / "existing_results_validation.csv", index=False)

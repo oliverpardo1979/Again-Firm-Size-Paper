@@ -4,12 +4,10 @@
 \subsection{Estimating the Firm-Size Wage Premium}
 \label{subsec:preferred-specification}
 
-%We begin with a regression of log real hourly labor income on firm-size indicators alone, with solo work as the reference category. We then add sector-year fixed effects, worker characteristics, and formality in sequence.
-
 Let \(i\), \(s\), and \(t\) index workers, sectors, and survey years.
 The variable \(w_{ist}\) denotes real hourly income.
 Write \(D_{ig}\) for the indicator of size category \(g\), and \(g_0\) for
-solo work. The vector \(X_i\) contains a female-worker indicator, age,
+firms with 101 or more workers. The vector \(X_i\) contains a female-worker indicator, age,
 age squared, and education indicators. The formality indicator \(F_i\) equals one for pension
 contributors and zero for noncontributors. With sector-year fixed effects
 \(\lambda_{s\times t}\), we estimate
@@ -34,15 +32,14 @@ status-in-employment categories and departments.
   + \rho_o + \lambda_{s\times d\times t}
   + \varepsilon_{iosdt}.
 \end{equation}
-%The specifications with sector-department-year effects exclude 139 singleton observations, leaving 5,268,375 observations.
 
 The formality-interacted benchmark, M0, allows each size coefficient to differ
 between formal and informal workers by interacting the size indicators with
-\(F_i\). For size \(g\), the log-wage gap relative to solo workers of the
+\(F_i\). For size \(g\), the log-wage gap relative to 101+ workers of the
 same formality status is \(\beta_g\) for informal workers and
 \(\beta_g+\theta_g\) for formal workers. We normalize
 \(\beta_{g_0}=\theta_{g_0}=0\), making \(\phi\) the formal-informal
-log-wage gap among solo workers.
+log-wage gap within the 101+ category.
 \begin{equation}\label{eq:main}
   \ln(w_{iosdt}) = \alpha + \phi F_i
   + \sum_{g\neq g_0}(\beta_g+\theta_g F_i)D_{ig}
@@ -51,7 +48,6 @@ log-wage gap among solo workers.
 \end{equation}
 %The size coefficients compare firm-size categories within sector-department-year cells, separately by formality and conditional on the included worker controls and status-in-employment fixed effects. Controlling for status in employment is relevant because solo work and employment in larger firms differ substantially in the prevalence of own-account and wage employment. %These controls describe conditional comparisons, rather than identifying the total effect of moving from own-account work to a salaried job.
 
-%We estimate the preferred model with GEIH expansion weights using the same 5,268,375 observations as Equation~(\ref{eq:common-premium-geography}).
 
 %For an origin size \(g\) and a destination size \(h\), let
 %\(\Delta^F_{g\to h}\) and \(\Delta^I_{g\to h}\) denote the formal and
@@ -84,22 +80,24 @@ status in employment, firm size, and formality to have its own intercept:
 \end{equation}
 M2 contains both M0 and M1 as restricted cases. All three models use the
 same sample and retain common worker-control coefficients and
-sector-department-year effects. They are estimated jointly across employment
-categories, rather than separately for each category.
+sector-department-year effects. We estimate them jointly across employment
+categories using GEIH expansion weights. Dropping 142 singleton observations
+from sector-department-year cells leaves 5,426,174 observations in each model.
 The cell-intercept notation includes the main effects and lower-order
-interactions. One observed cell is normalized to zero. An empty cell has
+interactions. In estimation we normalize the cell for formal private-sector employees in 101+ firms to zero. An empty cell has
 no estimated intercept and cannot serve as a destination or reference.
 
-In M2, the log-wage contrast between sizes \(g\) and \(h\) at status \(o\)
-and formality \(f\) is \(a_{o,h,f}-a_{o,g,f}\). The formal-informal
-contrast at a given size and status is \(a_{o,g,1}-a_{o,g,0}\).
-We report size contrasts against solo work and against 11--19 workers,
-using the latter where solo work is not a meaningful comparison.
+For status \(o\) and formality \(f\), the M2 log-wage gap for size \(g\) is
+\(\Delta_{o,g,f}=a_{o,g,f}-a_{o,g_0,f}\), where \(g_0\) denotes 101+.
+The formal-informal contrast at a fixed size and status is
+\(a_{o,g,1}-a_{o,g,0}\). We report size contrasts when both the size of
+interest and 101+ are observed for that group. The tables identify comparisons
+omitted for limited support.
 
-For each estimated log-wage contrast \(\widehat{\Delta}\), we report the percentage gap
-\(100[\exp(\widehat{\Delta})-1]\). This transformation compares
-exponentiated conditional mean log incomes%, not necessarily arithmetic mean incomes as in the descriptive tables
-.
+We express the log-wage contrast as \(100[\exp(\widehat{\Delta}_{o,g,f})-1]\).
+A value of \(-20\) means that conditional hourly earnings in size \(g\)
+are 20 percent below those in the group's 101+ category. These ratios use
+exponentiated conditional mean log incomes.
 
 Standard errors are clustered by sector for Equation~(\ref{eq:common-premium})
 and by sector-department for Equations~(\ref{eq:common-premium-geography})
@@ -125,10 +123,10 @@ to vary by year. Let \(\mathcal T\) denote the sample years.
 Annual regressions describe the path of each size contrast within the same
 employment and formality group. To test the change between 2008 and 2025,
 we estimate the two years jointly, retaining cross-year covariance within
-clusters. For sizes \(g\) and \(h\), the null is
+clusters. For size \(g\), we test
 \[
-H_0:(a_{o,h,f,2025}-a_{o,g,f,2025})
-    -(a_{o,h,f,2008}-a_{o,g,f,2008})=0.
+H_0:(a_{o,g,f,2025}-a_{o,g_0,f,2025})
+    -(a_{o,g,f,2008}-a_{o,g_0,f,2008})=0.
 \]
 We do not estimate a time comparison when either endpoint cell is absent.
 

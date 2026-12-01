@@ -35,18 +35,18 @@ def pvalue(value):
 
 panels = [
     ("A. Within-formality log-wage gaps", [
-        ("Formal 101+/solo", "Formal 101+/solo"),
-        ("Informal 101+/solo", "Informal 101+/solo"),
-        ("Formal-minus-informal 101+/solo", "Formal minus informal, 101+/solo"),
-        *[(f"Formal 101+/{size}", f"Formal 101+/{size.replace('-', '--')}")
+        ("Formal Solo/101+", "Formal solo/101+"),
+        ("Informal Solo/101+", "Informal solo/101+"),
+        ("Formal-minus-informal solo/101+", "Formal minus informal, solo/101+"),
+        *[(f"Formal {size}/101+", f"Formal {size.replace('-', '--')}/101+")
           for size in ["2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100"]],
-        ("Informal 101+/11-19", "Informal 101+/11--19"),
+        ("Informal 11-19/101+", "Informal 11--19/101+"),
     ]),
     ("B. Formal-minus-informal log-wage gaps", [
         ("Formal-informal at " + size, size.replace("-", "--")) for size in ["Solo", "11-19", "101+"]
     ]),
-    ("C. Change in the 101+/solo log-wage gap, 2008--2025", [
-        (group + " change 101+/solo 2008-2025", group) for group in ["Formal", "Informal"]
+    ("C. Change in the solo/101+ log-wage gap, 2008--2025", [
+        (group + " change solo/101+ 2008-2025", group) for group in ["Formal", "Informal"]
     ]),
     ("D. Approximate firm-size elasticities", [
         (group + " elasticity", group) for group in ["Formal", "Informal", "Formal-minus-informal"]
@@ -79,9 +79,7 @@ def make_table(bootstrap):
                 if bootstrap:
                     assert int(r["finite_boot_t"]) + int(r["discarded_boot_t"]) == 9999
                     if int(r["discarded_boot_t"]):
-                        assert key == "Formal change 101+/solo 2008-2025" and cluster == clusters[-1]
-                        assert int(r["discarded_boot_t"]) == 209
-                        value += r"$^{\dagger}$"
+                        value += f" ({int(r['finite_boot_t']):,})"
                 values.append(value)
             rows.append(line(values))
     if bootstrap:
@@ -92,8 +90,8 @@ def make_table(bootstrap):
             r"Contrasts and specifications match Table~\ref{tab:preferred-clustering-comparison}. "
             r"S and D denote sector and department clustering. S+D uses two-way covariance with bootstrap weights "
             r"drawn by sector. Tests are two-sided WCR11 with the null imposed, Rademacher weights, and 9,999 draws. "
-            r"$\dagger$ The package discarded 209 invalid bootstrap $t$-statistics for this test, leaving 9,790 draws. "
-            r"All other displayed tests retained 9,999 valid draws. Tests are pointwise, without multiple-testing adjustment."
+            r"Parentheses report the number of valid draws when fewer than 9,999 were retained. "
+            r"The tests are pointwise."
         )
     else:
         filename = "regression_inference_clustering_table.tex"

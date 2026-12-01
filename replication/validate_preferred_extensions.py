@@ -48,7 +48,7 @@ def term(model, *pieces):
 
 
 def profile(model, size, group, post=False):
-    if size == "Solo":
+    if size == "101+":
         return {}
     base = f"tamano_empresa::{size}"
     z = {term(model, base): 1.0}
@@ -108,9 +108,9 @@ for row in read("elasticities"):
         z = {interaction: 1}
     check_contrast("elasticity_interacted", row, z)
 for row in read("extension_clustering_sensitivity"):
-    if row["exercise"] == "Endpoint change, 101+/solo":
+    if row["exercise"] == "Endpoint change, solo/101+":
         model = "endpoints"
-        z = subtract(profile(model, "101+", row["group"], True), profile(model, "101+", row["group"]))
+        z = subtract(profile(model, "Solo", row["group"], True), profile(model, "Solo", row["group"]))
     else:
         model = "elasticity_interacted"
         z = {"log_size_midpoint": 1}

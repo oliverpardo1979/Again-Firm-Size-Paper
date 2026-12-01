@@ -1,7 +1,9 @@
-Input MD5: 9c8532a90e3ec255de1ff3b9b292ed0d
-R: R version 4.5.2 (2025-10-31 ucrt)
+Input MD5: e3633290827ffbc784a6d0d8b7571ace
+R: R version 4.5.2 (2025-10-31)
 fixest: 0.14.1
 M2 dynamics: separate annual observed status-size-formality cell intercepts and all worker-control slopes.
+All size gaps compare the indicated group with 101+ within year, employment status and formality.
+The joint two-way covariance retains the historical fixest eigenvalue repair in fixed coordinates and is expressed on the 101+ basis.
 Endpoint tests: joint 2008/2025 regression retaining cross-year cluster covariance, with four clustering procedures.
 M2 scenarios: same 2025 workers, weights, hours, employment status and covariates. Fixed pooled coefficients and absorbed FE.
 Predicted baseline reconstructed using weighted within-FE residual means and verified against pooled M2 RMSE.

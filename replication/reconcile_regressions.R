@@ -3,6 +3,7 @@ if (.Platform$OS.type == "windows") invisible(Sys.setlocale("LC_CTYPE", "English
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
 paper <- dirname(dirname(normalizePath(script, winslash = "/")))
 source(file.path(paper, "replication/harmonize_occupation.R"))
+source(file.path(paper, "replication/fit_dynamic_benchmark.R"))
 cjc <- file.path(dirname(paper), "CJC-Monitor")
 input <- if (length(args)) args[1] else file.path(paper, "data/GEIH_primary_income_2008_2025.dta")
 out <- file.path(paper, "replication/regression_output")
@@ -41,7 +42,7 @@ stopifnot(!anyNA(d$depto), !anyNA(d$posicion_ocupacional_label), !any(as.charact
 edu <- grep("secundaria", levels(d$educacion), value = TRUE, ignore.case = TRUE)
 stopifnot(length(edu) == 1)
 controls <- paste0("mujer + edad + edad2 + i(educacion, ref = '", edu, "')")
-size_rhs <- "i(tamano_empresa, ref = 'Solo')"
+size_rhs <- "i(tamano_empresa, ref = '101+')"
 interacted_rhs <- paste(size_rhs, "* formal +", controls)
 models <- list()
 hash_rows <- function(x) {
@@ -63,11 +64,15 @@ fit_model <- function(name, rhs, data = d, cluster = ~sector) {
     return(invisible(cached$model))
   }
   message("Estimating ", name)
-  m <- feols(as.formula(paste("log_ingreso_hora_real ~", rhs)), data = data,
-    weights = ~fex, cluster = cluster)
-  ans <- list(b = coef(m), V = vcov(m), n = nobs(m), r2 = unname(fitstat(m, "r2")[[1]]),
-    df = degrees_freedom(m, "t"), rhs = rhs, cluster = deparse(cluster),
-    sample_hash = hash_rows(data$row_id[obs(m)]))
+  if (name == "dynamic") {
+    ans <- fit_dynamic_benchmark(data, sizes, edu, rhs, hash_rows(data$row_id))
+  } else {
+    m <- feols(as.formula(paste("log_ingreso_hora_real ~", rhs)), data = data,
+      weights = ~fex, cluster = cluster, mem.clean = TRUE)
+    ans <- list(b = coef(m), V = vcov(m), n = nobs(m), r2 = unname(fitstat(m, "r2")[[1]]),
+      df = degrees_freedom(m, "t"), rhs = rhs, cluster = deparse(cluster),
+      sample_hash = hash_rows(data$row_id[obs(m)]))
+  }
   models[[name]] <<- ans
   saveRDS(list(key = key, model = ans), cache_file)
   invisible(ans)
@@ -80,7 +85,7 @@ unit <- function(m, term) {
 }
 profile <- function(m, size, formal = 0, interaction = TRUE, trend = FALSE) {
   z <- setNames(numeric(length(m$b)), names(m$b))
-  if (size == "Solo") return(z)
+  if (size == "101+") return(z)
   term <- paste0("tamano_empresa::", size)
   if (trend) term <- paste0(term, ":year_trend")
   z <- unit(m, term)
@@ -112,8 +117,11 @@ for (j in 1:4) {
 }
 stopifnot(max(abs(models$simple$b - models$geo_interacted1$b)) < 1e-10,
   max(abs(models$common4$b - models$geo_common1$b)) < 1e-10)
-fit_model("trend", paste(size_rhs, "+ i(tamano_empresa, year_trend, ref = 'Solo') +", controls, "+ formal | sector_year"))
-fit_model("dynamic", paste("i(anio, tamano_empresa, ref2 = 'Solo') +", controls, "+ formal | sector_year"))
+fit_model("trend", paste(size_rhs, "+ i(tamano_empresa, year_trend, ref = '101+') +", controls, "+ formal | sector_year"))
+dynamic_rhs <- paste("i(anio, tamano_empresa, ref2 = '101+') +", controls, "+ formal | sector_year")
+fit_model("dynamic", dynamic_rhs)
+dynamic_check <- check_dynamic_benchmark(d, sizes, edu, dynamic_rhs)
+write_csv(dynamic_check, "dynamic_fit_check")
 for (yr in levels(d$anio)) fit_model(paste0("year", yr), paste(interacted_rhs, "| sector"), data = d[d$anio == yr, ])
 for (kind in c("elasticity", "polynomial")) {
   base <- if (kind == "elasticity") "log_size_midpoint" else "log_size_midpoint + log_size_midpoint_sq"
@@ -147,21 +155,22 @@ gaps <- bind_rows(lapply(c("simple", "geo_interacted4"), function(name) {
 }))
 write_csv(gaps, "formal_informal_gaps")
 large <- bind_rows(lapply(setdiff(sizes, "101+"), function(sz) cbind(size = sz,
-  contrast(models$simple, profile(models$simple, "101+", 1) - profile(models$simple, sz, 1)))))
+  contrast(models$simple, profile(models$simple, sz, 1)))))
 write_csv(large, "formal_101_contrasts")
 annual <- list()
-for (yr in levels(d$anio)) for (sz in sizes[-1]) {
+for (yr in levels(d$anio)) for (sz in setdiff(sizes, "101+")) {
   term <- paste0("anio::", yr, ":tamano_empresa::", sz)
   annual[[length(annual)+1L]] <- cbind(year = as.integer(yr), size = sz, group = "Common",
-    contrast(models$dynamic, unit(models$dynamic, term)))
+    reference = "101+", contrast(models$dynamic, unit(models$dynamic, term)))
   m <- models[[paste0("year", yr)]]
   for (f in 0:1) annual[[length(annual)+1L]] <- cbind(year = as.integer(yr), size = sz,
-    group = if (f) "Formal" else "Informal", contrast(m, profile(m, sz, f)))
+    group = if (f) "Formal" else "Informal", reference = "101+", contrast(m, profile(m, sz, f)))
 }
 write_csv(bind_rows(annual), "annual_profiles")
 polynomial <- bind_rows(lapply(c("raw", "full", "formal", "informal"), function(s) {
   m <- models[[paste0("polynomial_", s)]]
-  cbind(sample = s, contrast(m, log(150)*unit(m, "log_size_midpoint") + log(150)^2*unit(m, "log_size_midpoint_sq")))
+  cbind(sample = s, reference = "101+", size = "Solo",
+    contrast(m, -log(150)*unit(m, "log_size_midpoint") - log(150)^2*unit(m, "log_size_midpoint_sq")))
 }))
 write_csv(polynomial, "polynomial_101_contrasts")
 all_coefs <- bind_rows(lapply(names(models), function(name) {
@@ -175,16 +184,16 @@ metadata <- bind_rows(lapply(names(models), function(name) {
 }))
 write_csv(metadata, "models")
 
-# Independently re-estimate a non-Solo normalization and test covariance as well as coefficients.
+# Refit on the original Solo base and compare the coefficients and clustered standard errors.
 rebase_checks <- list()
 for (name in c("common4", "simple", "geo_interacted4", "trend")) {
   original <- models[[name]]
-  alternative_rhs <- gsub("ref = 'Solo'", "ref = '101+'", original$rhs, fixed = TRUE)
+  alternative_rhs <- gsub("ref = '101+'", "ref = 'Solo'", original$rhs, fixed = TRUE)
   m <- feols(as.formula(paste("log_ingreso_hora_real ~", alternative_rhs)), data = d,
-    weights = ~fex, cluster = as.formula(original$cluster), lean = TRUE)
-  for (sz in setdiff(sizes, "101+")) {
+    weights = ~fex, cluster = as.formula(original$cluster), lean = TRUE, mem.clean = TRUE)
+  for (sz in setdiff(sizes, "Solo")) {
     old_term <- paste0("tamano_empresa::", sz, if (name == "trend") ":year_trend" else "")
-    r <- est[est$model == name & est$reference == "101+" & est$size == sz & est$parameter %in% c("common", "informal"), ]
+    r <- est[est$model == name & est$reference == "Solo" & est$size == sz & est$parameter %in% c("common", "informal"), ]
     rebase_checks[[length(rebase_checks)+1L]] <- data.frame(model = name, size = sz,
       coef_error = unname(coef(m)[old_term])-r$estimate,
       se_error = unname(sqrt(diag(vcov(m)))[old_term])-r$std.error)
@@ -214,10 +223,10 @@ if (length(args) >= 2) {
   old_output <- read.csv(file.path(cjc, "Paper/tables/regression_formality_interaction_coefficients.csv"))
   hist <- models$historical_simple
   hist_rows <- bind_rows(lapply(sizes[-1], function(sz) {
-    z <- profile(hist, sz)
+    z <- profile(hist, sz) - profile(hist, "Solo")
     was <- old_output$estimate[old_output$tamano_empresa == sz & old_output$parameter == "beta"]
     data.frame(size = sz, archived_table = was, historical_refit = sum(z*hist$b),
-      current_refit = sum(profile(models$simple, sz)*models$simple$b))
+      current_refit = sum((profile(models$simple, sz) - profile(models$simple, "Solo"))*models$simple$b))
   }))
   stopifnot(max(abs(hist_rows$archived_table-hist_rows$historical_refit)) < 1e-7)
   hist_rows$historical_n <- hist$n

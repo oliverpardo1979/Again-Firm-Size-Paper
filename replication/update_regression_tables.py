@@ -57,22 +57,27 @@ def line(cells):
     return "    " + " & ".join(cells) + r" \\"
 
 
-def patch_rows(file, rows, stats=None):
+def patch_rows(file, rows, stats=None, ordered_sizes=False):
     path = SECTIONS / file
     original = path.read_text(encoding="utf-8")
     lines = original.splitlines()
     seen = set()
+    size_rows = iter(rows)
     index = 0
     while index < len(lines):
         label = lines[index].split(" & ")[0].strip()
-        if label in rows:
-            replacement = rows[label]
+        if ordered_sizes and label.removeprefix("Firm size: ") in SIZES:
+            key = next(size_rows)
+        else:
+            key = label
+        if key in rows:
+            replacement = rows[key]
             old_count = 2 if index+1 < len(lines) and lines[index+1].lstrip().startswith("& (") else 1
             old = lines[index:index+old_count]
             lines[index:index+old_count] = replacement
             if old != replacement:
-                CHANGES.append({"file": file, "row": label, "before": " | ".join(old), "after": " | ".join(replacement)})
-            seen.add(label)
+                CHANGES.append({"file": file, "row": key, "before": " | ".join(old), "after": " | ".join(replacement)})
+            seen.add(key)
             index += len(replacement)
         elif stats and label in ("Observations", "$R^2$"):
             values = [f'{int(MODELS[m]["n"]):,}' if label == "Observations" else f'{float(MODELS[m]["r2"]):.3f}' for m in stats]
@@ -86,55 +91,55 @@ def patch_rows(file, rows, stats=None):
         path.write_text(result, encoding="utf-8", newline="\n")
 
 
-for ref, suffix in [("Solo", ""), ("101+", "_101_reference"), ("11-19", "_11_19_reference")]:
-    for family in ("common", "geo_common"):
-        if family == "common":
-            filename = f"regression_firm_size_table{suffix}.tex"
-        else:
-            filename = f"regression_local_geography_robustness{suffix}_table.tex"
-        model_names = [f"{family}{j}" for j in range(1, 5)]
-        rows = {}
-        for size in (s for s in SIZES if s != ref):
-            values = [estimate(m, ref, size) for m in model_names]
-            label = f"Firm size: {size}"
-            rows[label] = [line([label, *map(coef, values)]), line(["", *map(se, values)])]
-        patch_rows(filename, rows, stats=model_names)
-
-    filename = "regression_formality_interaction_coefficients" + ("_table" if ref == "Solo" else suffix) + ".tex"
+ref = "101+"
+for family in ("common", "geo_common"):
+    if family == "common":
+        filename = "regression_firm_size_table.tex"
+    else:
+        filename = "regression_local_geography_robustness_table.tex"
+    model_names = [f"{family}{j}" for j in range(1, 5)]
     rows = {}
     for size in (s for s in SIZES if s != ref):
-        values = [estimate("simple", ref, size, p) for p in ("informal", "interaction", "formal")]
-        rows[size] = [line([size, *map(coef, values)]), line(["", *map(se, values)])]
-    patch_rows(filename, rows)
+        values = [estimate(m, ref, size) for m in model_names]
+        label = f"Firm size: {size}"
+        rows[label] = [line([label, *map(coef, values)]), line(["", *map(se, values)])]
+    patch_rows(filename, rows, stats=model_names, ordered_sizes=True)
 
-    rows = {}
-    for size in (s for s in SIZES if s != ref):
-        r = estimate("trend", ref, size)
-        rows[size] = [line([size, f'{float(r["estimate"]):.4f}', f'({float(r["std.error"]):.4f})',
-            f'{float(r["p.value"]):.3f}', f'{100*math.expm1(17*float(r["estimate"])):.1f}\\%'])]
-    patch_rows(f"regression_firm_size_trend_test{suffix}.tex", rows)
+filename = "regression_formality_interaction_coefficients_table.tex"
+rows = {}
+for size in (s for s in SIZES if s != ref):
+    values = [estimate("simple", ref, size, p) for p in ("informal", "interaction", "formal")]
+    rows[size] = [line([size, *map(coef, values)]), line(["", *map(se, values)])]
+patch_rows(filename, rows, ordered_sizes=True)
 
-    # The two panel labels repeat firm-size labels, so update panels independently.
-    path = SECTIONS / f"regression_local_geography_formality_robustness{suffix}_table.tex"
-    original = path.read_text(encoding="utf-8")
-    lines = original.splitlines()
-    group = None
-    count = 0
-    for j, text in enumerate(lines):
-        if r"\textit{Informal workers}" in text:
-            group = "informal"
-        elif r"\textit{Formal workers}" in text:
-            group = "formal"
-        if text.strip().startswith("Firm size:"):
-            size = text.split(" & ")[0].split(": ")[1]
-            values = [estimate(f"geo_interacted{k}", ref, size, group) for k in range(1, 5)]
-            lines[j] = line([f"Firm size: {size}", *[coef(r) + r" {\scriptsize " + se(r) + "}" for r in values]])
-            if text != lines[j]:
-                CHANGES.append({"file": path.name, "row": f"{group} {size}", "before": text, "after": lines[j]})
-            count += 1
-    assert count == 16
-    path.write_text("\n".join(lines)+"\n", encoding="utf-8", newline="\n")
-    patch_rows(path.name, {}, stats=[f"geo_interacted{k}" for k in range(1, 5)])
+rows = {}
+for size in (s for s in SIZES if s != ref):
+    r = estimate("trend", ref, size)
+    rows[size] = [line([size, f'{float(r["estimate"]):.4f}', f'({float(r["std.error"]):.4f})',
+        f'{float(r["p.value"]):.3f}', f'{100*math.expm1(17*float(r["estimate"])):.1f}\\%'])]
+patch_rows("regression_firm_size_trend_test.tex", rows, ordered_sizes=True)
+
+# The two panel labels repeat firm-size labels, so update panels independently.
+path = SECTIONS / "regression_local_geography_formality_robustness_table.tex"
+original = path.read_text(encoding="utf-8")
+lines = original.splitlines()
+group = None
+count = 0
+for j, text in enumerate(lines):
+    if r"\textit{Informal workers}" in text:
+        group = "informal"
+    elif r"\textit{Formal workers}" in text:
+        group = "formal"
+    if text.strip().startswith("Firm size:"):
+        size = SIZES[:-1][count % (len(SIZES)-1)]
+        values = [estimate(f"geo_interacted{k}", ref, size, group) for k in range(1, 5)]
+        lines[j] = line([f"Firm size: {size}", *[coef(r) + r" {\scriptsize " + se(r) + "}" for r in values]])
+        if text != lines[j]:
+            CHANGES.append({"file": path.name, "row": f"{group} {size}", "before": text, "after": lines[j]})
+        count += 1
+assert count == 16
+path.write_text("\n".join(lines)+"\n", encoding="utf-8", newline="\n")
+patch_rows(path.name, {}, stats=[f"geo_interacted{k}" for k in range(1, 5)])
 
 rows = {}
 for r in read("formal_101_contrasts"):
@@ -180,7 +185,7 @@ for r in data:
             assert f"{group}_{suffix}" in r
             r[f"{group}_{suffix}"] = new[field]
 with path.open("w", encoding="utf-8", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=fields)
+    writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
     writer.writerows(data)
 
@@ -195,15 +200,17 @@ for r, sample in zip(data, ["raw", "full", "formal", "informal"]):
         for prefix, key in [("beta", "estimate"), ("se", "std.error"), ("p", "p.value")]:
             r[f"{prefix}_{suffix}"] = new[key]
     new = select(read("polynomial_101_contrasts"), sample=sample)
-    for key, value in [("premium_101_solo", "premium"), ("se_premium_101_log", "std.error"), ("p_premium_101", "p.value")]:
+    r["premium_101_solo"] = 100 * math.expm1(-float(new["estimate"]))
+    for key, value in [("se_premium_101_log", "std.error"), ("p_premium_101", "p.value")]:
         r[key] = new[value]
 with path.open("w", encoding="utf-8", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=fields)
+    writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
     writer.writerows(data)
 
-with (OUT / "table_changes.csv").open("w", encoding="utf-8", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=["file", "row", "before", "after"])
-    writer.writeheader()
-    writer.writerows(CHANGES)
-print(f"Updated numerical rows in 19 regression tables. {len(CHANGES)} changed row groups.")
+if CHANGES:
+    with (OUT / "table_changes.csv").open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["file", "row", "before", "after"], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(CHANGES)
+print(f"Updated benchmark regression tables. {len(CHANGES)} changed row groups.")

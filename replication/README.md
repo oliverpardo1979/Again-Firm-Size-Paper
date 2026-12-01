@@ -62,6 +62,14 @@ python replication/validate_status_results.py
 ```
 
 Both estimation scripts accept the input `.dta` path as their first argument.
+The pooled R estimator accumulates the weighted least-squares equations
+within sector-department-year cells and the score sums used for cluster
+inference. `Rscript replication/status_interactions.R --dense` fits the
+same individual-level equations with `fixest::feols` on machines with enough
+memory for the full indicator matrix. Annual and joint M2 endpoint fits use
+`feols`. The common size-by-year benchmark likewise computes its sparse
+year-specific columns in blocks and checks its full covariance against a
+two-year `feols` fit.
 The full `run_primary_revision.py` runner now executes these steps last so that
 legacy M0 scenario generators cannot overwrite the published M2 tables.
 It does not run the historical salaried-worker scripts.
@@ -75,16 +83,23 @@ are legacy identifiers. `preferred_output/` and `output/` retain M0 benchmarks,
 not M2 results. The literature elasticity and quadratic checks remain explicitly
 M0-based comparisons. They are not interpreted as M2 coefficients.
 
+The archived M0 diagnostic `output/best_destination_uncertainty.csv` draws
+20,000 profiles from the fitted covariance matrix. Changing the reference
+changes the simulated draws even with the same seed. The aggregate validation
+checks the M0 scenario gains and their analytical confidence bounds directly.
+
 M2 annual regressions allow all cell intercepts and worker slopes to change by
 year. Joint 2008/2025 estimation preserves cross-year cluster covariance and is
 checked against the two separate annual fits. Annual 2020 data are not used.
 Sparse or absent cells do not produce artificial zero contrasts. The main
-reported size contrasts use solo and 11-19 references. Government and employer
-solo records are retained in estimation but their solo comparisons are not
-interpreted. Small-cell reporting thresholds do not change the estimation sample.
-Dynamic figures use 11-19 as the private-employee reference because the formal
-solo cell has only eight observations in 2008. Own-account dynamics retain the
-solo reference. The endpoint table reports both references where supported.
+reported size contrasts use 101+ within the same employment status and formality
+group. Government and employer solo records contribute to estimation and are
+flagged in the reporting code. An occupied 101+ cell is required to estimate a
+within-group gap. Published pooled estimates require at least 30 observations
+and ten sector-department clusters at both sizes. Dynamic figures compare
+11–19 with 101+ for private employees and solo with 101+ for own-account workers.
+The percentages are `100 * expm1(log_income_at_size - log_income_at_101_plus)`.
+Confidence intervals use the covariance of the two estimated log incomes.
 
 Income scenarios use pooled M2 coefficients and the 2025 sample. Status in
 employment, other covariates, hours, weights, and absorbed effects stay fixed.
@@ -97,11 +112,14 @@ A common retransformation factor cancels from percentage changes.
 The extension script reconstructs fitted values using the pooled coefficients
 and weighted residual means within fixed-effect cells. Its weighted RMSE must
 match the original pooled M2 fit. It independently checks individual and
-origin-destination aggregation. The Python validator reconstructs 736 pooled
+origin-destination aggregation. The Python validator reconstructs 368 estimable pooled
 contrasts, endpoint tests, and all four unrestricted scenarios directly from
 the exported coefficients, covariances, and income aggregates. These checks
-are not a fresh reconstruction from raw DANE archives. The adopted input has
-MD5 `9c8532a90e3ec255de1ff3b9b292ed0d`.
+use the exported estimates. The earlier local Stata input had MD5
+`9c8532a90e3ec255de1ff3b9b292ed0d`. The 101+ revision rebuilt the input
+from DANE. Its hash and the validation against published monthly counts and
+weights are in `status_output/reference_101_sample_check.json`. Stata file
+headers include the creation time.
 
 The extensions use R 4.5.2 and fixest 0.14.1. Ignored local caches under
 `build/status_extensions/` include input MD5, formula, observation count, and
@@ -187,10 +205,11 @@ python replication/primary_worker_profiles.py data/primary_records
 ```
 
 The runner refreshes common-premium specifications, geographic and employment-status
-controls, size-by-formality interactions, alternative reference categories,
+controls, size-by-formality interactions, historical contrasts for validation,
 annual and joint-endpoint models, M1 and M2, elasticities, quadratics,
 income scenarios, conventional clustering comparisons, and manuscript figures
-and tables. It does not edit narrative prose or presentation sources.
+and tables. Benchmark plots that the historical slide deck also uses have
+separate `_101_en.png` and `_101_es.png` files for the revised manuscript.
 Descriptives are staged in `build/descriptive_refresh/` before their numerical
 rows are transferred to the edited manuscript tables, preserving captions,
 notes, and grouping.
@@ -222,6 +241,34 @@ inference only. Do not combine the old bootstrap results with current estimates.
 
 ## Validation
 
+### Checking the 101+ revision against the previous manuscript
+
+For this revision the 86 archives in `primary_income_output/raw_source_manifest.json`
+were downloaded from DANE and verified by SHA-256. The rebuilt Stata input
+contains 5,426,316 complete records. To compare its 204 monthly observation
+counts and expansion-weight totals with the published sample, run from the
+repository root after rebuilding the input:
+
+```sh
+python replication/validate_reconstruction.py --records data/primary_records --rebuilt data/GEIH_primary_income_2008_2025.dta --published-coverage replication/primary_income_output/monthly_coverage.csv --source-dir "$GEIH_RAW_DIR" --output build/reference_sample_check
+```
+
+The following checks are independent of typesetting. The first fits the
+weighted regressions from the individual annual records, projects out the
+fixed effects, and compares estimates and clustered uncertainty with the
+production M0–M2 results. The second treats the LaTeX tables at commit
+`8e279a1af28574fae002f9cdb85dd54cca3357cd` as a frozen publication and
+accounts for their printed precision. It also uses earlier full covariance
+matrices to check standard errors for comparisons that the rounded tables
+alone do not identify.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python replication/verify_101_microdata.py --out build/verify_101_microdata --compare replication/status_output
+python replication/validate_101_published.py --results replication --json replication/status_output/published_101_validation.json
+```
+
+### Comparing two local Stata inputs
+
 For a fresh reconstruction, use a separate checkout and output directory. After
 rebuilding all annual records and the Stata input, run the following command
 with the five paths replaced by the actual locations:
@@ -230,7 +277,7 @@ with the five paths replaced by the actual locations:
 python replication/validate_reconstruction.py --records /path/to/clean/data/primary_records --rebuilt /path/to/clean/data/GEIH_primary_income_2008_2025.dta --baseline /path/to/adopted/data/GEIH_primary_income_2008_2025.dta --source-dir /path/to/assembled/raw --output /path/to/clean/build/reconstruction_validation
 ```
 
-All five arguments are required. This validator compares every rebuilt record
+With `--baseline` the validator compares every rebuilt record
 and column with the adopted Stata input in chunks, checks the fresh annual
 coverage and attrition for all 17 years and 204 months, and hashes the source
 ZIPs. Its output is separate from the adopted baseline. A successful estimator
@@ -239,11 +286,11 @@ archives. The historical `validate_primary_revision.py` instead compares with
 the pre-adoption audit, imports its coverage summaries, and checks reconstructed
 records only for 2025. These are different validation scopes.
 
-The completed independent rebuild from local copies of the 86 DANE archives
+The earlier independent rebuild from local copies of the 86 DANE archives
 reproduced all 5,426,316 records and all columns of the adopted input at
 `rtol=1e-12` and `atol=1e-10`, covering all 204 months. This validates
-reconstruction from the local archive copies, not a fresh network download
-or the current availability of the recorded URLs.
+reconstruction from the local archive copies. The 101+ revision separately
+downloaded the 86 archives and checked their hashes against the same manifest.
 
 The reconstruction also writes `income_selection_YEAR.csv` with observed,
 all-missing, and nonpositive income counts among employed, age-eligible

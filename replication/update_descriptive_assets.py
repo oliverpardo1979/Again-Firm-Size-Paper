@@ -32,6 +32,10 @@ names = [
 for name in names:
     new = (STAGE / 'sections' / (name + '.tex')).read_text(encoding='utf-8-sig')
     target = PAPER / 'sections' / (name + '.tex')
+    if name == 'descriptive_core_size_2008_2025_table':
+        # Its two wage-ratio headers and notes are generated with the denominators.
+        target.write_text(new, encoding='utf-8')
+        continue
     old = target.read_text(encoding='utf-8-sig')
     replacements = defaultdict(list)
     for line in new.splitlines():

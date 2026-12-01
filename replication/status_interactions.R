@@ -1,13 +1,16 @@
 args <- commandArgs(trailingOnly = TRUE)
+bounded_memory <- !("--dense" %in% args)
+args <- setdiff(args, "--dense")
 resume <- FALSE
 if (.Platform$OS.type == "windows") invisible(Sys.setlocale("LC_CTYPE", "English_United States.utf8"))
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
 paper <- dirname(dirname(normalizePath(script, winslash = "/")))
-out <- file.path(paper, "replication/status_output")
+out <- if (length(args) >= 2L) args[2] else file.path(paper, "replication/status_output")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 .libPaths(c(file.path(dirname(paper), "CJC-Monitor/.Rlib"), .libPaths()))
 suppressPackageStartupMessages({library(haven); library(dplyr); library(fixest)})
 source(file.path(paper, "replication/harmonize_occupation.R"))
+source(file.path(paper, "replication/status_pooled_wls.R"))
 setFixest_nthreads(2)
 Sys.setenv(OMP_NUM_THREADS = 2, OPENBLAS_NUM_THREADS = 2, MKL_NUM_THREADS = 2)
 input <- if (length(args)) args[1] else file.path(paper, "data/GEIH_primary_income_2008_2025.dta")
@@ -63,9 +66,28 @@ edu <- grep("secundaria", levels(d$educacion), value = TRUE, ignore.case = TRUE)
 stopifnot(length(edu) == 1L)
 controls <- paste0("mujer + edad + edad2 + i(educacion, ref = '", edu, "')")
 specs <- list(
-  M0 = paste("i(tamano_empresa, ref = 'Solo') * formal + i(posicion_ocupacional_label) +", controls, "| sector_depto_year"),
-  M1 = paste("i(os, ref = 'o1_g05') + i(occ, formal) +", controls, "| sector_depto_year"),
-  M2 = paste("i(osf, ref = 'o1_g05_f1') +", controls, "| sector_depto_year"))
+  M0 = paste("i(tamano_empresa, ref = '101+') * formal + i(posicion_ocupacional_label) +", controls, "| sector_depto_year"),
+  M1 = paste("i(os, ref = 'o1_g09') + i(occ, formal) +", controls, "| sector_depto_year"),
+  M2 = paste("i(osf, ref = 'o1_g09_f1') +", controls, "| sector_depto_year"))
+reference_id <- match("101+", sizes)
+normalization <- c(M0 = "101+", M1 = "o1_g09", M2 = "o1_g09_f1")
+if (bounded_memory) {
+  message("Computing weighted within-FE design and outcome moments from the individual observations")
+  moments <- status_moments(d,edu)
+}
+fit_individual <- function(rhs, dat) {
+  m <- feols(as.formula(paste("log_ingreso_hora_real ~",rhs)),data=dat,
+             weights=~fex,cluster=~sector_depto,mem.clean=TRUE)
+  list(b=coef(m),V=vcov(m),V_sector=vcov(m,cluster=~sector),
+       df=degrees_freedom(m,"t"),df_sector=degrees_freedom(m,"t",vcov=~sector),
+       n=nobs(m),dropped=m$collin.var,r2=unname(fitstat(m,"r2")[[1]]),
+       within_r2=unname(fitstat(m,"wr2")[[1]]),
+       weighted_rmse=sqrt(weighted.mean(m$residuals^2,dat$fex)))
+}
+fit_pooled <- function(rhs) {
+  if (bounded_memory) return(fit_status_moments(rhs,moments))
+  fit_individual(rhs,d)
+}
 models <- list(); stats <- list(); all_coef <- list(); all_cov <- list()
 if (resume) {
   models <- readRDS(file.path(out, "models.rds"))
@@ -77,40 +99,29 @@ if (resume) {
 for (name in if (resume) character(0) else names(specs)) {
   message("Estimating ", name)
   start <- Sys.time()
-  m <- feols(as.formula(paste("log_ingreso_hora_real ~", specs[[name]])), data = d,
-    weights = ~fex, cluster = ~sector_depto, mem.clean = TRUE)
-  stopifnot(nobs(m) == nrow(d))
-  a <- list(b = coef(m), V = vcov(m), V_sector = vcov(m, cluster = ~sector),
-    df = degrees_freedom(m, "t"), df_sector = degrees_freedom(m, "t", vcov = ~sector),
-    n = nobs(m), dropped = m$collin.var, rhs = specs[[name]],
-    os_levels = levels(d$os), osf_levels = levels(d$osf), reference = if (name == "M1") "o1_g05" else "o1_g05_f1")
+  fit <- fit_pooled(specs[[name]])
+  stopifnot(fit$n == nrow(d))
+  a <- c(fit[c("b","V","V_sector","df","df_sector","n","dropped")],
+         list(rhs=specs[[name]],os_levels=levels(d$os),osf_levels=levels(d$osf),
+              reference=unname(normalization[name])))
   models[[name]] <- a
-  stats[[name]] <- data.frame(model = name, n = nobs(m), coefficients = length(coef(m)),
-    r2 = unname(fitstat(m, "r2")[[1]]), within_r2 = unname(fitstat(m, "wr2")[[1]]),
-    weighted_rmse = sqrt(sum(d$fex*m$residuals^2)/sum(d$fex)),
+  stats[[name]] <- data.frame(model=name,n=fit$n,coefficients=length(fit$b),
+    r2=fit$r2,within_r2=fit$within_r2,weighted_rmse=fit$weighted_rmse,
     seconds = as.numeric(difftime(Sys.time(), start, units = "secs")),
-    dropped = paste(m$collin.var, collapse = ";"))
+    dropped = paste(fit$dropped, collapse = ";"))
   all_coef[[name]] <- data.frame(model = name, term = names(a$b), coefficient = unname(a$b))
   for (cl in c("Sector-department", "Sector")) {
     v <- as.data.frame(as.table(if (cl == "Sector") a$V_sector else a$V), stringsAsFactors = FALSE)
     names(v) <- c("term1", "term2", "covariance")
     all_cov[[length(all_cov)+1L]] <- cbind(model = name, clustering = cl, v)
   }
-  rm(m); invisible(gc())
+  rm(fit); invisible(gc())
   saveRDS(models, file.path(out, "models.rds"))
   write_csv(bind_rows(stats), "model_statistics")
   write_csv(bind_rows(all_coef), "coefficients")
   write_csv(bind_rows(all_cov), "covariances")
   message("Completed ", name)
 }
-
-old <- readRDS(file.path(paper, "replication/preferred_output/aggregate_models.rds"))$preferred
-baseline_check <- data.frame(coef_error = max(abs(models$M0$b[names(old$b)]-old$b)),
-  vcov_error = max(abs(models$M0$V[names(old$b), names(old$b)]-old$V)),
-  sector_vcov_error = max(abs(models$M0$V_sector[names(old$b), names(old$b)]-old$V_sector)),
-  n_error = models$M0$n-old$n)
-stopifnot(max(abs(as.matrix(baseline_check))) < 1e-7)
-write_csv(baseline_check, "baseline_replication_check")
 
 unit <- function(m, term) {
   if (!term %in% names(m$b)) return(NULL)
@@ -119,7 +130,7 @@ unit <- function(m, term) {
 zero <- function(m) setNames(numeric(length(m$b)), names(m$b))
 profile <- function(name, o, g, f, m = models[[name]]) {
   if (name == "M0") {
-    if (g == 1L) return(zero(m))
+    if (g == reference_id) return(zero(m))
     z <- unit(m, paste0("tamano_empresa::", sizes[g]))
     if (f == 1L) {
       term <- paste0("tamano_empresa::", sizes[g])
@@ -153,7 +164,8 @@ support <- function(o, g, f) {
 }
 rows <- list()
 for (name in names(models)) for (o in if (name == "M0") 0 else 1:9) {
-  for (f in if (name == "M1") NA_integer_ else 0:1) for (ref in c(1L, 5L)) for (g in setdiff(1:9, ref)) {
+  ref <- reference_id
+  for (f in if (name == "M1") NA_integer_ else 0:1) for (g in setdiff(seq_along(sizes), ref)) {
     a <- profile(name, o, g, f); b <- profile(name, o, ref, f)
     z <- if (is.null(a) || is.null(b)) NULL else a-b
     s <- if (name == "M0") c(n = NA, clusters = NA, years = NA) else support(o, g, f)
@@ -172,24 +184,34 @@ for (name in names(models)) for (o in if (name == "M0") 0 else 1:9) {
 }
 write_csv(bind_rows(rows), "contrasts")
 diffs <- list()
-for (o in 1:9) for (ref in c(1L, 5L)) {
-  p <- lapply(list(c(9L, 1L), c(ref, 1L), c(9L, 0L), c(ref, 0L)), function(x) profile("M2", o, x[1], x[2]))
+for (o in 1:9) for (g in setdiff(seq_along(sizes), reference_id)) {
+  p <- lapply(list(c(g, 1L), c(reference_id, 1L), c(g, 0L), c(reference_id, 0L)), function(x) profile("M2", o, x[1], x[2]))
   z <- if (any(vapply(p, is.null, logical(1)))) NULL else p[[1]]-p[[2]]-p[[3]]+p[[4]]
   for (cl in c("Sector-department", "Sector")) diffs[[length(diffs)+1L]] <- cbind(occupation = o,
-    status = labels[o], reference = sizes[ref], clustering = cl, contrast(models$M2, z, cl))
+    status = labels[o], size = sizes[g], reference = sizes[reference_id], clustering = cl, contrast(models$M2, z, cl))
 }
 write_csv(bind_rows(diffs), "formal_minus_informal_101_contrasts")
+between <- list()
+for (g in setdiff(seq_along(sizes),reference_id)) for (f in 0:1) {
+  z <- (profile("M2",4L,g,f) - profile("M2",4L,reference_id,f)) -
+       (profile("M2",1L,g,f) - profile("M2",1L,reference_id,f))
+  for (cl in c("Sector-department","Sector")) {
+    result <- contrast(models$M2,z,cl)
+    between[[length(between)+1L]] <- data.frame(reference=sizes[reference_id],size=sizes[g],
+      formal=f,clustering=cl,log_difference=result$log_gap,se=result$se,p=result$p)
+  }
+}
+write_csv(bind_rows(between),"between_status_tests")
 
 # A second normalization verifies that empty cells and aliases are not silently
 # interpreted as zero premiums. This is the same M2 specification, not a new model.
 message("Checking M2 with a different reference cell")
-alt_rhs <- sub("o1_g05_f1", "o1_g09_f1", specs$M2, fixed = TRUE)
-alt <- feols(as.formula(paste("log_ingreso_hora_real ~", alt_rhs)), data = d,
-  weights = ~fex, cluster = ~sector_depto, mem.clean = TRUE)
-am <- list(b = coef(alt), V = vcov(alt), df = degrees_freedom(alt, "t"),
-  reference = "o1_g09_f1", osf_levels = levels(d$osf))
+alt_rhs <- sub("o1_g09_f1", "o1_g05_f1", specs$M2, fixed = TRUE)
+alt <- fit_pooled(alt_rhs)
+am <- c(alt[c("b","V","df")],list(reference="o1_g05_f1",osf_levels=levels(d$osf)))
 rebase <- list()
-for (o in 1:9) for (f in 0:1) for (ref in c(1L, 5L)) for (g in setdiff(1:9, ref)) {
+ref <- reference_id
+for (o in 1:9) for (f in 0:1) for (g in setdiff(seq_along(sizes), ref)) {
   a <- profile("M2", o, g, f); b <- profile("M2", o, ref, f)
   aa <- profile("M2", o, g, f, am); bb <- profile("M2", o, ref, f, am)
   if (any(vapply(list(a, b, aa, bb), is.null, logical(1)))) next
@@ -200,15 +222,49 @@ for (o in 1:9) for (f in 0:1) for (ref in c(1L, 5L)) for (g in setdiff(1:9, ref)
 rebase <- bind_rows(rebase)
 stopifnot(max(abs(rebase$coefficient_error), abs(rebase$se_error)) < 1e-7)
 write_csv(rebase, "reference_invariance_check")
-rm(alt, d); invisible(gc())
+rm(alt); invisible(gc())
+if (bounded_memory) {
+  message("Checking all three moment regressions against individual feols for 2025")
+  sample_2025 <- droplevels(d[d$anio=="2025", ])
+  stopifnot(nrow(sample_2025)==341056L)
+  sample_moments <- status_moments(sample_2025,edu)
+  solver_checks <- lapply(names(specs), function(name) {
+    individual <- fit_individual(specs[[name]],sample_2025)
+    bounded <- fit_status_moments(specs[[name]],sample_moments)
+    terms <- names(individual$b)
+    stopifnot(setequal(terms,names(bounded$b)),individual$n==bounded$n)
+    data.frame(model=name,n=individual$n,
+      coefficient_error=max(abs(bounded$b[terms]-individual$b)),
+      covariance_error=max(abs(bounded$V[terms,terms]-individual$V)),
+      sector_covariance_error=max(abs(bounded$V_sector[terms,terms]-individual$V_sector)),
+      rmse_error=abs(bounded$weighted_rmse-individual$weighted_rmse))
+  })
+  solver_checks <- bind_rows(solver_checks)
+  stopifnot(max(as.matrix(solver_checks[,-c(1,2)]))<1e-7)
+  write_csv(solver_checks,"pooled_solver_check_2025")
+  rm(sample_2025,sample_moments)
+}
+rm(d); invisible(gc())
+benchmark_path <- if (length(args) >= 3L) args[3] else file.path(paper, "replication/preferred_output/aggregate_models.rds")
+benchmark <- readRDS(benchmark_path)$preferred
+terms <- names(benchmark$b)
+stopifnot(setequal(names(models$M0$b), terms))
+baseline_check <- data.frame(coef_error = max(abs(models$M0$b[terms]-benchmark$b)),
+  vcov_error = max(abs(models$M0$V[terms, terms]-benchmark$V)),
+  sector_vcov_error = max(abs(models$M0$V_sector[terms, terms]-benchmark$V_sector)),
+  n_error = models$M0$n-benchmark$n)
+stopifnot(max(abs(as.matrix(baseline_check))) < 1e-7)
+write_csv(baseline_check, "baseline_replication_check")
 writeLines(c(paste("Run:", Sys.time()), paste("Input:", basename(input)), paste("Input MD5:", unname(tools::md5sum(input))),
   paste("R:", R.version.string), paste("fixest:", packageVersion("fixest")),
+  paste("Pooled estimator:",if (bounded_memory) "weighted within-FE moments from individual observations" else "individual feols"),
   "All models use the same 5,426,174 observations from 2008-2019 and 2021-2025.",
   "M0: existing full-sample preferred model, size x formality plus status level indicators.",
   "M1: unrestricted status x size cell intercepts and status-specific formal level differences.",
   "M1 imposes a common size profile across formality within each status. M0 and M1 are not nested.",
   "M2: unrestricted observed status x size x formality cell intercepts, including all lower-order terms.",
   "M2 nests M0 and M1. All models retain common worker-control slopes and sector-department-year fixed effects.",
+  "Published size gaps compare each size with 101+ within the indicated employment and formality group.",
   "Cell-intercept parameterization is equivalent to the requested categorical interactions on observed cells.",
   "Empty cells are not estimated. Flags at N<30 or fewer than 10 clusters are descriptive warnings, not deletion rules or guarantees of precision.",
   "No observations or statuses are dropped beyond the current preferred model's FE singletons.",

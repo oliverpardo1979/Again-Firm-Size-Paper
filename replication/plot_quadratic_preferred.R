@@ -4,7 +4,7 @@ paper <- dirname(dirname(normalizePath(script, winslash = "/")))
 .libPaths(c(file.path(dirname(paper), "CJC-Monitor/.Rlib"), .libPaths()))
 suppressPackageStartupMessages({library(ggplot2); library(dplyr); library(scales)})
 curves <- read.csv(file.path(paper, "replication/quadratic_output/curves.csv")) %>% filter(top == 150)
-points <- read.csv(file.path(paper, "replication/preferred_output/profiles.csv")) %>% filter(reference == "Solo")
+points <- read.csv(file.path(paper, "replication/preferred_output/profiles.csv")) %>% filter(reference == "101+")
 sizes <- c("Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+")
 assigned <- c(1, 2.5, 4.5, 8, 15, 25, 40.5, 75.5, 150)
 points$size_value <- assigned[match(points$size, sizes)]
@@ -26,14 +26,14 @@ for (lang in c("en", "es")) {
       breaks = c("categorical", "quadratic"), labels = if (es) c("Modelo con dummies", "Modelo cuadr\u00e1tico") else c("Categorical model", "Quadratic model")) +
     guides(color = guide_legend(override.aes = list(shape = c(16, NA), linetype = c(0, 1)))) +
     labs(title = if (es) "Aproximaci\u00f3n cuadr\u00e1tica al modelo M0" else "Quadratic approximation to M0",
-      subtitle = if (es) "Referencia: solos del mismo grupo. Barras y bandas: IC del 95%. Tama\u00f1o asignado a 101+: 150." else
-        "Relative to solo workers of the same status. Bars and bands: 95% CIs. Assigned size for 101+: 150.",
+      subtitle = if (es) "Referencia: trabajadores en empresas de 101+ del mismo grupo. Barras y bandas: IC del 95%. Tama\u00f1o asignado a 101+: 150." else
+        "Relative to 101+ workers of the same formality status. Bars and bands: 95% CIs. Assigned size for 101+: 150.",
       x = if (es) "Tama\u00f1o asignado de empresa (escala logar\u00edtmica)" else "Assigned firm size (log scale)",
-      y = if (es) "Premium salarial (%)" else "Wage premium (%)") +
+      y = if (es) "Brecha frente a 101+ (%)" else "Wage gap relative to 101+ (%)") +
     theme_classic(base_size = 12) + theme(plot.title = element_text(face = "bold", size = 15),
       plot.subtitle = element_text(size = 10.5), axis.title = element_text(face = "bold"),
       legend.position = "bottom", strip.background = element_rect(fill = "white", color = "black"),
       strip.text = element_text(face = "bold"))
-  ggsave(file.path(paper, "Paper/figures", paste0("preferred_quadratic_", lang, ".png")),
+  ggsave(file.path(paper, "Paper/figures", paste0("preferred_quadratic_101_", lang, ".png")),
     p, width = 12, height = 6, dpi = 300, bg = "white")
 }

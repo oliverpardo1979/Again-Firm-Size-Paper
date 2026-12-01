@@ -49,7 +49,7 @@ sizes = ["Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101
 maps = {}
 for group in ("Formal", "Informal"):
     a = np.zeros((8, len(terms)))
-    for j, size in enumerate(sizes[1:]):
+    for j, size in enumerate(sizes[:-1]):
         term = f"tamano_empresa::{size}"
         a[j, terms.index(term)] = 1
         if group == "Formal":
@@ -78,7 +78,8 @@ def profile(top, group, z, term=None):
     if group == "Formal":
         a1[interaction_index(names, "z")] = 1
         a2[interaction_index(names, "z2")] = 1
-    a = a1 if term == "linear" else a2 if term == "quadratic" else z*a1+z*z*a2
+    top_z = math.log(top)
+    a = a1 if term == "linear" else a2 if term == "quadratic" else (z-top_z)*a1+(z*z-top_z*top_z)*a2
     return float(a@b), math.sqrt(max(0, float(a@cov@a)))
 
 
@@ -98,7 +99,7 @@ for filename in ("coefficients", "category_predictions", "curves"):
             bound = b+sign*t.ppf(.975, 558)*se
             close(row[f"conf.{side}"], bound)
             close(row[f"ci_{side}"], 100*math.expm1(bound))
-        if se > 0:
+        if se > 1e-12:
             close(row["p.value"], 2*t.sf(abs(b/se), 558))
         else:
             close(b, 0)
@@ -107,8 +108,8 @@ for filename in ("coefficients", "category_predictions", "curves"):
 tests = read(OUT, "restriction_tests")
 for row in tests:
     top = int(row["top"])
-    z = np.log([2.5, 4.5, 8, 15, 25, 40.5, 75.5, top])
-    design = np.column_stack((z, z*z))
+    z = np.log([1, 2.5, 4.5, 8, 15, 25, 40.5, 75.5])
+    design = np.column_stack((z-np.log(top), z*z-np.log(top)**2))
     # Use the first and last categories as anchors, unlike the R QR construction.
     anchors = design[[0, 7], :]
     L = np.zeros((6, 8))
@@ -151,10 +152,10 @@ for row in read(OUT, "coefficients"):
         assert f'({float(row["std.error"]):.4f})' in table
 sensitivity = (ROOT / "Paper/sections/regression_preferred_quadratic_sensitivity_table.tex").read_text(encoding="utf-8")
 for row in read(OUT, "category_predictions"):
-    if row["size"] == "101+":
+    if row["size"] == "Solo":
         assert f'{float(row["premium"]):.1f}' in sensitivity
 for lang in ("en", "es"):
-    path = ROOT / f"Paper/figures/preferred_quadratic_{lang}.png"
+    path = ROOT / f"Paper/figures/preferred_quadratic_101_{lang}.png"
     assert path.stat().st_size > 10000
 assert len(tests) == 18
 assert (OUT / "provenance.txt").read_text().splitlines()[0] == (PREFERRED / "provenance.txt").read_text().splitlines()[0]

@@ -36,8 +36,8 @@ def line(vals):
     return " & ".join(vals) + r" \\"
 
 
-def table(file, caption, label, spec, header, rows, notes):
-    text = [r"\begin{table}[htbp]", r"\centering\small", "\\caption{"+caption+"}",
+def table(file, caption, label, spec, header, rows, notes, placement="htbp"):
+    text = [rf"\begin{{table}}[{placement}]", r"\centering\small", "\\caption{"+caption+"}",
             "\\label{"+label+"}", "\\begin{tabular}{"+spec+"}", r"\toprule", line(header),
             r"\midrule", *rows, r"\bottomrule", r"\end{tabular}", r"\par\vspace{0.3em}",
             r"\begin{minipage}{0.97\textwidth}\footnotesize", "Notes: "+notes,
@@ -57,7 +57,7 @@ def contrast(o, ref, size, model="M2", f="Formal", cl="Sector-department"):
 def reportable(r):
     return (r["premium"] != "NA" and min(float(r["n_origin"]), float(r["n_destination"])) >= 30
             and min(float(r["clusters_origin"]), float(r["clusters_destination"])) >= 10
-            and not (r["reference"] == "Solo" and r["occupation"] in ("2", "5")))
+            and not (r["size"] == "Solo" and r["occupation"] in ("2", "5")))
 
 
 def entry(r):
@@ -67,21 +67,23 @@ def entry(r):
     return num(r["premium"])+star
 
 
-notes = (r"Percentage premiums from M1, Equation~(\ref{eq:status-size}), and M2, Equation~(\ref{eq:status-size-formality}). "
-         r"M1 imposes a common size profile across formality within each employment category. M2 does not. "
+notes = (r"Percentage gaps in hourly labor income relative to 101+ within each employment category. "
+         r"M1, Equation~(\ref{eq:status-size}), estimates a common size profile across formality. "
+         r"M2, Equation~(\ref{eq:status-size-formality}), compares workers within the same formality group. "
          r"All use 5,426,174 observations. Standard errors are clustered by sector-department. "
          r"Dashes suppress contrasts with fewer than 30 observations or 10 sector-department clusters at either endpoint, "
-         r"and solo comparisons for government employees and employers. These reporting rules do not remove observations from estimation. "
+         r"and solo comparisons for government employees and employers. "
          r"* $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
 rows = []
-for ref in ("Solo", "11-19"):
+ref = "101+"
+for size in ("Solo", "11-19"):
     if rows: rows.append(r"\midrule")
-    rows.append(r"\multicolumn{4}{l}{\textit{101+ relative to " + ref.replace("-", "--") + r"}} \\")
+    rows.append(r"\multicolumn{4}{l}{\textit{" + size.replace("-", "--") + r" relative to 101+}} \\")
     for o in (1,2,3,4,5,8,9):
-        rows.append(line([NAMES[o],entry(contrast(o,ref,"101+","M1")),
-                          entry(contrast(o,ref,"101+",f="Formal")),entry(contrast(o,ref,"101+",f="Informal"))]))
-table("status_premiums_table", "Large-firm premiums by status in employment (\\%)", "tab:status-premiums",
-      "lrrr", ["Status in employment", "M1", "M2 formal", "M2 informal"], rows, notes)
+        rows.append(line([NAMES[o],entry(contrast(o,ref,size,"M1")),
+                          entry(contrast(o,ref,size,f="Formal")),entry(contrast(o,ref,size,f="Informal"))]))
+table("status_premiums_table", "Hourly income relative to 101+ by status in employment (\\%)", "tab:status-premiums",
+      "lrrr", ["Status in employment", "M1", "M2 formal", "M2 informal"], rows, notes, placement="!ht")
 
 rows=[]
 for o in range(1,10):
@@ -92,12 +94,11 @@ table("status_cells_table","Observations by status in employment and endpoint ce
       "p{0.31\\textwidth}rrrrr",["Status in employment","Total",r"\shortstack{Solo\\formal}",r"\shortstack{Solo\\informal}",r"\shortstack{101+\\formal}",r"\shortstack{101+\\informal}"],rows,
       r"Estimation observations, not expanded worker counts, pooled over 2008--2019 and 2021--2025. "
       r"The total covers all nine sizes. Empty cells do not identify a premium. The two unpaid family observations occur in only one cell. "
-      r"Government and employer solo records are retained in estimation but not used as published reference groups.")
+      r"Solo observations for government employees and employers enter estimation. Their solo contrasts are omitted from the size profiles.")
 
-for ref in ("Solo","11-19"):
-    label="tab:status-profiles-"+ref.lower()
+def write_profiles():
     content=[r"\begingroup\small",r"\begin{longtable}{lrrr}",
-      "\\caption{M1 and M2 size premiums relative to "+ref.replace("-","--")+" (\\%)}\\label{"+label+r"}\\",
+      r"\caption{Hourly income relative to 101+ in M1 and M2 (\%)}\label{tab:status-profiles-101}\\",
       r"\toprule",line(["Firm size","M1","M2 formal","M2 informal"]),r"\midrule\endfirsthead",
       r"\toprule",line(["Firm size","M1","M2 formal","M2 informal"]),r"\midrule\endhead",
       r"\bottomrule\endfoot"]
@@ -108,22 +109,25 @@ for ref in ("Solo","11-19"):
             if size==ref: continue
             group_rows.append([size,entry(contrast(o,ref,size,"M1")),entry(contrast(o,ref,size,f="Formal")),entry(contrast(o,ref,size,f="Informal"))])
         if all(all(v=="--" for v in row[1:]) for row in group_rows):
-            content.append(r"\multicolumn{4}{l}{Comparisons not reported under the cell rules.}\\")
+            content.append(r"\multicolumn{4}{l}{Insufficient observations or clusters in the 101+ group.}\\")
         else:
             content.extend(line(row)+(r"*" if j<len(group_rows)-1 else "") for j,row in enumerate(group_rows))
         content.append(r"\addlinespace")
     content.extend([r"\end{longtable}",r"\noindent\footnotesize Notes: "+notes,r"\endgroup",""])
-    (SEC/("status_profiles_"+ref.lower()+"_table.tex")).write_text("\n".join(content),encoding="utf-8")
+    (SEC/"status_profiles_101_table.tex").write_text("\n".join(content),encoding="utf-8")
+
+
+write_profiles()
 
 rows=[]
-for o,ref in ((1,"Solo"),(4,"Solo"),(1,"11-19"),(4,"11-19"),(2,"11-19"),(5,"11-19"),(8,"Solo")):
+for o,size in ((1,"Solo"),(4,"Solo"),(1,"11-19"),(4,"11-19"),(2,"11-19"),(5,"11-19"),(8,"Solo")):
     for f in ("Formal","Informal"):
-        r=contrast(o,ref,"101+",f=f); s=contrast(o,ref,"101+",f=f,cl="Sector")
-        if reportable(r): rows.append(line([NAMES[o],ref,f,num(r["premium"]),pv(r),pv(s)]))
-table("status_clustering_table","M2 large-firm contrasts under alternative clustering","tab:status-clustering",
-      "l ll rrr",["Status","Reference","Formality",r"Premium (\%)","$p$ (SD)","$p$ (S)"],rows,
+        r=contrast(o,ref,size,f=f); s=contrast(o,ref,size,f=f,cl="Sector")
+        if reportable(r): rows.append(line([NAMES[o],size,f,num(r["premium"]),pv(r),pv(s)]))
+table("status_clustering_table","M2 income gaps relative to 101+ under alternative clustering","tab:status-clustering",
+      "l ll rrr",["Status","Firm size","Formality",r"Gap (\%)","$p$ (SD)","$p$ (S)"],rows,
       r"SD denotes sector-department clustering and S denotes sector clustering. Coefficients and samples do not change. "
-      r"Day laborers are concentrated in agriculture. Their reference cells span very few sectors, limiting the informativeness of sector-clustered inference.")
+      r"Day laborers are concentrated in agriculture. Their size groups span few sectors, limiting the informativeness of sector-clustered inference.")
 
 S=read("income_scenarios"); P=read("income_population")[0]
 SC={"formalize_same_size":"Informal to formal, same size","formal_to_101":"Formal to formal 101+",
@@ -172,37 +176,40 @@ if (OUT/"endpoint_changes.csv").exists():
     E=read("endpoint_changes")
     annual=read("annual_profiles")
     rows=[]
-    for ref in ("Solo","11-19"):
+    for size in ("Solo","11-19"):
         if rows: rows.append(r"\midrule")
-        rows.append(r"\multicolumn{6}{l}{\textit{101+ relative to "+ref.replace("-","--")+r"}}\\")
+        rows.append(r"\multicolumn{6}{l}{\textit{"+size.replace("-","--")+r" relative to 101+}}\\")
         for o in (1,4):
             for f in (1,0):
-                r=one(E,occupation=o,formal=f,reference=ref,size="101+",clustering="Sector-department")
-                thin = o==1 and f==1 and ref=="Solo"
+                r=one(E,occupation=o,formal=f,reference=ref,size=size,clustering="Sector-department")
+                thin = any(not reportable(one(annual,year=year,occupation=o,formal=f,
+                                               reference=ref,size=size)) for year in (2008,2025))
                 vals=(["--"]*4 if thin else [num(r["premium_2008"]),num(r["premium_2025"]),
                   f'{float(r["premium_2025"])-float(r["premium_2008"]):.1f}',pv(r)])
                 rows.append(line([NAMES[o],"Formal" if f else "Informal",*vals]))
-    table("status_endpoint_table","M2 large-firm premiums under two references, 2008 and 2025","tab:status-endpoints",
+    table("status_endpoint_table","M2 income gaps relative to 101+ in 2008 and 2025","tab:status-endpoints",
           "llrrrr",["Status","Formality",r"2008 (\%)",r"2025 (\%)","Change (pp)","$p$-value"],rows,
           r"Equation~(\ref{eq:preferred-dynamics}). Changes in percentage points are computed before rounding. "
           r"Two-sided tests compare endpoint log-wage contrasts using joint estimation and sector-department clustering. "
-          r"The formal private-employee solo comparison is omitted because its 2008 reference cell contains only eight observations.")
+          r"A reported gap requires at least 30 observations and 10 sector-department clusters in both size groups in both years. "
+          r"Only eight formal private-sector employees reported solo work in 2008.")
     rows=[]
-    for o,ref in ((1,"Solo"),(1,"11-19"),(4,"Solo"),(4,"11-19"),(2,"11-19"),(5,"11-19"),(8,"Solo")):
+    for o,size in ((1,"Solo"),(1,"11-19"),(4,"Solo"),(4,"11-19"),(2,"11-19"),(5,"11-19"),(8,"Solo")):
         for f in (1,0):
-            matches=[r for r in E if r["occupation"]==str(o) and r["formal"]==str(f) and r["reference"]==ref and r["size"]=="101+"]
-            if len(matches)!=4:continue
-            r=one(matches,clustering="Sector-department")
-            endpoints=[one(annual,year=yr,occupation=o,formal=f,reference=ref,size="101+") for yr in (2008,2025)]
-            thin=any(min(float(a["n_origin"]),float(a["n_destination"]))<30 for a in endpoints)
-            values=(["--"]*6 if thin else [num(r["premium_2008"]),num(r["premium_2025"]),
-              *[pv(one(matches,clustering=cl)) for cl in ("Sector-department","Sector","Department","Sector and department")]])
-            rows.append(line([NAMES[o],ref,"F" if f else "I",*values]))
+            matches=[r for r in E if r["occupation"]==str(o) and r["formal"]==str(f) and r["reference"]==ref and r["size"]==size]
+            values=["--"]*6
+            if matches:
+                r=one(matches,clustering="Sector-department")
+                endpoints=[one(annual,year=yr,occupation=o,formal=f,reference=ref,size=size) for yr in (2008,2025)]
+                if all(reportable(a) for a in endpoints):
+                    values=[num(r["premium_2008"]),num(r["premium_2025"]),
+                            *[pv(one(matches,clustering=cl)) for cl in ("Sector-department","Sector","Department","Sector and department")]]
+            rows.append(line([NAMES[o],size,"F" if f else "I",*values]))
     table("status_endpoint_clustering_table","M2 endpoint tests by employment category and clustering","tab:status-endpoint-clustering",
-          ">{\\raggedright\\arraybackslash}p{0.24\\textwidth}llrrrrrr",["Status","Ref.","F/I", "2008", "2025", "$p$ SD", "$p$ S", "$p$ D", "$p$ S+D"],rows,
-          r"Premiums are percentages for 101+ relative to the indicated size within each status and formality group. F denotes formal and I informal. "
+          ">{\\raggedright\\arraybackslash}p{0.24\\textwidth}llrrrrrr",["Status","Size","F/I", "2008", "2025", "$p$ SD", "$p$ S", "$p$ D", "$p$ S+D"],rows,
+          r"Hourly income gaps compare the indicated size with 101+ within each status and formality group. F denotes formal and I informal. "
           r"All $p$-values test equality of endpoint log-wage contrasts. SD, S, D, and S+D denote sector-department, sector, department, "
-          r"and two-way sector and department clustering. These are pointwise tests. Dashes mark comparisons with fewer than 30 observations "
+          r"and two-way sector and department clustering. These are pointwise tests. Dashes mark comparisons with fewer than 30 observations or 10 sector-department clusters "
           r"in any reference or destination cell in either year. Formal private employees have only eight solo observations in 2008. "
           r"In 2025, 101+ includes only 9 formal and 3 informal employers, "
           r"7 informal government employees, and 15 informal day laborers. Formal day laborers have only 16 solo observations in 2008 and 17 in 2025. "

@@ -1,0 +1,41 @@
+{
+  "comparison": "Published monthly sample counts and expansion weights",
+  "source_coverage_sha256": "598e71bdd0b3a769f28d6b45b2af2f2e3ceaf4b40e9af54e44069d4ad94092fa",
+  "records_checked": 5426316,
+  "monthly_count_fields": [
+    "raw_occupied",
+    "n",
+    "salaried_n",
+    "primary_observed",
+    "total_income_observed",
+    "P6500_observed_n",
+    "P6590S1_observed_n",
+    "P6600S1_observed_n",
+    "P6750_observed_n"
+  ],
+  "max_abs_published_minus_reconstructed_workers": 4.656612873077393e-10,
+  "max_abs_published_minus_stata_workers": 9.313225746154785e-10,
+  "months_rebuilt": 204,
+  "years_rebuilt": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "rebuilt_sha256": "75560f45aa2c7929df0ea60470df1922ac9986db45e036435d43bccbca57efa6",
+  "source_archives": 86,
+  "note": "Stata file byte hashes can differ because of creation timestamps."
+}

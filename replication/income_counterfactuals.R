@@ -27,6 +27,7 @@ write_table <- function(x, name) write.csv(x, file.path(out, name), row.names = 
 message("Input: ", data_path)
 data_info <- file.info(data_path)
 signature <- list(size = data_info$size, mtime = as.numeric(data_info$mtime), occupation = occupation_harmonization_version,
+                  size_reference = "101+",
                   reference = unname(tools::md5sum(file.path(paper, "Paper/tables/regression_local_geography_formality_robustness.csv"))))
 cache_path <- file.path(cache, "preferred_fit_and_2025.rds")
 saved <- if (file.exists(cache_path)) readRDS(cache_path) else NULL
@@ -54,7 +55,7 @@ if (is.null(saved) || !identical(saved$signature, signature)) {
   education_ref <- grep("secundaria", levels(d$educacion), value = TRUE, ignore.case = TRUE)
   stopifnot(length(education_ref) == 1)
   fml <- as.formula(paste0(
-    "log_ingreso_hora_real ~ i(tamano_empresa, ref = 'Solo') * formal + ",
+    "log_ingreso_hora_real ~ i(tamano_empresa, ref = '101+') * formal + ",
     "mujer + edad + edad2 + i(educacion, ref = '", education_ref,
     "') + i(posicion_ocupacional_label) | sector_depto_year"))
   message("Estimating preferred pooled specification on ", nrow(d), " candidate rows")
@@ -85,7 +86,7 @@ profiles <- expand.grid(size = sizes, formal = 0:1, stringsAsFactors = FALSE)
 Z <- matrix(0, nrow(profiles), length(beta), dimnames = list(NULL, names(beta)))
 for (j in seq_len(nrow(profiles))) {
   if (profiles$formal[j] == 1) Z[j, "formal"] <- 1
-  if (profiles$size[j] != "Solo") {
+  if (profiles$size[j] != "101+") {
     term <- paste0("tamano_empresa::", profiles$size[j])
     stopifnot(term %in% names(beta))
     Z[j, term] <- 1
@@ -98,15 +99,17 @@ for (j in seq_len(nrow(profiles))) {
 }
 profiles$profile <- seq_len(nrow(profiles))
 profiles$log_profile <- as.vector(Z %*% beta)
-profiles$gap_to_same_formality_solo <- profiles$log_profile - beta["formal"] * profiles$formal
+profiles$gap_to_same_formality_101 <- profiles$log_profile - beta["formal"] * profiles$formal
 reference <- read.csv(file.path(paper, "Paper/tables/regression_local_geography_formality_robustness.csv"))
-reference <- reference[reference$model == "(4)" & reference$reference_size == "Solo", ]
+reference <- reference[reference$model == "(4)" & reference$reference_size == "101+", ]
 ref_i <- match(reference$size, sizes)
-Ci <- Z[ref_i, , drop = FALSE] - Z[rep(1, length(ref_i)), , drop = FALSE]
-Cf <- Z[ref_i+9, , drop = FALSE] - Z[rep(10, length(ref_i)), , drop = FALSE]
+stopifnot(length(ref_i) == length(sizes) - 1L, !anyNA(ref_i))
+base_i <- match("101+", sizes)
+Ci <- sweep(Z[ref_i, , drop = FALSE], 2, Z[base_i, ], "-")
+Cf <- sweep(Z[ref_i + length(sizes), , drop = FALSE], 2, Z[base_i + length(sizes), ], "-")
 validation <- data.frame(size = reference$size,
-  informal_error = profiles$gap_to_same_formality_solo[ref_i] - reference$informal_estimate,
-  formal_error = profiles$gap_to_same_formality_solo[ref_i + 9] - reference$formal_estimate,
+  informal_error = profiles$gap_to_same_formality_101[ref_i] - reference$informal_estimate,
+  formal_error = profiles$gap_to_same_formality_101[ref_i + length(sizes)] - reference$formal_estimate,
   informal_se_error = sqrt(diag(Ci %*% V %*% t(Ci))) - reference$informal_se,
   formal_se_error = sqrt(diag(Cf %*% V %*% t(Cf))) - reference$formal_se)
 stopifnot(max(abs(as.matrix(validation[, -1]))) < 1e-7)
@@ -290,8 +293,8 @@ contrast <- function(a, b, label) {
              ci_high_pct = 100*expm1(est+critical*se))
 }
 write_table(bind_rows(contrast(8, 9, "Informal 51-100 versus 101+"),
-                     contrast(18, 10, "Formal 101+ versus solo"),
-                     contrast(9, 1, "Informal 101+ versus solo")), "key_pairwise_contrasts.csv")
+                     contrast(10, 18, "Formal solo versus 101+"),
+                     contrast(1, 9, "Informal solo versus 101+")), "key_pairwise_contrasts.csv")
 meta <- c(
   paste("Run:", Sys.time()), paste("Data:", data_path),
   paste("Input bytes:", signature$size), paste("Input modified:", data_info$mtime),
