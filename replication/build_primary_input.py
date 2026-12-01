@@ -28,6 +28,33 @@ OCCUPATIONS = ['Obrero o empleado de empresa particular', 'Obrero o empleado del
     'Jornalero o pe\u00f3n', 'Otro']
 
 
+def stata_frame(x, size_labels=SIZES):
+    """Apply the manuscript Stata schema to one complete year of person records."""
+    hourly = 12 * x.primary_monthly / (52 * x.hours)
+    assert np.max(np.abs(np.log(hourly * x.price_factor) - x.log_primary)) < 1e-10
+    d = pd.DataFrame({
+        'anio': x.year.astype('int32'), 'edad': x.age, 'edad2': x.age**2,
+        'depto': x.department.astype('int32'), 'sector_hom_cod': x.sector.astype('int32'),
+        'sector': x.sector.map(dict(enumerate(SECTORS, 1))),
+        'tamano_hom_cod': x['size'].astype('int32'),
+        'tamano_empresa': x['size'].map(dict(enumerate(size_labels, 1))),
+        'educ_hom_cod': x.education.astype('int32'), 'educacion': x.education.map(EDUCATION),
+        'posicion_ocupacional': x.occupation.astype('int32'),
+        'posicion_ocupacional_label': x.occupation.map(dict(enumerate(OCCUPATIONS, 1))),
+        'mujer': x.female.astype('int32'), 'sexo': x.female.map({0: 'Hombre', 1: 'Mujer'}),
+        'formal': x.formal.astype('int32'), 'formalidad': x.formal.map({0: 'Informal', 1: 'Formal'}),
+        'fex': x.weight, 'horas': x.hours, 'ingreso_laboral_hora': hourly,
+        'ingreso_hora_real': np.exp(x.log_primary), 'log_ingreso_hora_real': x.log_primary,
+        # Legacy schema field. Pension-response exclusions occur upstream.
+        'factor_precios_2025': x.price_factor, 'pensionado_ocupado': 0,
+        'primary_monthly': x.primary_monthly,
+    })
+    for key in ['MES', 'DIRECTORIO', 'SECUENCIA_P', 'ORDEN']:
+        d[key] = x[key]
+    assert not d.isna().any().any()
+    return d
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('source', type=Path)
@@ -40,28 +67,7 @@ def main():
         assert x.age.between(15, 120).all() and x.weight.gt(0).all()
         assert x.primary_monthly.gt(0).all() and x.hours.between(0, 168, inclusive='right').all()
         assert not x.duplicated(['MES', 'DIRECTORIO', 'SECUENCIA_P', 'ORDEN']).any()
-        hourly = 12 * x.primary_monthly / (52 * x.hours)
-        assert np.max(np.abs(np.log(hourly * x.price_factor) - x.log_primary)) < 1e-10
-        d = pd.DataFrame({
-            'anio': x.year.astype('int32'), 'edad': x.age, 'edad2': x.age**2,
-            'depto': x.department.astype('int32'), 'sector_hom_cod': x.sector.astype('int32'),
-            'sector': x.sector.map(dict(enumerate(SECTORS, 1))),
-            'tamano_hom_cod': x['size'].astype('int32'),
-            'tamano_empresa': x['size'].map(dict(enumerate(SIZES, 1))),
-            'educ_hom_cod': x.education.astype('int32'), 'educacion': x.education.map(EDUCATION),
-            'posicion_ocupacional': x.occupation.astype('int32'),
-            'posicion_ocupacional_label': x.occupation.map(dict(enumerate(OCCUPATIONS, 1))),
-            'mujer': x.female.astype('int32'), 'sexo': x.female.map({0: 'Hombre', 1: 'Mujer'}),
-            'formal': x.formal.astype('int32'), 'formalidad': x.formal.map({0: 'Informal', 1: 'Formal'}),
-            'fex': x.weight, 'horas': x.hours, 'ingreso_laboral_hora': hourly,
-            'ingreso_hora_real': np.exp(x.log_primary), 'log_ingreso_hora_real': x.log_primary,
-            # Legacy schema field. Pension-response exclusions occur upstream.
-            'factor_precios_2025': x.price_factor, 'pensionado_ocupado': 0,
-            'primary_monthly': x.primary_monthly,
-        })
-        for key in ['MES', 'DIRECTORIO', 'SECUENCIA_P', 'ORDEN']:
-            d[key] = x[key]
-        assert not d.isna().any().any()
+        d = stata_frame(x)
         audit.append({'year': year, 'n': len(d), 'workers': d.fex.sum(),
                       'salaried_n': int(x.salaried.sum()), 'months': 12})
         frames.append(d)

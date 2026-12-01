@@ -24,7 +24,7 @@ def normalize(s):
     return s.encode('ascii','ignore').decode().upper().strip()
 
 
-def read_module(z,name):
+def read_module(z,name,wanted=WANTED):
     with z.open(name) as f:
         content=f.read()
     try:
@@ -35,7 +35,7 @@ def read_module(z,name):
     line=content.decode(encoding).splitlines()[0]
     sep=max([';',',','\t'],key=lambda s:line.count(s))
     names=next(csv.reader([line],delimiter=sep))
-    keep={normalize(n):n for n in names if normalize(n) in WANTED}
+    keep={normalize(n):n for n in names if normalize(n) in wanted}
     d=pd.read_csv(io.BytesIO(content),sep=sep,encoding=encoding,decimal=',' if sep!=',' else '.',
                   usecols=list(keep.values()),na_values=[' ','.'],low_memory=False)
     d.columns=[normalize(c) for c in d.columns]

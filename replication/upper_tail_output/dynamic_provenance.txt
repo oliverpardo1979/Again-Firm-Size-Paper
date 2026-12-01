@@ -1,0 +1,14 @@
+Input: upper_tail_2021_2025.dta
+Input MD5: 9d6d1a9900e817661f25e25e019ba4aa
+R: R version 4.5.2 (2025-10-31)
+fixest: 0.14.1
+M2 fits observed employment status x formality x size cell intercepts with GEIH expansion weights.
+All annual fits include common sex, age, age-squared and education controls and sector-department-year fixed effects.
+Joint 2021/2025 fits interact the cell intercepts and all worker controls with year. Fixed effects remain year-specific.
+All size contrasts are within occupation and formality, relative to 201+ in split fits and 101+ in collapsed fits.
+Log-gap standard errors, two-sided t tests and transformed 95% intervals use the reported clustering and finite-sample df.
+Two-way cluster covariances use the same eigenvalue correction as status_extensions.R in fixed 11-19 formal private employee coordinates.
+Endpoint premium and CIs are 100*(exp(2025 log gap - 2021 log gap)-1); change_pp is the difference in annual percentage gaps.
+counts, workers, and sector-department clusters come from the estimation sample, after removing singleton fixed effects.
+origin denotes the reference category and destination the displayed size. reportable requires N>=30 and >=10 sector-department clusters in each cell at each relevant date.
+Empty or unidentified contrasts are omitted; all cells including empty ones appear in annual_cell_support.csv.

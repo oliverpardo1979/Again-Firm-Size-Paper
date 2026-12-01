@@ -1,0 +1,22 @@
+{
+  "pooled_estimation_rows": 1679365,
+  "excluded_singletons": 57,
+  "target_estimation_rows": 341056,
+  "annualized_2025_workers": 22563534.76888833,
+  "sector_department_clusters": 556,
+  "t_degrees_of_freedom": 555,
+  "scenario_rows": 96,
+  "max_person_vs_cell_difference_pp": 4.263256414560601e-14,
+  "max_abs_2025_log_fitted_discrepancy": {
+    "collapsed": 7.904787935331115e-13,
+    "detailed": 1.1368683772161603e-13
+  },
+  "long_panel_benchmark_rows": 16,
+  "max_long_panel_gain_difference_pp": 3.765876499528531e-13,
+  "long_panel_check": "Archived 2008–25 M2 slopes and 2025 microdata reproduce the published gains and movers under the nationally estimable and 2025 minimum-30 rules, for both baselines.",
+  "population": "The same 2025 people and FEX_C18/12 weights as in the long-panel M2. Hours stay fixed.",
+  "baseline": "All-worker gain is the change in weighted total real weekly income over the full baseline total. Predicted income uses each model's exp(fitted log hourly income) times hours. A common smear cancels. The observed sensitivity uses the same observed weekly income in both models and preserves each worker's residual.",
+  "destinations": "Occupation is fixed. Unidentified national cells and locally screened-out destinations leave intended movers in their origin with their baseline income. They remain in every all-worker denominator. Local screens count sector × department × occupation × size × formality among estimation records. Target denotes 2025. Kish n is (sum w)^2/sum(w^2).",
+  "inference": "95% delta-method intervals for all-worker gains use the sector–department clustered pooled M2 cell covariance and a t critical value. Baseline incomes, hours, weights and assignments are fixed.",
+  "measures": "Intended moves exclude workers already in the destination. Support percentages use expanded intended movers as denominator. Effective-mover shares use the full expanded workforce. Conditional mover gains use effective movers' baseline income. By-status contributions to the aggregate predicted gain sum in percentage points."
+}

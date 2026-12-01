@@ -11,7 +11,9 @@ harmonize_occupation <- function(d) {
   stopifnot(!anyNA(raw_code))
   if ("posicion_ocupacional" %in% names(d)) stopifnot(all(raw_code == as.numeric(d$posicion_ocupacional)))
   year <- as.integer(as.character(d$anio))
-  aligned <- identical(attr(d, "label"), "GEIH primary income 2026-10-21, aligned occupation codes")
+  aligned_labels <- c("GEIH primary income 2026-10-21, aligned occupation codes",
+                      "GEIH primary income, 2021-2025 P3069, aligned occupation codes")
+  aligned <- isTRUE(attr(d, "label") %in% aligned_labels)
   stopifnot(!anyNA(year), !any(year == 2020))
   if (!aligned) stopifnot(!any(year >= 2021 & raw_code == 9))
   code <- raw_code

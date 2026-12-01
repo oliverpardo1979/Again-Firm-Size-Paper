@@ -1,0 +1,12 @@
+"quantity","annual_contrasts","max_error","tolerance"
+"n_origin",445,0,1e-07
+"n_destination",445,0,1e-07
+"clusters_origin",445,0,1e-07
+"clusters_destination",445,0,1e-07
+"df",445,0,1e-07
+"log_gap",445,4.88498130835069e-15,1e-07
+"se",445,1.33226762955019e-15,1e-07
+"p",445,4.9960036108132e-16,1e-07
+"premium",445,2.72848410531878e-12,1e-05
+"ci_low",445,4.9737991503207e-13,1e-05
+"ci_high",445,2.5465851649642e-11,1e-05
