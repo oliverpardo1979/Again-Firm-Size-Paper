@@ -1,4 +1,4 @@
-"""Typeset M1/M2 results from versioned aggregate outputs, without estimation."""
+"""Typeset employment-status results and the M0 benchmark from versioned aggregates."""
 import csv
 import math
 from pathlib import Path
@@ -12,8 +12,8 @@ NAMES = {1: "Private-sector employees", 2: "Government employees", 3: "Domestic 
          7: "Unpaid workers, other households", 8: "Day laborers", 9: "Other workers"}
 
 
-def read(name):
-    with (OUT / (name + ".csv")).open(encoding="utf-8-sig", newline="") as f:
+def read(name, directory=OUT):
+    with (directory / (name + ".csv")).open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
 
@@ -139,26 +139,50 @@ SC={"formalize_same_size":"Informal to formal, same size","formal_to_101":"Forma
 reported_rows = [(sc, label, support_by_scenario[sc]["reported_support"]) for sc, label in SC.items()]
 reported_rows.append((SMALL_FIRM, r"\quad\textit{Local destination observed}", "both_present_2025"))
 
-rows=[]
-for sc,label,rule in reported_rows:
-    r=one(S, scenario=sc, support=rule, method="predicted")
-    if sc=="combined_formal_101":rows.append(r"\midrule")
-    rows.append(line([label,f'{float(r["moved_workers"])/1e6:.2f}',num(r["mover_gain_pct"]),num(r["gain_pct"])]))
-table("income_counterfactuals_2025_table","Illustrative income changes under M2, 2025","tab:income-counterfactuals-2025",
-      "p{0.38\\textwidth}rrr",["Assignment",r"\shortstack{Reassigned\\workers\\(millions)}",r"\shortstack{Reassigned workers\\Mean income\\change (\%)}",r"\shortstack{All workers\\Total income\\change (\%)}"],rows,
-      r"Equation~(\ref{eq:income-counterfactual}) with pooled M2 coefficients. The sample represents "
-      +f'{float(P["workers"])/1e6:.2f} million workers. '+
-      r"Income is predicted weekly labor income. The small-firm assignment includes all informal own-account workers. The indented row repeats it only where the 2025 GEIH records at least one formal private employee in a firm of 2--3 in the worker's sector and department. All assignments keep hours and other worker characteristics fixed. "
-      r"Workers already at the destination are not counted as reassigned. The common retransformation factor cancels.")
-rows=[]
-for sc,label,rule in reported_rows:
-    p=one(S, scenario=sc, support=rule, method="predicted")
-    o=one(S, scenario=sc, support=rule, method="observed")
-    rows.append(line([label,num(p["gain_pct"]),num(o["gain_pct"])]))
-table("income_counterfactual_sensitivity_table","M2 scenarios under alternative income baselines","tab:income-counterfactual-sensitivity",
-      r"p{0.46\textwidth}rr",["Assignment","Predicted baseline", "Observed baseline"],rows,
-      r"Percentage changes in weekly labor income across all workers. Both columns apply M2 destination-to-origin wage ratios. "
-      r"The observed baseline preserves each worker's log-income residual. The indented row requires at least one destination employee in the same sector and department in 2025 under either baseline.")
+joint = "combined_formal_101"
+m0_output = ROOT / "replication/output"
+m0_joint = [r for r in read("scenario_results", m0_output)
+            if r["scenario"] == joint and r["metric"] == "weekly"
+            and r["support"] == support_by_scenario[joint]["reported_support"]]
+m0_all = one(m0_joint, method="predicted_common_smear", population="all")
+m0_movers = one(m0_joint, method="predicted_common_smear", population="movers")
+m0_observed = one(m0_joint, method="observed_residual_preserved", population="all")
+m0_workers = sum(float(r["sum_w"]) for r in read("baseline_groups_2025", m0_output))
+m0_moved = m0_workers * float(m0_all["moved_worker_share_pct"]) / 100
+if not math.isclose(m0_workers, float(P["workers"]), rel_tol=1e-10):
+    raise ValueError("M0 and M2 use different weighted 2025 populations")
+
+income_rows = []
+sensitivity_rows = []
+for sc, label, rule in reported_rows:
+    p = one(S, scenario=sc, support=rule, method="predicted")
+    o = one(S, scenario=sc, support=rule, method="observed")
+    if sc == joint:
+        if not math.isclose(m0_moved, float(p["moved_workers"]), rel_tol=1e-10):
+            raise ValueError("M0 and M2 reassign different numbers of workers")
+        income_rows.append(r"\midrule")
+        sensitivity_rows.append(r"\midrule")
+        label += " (M2)"
+    income_rows.append(line([label, num(float(p["moved_workers"]) / 1e6, 2),
+                             num(p["mover_gain_pct"]), num(p["gain_pct"])]))
+    sensitivity_rows.append(line([label, num(p["gain_pct"]), num(o["gain_pct"])]))
+    if sc == joint:
+        benchmark = r"\quad\textit{Same assignment (M0)}"
+        income_rows.append(line([benchmark, num(m0_moved / 1e6, 2),
+                                 num(m0_movers["gain_pct"]), num(m0_all["gain_pct"])]))
+        sensitivity_rows.append(line([benchmark, num(m0_all["gain_pct"]), num(m0_observed["gain_pct"])]))
+
+table("income_counterfactuals_2025_table","Illustrative changes in weekly labor income, 2025","tab:income-counterfactuals-2025",
+      "p{0.38\\textwidth}rrr",["Assignment",r"\shortstack{Reassigned\\workers\\(millions)}",r"\shortstack{Reassigned workers\\Mean income\\change (\%)}",r"\shortstack{All workers\\Mean income\\change (\%)}"],income_rows,
+      f'The 2025 sample represents {float(P["workers"])/1e6:.2f} million workers. '
+      r"Equation~(\ref{eq:income-counterfactual}) uses pooled M2 estimates except in the row labeled M0. "
+      r"The two joint rows preserve each worker's status in employment. Hours and survey weights are fixed throughout. "
+      r"The last row reassigns informal own-account workers only where the 2025 GEIH records a formal private employee in a firm of 2--3 in the same sector and department.")
+table("income_counterfactual_sensitivity_table","Changes in weekly labor income under alternative baselines","tab:income-counterfactual-sensitivity",
+      r"p{0.46\textwidth}rr",["Assignment","Predicted baseline", "Observed baseline"],sensitivity_rows,
+      r"Percentage changes in mean weekly labor income across all workers. Both columns apply the same model's destination-to-origin earnings ratios. "
+      r"The first weights those ratios by fitted baseline earnings and the second by observed earnings. Both use GEIH expansion weights. "
+      r"All rows use M2 except the row labeled M0. The last row requires a destination employee in the same sector and department in 2025.")
 rows=[]
 for sc,label in SC.items():
     if sc == SMALL_FIRM:
@@ -242,4 +266,4 @@ if (OUT/"endpoint_changes.csv").exists():
           r"In 2025, 101+ includes only 9 formal and 3 informal employers, "
           r"7 informal government employees, and 15 informal day laborers. Formal day laborers have only 16 solo observations in 2008 and 17 in 2025. "
           r"All estimates and cell counts remain available in the replication files.")
-print("M1/M2 tables generated from aggregate CSV files.")
+print("Employment-status tables generated from aggregate CSV files.")
