@@ -154,7 +154,7 @@ assert max(income_errors)<1e-6
 # Published assignments and their occupational breakdown must use the same movers.
 support = {r["scenario"]: r for r in read("income_support")}
 breakdown = read("income_by_status")
-assert support[small_firm]["reported_support"] == "target_n30"
+assert support[small_firm]["reported_support"] == "unrestricted"
 for sc, diagnostic in support.items():
     rule = diagnostic["reported_support"]
     reported = next(r for r in scenarios if r["scenario"] == sc and r["support"] == rule and r["method"] == "predicted")
@@ -162,8 +162,12 @@ for sc, diagnostic in support.items():
     for part, total in (("contribution_pp", "gain_pct"), ("moved_workers", "moved_workers"), ("workers", "workers")):
         np.testing.assert_allclose(sum(float(r[part]) for r in by_status), float(reported[total]), rtol=1e-12)
     if sc == small_firm:
-        eligible_share = float(reported["moved_workers"]) / float(diagnostic["intended_workers"])
-        np.testing.assert_allclose(100 * (1 - eligible_share), float(diagnostic["under30_2025_pct"]))
+        intended = float(diagnostic["intended_workers"])
+        np.testing.assert_allclose(float(reported["moved_workers"]), intended)
+        local = next(r for r in scenarios if r["scenario"] == sc and r["support"] == "both_present_2025" and r["method"] == "predicted")
+        eligible_share = float(local["moved_workers"]) / intended
+        np.testing.assert_allclose(100 * (1 - eligible_share), float(diagnostic["absent_2025_pct"]))
+        np.testing.assert_allclose(float(local["workers"]), float(reported["workers"]))
 
 # Rebuild the cross-status level differences and their joint uncertainty without the R scenario code.
 b, _, covariance = models["M2"]
