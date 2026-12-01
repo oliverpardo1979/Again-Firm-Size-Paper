@@ -106,8 +106,17 @@ and ten sector-department clusters at both sizes. Dynamic figures compare
 The percentages are `100 * expm1(log_income_at_size - log_income_at_101_plus)`.
 Confidence intervals use the covariance of the two estimated log incomes.
 
-Income scenarios use pooled M2 coefficients and the 2025 sample. Worker
-characteristics, hours, weights, and absorbed effects stay fixed. The
+Income scenarios apply pooled M2 coefficients to the 2025 sample. The main
+scenario table and the appendix baseline comparison also report the identical
+joint assignment to formal 101+ employment under M0. The table builder reads
+the weekly `combined_formal_101`, `unrestricted` results from
+[`output/scenario_results.csv`](output/scenario_results.csv) for M0 and
+[`status_output/income_scenarios.csv`](status_output/income_scenarios.csv)
+for M2. Each model supplies its own predicted baseline. The observed-baseline
+calculation applies each model's earnings ratios to the same observed weekly
+earnings for every worker.
+
+Worker characteristics, hours, weights, and absorbed effects stay fixed. The
 small-firm assignment moves workers with occupation code 4 and formality 0
 (informal own-account) at any original size to occupation code 1, size code
 2, and formality 1 (formal private salaried employment in a firm with 2–3
