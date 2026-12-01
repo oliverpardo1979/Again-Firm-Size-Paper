@@ -130,22 +130,68 @@ origin=read("income_origin_aggregates")
 scenarios=read("income_scenarios")
 b,_,_=models["M2"]
 income_errors=[]
-for sc in ("formalize_same_size","formal_to_101","informal_to_101","combined_formal_101"):
+for sc in ("formalize_same_size","formal_to_101","informal_to_101","combined_formal_101","own_account_to_private"):
     for method in ("predicted","observed"):
         denominator=0;change=0;mover_base=0;moved_workers=0;workers=0
         for r in origin:
             o=int(r["occupation"]);g=int(r["size_id"]);f=int(r["formal"])
             destg=9 if sc=="combined_formal_101" or (sc=="formal_to_101" and f==1) or (sc=="informal_to_101" and f==0) else g
             destf=1 if sc in ("combined_formal_101","formalize_same_size") else f
-            z=profile("M2",o,SIZES[destg-1],destf)-profile("M2",o,SIZES[g-1],f)
+            desto=1 if sc=="own_account_to_private" and o==4 else o
+            z=profile("M2",desto,SIZES[destg-1],destf)-profile("M2",o,SIZES[g-1],f)
             mass=float(r[method+"_income"]);w=float(r["workers"])
             change+=mass*np.expm1(z@b);denominator+=mass;workers+=w
-            if (g,f)!=(destg,destf):mover_base+=mass;moved_workers+=w
+            if (o,g,f)!=(desto,destg,destf):mover_base+=mass;moved_workers+=w
         target=[r for r in scenarios if r["scenario"]==sc and r["support"]=="unrestricted" and r["method"]==method][0]
         for k,v in {"gain_pct":100*change/denominator,"mover_gain_pct":100*change/mover_base,
                     "moved_workers":moved_workers,"workers":workers}.items():
             income_errors.append(abs(v-float(target[k])))
 assert max(income_errors)<1e-6
+
+# Rebuild the cross-status level differences and their joint uncertainty without the R scenario code.
+b, _, covariance = models["M2"]
+V = covariance["Sector-department"]
+df_m2 = {int(float(r["df"])) for r in contrasts if r["model"] == "M2" and
+         r["clustering"] == "Sector-department" and r["df"] != "NA"}
+assert len(df_m2) == 1
+critical = t.ppf(.975, df_m2.pop())
+origins = {(int(r["occupation"]), int(r["size_id"]), int(r["formal"])): r for r in origin}
+pairs = read("own_account_private_cells")
+assert {(int(r["size_id"]), int(r["formal"])) for r in pairs} == {(g,f) for g in range(1,10) for f in (0,1)}
+groups = {"workforce": origin, "own_account": [r for r in origin if r["occupation"] == "4"]}
+for f, name in ((0,"informal_own_account"),(1,"formal_own_account")):
+    groups[name] = [r for r in groups["own_account"] if int(r["formal"]) == f]
+gradients = {name: np.zeros_like(b) for name in groups}
+increments = {name: 0.0 for name in groups}
+for pair in pairs:
+    g, f = int(pair["size_id"]), int(pair["formal"])
+    own = origins[4, g, f]
+    assert int(own["n"]) == int(pair["n_own_2025"])
+    assert int(origins[1, g, f]["n"]) == int(pair["n_private_2025"])
+    z = profile("M2",1,SIZES[g-1],f) - profile("M2",4,SIZES[g-1],f)
+    delta = z @ b
+    width = critical * np.sqrt(z @ V @ z)
+    np.testing.assert_allclose([float(pair[k]) for k in ("gap_pct","ci_low","ci_high")],
+                               100*np.expm1([delta, delta-width, delta+width]), atol=1e-9)
+    mass = float(own["predicted_income"])
+    for name in ("workforce","own_account","formal_own_account" if f else "informal_own_account"):
+        gradients[name] += mass * np.exp(delta) * z
+        increments[name] += mass * np.expm1(delta)
+occupational = read("own_account_private_scenarios")
+for row in occupational:
+    name = row["group"]
+    denom = sum(float(r["predicted_income"]) for r in groups[name])
+    np.testing.assert_allclose(float(row["baseline_income"]), denom, rtol=1e-12)
+    if row["support"] == "unrestricted":
+        change = 100 * increments[name] / denom
+        width = 100 * critical * np.sqrt(gradients[name] @ V @ gradients[name]) / denom
+        np.testing.assert_allclose([float(row[k]) for k in ("gain_pct","ci_low","ci_high")],
+                                   [change, change-width, change+width], atol=1e-9)
+    if name == "workforce":
+        scenario = next(r for r in scenarios if r["scenario"] == "own_account_to_private"
+                        and r["method"] == "predicted" and r["support"] == row["support"])
+        for key in ("gain_pct","workers","moved_workers"):
+            np.testing.assert_allclose(float(row[key]), float(scenario[key]), rtol=1e-12, atol=1e-10)
 stats=read("model_statistics")
 assert {int(r["n"]) for r in stats}=={5426174}
 assert sum(int(r["n"]) for r in read("cells_pooled"))==5426174
@@ -153,6 +199,7 @@ assert len([r for r in read("cells_pooled") if int(r["n"])>0])==127
 assert {r["anio"] for r in read("cells_by_year")}=={str(y) for y in range(2008,2026) if y!=2020}
 result={"status":"PASS","pooled_contrasts_checked":checks,"pooled_max_error":max(errors),
         "endpoint_max_error":max(endpoint_errors),"income_max_error":max(income_errors),
+        "occupational_cell_contrasts":len(pairs),"occupational_unrestricted_intervals":len(groups),
         "N":5426174,"nonempty_cells":127,
         "scope":"Checks of exported pooled and joint regressions and income assignments against fitted coefficients, covariance matrices and population aggregates."}
 (OUT/"validation.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

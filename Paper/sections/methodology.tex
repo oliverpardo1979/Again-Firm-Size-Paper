@@ -175,21 +175,24 @@ The exercise combines the estimated wage differences with the distribution
 of workers and their initial earnings to quantify changes for reassigned
 workers and for the workforce as a whole.
 
-Using the full-period estimates, we consider four scenarios for the 22.6 million
+Using the full-period estimates, we consider five scenarios for the 22.6 million
 workers represented by the 2025 sample. First, informal workers become formal without changing
 firm size. Second, formal workers move to firms with 101 or more workers
 while remaining formal. Third, informal workers move to that size category
 while remaining informal. Fourth, all workers are assigned to formal
-employment in firms with 101 or more workers. Section~\ref{sec:upper-tail}
-also moves formal and informal workers together while preserving each
+employment in firms with 101 or more workers. These four assignments leave
+status in employment unchanged. The fifth assigns own-account workers to
+private-sector salaried employment at their original firm size and formality.
+For a worker in size category \(g\) and formality group \(f\), the change in
+fitted log hourly income is \(\widehat a_{\mathrm{private},g,f}-\widehat a_{\mathrm{own},g,f}\).
+Section~\ref{sec:upper-tail} also moves formal and informal workers together while preserving each
 worker's formality, using the 2021--2025 estimates to compare assignments
 to firms with 101 or more workers and to firms with 201 or more.
 
 We implement these illustrative scenarios using the pooled M2
-coefficients from Equation~(\ref{eq:status-size-formality}). All estimated coefficients and
-fixed effects remain unchanged, as do worker characteristics, status in employment, sector, department, weekly hours, and survey weights.
-In particular, keeping status in employment fixed means that a comparison for
-an own-account worker does not predict earnings after becoming a salaried employee.
+coefficients from Equation~(\ref{eq:status-size-formality}). All assignments
+hold worker characteristics, sector, department, weekly hours, survey weights,
+estimated coefficients, and fixed effects constant.
 
 Write \(F_i^c\) and \(D_{ig}^c\) for worker \(i\)'s assignments in scenario
 \(c\). Formalization at the same firm size sets \(F_i^c=1\) for informal
@@ -201,11 +204,12 @@ already at the destination retain their observed assignments.
 
 Let \(\widehat{\ell}_i\) be fitted log hourly income from
 Equation~(\ref{eq:status-size-formality}), including the fixed effects, for worker \(i\)'s
-observed size and formality status. Replacing \(F_i\) and \(D_{ig}\) with
-\(F_i^c\) and \(D_{ig}^c\) sets the destination size \(g^c(i)\) and formality, giving counterfactual fitted log hourly income
+observed employment category, size, and formality. Under assignment \(c\),
+worker \(i\) has employment category \(o_i^c\), firm size \(g^c(i)\), and
+formality \(F_i^c\). Counterfactual fitted log hourly income is
 \begin{equation}\label{eq:income-counterfactual-prediction}
   \widehat{\ell}_i^c =
-    \widehat a_{o,g^c(i),F_i^c}
+    \widehat a_{o_i^c,g^c(i),F_i^c}
     +X_i'\widehat\gamma+\widehat\lambda_{s\times d\times t}.
 \end{equation}
 
@@ -221,4 +225,7 @@ cancels from the income ratio.}
        {\sum_{i\in\mathcal I_{2025}}a_i h_i
         \exp(\widehat{\ell}_i)}-1\right].
 \end{equation}
+For the occupational reassignment, the interval for \(G_c\) uses the delta
+method and the full sector-department clustered covariance of the M2 cell
+intercepts, conditional on baseline earnings, hours, weights, and assignments.
 %This percentage change weights each individual's percentage change by that individual's share of baseline income, including survey weights and hours. It is not the average percentage wage change across workers. The target-group calculation restricts both sums to workers initially in the relevant formality group, including those already at the destination. Restricting both sums to workers whose size or formality changes gives the result for reassigned workers. Because the workers and their weights remain the same before and after reassignment, this is also the percentage change in their mean predicted weekly income.

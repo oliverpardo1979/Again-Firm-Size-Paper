@@ -73,28 +73,86 @@ origin <- t %>% group_by(occupation, size_id, formal, origin) %>%
 write_csv(origin, "income_origin_aggregates")
 write_csv(data.frame(n = nrow(t), workers = sum(t$fex), informal_workers = sum(t$fex[t$formal == 0]),
   predicted_income = sum(t$fex*t$baseline)), "income_population")
+
+# The occupational comparison uses the jointly estimated cell intercepts, including their
+# common normalization. The reference intercept has zero variance and covariance.
+cell_cov <- matrix(0, length(cell_value), length(cell_value), dimnames = list(names(cell_value), names(cell_value)))
+terms_osf <- names(b)[startsWith(names(b), "osf::")]
+cells_osf <- sub("^osf::", "", terms_osf)
+cell_cov[cells_osf, cells_osf] <- pooled$V[terms_osf, terms_osf]
+critical <- qt(.975, pooled$df)
+own <- filter(origin, occupation == 4L) %>%
+  transmute(size_id, size = sizes[size_id], formal, own = origin, n_own_2025 = n, own_workers = workers)
+private <- filter(origin, occupation == 1L) %>%
+  transmute(size_id, formal, private = origin, n_private_2025 = n)
+pairs <- left_join(own, private, by = c("size_id", "formal"))
+stopifnot(!anyNA(pairs), all(pairs$own %in% names(cell_value)), all(pairs$private %in% names(cell_value)))
+log_gap <- unname(cell_value[pairs$private] - cell_value[pairs$own])
+gap_se <- sqrt(diag(cell_cov)[pairs$private] + diag(cell_cov)[pairs$own] -
+               2 * cell_cov[cbind(pairs$private, pairs$own)])
+pairs$gap_pct <- 100 * expm1(log_gap)
+pairs$ci_low <- 100 * expm1(log_gap - critical * gap_se)
+pairs$ci_high <- 100 * expm1(log_gap + critical * gap_se)
+write_csv(pairs, "own_account_private_cells")
+
+# Uncertainty is conditional on baseline predicted income, hours, weights and assignment.
+# A cell's gradient adds income entering as a destination and subtracts income leaving as an origin.
+occupational_change <- function(group, selected, moved, mult, dest, rule) {
+  mass <- t$fex * t$baseline
+  total <- sum(mass[selected])
+  change <- 100 * sum(mass[selected] * (mult[selected] - 1)) / total
+  active <- selected & moved
+  cf_mass <- 100 * mass[active] * mult[active] / total
+  levels <- names(cell_value)
+  incoming <- tapply(cf_mass, factor(dest[active], levels = levels), sum, default = 0)
+  outgoing <- tapply(cf_mass, factor(t$origin[active], levels = levels), sum, default = 0)
+  gradient <- as.numeric(incoming - outgoing)
+  se <- sqrt(drop(crossprod(gradient, cell_cov %*% gradient)))
+  data.frame(support = rule, group = group, n = sum(selected), workers = sum(t$fex[selected]),
+             moved_n = sum(active), moved_workers = sum(t$fex[active]), baseline_income = total,
+             gain_pct = change, ci_low = change - critical * se, ci_high = change + critical * se)
+}
+
 scenario_defs <- list(formalize_same_size = list(g = t$size_id, f = rep(1L,nrow(t))),
   formal_to_101 = list(g = ifelse(t$formal == 1, 9L, t$size_id), f = t$formal),
   informal_to_101 = list(g = ifelse(t$formal == 0, 9L, t$size_id), f = t$formal),
-  combined_formal_101 = list(g = rep(9L,nrow(t)), f = rep(1L,nrow(t))))
+  combined_formal_101 = list(g = rep(9L,nrow(t)), f = rep(1L,nrow(t))),
+  own_account_to_private = list(o = ifelse(t$occupation == 4L, 1L, t$occupation), g = t$size_id, f = t$formal))
 results <- list(); diagnostics <- list(); breakdown <- list()
+occupation_results <- list()
 for (sc in names(scenario_defs)) {
   a <- scenario_defs[[sc]]
-  dest <- sprintf("o%d_g%02d_f%d", t$occupation, a$g, a$f)
+  dest_o <- if (is.null(a$o)) t$occupation else a$o
+  dest <- sprintf("o%d_g%02d_f%d", dest_o, a$g, a$f)
   move <- dest != t$origin
   stopifnot(all(dest %in% names(cell_value)))
-  idx <- match(key(t$sector,t$depto,t$occupation,a$g,a$f),support$key)
+  idx <- match(key(t$sector,t$depto,dest_o,a$g,a$f),support$key)
   np <- ifelse(is.na(idx),0,support$npooled[idx]); nt <- ifelse(is.na(idx),0,support$n2025[idx])
   denom_w <- sum(t$fex[move])
   diagnostics[[sc]] <- data.frame(scenario = sc, intended_workers = denom_w,
     absent_pooled_pct = 100*sum(t$fex[move & np==0])/denom_w,
     absent_2025_pct = 100*sum(t$fex[move & nt==0])/denom_w,
     under30_2025_pct = 100*sum(t$fex[move & nt<30])/denom_w)
-  for (rule in c("unrestricted","pooled_n30","target_n30")) {
-    allow <- switch(rule,unrestricted = rep(TRUE,nrow(t)),pooled_n30 = np>=30,target_n30 = nt>=30)
+  rules <- list(unrestricted = rep(TRUE,nrow(t)), pooled_n30 = np >= 30, target_n30 = nt >= 30)
+  if (sc == "own_account_to_private") {
+    orig_idx <- match(key(t$sector,t$depto,t$occupation,t$size_id,t$formal), support$key)
+    stopifnot(!anyNA(orig_idx), all(support$n2025[orig_idx] > 0))
+    rules$both_present_2025 <- nt > 0
+    rules$both_pooled_n30 <- np >= 30 & support$npooled[orig_idx] >= 30
+    rules$both_2025_n30 <- nt >= 30 & support$n2025[orig_idx] >= 30
+  }
+  for (rule in names(rules)) {
+    allow <- rules[[rule]]
     final <- ifelse(allow,dest,t$origin)
     moved <- final != t$origin
     mult <- exp(cell_value[final]-cell_value[t$origin])
+    if (sc == "own_account_to_private") {
+      groups <- list(workforce = rep(TRUE, nrow(t)), own_account = t$occupation == 4L,
+                     informal_own_account = t$occupation == 4L & t$formal == 0L,
+                     formal_own_account = t$occupation == 4L & t$formal == 1L)
+      occupation_results[[rule]] <- bind_rows(lapply(names(groups), function(group)
+        occupational_change(group, groups[[group]], moved, mult, final, rule)))
+    }
     for (method in c("predicted","observed")) {
       y <- if (method == "predicted") t$baseline else t$observed
       gain <- 100*sum(t$fex*y*(mult-1))/sum(t$fex*y)
@@ -116,6 +174,7 @@ for (sc in names(scenario_defs)) {
 write_csv(bind_rows(results),"income_scenarios")
 write_csv(bind_rows(diagnostics),"income_support")
 write_csv(bind_rows(breakdown),"income_by_status")
+write_csv(bind_rows(occupation_results), "own_account_private_scenarios")
 message("M2 income scenarios completed")
 print(bind_rows(results) %>% filter(support=="unrestricted",method=="predicted"))
 rm(t,support,origin); invisible(gc())
@@ -239,7 +298,7 @@ writeLines(c(paste("Input MD5:",input_md5),paste("R:",R.version.string),paste("f
   "All size gaps compare the indicated group with 101+ within year, employment status and formality.",
   "The joint two-way covariance retains the historical fixest eigenvalue repair in fixed coordinates and is expressed on the 101+ basis.",
   "Endpoint tests: joint 2008/2025 regression retaining cross-year cluster covariance, with four clustering procedures.",
-  "M2 scenarios: same 2025 workers, weights, hours, employment status and covariates. Fixed pooled coefficients and absorbed FE.",
+  "M2 scenarios: same 2025 workers, weights, hours and other covariates. Only the own-account to private-employee scenario changes status in employment. Fixed pooled coefficients and absorbed FE.",
   "Predicted baseline reconstructed using weighted within-FE residual means and verified against pooled M2 RMSE.",
   "No unavailable pooled destination cell is assigned a coefficient. All actual 2025 destinations must exist.",
   "Support restrictions leave ineligible movers at origin and keep the entire workforce denominator.",

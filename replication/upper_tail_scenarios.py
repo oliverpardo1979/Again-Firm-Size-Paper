@@ -18,7 +18,7 @@ CELL = ["occupation", "size", "formal"]
 LOCAL = LOCATION + CELL
 DESIGNS = {"collapsed": (9, "101+"), "detailed": (10, "201+")}
 SCENARIOS = ("formalize_same_size", "formal_to_top", "informal_to_top", "all_to_top_same_formality",
-             "combined_formal_top")
+             "combined_formal_top", "own_account_to_private")
 MODEL_TERMS = r"osf::o(\d+)_g(\d{2})_f([01])"
 
 
@@ -72,6 +72,8 @@ def scenario_destination(origin, scenario, top):
     elif scenario == "combined_formal_top":
         destination["size"] = top
         destination["formal"] = 1
+    elif scenario == "own_account_to_private":
+        destination.loc[origin.occupation.eq(4), "occupation"] = 1
     else:
         raise ValueError(f"Unknown scenario {scenario}")
     return destination
@@ -221,8 +223,7 @@ def evaluate(design, top, label, people, cells, coefficients, covariances, criti
         destination = scenario_destination(strata, scenario, top)
         index = pd.MultiIndex.from_frame(destination[CELL])
         local_index = pd.MultiIndex.from_frame(destination[LOCAL])
-        wanted = strata["size"].ne(destination["size"]) | strata.formal.ne(destination.formal)
-        wanted = wanted.to_numpy()
+        wanted = strata[CELL].ne(destination[CELL]).any(axis=1).to_numpy()
         intended_workers = workers[wanted].sum()
         dest = values.index.get_indexer(index)
         globally_blocked = wanted & (dest < 0)
@@ -295,7 +296,8 @@ def check_long_panel(people, cells, output_names):
     rebuilt = pd.DataFrame(checked["results"])
     rebuilt["scenario"] = rebuilt.scenario.str.replace("_top", "_101", regex=False)
     compare = rebuilt.merge(published, on=["scenario", "rule", "method"], validate="one_to_one")
-    if len(compare) != 16:
+    expected_scenarios = set(SCENARIOS) - {"all_to_top_same_formality"}
+    if set(published_scenarios) != expected_scenarios or len(compare) != len(expected_scenarios) * len(comparable) * 2:
         raise ValueError("Incomplete historical M2 scenario comparison")
     for fresh, old in (("gain_all_pct", "gain_pct"), ("gain_movers_pct", "mover_gain_pct"),
                        ("effective_movers_share_pct", "moved_pct"), ("effective_movers", "moved_workers")):
@@ -390,7 +392,8 @@ def main():
                     "Predicted income uses each model's exp(fitted log hourly income) times hours. A common smear "
                     "cancels. The observed sensitivity uses the same observed weekly income in both models and "
                     "preserves each worker's residual.",
-        "destinations": "Occupation is fixed. Unidentified national cells and locally screened-out destinations "
+        "destinations": "The own-account to private-employee assignment fixes size and formality. All other "
+                        "assignments fix occupation. Unidentified national cells and locally screened-out destinations "
                         "leave intended movers in their origin with their baseline income. They remain in every "
                         "all-worker denominator. Local screens count sector × department × occupation × size × "
                         "formality among estimation records. Target denotes 2025. Kish n is (sum w)^2/sum(w^2).",
