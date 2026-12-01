@@ -111,7 +111,10 @@ characteristics, hours, weights, and absorbed effects stay fixed. The
 small-firm assignment moves workers with occupation code 4 and formality 0
 (informal own-account) at any original size to occupation code 1, size code
 2, and formality 1 (formal private salaried employment in a firm with 2–3
-workers). Only this group is reassigned.
+workers). The paper uses `target_n30` for this assignment. A worker moves
+only if at least 30 respondents held the destination job in the same sector
+and department in 2025. The threshold is an unweighted survey count. All
+population and income totals use expansion weights.
 All actual 2025 destinations exist in the pooled status-size-formality grid.
 More detailed sector-department destination cells need not exist. Support
 screens leave workers at origin and keep the all-worker denominator unchanged.
@@ -120,8 +123,13 @@ A common retransformation factor cancels from percentage changes.
 
 [The small-firm results](status_output/informal_own_to_formal_private_2_3.csv)
 give full-period M2 changes for all 2025 workers and for all initially informal
-own-account workers. Each denominator includes workers whose move fails a
-support rule. The file covers destination-only and two-sided local support.
+own-account workers. Each denominator includes workers whose move fails the
+count. The `mover_gain_pct` column uses only reassigned workers' baseline
+income. [Income scenarios](status_output/income_scenarios.csv)
+
+The support diagnostics record the rule for each assignment in `reported_support`.
+The breakdown by employment category follows that rule. The replication
+files retain the alternative counts for sensitivity checks.
 Two-sided rules count both the original occupation-size-formality cell and
 the assigned destination cell in the same sector and department. Confidence
 intervals use the full sector-department clustered covariance and condition on
@@ -137,9 +145,9 @@ The extension script reconstructs fitted values using the pooled coefficients
 and weighted residual means within fixed-effect cells. Its weighted RMSE must
 match the original pooled M2 fit. It independently checks individual and
 origin-destination aggregation. The Python validator reconstructs 368 estimable pooled
-contrasts, endpoint tests, the five reported unrestricted scenarios and the
-fixed-size occupational comparison directly from
-the exported coefficients, covariances, and income aggregates. These checks
+contrasts, endpoint tests and unrestricted assignments from the exported
+coefficients, covariances, and national income aggregates. It checks the
+published assignments against the totals by employment category. These checks
 use the exported estimates. The earlier local Stata input had MD5
 `9c8532a90e3ec255de1ff3b9b292ed0d`. The 101+ revision rebuilt the input
 from DANE. Its hash and the validation against published monthly counts and
@@ -313,8 +321,10 @@ from each classification. The size-only assignment moves both formal and informa
 workers to the top size while preserving their formality. Its all-worker gain
 equals the sum of the two separate moves. Its interval uses the full M2 cell
 covariance for the joint assignment. In both classifications the small-firm
-scenario targets informal own-account workers and assigns them to formal
-private salaried jobs in the 2–3 category. Workers whose destination fails a support rule
+scenario assigns eligible informal own-account workers to formal private
+salaried jobs in the 2–3 category. The same `target_n30` rule uses 2025
+destination counts for the number of movers and both income baselines in
+both models. Workers whose destination fails a support rule
 keep their baseline earnings and stay in the all-worker denominator.
 The population, hours and weights are common to both classifications.
 Each model supplies its own baseline fitted income. The observed-income

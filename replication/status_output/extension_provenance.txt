@@ -6,6 +6,7 @@ All size gaps compare the indicated group with 101+ within year, employment stat
 The joint two-way covariance retains the historical fixest eigenvalue repair in fixed coordinates and is expressed on the 101+ basis.
 Endpoint tests: joint 2008/2025 regression retaining cross-year cluster covariance, with four clustering procedures.
 M2 scenarios: same 2025 workers, weights, hours, covariates, pooled coefficients and absorbed FE. The small-firm scenario assigns only informal own-account workers to formal private salaried jobs in firms of 2-3 workers. The fixed-size, fixed-formality occupational comparison is retained separately.
+Published small-firm assignment (target_n30): at least 30 destination records in the same sector and department in 2025. The 24 qualifying sector-department cells contain 88958 expanded workers already in the destination job.
 Predicted baseline reconstructed using weighted within-FE residual means and verified against pooled M2 RMSE.
 No unavailable pooled destination cell is assigned a coefficient. All actual 2025 destinations must exist.
 Support restrictions leave ineligible movers at origin and keep the entire workforce denominator.

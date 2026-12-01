@@ -151,6 +151,20 @@ for sc in ("formalize_same_size","formal_to_101","informal_to_101","combined_for
             income_errors.append(abs(v-float(target[k])))
 assert max(income_errors)<1e-6
 
+# Published assignments and their occupational breakdown must use the same movers.
+support = {r["scenario"]: r for r in read("income_support")}
+breakdown = read("income_by_status")
+assert support[small_firm]["reported_support"] == "target_n30"
+for sc, diagnostic in support.items():
+    rule = diagnostic["reported_support"]
+    reported = next(r for r in scenarios if r["scenario"] == sc and r["support"] == rule and r["method"] == "predicted")
+    by_status = [r for r in breakdown if r["scenario"] == sc]
+    for part, total in (("contribution_pp", "gain_pct"), ("moved_workers", "moved_workers"), ("workers", "workers")):
+        np.testing.assert_allclose(sum(float(r[part]) for r in by_status), float(reported[total]), rtol=1e-12)
+    if sc == small_firm:
+        eligible_share = float(reported["moved_workers"]) / float(diagnostic["intended_workers"])
+        np.testing.assert_allclose(100 * (1 - eligible_share), float(diagnostic["under30_2025_pct"]))
+
 # Rebuild the cross-status level differences and their joint uncertainty without the R scenario code.
 b, _, covariance = models["M2"]
 V = covariance["Sector-department"]
@@ -226,6 +240,7 @@ result={"status":"PASS","pooled_contrasts_checked":checks,"pooled_max_error":max
         "endpoint_max_error":max(endpoint_errors),"income_max_error":max(income_errors),
         "occupational_cell_contrasts":len(pairs),"occupational_unrestricted_intervals":len(groups),
         "small_firm_unrestricted_intervals":len(small_groups),
+        "reported_scenario_breakdowns":len(support),
         "N":5426174,"nonempty_cells":127,
         "scope":"Checks of exported pooled and joint regressions and income assignments against fitted coefficients, covariance matrices and population aggregates."}
 (OUT/"validation.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
