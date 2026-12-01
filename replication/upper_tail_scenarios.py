@@ -17,7 +17,8 @@ LOCATION = ["sector_hom_cod", "depto"]
 CELL = ["occupation", "size", "formal"]
 LOCAL = LOCATION + CELL
 DESIGNS = {"collapsed": (9, "101+"), "detailed": (10, "201+")}
-SCENARIOS = ("formalize_same_size", "formal_to_top", "informal_to_top", "combined_formal_top")
+SCENARIOS = ("formalize_same_size", "formal_to_top", "informal_to_top", "all_to_top_same_formality",
+             "combined_formal_top")
 MODEL_TERMS = r"osf::o(\d+)_g(\d{2})_f([01])"
 
 
@@ -66,6 +67,8 @@ def scenario_destination(origin, scenario, top):
         destination.loc[origin.formal.eq(1), "size"] = top
     elif scenario == "informal_to_top":
         destination.loc[origin.formal.eq(0), "size"] = top
+    elif scenario == "all_to_top_same_formality":
+        destination["size"] = top
     elif scenario == "combined_formal_top":
         destination["size"] = top
         destination["formal"] = 1
@@ -198,7 +201,8 @@ def income_summary(strata, moved, origin, final, b, cov, critical, method, perso
                 aggregation_error_pp=gain-direct_gain), increment
 
 
-def evaluate(design, top, label, people, cells, coefficients, covariances, critical, outputs, rules_to_check=None):
+def evaluate(design, top, label, people, cells, coefficients, covariances, critical, outputs,
+             rules_to_check=None, scenarios=SCENARIOS):
     pooled_local = destination_counts(cells, top)
     national = pooled_local.groupby(level=CELL).sum()
     values, terms = cell_coefficients(coefficients, top)
@@ -213,7 +217,7 @@ def evaluate(design, top, label, people, cells, coefficients, covariances, criti
     origin = values.index.get_indexer(pd.MultiIndex.from_frame(strata[CELL]))
     if (origin < 0).any():
         raise ValueError("An observed 2025 origin has no identified M2 cell coefficient")
-    for scenario in SCENARIOS:
+    for scenario in scenarios:
         destination = scenario_destination(strata, scenario, top)
         index = pd.MultiIndex.from_frame(destination[CELL])
         local_index = pd.MultiIndex.from_frame(destination[LOCAL])
@@ -283,13 +287,14 @@ def check_long_panel(people, cells, output_names):
     checked = {name: [] for name in output_names}
     # These screens depend only on 2025. Prior years enter the long-panel pooled_n30 screen.
     comparable = {"unrestricted", "target_n30"}
+    published = pd.read_csv(archive / "income_scenarios.csv").rename(columns={"support": "rule"})
+    published = published.loc[published.rule.isin(comparable)]
+    published_scenarios = published.scenario.str.replace("_101", "_top", regex=False).unique()
     evaluate("collapsed", 9, "101+", historical, cells, coefficients, covariances,
-             np.nan, checked, rules_to_check=comparable)
+             np.nan, checked, rules_to_check=comparable, scenarios=published_scenarios)
     rebuilt = pd.DataFrame(checked["results"])
     rebuilt["scenario"] = rebuilt.scenario.str.replace("_top", "_101", regex=False)
-    published = pd.read_csv(archive / "income_scenarios.csv").rename(columns={"support": "rule"})
-    compare = rebuilt.merge(published.loc[published.rule.isin(comparable)], on=["scenario", "rule", "method"],
-                            validate="one_to_one")
+    compare = rebuilt.merge(published, on=["scenario", "rule", "method"], validate="one_to_one")
     if len(compare) != 16:
         raise ValueError("Incomplete historical M2 scenario comparison")
     for fresh, old in (("gain_all_pct", "gain_pct"), ("gain_movers_pct", "mover_gain_pct"),
@@ -299,6 +304,18 @@ def check_long_panel(people, cells, output_names):
             "max_long_panel_gain_difference_pp": (compare.gain_all_pct-compare.gain_pct).abs().max(),
             "long_panel_check": "Archived 2008–25 M2 slopes and 2025 microdata reproduce the published gains and "
                                 "movers under the nationally estimable and 2025 minimum-30 rules, for both baselines."}
+
+
+def check_size_only(results):
+    """The formal and informal moves partition the joint assignment under each support rule."""
+    keys = ["classification", "rule", "method"]
+    indexed = results.set_index(["scenario"] + keys).sort_index()
+    fields = ["intended_n", "intended_workers", "effective_movers_n", "effective_movers",
+              "effective_movers_share_pct", "gain_all_pct"]
+    parts = indexed.loc["formal_to_top", fields] + indexed.loc["informal_to_top", fields]
+    joint = indexed.loc["all_to_top_same_formality", fields]
+    pd.testing.assert_frame_equal(joint, parts, rtol=1e-12, atol=1e-10)
+    return float((joint.gain_all_pct - parts.gain_all_pct).abs().max())
 
 
 def main():
@@ -347,10 +364,12 @@ def main():
     historical_check = check_long_panel(people, cells, outputs)
     frames = {name: pd.DataFrame(rows) for name, rows in outputs.items()}
     results = frames["results"]
-    if len(results) != 96 or results.duplicated(["classification", "scenario", "rule", "method"]).any():
+    expected_rows = len(DESIGNS) * len(SCENARIOS) * 6 * 2  # Six support rules and two income baselines.
+    if len(results) != expected_rows or results.duplicated(["classification", "scenario", "rule", "method"]).any():
         raise ValueError("Incomplete or repeated scenario evaluations")
     if results.groupby(["classification", "method"]).baseline_weekly_income.nunique().ne(1).any():
         raise ValueError("The all-worker income denominator varies by destination or support rule")
+    partition_error = check_size_only(results)
     previous = pd.read_csv(ROOT / "replication/status_output/income_population.csv").iloc[0]
     np.testing.assert_allclose([len(people), people.fex.sum(), people.loc[people.formal.eq(0), "fex"].sum()],
                                previous[["n", "workers", "informal_workers"]], rtol=1e-12)
@@ -364,6 +383,7 @@ def main():
         "target_estimation_rows": len(people), "annualized_2025_workers": people.fex.sum(),
         "sector_department_clusters": clusters, "t_degrees_of_freedom": clusters-1,
         "scenario_rows": len(results), "max_person_vs_cell_difference_pp": results.aggregation_error_pp.abs().max(),
+        "max_size_only_vs_formal_plus_informal_difference_pp": partition_error,
         "max_abs_2025_log_fitted_discrepancy": eta_errors, **historical_check,
         "population": "The same 2025 people and FEX_C18/12 weights as in the long-panel M2. Hours stay fixed.",
         "baseline": "All-worker gain is the change in weighted total real weekly income over the full baseline total. "

@@ -5,8 +5,9 @@
   "annualized_2025_workers": 22563534.76888833,
   "sector_department_clusters": 556,
   "t_degrees_of_freedom": 555,
-  "scenario_rows": 96,
+  "scenario_rows": 120,
   "max_person_vs_cell_difference_pp": 4.263256414560601e-14,
+  "max_size_only_vs_formal_plus_informal_difference_pp": 3.552713678800501e-15,
   "max_abs_2025_log_fitted_discrepancy": {
     "collapsed": 7.904787935331115e-13,
     "detailed": 1.1368683772161603e-13

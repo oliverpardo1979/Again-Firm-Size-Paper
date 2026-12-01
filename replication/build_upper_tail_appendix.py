@@ -20,6 +20,7 @@ SCENARIOS = {
     'formalize_same_size': 'Formalize at current size',
     'formal_to_top': 'Formal to formal top size',
     'informal_to_top': 'Informal to informal top size',
+    'all_to_top_same_formality': 'All to top size, same formality',
     'combined_formal_top': 'All to formal top size',
 }
 
@@ -210,7 +211,7 @@ def scenarios_table(data):
         line(['', '', r'\multicolumn{3}{c}{Predicted baseline income}', r'\shortstack{Observed}']),
         r'\cmidrule(lr){3-5}',
         line(['Assignment', 'Movers', 'All', r'\shortstack{Pooled\\\(n\geq30\)}', r'\shortstack{2025\\\(n\geq30\)}','baseline'])], rows,
-        r'Weekly labor income is aggregated over the same 2025 workforce in both panels. Movers gives the share of all workers assigned to a different, estimable destination before any local count restriction. All gives the resulting percentage change in total income. The two restricted columns require 30 records in the destination sector, department, employment, size, and formality cell in the indicated period. Workers without an eligible destination stay at origin. The last column applies unrestricted M2 wage ratios to observed baseline earnings. Brackets report 95 percent delta-method intervals with sector-department clustering, conditional on baseline earnings, hours, weights, and assignments.')
+        r'Both panels use the same 2025 workers, hours, and expansion weights. Movers gives the percentage of workers who change size or formality under the unrestricted assignment. All gives the percentage change in total weekly income for the whole workforce. The two restricted columns require at least 30 observations with the destination size and formality in the same sector, department, and employment category over the indicated period. Workers without an eligible destination keep their baseline income. The last column applies unrestricted M2 wage ratios to observed earnings. Brackets give 95 percent delta-method intervals from the sector-department clustered covariance matrix, conditional on baseline earnings, hours, weights, and assignments.')
 
 
 def main():
