@@ -241,6 +241,66 @@ inference only. Do not combine the old bootstrap results with current estimates.
 
 ## Validation
 
+### Firms with 101–200 and 201 or more workers in 2021–2025
+
+The redesigned questionnaire records 101–200 workers as P3069 code 9 and
+201 or more as code 10. Both responses occur in each of the 60 months. The
+full-period regressions continue to pool the two responses. The extension
+first estimates M0, M1 and M2 for 2021–2025 using that pooled category as the
+reference. The second set of models uses ten categories and 201+ as the
+reference on the same 1,679,365 observations. M2 compares workers within
+employment status and formality. The source questionnaire and field
+instructions are available from DANE. [Questionnaire](https://microdatos.dane.gov.co/index.php/catalog/853/download/24257#page=58)
+and [2025 field manual, p. 115](https://microdatos.dane.gov.co/index.php/catalog/886/download/24400#page=116).
+
+Set GEIH_RAW_DIR to the directory with the 50 DANE archives for 2021–2025
+listed in [the source manifest](primary_income_output/raw_source_manifest.json).
+If the complete annual records have not yet been built, run the first command
+below. The second runs the upper-size exercise from source records through
+the manuscript figure and tables.
+
+~~~sh
+python replication/reconstruct_primary_income.py --years 2021 2022 2023 2024 2025
+python replication/run_primary_revision.py --suite upper-tail --rscript Rscript
+~~~
+
+Use the runner's --records argument for complete annual CSVs in another
+directory. The builder verifies the archive hashes, joins the original
+P3069 response by year, month, household and person keys, and reconciles each
+respondent's expansion weight and collapsed size with the primary sample.
+There are 1,679,422 eligible records and 57 sector-department-year singleton
+observations. Monthly counts and totals using FEX_C18 divided by 12 are in
+[sample_monthly.csv](upper_tail_output/sample_monthly.csv).
+[sample_size_cells.csv](upper_tail_output/sample_size_cells.csv) gives
+unweighted counts and weighted employment for the estimation sample.
+
+Outputs are in the [upper-tail replication directory](upper_tail_output).
+The pooled M2 figure requires 30 observations and 10 sector-department
+clusters at both sizes. Annual models fit each year separately. The endpoint
+tests fit 2021 and 2025 jointly and retain the cross-year covariance under
+four clustering procedures. The split specification uses 150.5 workers for
+101–200 and 250 for 201+ in the continuous-size benchmarks, with alternatives
+of 201 and 300 for the open category. The categorical regressions use only
+the reported ranges.
+
+The income scenarios use the 2025 population and the pooled coefficients
+from each classification. Workers whose destination fails a support rule
+keep their baseline earnings and stay in the all-worker denominator.
+The population, hours and weights are common to both classifications.
+Each model supplies its own baseline fitted income. The observed-income
+sensitivity uses the same baseline earnings in both. The independent
+microdata calculation checks the pooled and annual coefficients, support,
+uncertainty and endpoint changes. It also verifies the collapsed annual
+results against the original manuscript. See the
+[independent checks](upper_tail_output/independent_validation.json) and
+[scenario checks](upper_tail_output/scenario_validation.json).
+
+To rebuild the new tables and figure from the aggregate results only:
+
+~~~sh
+python replication/run_primary_revision.py --suite upper-tail --start build_upper_tail_benchmarks.py --rscript Rscript
+~~~
+
 ### Checking the 101+ revision against the previous manuscript
 
 For this revision the 86 archives in `primary_income_output/raw_source_manifest.json`
