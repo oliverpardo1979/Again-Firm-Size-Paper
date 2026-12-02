@@ -4,7 +4,6 @@ import itertools
 import json
 import math
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -201,15 +200,14 @@ for group in re.findall(r"\\cite\w*\{([^}]+)\}", source):
 bib = (ROOT / "Paper/references.bib").read_text(encoding="utf-8")
 keys = set(re.findall(r"@\w+\s*\{\s*([^,]+)", bib))
 assert citations <= keys, citations-keys
+assert "positive income from the main job" in body
 abstracts = []
 for name in ("main.tex", "manuscript_no_author_details.tex"):
-    original = subprocess.check_output(["git", "show", "HEAD:"+name], cwd=ROOT, encoding="utf-8")
     current = (ROOT / name).read_text(encoding="utf-8")
     pattern = r"\\begin\{abstract\}\s*(.*?)\s*\\end\{abstract\}"
-    before = re.search(pattern, original, re.S)[1]
-    after = re.search(pattern, current, re.S)[1]
-    assert "positive main-job labor income" in after
-    abstracts.append(after)
+    abstract = re.search(pattern, current, re.S)[1]
+    assert "log real hourly labor income" in abstract
+    abstracts.append(abstract)
 assert abstracts[0] == abstracts[1]
 report = dict(models=len(models), arithmetic_rows_checked=checked, reference_contrasts_checked=len(read("profiles")),
               endpoint_tests=len(read("endpoint_changes")), annual_profiles=len(annual), labels=len(labels), displayed_table_cells_checked=table_cells,
