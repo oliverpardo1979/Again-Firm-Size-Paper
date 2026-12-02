@@ -30,8 +30,7 @@ The difference between the formal and informal solo log-wage gaps has
 The formal-informal elasticity difference is significant under every procedure
 (\(p<0.001\)).
 
-The endpoint rows in this comparison extend M0, not M2, by interacting all
-its coefficients with year:
+For the endpoint tests in this table, we interact each M0 coefficient with survey year.
 \begin{equation}\label{eq:benchmark-dynamics}
  \ln(w_{iosdt}) =
  \sum_{\tau\in\mathcal T}\mathbf{1}\{t=\tau\}
@@ -39,26 +38,25 @@ its coefficients with year:
        +X_i'\gamma_\tau+\rho_{o\tau}\right]
  +\lambda_{s\times d\times t}+\varepsilon_{iosdt}.
 \end{equation}
-They retain common size profiles across employment categories within
-formality. M2 endpoint inference is reported separately in
-Table~\ref{tab:status-endpoint-clustering}.
+Within each formality group, the size gaps in this model are common across employment
+categories. Table~\ref{tab:status-endpoint-clustering} reports the separate endpoint tests
+for M2.
 
-Under M0, the widening of the informal solo earnings shortfall between 2008 and 2025 has \(p\)-values of 0.040 with industry
-clustering, 0.061 with region clustering, and 0.118 with two-way
-clustering. It is significant at 5 percent with industry and industry-region
-clustering (\(p=0.002\)), but not with the other two procedures.
-The formal change is insignificant under every procedure.
+Under M0, the informal solo earnings gap widened between 2008 and 2025. The change is
+significant at 5 percent with industry-region clustering (\(p=0.002\)) and with industry
+clustering (\(p=0.040\)). With region clustering the test gives \(p=0.061\), and with
+two-way clustering \(p=0.118\). For formal solo workers, none of the procedures yields a
+significant change.
 
-These checks address alternative assumptions about residual dependence,
-not the exact GEIH sampling variance. GEIH uses stratified, multistage
-geographical sampling, with successive selections ending in segments of
-approximately ten dwellings \citep{DANE2008GEIHDesign,DANE2025GEIHDesign}.
-The model file retains expansion weights but not the sampling-stratum,
-primary-unit, or segment identifiers needed to reconstruct that design.
-Industry-region intersections can separate workers who belong to the
-same household or geographical sampling unit but work in different industries.
-Region and two-way clustering allow dependence across such industries,
-but neither reproduces the survey's stratification and selection stages.
+These checks vary the assumptions about which observations can have correlated errors. The
+GEIH draws a stratified, multistage geographical sample, with successive selections ending
+in segments of approximately ten dwellings \citep{DANE2008GEIHDesign,DANE2025GEIHDesign}.
+The analysis file contains expansion weights. Reconstructing the survey's sampling variance
+would also require the sampling-stratum, primary-unit, and segment identifiers.
+Industry-region clustering can separate people who live in the same household or sampling
+unit and work in different industries. Region and two-way clustering allow for dependence
+across those industries. Neither reproduces the survey's stratification and selection
+stages.
 
 \input{Paper/sections/regression_inference_clustering_table}
 % Temporarily omitted from the manuscript. Source and replication outputs are retained.

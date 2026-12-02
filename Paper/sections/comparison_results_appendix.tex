@@ -1,7 +1,8 @@
-Appendix Table~\ref{tab:preferred-clustering-sensitivity} holds the sample
-fixed across three control sets. Its two inference columns use exactly the
-same coefficients and different clustering levels. In M0,
-the formal solo earnings shortfall is 14.7 percent relative to 101+. Its log-point standard error rises from 0.037 with industry-region clustering to 0.090 with industry clustering.
+Table~\ref{tab:preferred-clustering-sensitivity} compares three sets of controls on the same
+sample. For each specification, both inference columns use the same coefficients. In M0,
+formal solo workers earn an estimated 14.7 percent less than their 101+ counterparts. The
+standard error of this gap in log points is 0.037 with industry-region clustering and 0.090
+with industry clustering.
 \input{Paper/sections/regression_preferred_clustering_table}
 \FloatBarrier
 
@@ -32,15 +33,13 @@ coefficients from M0's coefficients. The regression is
        \widetilde{\theta}_g F_i)D_{ig}
   + X_i'\gamma+\lambda_{s\times t}+\varepsilon_{ist}.
 \end{equation}
-Inference clusters by industry. Solo earnings fall 28.9
-percent below 101+ earnings in informal employment and
-15.4 percent below in formal employment. The
-industry-clustered test for the formal solo contrast gives \(p=0.074\).
-For the formal categories from 2--3 to 51--100 workers, the shortfalls range
-from 8.4 to 13.5 percent and are
-statistically significant. Table~\ref{tab:formality-interaction-coefficients}
-gives the informal size gap, the formal-minus-informal difference in size
-gaps, and the formal size gap for each category.
+We cluster standard errors by industry. Solo workers earn an estimated 28.9 percent less per
+hour than 101+ workers in informal employment and 15.4 percent less in formal employment.
+The formal solo comparison has \(p=0.074\). For formal workers in the remaining sizes from
+2--3 to 51--100, the estimated gaps range from 8.4 to 13.5 percent below 101+ and are
+statistically significant. Table~\ref{tab:formality-interaction-coefficients} gives each
+category's informal size gap, the formal-minus-informal difference between gaps, and the
+formal size gap.
 
 \input{Paper/sections/regression_formality_interaction_coefficients_table}
 \begin{figure}[htbp]
@@ -87,10 +86,12 @@ workers and constrain the log-wage ratio to change at a constant annual rate.
 \end{figure}
 \input{Paper/sections/regression_firm_size_trend_test}
 
-The next two figures estimate Equation~(\ref{eq:formality-interaction})
-separately by year, replacing industry-year effects with industry effects.
-They omit status-in-employment and region controls and use
-industry-clustered inference. In 2025 formal solo workers earned an estimated 10.6 percent less than their 101+ counterparts, with a confidence interval that includes zero. The corresponding informal shortfall was 35.2 percent.
+For the next two figures we estimate Equation~(\ref{eq:formality-interaction}) separately by
+year with industry fixed effects. These regressions omit status-in-employment and region
+controls and cluster standard errors by industry. In 2025 formal solo workers earned an
+estimated 10.6 percent less than their 101+ counterparts, with a confidence interval that
+includes zero. Informal solo workers earned an estimated 35.2 percent less than their own
+101+ counterparts.
 
 \begin{figure}[htbp]
   \centering
