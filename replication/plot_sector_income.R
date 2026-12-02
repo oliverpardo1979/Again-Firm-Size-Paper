@@ -48,7 +48,7 @@ for (lang in c("en", "es")) {
     scale_linetype_manual(values = linetypes, name = NULL) +
     scale_size_area(max_size = 3.8, breaks = c(.25, .50, .75),
       labels = label_percent(accuracy = 1),
-      name = if (es) "% dentro de sector-a\u00f1o" else "% within sector-year") +
+      name = if (es) "% dentro de sector-a\u00f1o" else "% within industry-year") +
     scale_x_discrete(expand = expansion(add = c(.3, .4)), drop = FALSE) +
     scale_y_continuous(labels = label_comma(accuracy = 1), breaks = breaks_pretty(n = 3),
       expand = expansion(mult = c(.12, .18))) +
@@ -82,4 +82,4 @@ for (lang in c("en", "es")) {
   ggsave(paste0(base, ".pdf"), p, device = grDevices::pdf, version = "1.5", useDingbats = FALSE,
     width = 6.5, height = 7, bg = "white")
 }
-message("Regenerated the sector figure in two columns, in English and Spanish.")
+message("Regenerated the industry figure in two columns, in English and Spanish.")

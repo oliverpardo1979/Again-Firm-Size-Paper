@@ -7,7 +7,7 @@ Table~\ref{tab:firm-size-wage-premium-regressions} compares workers in each
 size category with workers in firms with 101 or more workers (101+).
 Successive columns add controls, ending with Equation~(\ref{eq:common-premium}).
 For solo workers, the estimated gap is \(-1.028\) log points
-without controls, \(-0.832\) with sector-year effects,
+without controls, \(-0.832\) with industry-year effects,
 and \(-0.613\) after adding sex, age, age squared, and education.
 Adding formality brings the gap to \(-0.372\) log points.
 Solo workers thus earn an estimated 31.1 percent less per hour
@@ -16,7 +16,7 @@ are statistically significant, and all four columns use the same sample.
 
 \input{Paper/sections/regression_firm_size_table}
 
-Observed worker characteristics, sector-year conditions, and formality account
+Observed worker characteristics, industry-year conditions, and formality account
 for a substantial part of the raw association between size and pay. Solo workers still earn less per hour than workers in 101+ firms after adjustment. This pattern is consistent with evidence that worker
 composition accounts for part, but not all, of size-related wage differences
 \citep{BrownMedoff1989,troske1999evidence,Schaffner1998,
@@ -26,9 +26,9 @@ and informal workers, but does not allow their firm-size premiums to differ.
 
 Table~\ref{tab:firm-size-local-geography-robustness} keeps that restriction
 and adds geographic and status-in-employment controls. The solo coefficient
-is \(-0.372\) with sector-year effects,
-\(-0.352\) after adding department-year effects, and
-\(-0.337\) with sector-department-year effects.
+is \(-0.372\) with industry-year effects,
+\(-0.352\) after adding region-year effects, and
+\(-0.337\) with industry-region-year effects.
 Equation~(\ref{eq:common-premium-geography}) also controls for status in
 employment. Its coefficient of \(-0.343\) in column (4)
 corresponds to a solo earnings shortfall of 29.1 percent.
@@ -75,7 +75,7 @@ profiles. The lowest formal point estimate is in the 2--3 category.
   \label{fig:preferred-formality-premium}
   \begin{minipage}{0.95\textwidth}
     \footnotesize
-    Notes: Zero denotes the 101+ category within each formality group. Confidence intervals use sector-department clustering.
+    Notes: Zero denotes the 101+ category within each formality group. Confidence intervals use industry-region clustering.
   \end{minipage}
 \end{figure}
 
@@ -83,13 +83,13 @@ Appendix Table~\ref{tab:preferred-clustering-sensitivity} compares
 inference for columns (1), (3), and (4) of
 Table~\ref{tab:firm-size-local-geography-formality-robustness} on a common
 sample. The estimated shortfall for formal solo workers is 15.4
-percent with sector-year effects and 14.7 percent
+percent with industry-year effects and 14.7 percent
 under M0. In M0, the standard error of the formal solo log-wage gap,
 \(\widehat\beta_{\mathrm{Solo}}+\widehat\theta_{\mathrm{Solo}}\), is 0.037
-with sector-department clustering and 0.090 with sector clustering.
+with industry-region clustering and 0.090 with industry clustering.
 The corresponding two-sided \(p\)-values are below 0.001 and 0.096.
 Appendix Table~\ref{tab:preferred-clustering-comparison} extends this
-comparison to department and two-way clustering. With two-way clustering,
+comparison to region and two-way clustering. With two-way clustering,
 the formal solo contrast has \(p=0.074\). For the seven formal categories
 from 2--3 through 51--100, earnings are significantly below 101+ under all
 four clustering procedures.
@@ -98,7 +98,7 @@ At 11--19 workers, the formal earnings shortfall is
 11.1 percent and remains significant with two-way
 clustering (\(p<0.001\)). The informal contrast points in the opposite direction.
 Its \(p\)-value is 0.151 with two-way clustering, although it is significant
-at 5 percent with sector-department clustering.
+at 5 percent with industry-region clustering.
 
 Table~\ref{tab:preferred-formality-gap} reports formal-informal wage gaps
 from Equation~(\ref{eq:main}). Formal workers earn 59.6 percent more
@@ -125,7 +125,7 @@ Table~\ref{tab:firm-size-wage-premium-regressions}.
 
 Appendix Table~\ref{tab:formality-interaction-coefficients} and
 Figure~\ref{fig:firm-size-formality-premium} report the simpler interacted
-model in Equation~(\ref{eq:formality-interaction}), with sector-year controls.
+model in Equation~(\ref{eq:formality-interaction}), with industry-year controls.
 Table~\ref{tab:formal-101-contrasts} reports its
 within-formal comparisons against 101+, and Table~\ref{tab:formal-wage-gap-by-size} reports its formal-informal gaps.
 
@@ -142,7 +142,7 @@ variants with the literature means without worker-heterogeneity controls and
 with observable worker controls reported by \citet{DiegmannMullerSchoefer2026}.
 The raw Colombian elasticity is 0.205, compared with their mean of 0.062
 without worker-heterogeneity controls. After worker characteristics, status in employment,
-sector-department-year effects, and formality are added, a model imposing
+industry-region-year effects, and formality are added, a model imposing
 a common slope gives 0.060, compared with the literature mean of 0.036.
 
 \input{Paper/sections/regression_preferred_elasticity_table}
@@ -167,7 +167,7 @@ for informal 101+ workers than for several intermediate categories.
 Appendix Table~\ref{tab:firm-size-elasticity-benchmark} reports the simpler
 elasticities of 0.029 for formal workers and 0.132 for informal workers.
 They come from separate-formality regressions based on Equation~(\ref{eq:elasticity}),
-with sector-year controls and no status-in-employment controls.
+with industry-year controls and no status-in-employment controls.
 Appendix Table~\ref{tab:polynomial-size-profile} reports the quadratic model in
 Equation~(\ref{eq:polynomial-size-profile}), which uses the M0 controls.
 Figure~\ref{fig:polynomial-size-profile} overlays its curves on the categorical

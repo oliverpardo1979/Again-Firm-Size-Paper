@@ -7,6 +7,10 @@ The manuscript uses the corrected primary-job-income sample adopted on October
 [HISTORICAL_REPLICATION.md](HISTORICAL_REPLICATION.md). Their numerical results
 refer to earlier data definitions and must not be read as current estimates.
 
+In the manuscript, `industry` corresponds to the survey field `sector`.
+A `region` is a Colombian department or Bogotá, identified by `depto`.
+The stored clustering label `Sector-department` denotes an industry-region intersection.
+
 The current sample includes all twelve months in 2008-2019 and 2021-2025,
 workers aged 15-120, positive observed main-job income, positive usual weekly
 hours in the main job (at most 168), positive weights, and complete controls.

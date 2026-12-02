@@ -56,13 +56,13 @@ table("regression_preferred_quadratic_table.tex", "Quadratic size profiles with 
       "tab:polynomial-size-profile", "lcc", ["Term", "Formal workers", "Informal workers"], rows,
       r"Both columns come from Equation~(\ref{eq:polynomial-size-profile}) on the common estimation sample, with 101+ assigned "
       r"150 workers. The last row reports percentage premiums of solo workers relative to 101+ workers within each formality group. "
-      r"Parentheses contain sector-department-clustered standard errors. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
+      r"Parentheses contain industry-region-clustered standard errors. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
 
 rows = []
-for clustering in ("Sector-department", "Sector"):
+for clustering, label in (("Sector-department", "Industry-region"), ("Sector", "Industry")):
     if rows:
         rows.append(r"    \midrule")
-    rows.append(r"    \multicolumn{6}{l}{\textit{" + clustering + r" clustering}} \\")
+    rows.append(r"    \multicolumn{6}{l}{\textit{" + label + r" clustering}} \\")
     for top in (101, 150, 250):
         premiums = [f'{float(select(predictions, top=top, group=g, size="Solo")["premium"]):.1f}' for g in ("Formal", "Informal")]
         pvalues = [pvalue(select(tests, top=top, group=g, clustering=clustering)) for g in ("Formal", "Informal", "Joint")]
@@ -74,6 +74,6 @@ table("regression_preferred_quadratic_sensitivity_table.tex", "Top-bin sensitivi
       r"each assigned top-bin size. All other size assignments, observations, controls, and weights remain fixed. The "
       r"$p$-values test whether the unrestricted categorical profiles from Equation~(\ref{eq:main}) lie on the specified "
       r"quadratic. Wald tests use an $F_{q,G-1}$ reference distribution, with $q=6$ within each formality group and "
-      r"$q=12$ jointly. There are 559 sector-department clusters or 17 sector clusters. "
+      r"$q=12$ jointly. There are 559 industry-region clusters or 17 industry clusters. "
       r"The value 150 is the baseline assignment, not an observed mean for 101+.")
 print("Generated two preferred quadratic tables.")

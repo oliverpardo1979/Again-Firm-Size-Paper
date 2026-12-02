@@ -1,15 +1,15 @@
 Table~\ref{tab:preferred-clustering-comparison} extends the inference
 comparison for M0 while holding coefficients and samples fixed. It reports tests
-with sector-department intersections, sector, department, and two-way sector
-and department clustering. The M0 and elasticity models contain
-5,426,174 observations, 559 intersections, 17 sectors, and 33 departments.
+with industry-region intersections, industry, region, and two-way industry
+and region clustering. The M0 and elasticity models contain
+5,426,174 observations, 559 intersections, 17 industries, and 33 regions.
 The joint endpoint model contains 634,026 observations and 540 intersections,
-with the same numbers of sectors and departments.
+with the same numbers of industries and regions.
 
-Sector-department clustering allows dependence across workers and years
-within each intersection. Sector clustering permits dependence across
-departments within a sector, whereas department clustering permits dependence
-across sectors within a department. Two-way clustering allows both, unlike
+Industry-region clustering allows dependence across workers and years
+within each intersection. Industry clustering permits dependence across
+regions within an industry, whereas region clustering permits dependence
+across industries within a region. Two-way clustering allows both, unlike
 clustering on their intersections \citep{CameronMiller2015}.
 
 Tests of individual coefficients and contrasts are two-sided. Their
@@ -20,13 +20,13 @@ For joint hypotheses, we use Wald \(F\) tests. Their numerator degrees of
 freedom equal the number of restrictions, and their denominator degrees of
 freedom equal \(G-1\).
 
-The estimated formal solo shortfall is imprecise with sector clustering
+The estimated formal solo shortfall is imprecise with industry clustering
 (\(p=0.096\)) or two-way clustering (\(p=0.074\)). Formal workers in
 every category from 2--3 through 51--100 earn significantly less than
 101+ workers under all four procedures. The nine formal-informal wage gaps
 within a given size are also significant under each procedure.
 The difference between the formal and informal solo log-wage gaps has
-\(p=0.0566\) with two-way clustering and \(p=0.0698\) with sector clustering.
+\(p=0.0566\) with two-way clustering and \(p=0.0698\) with industry clustering.
 The formal-informal elasticity difference is significant under every procedure
 (\(p<0.001\)).
 
@@ -43,9 +43,9 @@ They retain common size profiles across employment categories within
 formality. M2 endpoint inference is reported separately in
 Table~\ref{tab:status-endpoint-clustering}.
 
-Under M0, the widening of the informal solo earnings shortfall between 2008 and 2025 has \(p\)-values of 0.040 with sector
-clustering, 0.061 with department clustering, and 0.118 with two-way
-clustering. It is significant at 5 percent with sector and sector-department
+Under M0, the widening of the informal solo earnings shortfall between 2008 and 2025 has \(p\)-values of 0.040 with industry
+clustering, 0.061 with region clustering, and 0.118 with two-way
+clustering. It is significant at 5 percent with industry and industry-region
 clustering (\(p=0.002\)), but not with the other two procedures.
 The formal change is insignificant under every procedure.
 
@@ -55,9 +55,9 @@ geographical sampling, with successive selections ending in segments of
 approximately ten dwellings \citep{DANE2008GEIHDesign,DANE2025GEIHDesign}.
 The model file retains expansion weights but not the sampling-stratum,
 primary-unit, or segment identifiers needed to reconstruct that design.
-Sector-department intersections can separate workers who belong to the
-same household or geographical sampling unit but work in different sectors.
-Department and two-way clustering allow dependence across such sectors,
+Industry-region intersections can separate workers who belong to the
+same household or geographical sampling unit but work in different industries.
+Region and two-way clustering allow dependence across such industries,
 but neither reproduces the survey's stratification and selection stages.
 
 \input{Paper/sections/regression_inference_clustering_table}

@@ -47,7 +47,7 @@ for (lang in c("en", "es")) {
     geom_label(aes(label = sprintf("%.1f%%", premium)), fill = "black", color = "white", size = 2.8, vjust = -1.1) +
     facet_wrap(~group, nrow = 1) + shape_scale(es) +
     scale_y_continuous(labels = label_percent(scale = 1), expand = expansion(mult = c(.07, .18))) +
-    labs(title = if (es) "Brechas por tama\u00f1o y formalidad, modelo sector-a\u00f1o" else "Firm-size wage gaps by formality with sector-year controls",
+    labs(title = if (es) "Brechas por tama\u00f1o y formalidad, modelo sector-a\u00f1o" else "Firm-size wage gaps by formality with industry-year controls",
       subtitle = if (es) paste("Referencia: trabajadores en empresas de 101+ del mismo grupo.", ci_note) else paste("Relative to 101+ workers of the same formality status.", ci_note),
       x = xlab, y = ylab) + theme_paper
   save_plot(p, "fig74", lang, 12, 6)
@@ -116,7 +116,7 @@ for (lang in c("en", "es")) {
     scale_y_continuous(labels = label_percent(scale = 1)) +
     labs(title = if (es) "Aproximaci\u00f3n polin\u00f3mica al perfil salarial" else "Polynomial approximation to the firm-size wage profile",
       subtitle = if (es) "L\u00edneas: funciones cuadr\u00e1ticas. Puntos: estimaciones categ\u00f3ricas con controles sector-a\u00f1o" else
-        "Lines: quadratic functions. Points: categorical estimates with sector-year controls",
+        "Lines: quadratic functions. Points: categorical estimates with industry-year controls",
       x = if (es) "Tama\u00f1o asignado de empresa, escala logar\u00edtmica" else "Assigned firm size, log scale",
       y = ylab, color = NULL, linetype = NULL, shape = NULL) + theme_paper
   save_plot(p, "fig78", lang, 11, 6)

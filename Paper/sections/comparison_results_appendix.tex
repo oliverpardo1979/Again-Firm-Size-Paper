@@ -1,7 +1,7 @@
 Appendix Table~\ref{tab:preferred-clustering-sensitivity} holds the sample
 fixed across three control sets. Its two inference columns use exactly the
 same coefficients and different clustering levels. In M0,
-the formal solo earnings shortfall is 14.7 percent relative to 101+. Its log-point standard error rises from 0.037 with sector-department clustering to 0.090 with sector clustering.
+the formal solo earnings shortfall is 14.7 percent relative to 101+. Its log-point standard error rises from 0.037 with industry-region clustering to 0.090 with industry clustering.
 \input{Paper/sections/regression_preferred_clustering_table}
 \FloatBarrier
 
@@ -21,7 +21,7 @@ Table~\ref{tab:firm-size-wage-premium-regressions} as percentage earnings gaps r
 \FloatBarrier
 
 The simpler interacted comparison model includes worker characteristics and
-sector-year fixed effects but omits status-in-employment and department
+industry-year fixed effects but omits status-in-employment and region
 controls. Write its formality coefficient as \(\widetilde\phi\), its informal
 size coefficients as \(\widetilde\beta_g\), and its formal-minus-informal
 size differences as \(\widetilde\theta_g\). Tildes distinguish these
@@ -32,10 +32,10 @@ coefficients from M0's coefficients. The regression is
        \widetilde{\theta}_g F_i)D_{ig}
   + X_i'\gamma+\lambda_{s\times t}+\varepsilon_{ist}.
 \end{equation}
-Inference clusters by sector. Solo earnings fall 28.9
+Inference clusters by industry. Solo earnings fall 28.9
 percent below 101+ earnings in informal employment and
 15.4 percent below in formal employment. The
-sector-clustered test for the formal solo contrast gives \(p=0.074\).
+industry-clustered test for the formal solo contrast gives \(p=0.074\).
 For the formal categories from 2--3 to 51--100 workers, the shortfalls range
 from 8.4 to 13.5 percent and are
 statistically significant. Table~\ref{tab:formality-interaction-coefficients}
@@ -46,7 +46,7 @@ gaps, and the formal size gap for each category.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{fig74_101_\figurelang.png}
-  \caption{Earnings gaps relative to 101+ by formality in the sector-year comparison model}
+  \caption{Earnings gaps relative to 101+ by formality in the industry-year comparison model}
   \label{fig:firm-size-formality-premium}
 \end{figure}
 \input{Paper/sections/regression_formal_101_contrasts_table}
@@ -88,21 +88,21 @@ workers and constrain the log-wage ratio to change at a constant annual rate.
 \input{Paper/sections/regression_firm_size_trend_test}
 
 The next two figures estimate Equation~(\ref{eq:formality-interaction})
-separately by year, replacing sector-year effects with sector effects.
-They omit status-in-employment and department controls and use
-sector-clustered inference. In 2025 formal solo workers earned an estimated 10.6 percent less than their 101+ counterparts, with a confidence interval that includes zero. The corresponding informal shortfall was 35.2 percent.
+separately by year, replacing industry-year effects with industry effects.
+They omit status-in-employment and region controls and use
+industry-clustered inference. In 2025 formal solo workers earned an estimated 10.6 percent less than their 101+ counterparts, with a confidence interval that includes zero. The corresponding informal shortfall was 35.2 percent.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{fig76_101_\figurelang.png}
-  \caption{Wage gaps relative to 101+ by formality with sector controls, 2008 and 2025}
+  \caption{Wage gaps relative to 101+ by formality with industry controls, 2008 and 2025}
   \label{fig:adjusted-formality-endpoints}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{fig75_101_\figurelang.png}
-  \caption{Solo wage gaps relative to 101+ by formality over time, with sector controls}
+  \caption{Solo wage gaps relative to 101+ by formality over time, with industry controls}
   \label{fig:large-firm-formality-premium-over-time}
 \end{figure}
 \FloatBarrier
@@ -116,9 +116,9 @@ elasticity exercise but retains the simpler controls. Its coefficient
   + \lambda_{s\times t}+\varepsilon_{ist}.
 \end{equation}
 The raw model includes assigned log size only. The controlled model includes
-worker characteristics, formality, and sector-year effects. Formal and
+worker characteristics, formality, and industry-year effects. Formal and
 informal slopes in this comparison come from separate regressions,
-which omit the constant formality indicator. All use sector clustering.
+which omit the constant formality indicator. All use industry clustering.
 
 \input{Paper/sections/regression_elasticity_benchmark_table}
 
