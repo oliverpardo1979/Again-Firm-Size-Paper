@@ -4,12 +4,12 @@
 \subsection{Estimating the Firm-Size Wage Premium}
 \label{subsec:preferred-specification}
 
-Let \(i\), \(s\), and \(t\) index workers, sectors, and survey years.
+Let \(i\), \(s\), and \(t\) index workers, industries, and survey years.
 The variable \(w_{ist}\) denotes real hourly income.
 Write \(D_{ig}\) for the indicator of size category \(g\), and \(g_0\) for
 firms with 101 or more workers. The vector \(X_i\) contains a female-worker indicator, age,
 age squared, and education indicators. The formality indicator \(F_i\) equals one for pension
-contributors and zero for noncontributors. With sector-year fixed effects
+contributors and zero for noncontributors. With industry-year fixed effects
 \(\lambda_{s\times t}\), we estimate
 \begin{equation}\label{eq:common-premium}
   \ln(w_{ist}) = \alpha
@@ -17,14 +17,14 @@ contributors and zero for noncontributors. With sector-year fixed effects
   + X_i'\gamma + \phi F_i
   + \lambda_{s\times t}+\varepsilon_{ist}.
 \end{equation}
-%All stages in this sequence use the same 5,268,514 complete observations and GEIH expansion weights. This sequence describes how the size coefficients change after accounting for observed differences between workers and sectors. Even after adding \(F\), the model constrains each size coefficient \(\beta_g\) to be the same for formal and informal workers.
+%All stages in this sequence use the same 5,268,514 complete observations and GEIH expansion weights. This sequence describes how the size coefficients change after accounting for observed differences between workers and industries. Even after adding \(F\), the model constrains each size coefficient \(\beta_g\) to be the same for formal and informal workers.
 
-%We next retain this common-premium restriction while adding geographic controls and status in employment. First, we add department-year fixed effects to Equation~(\ref{eq:common-premium}). We then replace the separate
-%sector-year and department-year effects with sector-department-year fixed effects, before adding status-in-employment fixed effects.
+%We next retain this common-premium restriction while adding geographic controls and status in employment. First, we add region-year fixed effects to Equation~(\ref{eq:common-premium}). We then replace the separate
+%industry-year and region-year effects with industry-region-year fixed effects, before adding status-in-employment fixed effects.
 Next, we add status-in-employment fixed effects \(\rho_o\) and replace
-the sector-year effects with sector-department-year fixed effects
+the industry-year effects with industry-region-year fixed effects
 \(\lambda_{s\times d\times t}\). The indices \(o\) and \(d\) denote
-status-in-employment categories and departments.
+status-in-employment categories and regions.
 \begin{equation}\label{eq:common-premium-geography}
   \ln(w_{iosdt}) = \alpha
   + \sum_{g\neq g_0} \beta_g D_{ig}
@@ -46,7 +46,7 @@ log-wage gap within the 101+ category.
   + X_i'\gamma + \rho_o + \lambda_{s\times d\times t}
   + \varepsilon_{iosdt}.
 \end{equation}
-%The size coefficients compare firm-size categories within sector-department-year cells, separately by formality and conditional on the included worker controls and status-in-employment fixed effects. Controlling for status in employment is relevant because solo work and employment in larger firms differ substantially in the prevalence of own-account and wage employment. %These controls describe conditional comparisons, rather than identifying the total effect of moving from own-account work to a salaried job.
+%The size coefficients compare firm-size categories within industry-region-year cells, separately by formality and conditional on the included worker controls and status-in-employment fixed effects. Controlling for status in employment is relevant because solo work and employment in larger firms differ substantially in the prevalence of own-account and wage employment. %These controls describe conditional comparisons, rather than identifying the total effect of moving from own-account work to a salaried job.
 
 
 %For an origin size \(g\) and a destination size \(h\), let
@@ -80,9 +80,9 @@ status in employment, firm size, and formality to have its own intercept:
 \end{equation}
 M2 contains both M0 and M1 as restricted cases. All three models use the
 same sample and retain common worker-control coefficients and
-sector-department-year effects. We estimate them jointly across employment
+industry-region-year effects. We estimate them jointly across employment
 categories using GEIH expansion weights. Dropping 142 singleton observations
-from sector-department-year cells leaves 5,426,174 observations in each model.
+from industry-region-year cells leaves 5,426,174 observations in each model.
 The cell-intercept notation includes the main effects and lower-order
 interactions. In estimation we normalize the cell for formal private-sector employees in 101+ firms to zero. An empty cell has
 no estimated intercept and cannot serve as a destination or reference.
@@ -99,11 +99,11 @@ A value of \(-20\) means that conditional hourly earnings in size \(g\)
 are 20 percent below those in the group's 101+ category. These ratios use
 exponentiated conditional mean log incomes.
 
-Standard errors are clustered by sector for Equation~(\ref{eq:common-premium})
-and by sector-department for Equations~(\ref{eq:common-premium-geography})
+Standard errors are clustered by industry for Equation~(\ref{eq:common-premium})
+and by industry-region for Equations~(\ref{eq:common-premium-geography})
 and models M0--M2.
 Table~\ref{tab:firm-size-local-geography-robustness} also reports
-Equation~(\ref{eq:common-premium}) with sector-department clustering to
+Equation~(\ref{eq:common-premium}) with industry-region clustering to
 compare the geographic specifications under the same clustering convention.
 The coefficients in its first column match Table~\ref{tab:firm-size-wage-premium-regressions},
 column (4), but the standard errors use the different grouping.
@@ -184,7 +184,7 @@ status in employment unchanged. The fifth moves every informal own-account
 worker, at any original firm size, to a formal private salaried job in a
 firm with 2--3 workers. As a check, we repeat the assignment only where the
 2025 survey records at least one formal private employee in a firm of that
-size in the worker's own sector and department. We use the same earnings
+size in the worker's own industry and region. We use the same earnings
 coefficients in both calculations and expansion weights for all population
 and income totals.
 For a reassigned worker whose original size category is \(g\), the change in fitted
@@ -202,9 +202,9 @@ Our preferred specification for the income scenarios is the pooled M2 model
 in Equation~(\ref{eq:status-size-formality}). We also evaluate the joint
 assignment to formal 101+ employment under M0, Equation~(\ref{eq:main}).
 Both models use the same estimation sample, worker controls and
-sector-department-year effects. Each model supplies its own fitted earnings at
+industry-region-year effects. Each model supplies its own fitted earnings at
 origin and destination. Within each assignment we hold worker characteristics,
-sector, department, weekly hours, survey weights and estimated coefficients fixed.
+industry, region, weekly hours, survey weights and estimated coefficients fixed.
 
 Write \(F_i^c\) and \(D_{ig}^c\) for worker \(i\)'s assignments in scenario
 \(c\). Formalization at the same firm size sets \(F_i^c=1\) for informal
@@ -237,6 +237,6 @@ cancels from the income ratio.}
         \exp(\widehat{\ell}_i)}-1\right].
 \end{equation}
 For the occupational reassignment, the interval for \(G_c\) uses the delta
-method and the full sector-department clustered covariance of the M2 cell
+method and the full industry-region clustered covariance of the M2 cell
 intercepts, conditional on baseline earnings, hours, weights, and assignments.
 %This percentage change weights each individual's percentage change by that individual's share of baseline income, including survey weights and hours. It is not the average percentage wage change across workers. The target-group calculation restricts both sums to workers initially in the relevant formality group, including those already at the destination. Restricting both sums to workers whose size or formality changes gives the result for reassigned workers. Because the workers and their weights remain the same before and after reassignment, this is also the percentage change in their mean predicted weekly income.

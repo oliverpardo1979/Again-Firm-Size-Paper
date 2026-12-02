@@ -62,8 +62,8 @@ def make_table(bootstrap):
     clusters = ["Sector", "Department", "Two-way sector + department"]
     if not bootstrap:
         clusters.insert(0, "Sector-department")
-    headings = ["Contrast", "Estimate"] + (["$p$ (SD)"] if not bootstrap else [])
-    headings += ["$p$ (S)", "$p$ (D)", "$p$ (S+D)"]
+    headings = ["Contrast", "Estimate"] + (["$p$ (IR)"] if not bootstrap else [])
+    headings += ["$p$ (Ind.)", "$p$ (Reg.)", "$p$ (I+R)"]
     rows = []
     for title, entries in panels:
         if rows:
@@ -88,8 +88,8 @@ def make_table(bootstrap):
         label = "tab:preferred-wild-bootstrap"
         notes = (
             r"Contrasts and specifications match Table~\ref{tab:preferred-clustering-comparison}. "
-            r"S and D denote sector and department clustering. S+D uses two-way covariance with bootstrap weights "
-            r"drawn by sector. Tests are two-sided WCR11 with the null imposed, Rademacher weights, and 9,999 draws. "
+            r"Ind. and Reg. denote industry and region clustering. I+R uses two-way covariance with bootstrap weights "
+            r"drawn by industry. Tests are two-sided WCR11 with the null imposed, Rademacher weights, and 9,999 draws. "
             r"Parentheses report the number of valid draws when fewer than 9,999 were retained. "
             r"The tests are pointwise."
         )
@@ -101,9 +101,10 @@ def make_table(bootstrap):
             r"Panels A--B use Equation~(\ref{eq:main}), C uses the joint endpoint model in "
             r"Equation~(\ref{eq:benchmark-dynamics}), and D uses Equation~(\ref{eq:preferred-elasticity}). "
             r"Estimates in A--C are in log points, not percentages or percentage-point changes. "
-            r"SD denotes sector-department intersections, S sector, D department, and S+D two-way sector and department clustering. "
+            r"IR denotes clustering by industry-region intersection and I+R denotes two-way clustering by industry and region. "
+            r"Ind. and Reg. denote clustering by industry or region alone. "
             r"Two-sided $t$ tests use the number of clusters minus one degree of freedom, "
-            r"with the smaller cluster count for S+D."
+            r"with the smaller cluster count for I+R."
         )
     spec = "@{}p{0.40\\textwidth}" + "r" * (len(headings) - 1) + "@{}"
     text = "\n".join([

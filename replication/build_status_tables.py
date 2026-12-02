@@ -70,8 +70,8 @@ def entry(r):
 notes = (r"Percentage gaps in hourly labor income relative to 101+ within each employment category. "
          r"M1, Equation~(\ref{eq:status-size}), estimates a common size profile across formality. "
          r"M2, Equation~(\ref{eq:status-size-formality}), compares workers within the same formality group. "
-         r"All use 5,426,174 observations. Standard errors are clustered by sector-department. "
-         r"Dashes suppress contrasts with fewer than 30 observations or 10 sector-department clusters at either endpoint, "
+         r"All use 5,426,174 observations. Standard errors are clustered by industry-region. "
+         r"Dashes suppress contrasts with fewer than 30 observations or 10 industry-region clusters at either endpoint, "
          r"and solo comparisons for government employees and employers. "
          r"* $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
 rows = []
@@ -125,9 +125,9 @@ for o,size in ((1,"Solo"),(4,"Solo"),(1,"11-19"),(4,"11-19"),(2,"11-19"),(5,"11-
         r=contrast(o,ref,size,f=f); s=contrast(o,ref,size,f=f,cl="Sector")
         if reportable(r): rows.append(line([NAMES[o],size,f,num(r["premium"]),pv(r),pv(s)]))
 table("status_clustering_table","M2 income gaps relative to 101+ under alternative clustering","tab:status-clustering",
-      "l ll rrr",["Status","Firm size","Formality",r"Gap (\%)","$p$ (SD)","$p$ (S)"],rows,
-      r"SD denotes sector-department clustering and S denotes sector clustering. Coefficients and samples do not change. "
-      r"Day laborers are concentrated in agriculture. Their size groups span few sectors, limiting the informativeness of sector-clustered inference.")
+      "l ll rrr",["Status","Firm size","Formality",r"Gap (\%)","$p$ (IR)","$p$ (Ind.)"],rows,
+      r"IR denotes industry-region clustering and Ind. denotes industry clustering. Coefficients and samples do not change. "
+      r"Day laborers are concentrated in agriculture. Their size groups span few industries, limiting the informativeness of industry-clustered inference.")
 
 S=read("income_scenarios"); P=read("income_population")[0]
 support_by_scenario = {r["scenario"]: r for r in read("income_support")}
@@ -177,12 +177,12 @@ table("income_counterfactuals_2025_table","Illustrative changes in weekly labor 
       f'The 2025 sample represents {float(P["workers"])/1e6:.2f} million workers. '
       r"Equation~(\ref{eq:income-counterfactual}) uses pooled M2 estimates except in the row labeled M0. "
       r"The two joint rows preserve each worker's status in employment. Hours and survey weights are fixed throughout. "
-      r"The last row reassigns informal own-account workers only where the 2025 GEIH records a formal private employee in a firm of 2--3 in the same sector and department.")
+      r"The last row reassigns informal own-account workers only where the 2025 GEIH records a formal private employee in a firm of 2--3 in the same industry and region.")
 table("income_counterfactual_sensitivity_table","Changes in weekly labor income under alternative baselines","tab:income-counterfactual-sensitivity",
       r"p{0.46\textwidth}rr",["Assignment","Predicted baseline", "Observed baseline"],sensitivity_rows,
       r"Percentage changes in mean weekly labor income across all workers. Both columns apply the same model's destination-to-origin earnings ratios. "
       r"The first weights those ratios by fitted baseline earnings and the second by observed earnings. Both use GEIH expansion weights. "
-      r"All rows use M2 except the row labeled M0. The last row requires a destination employee in the same sector and department in 2025.")
+      r"All rows use M2 except the row labeled M0. The last row requires a destination employee in the same industry and region in 2025.")
 rows=[]
 for sc,label in SC.items():
     if sc == SMALL_FIRM:
@@ -193,7 +193,7 @@ for sc,label in SC.items():
     rows.append(line([label,num(r["absent_2025_pct"]),*gains]))
 table("income_counterfactual_support_table","Destination-cell support for size and formalization assignments","tab:income-counterfactual-support",
       "p{0.36\\textwidth}rrrr",["Assignment",r"\shortstack{No destination\\in 2025 (\%)}",r"\shortstack{Unrestricted\\gain (\%)}",r"\shortstack{Pooled\\$n\geq30$\\gain (\%)}",r"\shortstack{2025\\$n\geq30$\\gain (\%)}"],rows,
-      r"Destination cells combine sector, department, status in employment, firm size, and formality. "
+      r"Destination cells combine industry, region, status in employment, firm size, and formality. "
       r"The first column is the percentage of the target group with no observed destination in 2025, before any restriction. "
       r"The remaining columns are changes in total predicted weekly income across all workers. "
       r"Workers stay at origin if the local count falls below the minimum. Table~\ref{tab:income-counterfactuals-2025} reports the local check for the occupational assignment.")
@@ -212,7 +212,7 @@ table("own_account_private_table", "Hourly earnings of private-sector employees 
       ["Firm size", r"\shortstack{Formal\\Gap (\%)}", r"\shortstack{Formal\\2025 counts}",
        r"\shortstack{Informal\\Gap (\%)}", r"\shortstack{Informal\\2025 counts}"], rows,
       r"Each estimate compares a private-sector employee with an own-account worker in the same firm-size and pension-contribution category. "
-      r"Estimates use pooled M2 coefficients for 2008--2019 and 2021--2025. Brackets give 95 percent intervals clustered by sector-department. "
+      r"Estimates use pooled M2 coefficients for 2008--2019 and 2021--2025. Brackets give 95 percent intervals clustered by industry-region. "
       r"The counts give the numbers of private-sector employees and own-account workers observed in 2025, in that order.", placement="!htbp")
 
 rows=[]
@@ -242,8 +242,8 @@ if (OUT/"endpoint_changes.csv").exists():
     table("status_endpoint_table","M2 income gaps relative to 101+ in 2008 and 2025","tab:status-endpoints",
           "llrrrr",["Status","Formality",r"2008 (\%)",r"2025 (\%)","Change (pp)","$p$-value"],rows,
           r"Equation~(\ref{eq:preferred-dynamics}). Changes in percentage points are computed before rounding. "
-          r"Two-sided tests compare endpoint log-wage contrasts using joint estimation and sector-department clustering. "
-          r"A reported gap requires at least 30 observations and 10 sector-department clusters in both size groups in both years. "
+          r"Two-sided tests compare endpoint log-wage contrasts using joint estimation and industry-region clustering. "
+          r"A reported gap requires at least 30 observations and 10 industry-region clusters in both size groups in both years. "
           r"Only eight formal private-sector employees reported solo work in 2008.")
     rows=[]
     for o,size in ((1,"Solo"),(1,"11-19"),(4,"Solo"),(4,"11-19"),(2,"11-19"),(5,"11-19"),(8,"Solo")):
@@ -258,10 +258,10 @@ if (OUT/"endpoint_changes.csv").exists():
                             *[pv(one(matches,clustering=cl)) for cl in ("Sector-department","Sector","Department","Sector and department")]]
             rows.append(line([NAMES[o],size,"F" if f else "I",*values]))
     table("status_endpoint_clustering_table","M2 endpoint tests by employment category and clustering","tab:status-endpoint-clustering",
-          ">{\\raggedright\\arraybackslash}p{0.24\\textwidth}llrrrrrr",["Status","Size","F/I", "2008", "2025", "$p$ SD", "$p$ S", "$p$ D", "$p$ S+D"],rows,
+          ">{\\raggedright\\arraybackslash}p{0.24\\textwidth}llrrrrrr",["Status","Size","F/I", "2008", "2025", "$p$ IR", "$p$ Ind.", "$p$ Reg.", "$p$ I+R"],rows,
           r"Hourly income gaps compare the indicated size with 101+ within each status and formality group. F denotes formal and I informal. "
-          r"All $p$-values test equality of endpoint log-wage contrasts. SD, S, D, and S+D denote sector-department, sector, department, "
-          r"and two-way sector and department clustering. These are pointwise tests. Dashes mark comparisons with fewer than 30 observations or 10 sector-department clusters "
+          r"All $p$-values test equality of endpoint log-wage contrasts. IR, Ind., Reg., and I+R denote industry-region, industry, region, "
+          r"and two-way industry and region clustering. These are pointwise tests. Dashes mark comparisons with fewer than 30 observations or 10 industry-region clusters "
           r"in any reference or destination cell in either year. Formal private employees have only eight solo observations in 2008. "
           r"In 2025, 101+ includes only 9 formal and 3 informal employers, "
           r"7 informal government employees, and 15 informal day laborers. Formal day laborers have only 16 solo observations in 2008 and 17 in 2025. "

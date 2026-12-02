@@ -1088,7 +1088,7 @@ write_latex_table(
     "  \\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}",
     "  \\footnotesize",
-    "  Notes: Statistics use 2025 formal workers and GEIH expansion weights. The first row reports each column's share of all formal workers in the table. The 2--100 column pools all formal workers in firm-size categories from 2--3 through 51--100 workers. Higher education corresponds to workers classified as superior or university educated. Sector rows report the weighted share of each group located in the listed economic activity.",
+    "  Notes: Statistics use 2025 formal workers and GEIH expansion weights. The first row reports each column's share of all formal workers in the table. The 2--100 column pools all formal workers in firm-size categories from 2--3 through 51--100 workers. Higher education corresponds to workers classified as superior or university educated. Industry rows report the weighted share of each group located in the listed economic activity.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
@@ -2192,12 +2192,12 @@ g_sector_income_comparison <- ggplot(
   scale_size_area(
     max_size = 5.5,
     labels = percent_format(accuracy = 1),
-    name = "% within sector-year"
+    name = "% within industry-year"
   ) +
   scale_y_continuous(labels = comma) +
   labs(
-    title = "Mean real hourly income by firm size and sector",
-    subtitle = "2008 and 2025; bubble size is the employment share within each sector-year",
+    title = "Mean real hourly income by firm size and industry",
+    subtitle = "2008 and 2025; bubble size is the employment share within each industry-year",
     x = "Firm size",
     y = "Mean hourly income"
   ) +
@@ -2361,7 +2361,7 @@ sector_wage_gaps_2025 <- wage_gap_sample_2025 %>%
   mutate(
     group_en = as.character(sector_label_en),
     group_es = as.character(sector_label_es),
-    dimension_en = "Sector",
+    dimension_en = "Industry",
     dimension_es = "Sector",
     group_order = match(group_en, sector_order_en)
   ) %>%
@@ -2403,10 +2403,10 @@ wage_gap_table_data <- wage_gaps_2025 %>%
   mutate(
     dimension_en = factor(
       dimension_en,
-      levels = c("Sex", "Formality", "Education", "Sector")
+      levels = c("Sex", "Formality", "Education", "Industry")
     ),
     table_order = if_else(
-      dimension_en == "Sector",
+      dimension_en == "Industry",
       rank(gap_to_overall, ties.method = "first"),
       group_order
     )
@@ -2454,14 +2454,14 @@ write_latex_table(
     "  \\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}",
     "  \\footnotesize",
-    "  Notes: Statistics use 2025 observations and GEIH expansion weights. Employment shares are computed within each dimension. Mean income is real hourly labor income in constant 2025 pesos. The gap is the percent difference in each group's weighted mean relative to the overall 2025 weighted mean. The ratio divides each group's mean by the lowest mean within the same dimension. Formality rows exclude pensioned occupied workers. Sector rows omit extraterritorial organizations.",
+    "  Notes: Statistics use 2025 observations and GEIH expansion weights. Employment shares are computed within each dimension. Mean income is real hourly labor income in constant 2025 pesos. The gap is the percent difference in each group's weighted mean relative to the overall 2025 weighted mean. The ratio divides each group's mean by the lowest mean within the same dimension. Formality rows exclude pensioned occupied workers. Industry rows omit extraterritorial organizations.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
   "Paper/sections/descriptive_wage_gaps_2025_table.tex"
 )
 
-dimension_levels_en <- c("Sex", "Formality", "Education", "Sector")
+dimension_levels_en <- c("Sex", "Formality", "Education", "Industry")
 dimension_levels_es <- c("Sexo", "Formalidad", "Educacion", "Sector")
 
 wage_gaps_plot_2025 <- wage_gaps_2025 %>%
@@ -2469,7 +2469,7 @@ wage_gaps_plot_2025 <- wage_gaps_2025 %>%
     dimension_en = factor(dimension_en, levels = dimension_levels_en),
     dimension_es = factor(dimension_es, levels = dimension_levels_es),
     plot_order = if_else(
-      dimension_en == "Sector",
+      dimension_en == "Industry",
       rank(gap_to_overall, ties.method = "first"),
       group_order
     )
