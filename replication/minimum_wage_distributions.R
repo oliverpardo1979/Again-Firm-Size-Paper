@@ -62,8 +62,11 @@ minimum_wage <- tibble::tribble(
   )
 
 geih <- read_dta(geih_personas_data_path())
+source(file.path(paper, "replication/harmonize_occupation.R"))
 
 sample_2025 <- geih |>
+  filter(anio == 2025) |>
+  harmonize_occupation() |>
   mutate(
     tamano_empresa = factor(as.character(tamano_empresa), levels = size_levels),
     formality_en = if_else(formal == 1, "Formal workers", "Informal workers"),
@@ -71,7 +74,6 @@ sample_2025 <- geih |>
   ) |>
   left_join(minimum_wage, by = "anio") |>
   filter(
-    anio == 2025,
     !is.na(ingreso_laboral_hora),
     ingreso_laboral_hora > 0,
     !is.na(smmlv_hourly),
@@ -112,6 +114,7 @@ share_table <- sample_2025 |>
     below_09 = weighted_share(wage_min_ratio < 0.9, fex),
     around_min = weighted_share(wage_min_ratio >= 0.9 & wage_min_ratio <= 1.1, fex),
     above_11 = weighted_share(wage_min_ratio > 1.1, fex),
+    above_twice = weighted_share(wage_min_ratio > 2, fex),
     below_min = weighted_share(wage_min_ratio < 1, fex),
     q25 = weighted_quantile(wage_min_ratio, fex, 0.25),
     median = weighted_quantile(wage_min_ratio, fex, 0.50),
@@ -127,7 +130,7 @@ readr::write_csv(
   share_table |>
     select(
       formality_en, firm_size = tamano_empresa, workers, share_within_formality,
-      below_09, around_min, above_11, below_min, q25, median, q75
+      below_09, around_min, above_11, below_min, q25, median, q75, above_twice
     ),
   table_path("minimum_wage_bunching_2025.csv")
 )
@@ -182,128 +185,113 @@ minimum_table <- c(
 )
 writeLines(minimum_table, section_path("minimum_wage_bunching_2025_table.tex"), useBytes = TRUE)
 
-make_density_data <- function(data, formality_col = "formality_en") {
-  data <- data |> mutate(formality_plot = .data[[formality_col]])
-  panel_totals <- data |> group_by(formality_plot) |>
-    summarise(panel_weight = sum(fex), .groups = "drop")
-  # A common Gaussian bandwidth makes smoothing comparable across all groups.
-  curves <- data |> group_by(formality_plot, tamano_empresa, y_index) |>
+make_density_data <- function(data) {
+  groups <- group_by(data, formality_en, y_index)
+  curves <- groups |>
     group_modify(~{
       den <- stats::density(.x$log2_ratio, weights = .x$fex / sum(.x$fex),
                             bw = 0.12, kernel = "gaussian", n = 512,
                             from = log2(0.25), to = log2(8))
-      tibble(x = den$x, density = den$y, group_weight = sum(.x$fex),
-             scaled_height = 0.72 * den$y / max(den$y))
-    }) |> ungroup() |>
-    left_join(panel_totals, by = "formality_plot") |>
-    mutate(employment_share = group_weight / panel_weight,
-           share_label = percent(employment_share, accuracy = 0.1))
-  stopifnot(nrow(curves) == 18L * 512L, all(is.finite(curves$density)),
+      tibble(x = den$x, density = den$y, scaled_height = 0.72 * den$y / max(den$y))
+    }) |> ungroup()
+  stopifnot(nrow(curves) == n_groups(groups) * 512L, all(is.finite(curves$density)),
             all(curves$density >= 0), all(curves$scaled_height <= 0.72 + 1e-12))
   curves
 }
 
-plot_distribution <- function(lang = c("en", "es")) {
-  lang <- match.arg(lang)
-  formality_col <- if (lang == "en") "formality_en" else "formality_es"
-  plot_data <- make_density_data(sample_2025, formality_col = formality_col)
+size_curves <- make_density_data(sample_2025)
+size_shares <- share_table |>
+  transmute(formality_en, y_index = as.integer(tamano_empresa),
+            share_label = percent(share_within_formality, accuracy = 0.1))
+stopifnot(nrow(size_curves) == 18L * 512L)
 
-  share_labels <- plot_data |>
-    distinct(formality_plot, tamano_empresa, y_index, share_label)
+status_labels <- read.csv(file.path(paper, "replication/employment_status_labels.csv"), fileEncoding = "UTF-8")
+status_summary <- sample_2025 |>
+  group_by(formality_en, code = occupation_harmonized_code) |>
+  summarise(observations = n(), workers = sum(fex),
+            around_min = if (n() >= 30L) weighted_share(between(wage_min_ratio, 0.9, 1.1), fex) else NA_real_,
+            median = if (n() >= 30L) weighted_quantile(wage_min_ratio, fex, 0.5) else NA_real_,
+            .groups = "drop_last") |>
+  mutate(share_within_formality = workers / sum(workers)) |> ungroup() |>
+  left_join(status_labels, by = "code")
+stopifnot(!anyNA(status_summary$en))
+readr::write_csv(status_summary |> select(code, status = en, formality_en, observations, workers,
+                                          share_within_formality, around_min, median),
+                 table_path("minimum_wage_by_status_2025.csv"))
 
-  panel_labels <- plot_data |>
-    distinct(formality_plot) |>
-    mutate(x = log2(7.7), y = length(size_levels) + 0.85)
+# From top to bottom, show the most common employment relationships first.
+status_order <- status_summary |> group_by(code) |> summarise(workers = sum(workers)) |>
+  arrange(workers) |> pull(code)
+status_shares <- status_summary |>
+  mutate(y_index = match(code, status_order),
+         share_label = if_else(share_within_formality < 0.001, "<0.1%",
+                               percent(share_within_formality, accuracy = 0.1)))
+status_curves <- sample_2025 |>
+  select(formality_en, occupation_harmonized_code, log2_ratio, fex) |>
+  inner_join(status_shares |> filter(observations >= 30L) |> select(formality_en, code, y_index),
+             by = c("formality_en", "occupation_harmonized_code" = "code")) |>
+  make_density_data()
 
-  if (lang == "en") {
-    title <- "Distribution of hourly wages relative to the minimum wage, 2025"
-    subtitle <- "Kernel densities by firm size and formality; vertical line marks the hourly benchmark"
-    xlab <- "Hourly wage / statutory hourly minimum, log scale"
-    ylab <- "Firm size"
-    note <- "Share"
-    file <- "fig77_en.png"
-  } else {
-    title <- "Distribución del ingreso por hora relativo al salario mínimo, 2025"
-    subtitle <- "Densidades kernel por tamaño de empresa y formalidad; la línea vertical marca el referente horario"
-    xlab <- "Ingreso por hora / salario mínimo horario, escala logarítmica"
-    ylab <- "Tamaño de empresa"
-    note <- "Part."
-    file <- "fig77_es.png"
-  }
-
-  ggplot(plot_data) +
-    geom_ribbon(
-      aes(
-        x = x, group = interaction(formality_plot, tamano_empresa),
-        ymin = y_index,
-        ymax = y_index + scaled_height,
-        fill = formality_plot
-      ),
-      color = NA,
-      alpha = 0.84
-    ) +
-    geom_hline(
-      yintercept = seq_along(size_levels),
-      color = "#d8d8d8",
-      linewidth = 0.25
-    ) +
+distribution_plot <- function(curves, shares, row_labels, lang, share_x = log2(7.7)) {
+  en <- lang == "en"
+  panel_names <- c("Formal workers" = "Trabajadores formales", "Informal workers" = "Trabajadores informales")
+  if (en) panel_names <- setNames(names(panel_names), names(panel_names))
+  panel_labels <- distinct(shares, formality_en) |>
+    mutate(x = share_x, y = length(row_labels) + 0.85)
+  ggplot(curves) +
+    geom_ribbon(aes(x = x, group = y_index, ymin = y_index,
+                    ymax = y_index + scaled_height, fill = formality_en),
+                color = NA, alpha = 0.84) +
+    geom_hline(yintercept = seq_along(row_labels), color = "#d8d8d8", linewidth = 0.25) +
     geom_vline(xintercept = 0, color = "#333333", linetype = "dashed", linewidth = 0.45) +
-    geom_text(
-      data = share_labels,
-      aes(x = log2(7.7), y = y_index + 0.34, label = share_label),
-      inherit.aes = FALSE,
-      hjust = 1,
-      size = 2.6,
-      color = "#3f3f3f"
-    ) +
-    geom_text(
-      data = panel_labels,
-      aes(x = x, y = y, label = note),
-      inherit.aes = FALSE,
-      hjust = 1,
-      size = 2.6,
-      color = "#3f3f3f",
-      fontface = "bold"
-    ) +
-    facet_wrap(vars(formality_plot), ncol = 2) +
+    geom_text(data = shares, aes(x = share_x, y = y_index + 0.34, label = share_label),
+              inherit.aes = FALSE, hjust = 1, size = 2.6, color = "#3f3f3f") +
+    geom_text(data = panel_labels, aes(x = x, y = y),
+              label = if (en) "Share" else "Part.", hjust = 1, size = 2.6,
+              color = "#3f3f3f", fontface = "bold") +
+    facet_wrap(vars(formality_en), ncol = 2, labeller = as_labeller(panel_names)) +
     scale_x_continuous(
-      breaks = log2(c(0.25, 0.5, 1, 2, 4, 8)),
-      labels = c("0.25", "0.5", "1", "2", "4", "8"),
-      limits = c(log2(0.25), log2(8.3)),
-      expand = expansion(mult = c(0.01, 0.03))
-    ) +
-    scale_y_continuous(
-      breaks = seq_along(size_levels) + 0.30,
-      labels = size_levels,
-      limits = c(0.8, length(size_levels) + 1.1),
-      expand = expansion(mult = c(0, 0))
-    ) +
-    scale_fill_manual(values = c(
-      "Formal workers" = "#006E9C",
-      "Informal workers" = "#D55E00",
-      "Trabajadores formales" = "#006E9C",
-      "Trabajadores informales" = "#D55E00"
-    ), guide = "none") +
-    labs(title = title, subtitle = subtitle, x = xlab, y = ylab) +
+      breaks = log2(c(0.25, 0.5, 1, 2, 4, 8)), labels = c("0.25", "0.5", "1", "2", "4", "8"),
+      limits = c(log2(0.25), max(log2(8.3), share_x + 0.04)), expand = expansion(mult = c(0.01, 0.03))) +
+    scale_y_continuous(breaks = seq_along(row_labels) + 0.30, labels = row_labels,
+                       limits = c(0.8, length(row_labels) + 1.1), expand = expansion(mult = c(0, 0))) +
+    scale_fill_manual(values = c("Formal workers" = "#006E9C", "Informal workers" = "#D55E00"),
+                      guide = "none") +
     theme_minimal(base_size = 11) +
-    theme(
-      plot.title = element_text(face = "bold", size = 15, color = "#111111"),
-      plot.subtitle = element_text(size = 10.5, color = "#333333"),
-      strip.text = element_text(face = "bold", size = 11),
-      panel.grid.major.y = element_blank(),
-      panel.grid.minor = element_blank(),
-      panel.grid.major.x = element_line(color = "#e6e6e6", linewidth = 0.3),
-      axis.text.y = element_text(size = 9, color = "#222222"),
-      axis.text.x = element_text(size = 9, color = "#222222"),
-      axis.title = element_text(size = 10, color = "#222222"),
-      plot.margin = margin(10, 14, 10, 10)
-    )
-
-  ggsave(figure_path(file), width = 11.2, height = 6.6, dpi = 320, bg = "white")
+    theme(plot.title = element_text(face = "bold", size = 15, color = "#111111"),
+          plot.subtitle = element_text(size = 10.5, color = "#333333"),
+          strip.text = element_text(face = "bold", size = 11),
+          panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+          panel.grid.major.x = element_line(color = "#e6e6e6", linewidth = 0.3),
+          axis.text.y = element_text(size = 9, color = "#222222"),
+          axis.text.x = element_text(size = 9, color = "#222222"), axis.title = element_text(size = 10),
+          plot.margin = margin(10, 14, 10, 10))
 }
 
-plot_distribution("en")
-plot_distribution("es")
+for (lang in c("en", "es")) {
+  en <- lang == "en"
+  size_plot <- distribution_plot(size_curves, size_shares, size_levels, lang) +
+    labs(title = if (en) "Distribution of hourly wages relative to the minimum wage, 2025"
+                 else "Distribución del ingreso por hora relativo al salario mínimo, 2025",
+         subtitle = if (en) "Kernel densities by firm size and formality; vertical line marks the hourly benchmark"
+                    else "Densidades kernel por tamaño de empresa y formalidad; la línea vertical marca el referente horario",
+         x = if (en) "Hourly wage / statutory hourly minimum, log scale"
+             else "Ingreso por hora / salario mínimo horario, escala logarítmica",
+         y = if (en) "Firm size" else "Tamaño de empresa")
+  ggsave(figure_path(paste0("fig77_", lang, ".png")), size_plot, width = 11.2, height = 6.6,
+         dpi = 320, bg = "white")
+
+  status_names <- status_labels[[lang]][match(status_order, status_labels$code)]
+  status_plot <- distribution_plot(status_curves, status_shares, str_wrap(status_names, 23), lang,
+                                   share_x = log2(14)) +
+    geom_text(data = filter(status_shares, observations < 30L),
+              aes(x = log2(1.5), y = y_index + 0.32, label = paste0("n = ", observations)),
+              inherit.aes = FALSE, hjust = 0, size = 2.8, color = "grey35") +
+    labs(x = if (en) "Hourly income / hourly minimum-wage benchmark (log scale)"
+             else "Ingreso por hora / salario mínimo de referencia por hora (escala logarítmica)", y = NULL)
+  ggsave(figure_path(paste0("minimum_wage_by_status_2025_", lang, ".pdf")), status_plot,
+         device = grDevices::cairo_pdf, width = 8.5, height = 4.8, bg = "white")
+}
 
 monthly <- sample_2025 %>% mutate(ratio = primary_monthly / smmlv_monthly) %>%
   group_by(formality_en, tamano_empresa) %>% summarise(workers = sum(fex),

@@ -35,20 +35,18 @@ write.csv(ratios, file.path(paper, "Paper/tables/sector_endpoint_ratios.csv"), r
 colors <- c("2008" = "#D55E00", "2025" = "#0072B2")
 fills <- c("2008" = "white", "2025" = "#0072B2")
 linetypes <- c("2008" = "dashed", "2025" = "solid")
-for (lang in c("en", "es")) {
+income_plot <- function(plot_data, share_title, lang) {
   es <- lang == "es"
-  plot_data <- dat %>% mutate(sector_label = factor(sector_code, levels = sector_order,
-    labels = if (es) labels_es else labels_en))
-  p <- ggplot(plot_data, aes(tamano_empresa, mean_income, color = year, linetype = year, group = year)) +
-    geom_line(linewidth = .45) +
-    geom_point(aes(size = worker_share, fill = year), shape = 21, stroke = .55) +
-    facet_wrap(~sector_label, ncol = 2, scales = "free_y") +
+  ggplot(plot_data, aes(tamano_empresa, mean_income, color = year, linetype = year, group = year)) +
+    geom_line(linewidth = .45, na.rm = TRUE) +
+    geom_point(aes(size = worker_share, fill = year), shape = 21, stroke = .55, na.rm = TRUE) +
+    facet_wrap(~group_label, ncol = 2, scales = "free_y") +
     scale_color_manual(values = colors, name = NULL) +
     scale_fill_manual(values = fills, name = NULL) +
     scale_linetype_manual(values = linetypes, name = NULL) +
     scale_size_area(max_size = 3.8, breaks = c(.25, .50, .75),
       labels = label_percent(accuracy = 1),
-      name = if (es) "% dentro de sector-a\u00f1o" else "% within industry-year") +
+      name = share_title) +
     scale_x_discrete(expand = expansion(add = c(.3, .4)), drop = FALSE) +
     scale_y_continuous(labels = label_comma(accuracy = 1), breaks = breaks_pretty(n = 3),
       expand = expansion(mult = c(.12, .18))) +
@@ -69,6 +67,26 @@ for (lang in c("en", "es")) {
       legend.title = element_text(size = 8.5), legend.key.width = unit(13, "pt"),
       legend.key.height = unit(12, "pt"), legend.margin = margin(0, 0, 0, 0),
       legend.box.margin = margin(t = 2), plot.margin = margin(3, 5, 3, 3))
+}
+
+status_data <- read.csv(file.path(paper, "Paper/tables/descriptive_wage_by_status_year_size.csv"),
+                        fileEncoding = "UTF-8") %>%
+  mutate(tamano_empresa = factor(tamano_empresa, levels = sizes), year = factor(anio, levels = c(2008, 2025)))
+status_labels <- read.csv(file.path(paper, "replication/employment_status_labels.csv"), fileEncoding = "UTF-8")
+status_shares <- status_data %>% group_by(year, status) %>% summarise(total = sum(worker_share), .groups = "drop")
+stopifnot(!anyDuplicated(status_data[c("year", "status", "tamano_empresa")]),
+          all(status_data$status %in% status_labels$en), !anyNA(status_data$tamano_empresa),
+          all(abs(status_shares$total - 1) < 1e-8),
+          all(is.finite(status_data$mean_income) == (status_data$observations >= 30L)))
+comparable <- status_data %>% filter(is.finite(mean_income)) %>%
+  count(status, year) %>% filter(n >= 2L)
+shown <- status_labels %>% filter(en %in% comparable$status)
+
+for (lang in c("en", "es")) {
+  es <- lang == "es"
+  plot_data <- dat %>% mutate(group_label = factor(sector_code, levels = sector_order,
+    labels = if (es) labels_es else labels_en))
+  p <- income_plot(plot_data, if (es) "% dentro de sector-a\u00f1o" else "% within industry-year", lang)
   rendered <- ggplot_build(p)
   stopifnot(nrow(rendered$layout$layout) == 16L, max(rendered$layout$layout$COL) == 2L,
     nrow(rendered$data[[2]]) == nrow(dat), all(is.finite(rendered$data[[2]]$y)),
@@ -81,5 +99,13 @@ for (lang in c("en", "es")) {
   ggsave(paste0(base, ".png"), p, width = 6.5, height = 7, dpi = 400, bg = "white")
   ggsave(paste0(base, ".pdf"), p, device = grDevices::pdf, version = "1.5", useDingbats = FALSE,
     width = 6.5, height = 7, bg = "white")
+
+  # Keep all nine sizes in each panel so lines break at missing or sparse cells.
+  status_plot_data <- status_data %>% filter(status %in% shown$en) %>%
+    mutate(group_label = factor(status, levels = shown$en, labels = shown[[lang]]))
+  share_title <- if (es) "% del empleo en cada posición y año" else "% within employment status and year"
+  p_status <- income_plot(status_plot_data, share_title, lang)
+  ggsave(file.path(paper, "Paper/figures", paste0("income_by_status_and_size_", lang, ".pdf")), p_status,
+         device = grDevices::cairo_pdf, width = 6.5, height = 4.75, bg = "white")
 }
-message("Regenerated the industry figure in two columns, in English and Spanish.")
+message("Regenerated the economic activity and status in employment figures in English and Spanish.")

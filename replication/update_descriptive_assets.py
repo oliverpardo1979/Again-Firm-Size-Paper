@@ -67,4 +67,7 @@ for source in (STAGE / 'tables').glob('*.csv'):
 for base in ('fig69', 'fig70', 'fig72', 'fig77'):
     for lang in ('en', 'es'):
         shutil.copyfile(STAGE / 'figures' / f'{base}_{lang}.png', PAPER / 'figures' / f'{base}_{lang}.png')
+for lang in ('en', 'es'):
+    name = f'minimum_wage_by_status_2025_{lang}.pdf'
+    shutil.copyfile(STAGE / 'figures' / name, PAPER / 'figures' / name)
 print('Updated active descriptive figures and aggregate tables.')

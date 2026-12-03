@@ -645,19 +645,26 @@ write_latex_table(
 )
 
 source(file.path(paper, "replication/harmonize_occupation.R"))
-status_labels <- c(
-  "Private-sector employees", "Government employees", "Domestic workers",
-  "Own-account workers", "Employers", "Unpaid family workers",
-  "Unpaid workers in businesses of other households", "Day laborers", "Other workers"
-)
+status_labels <- read.csv(file.path(paper, "replication/employment_status_labels.csv"), fileEncoding = "UTF-8")
 status_sample <- geih_model %>%
   filter(anio %in% c(2008, 2025)) %>%
-  select(anio, posicion_ocupacional, posicion_ocupacional_label, fex, formal_worker, ingreso_hora_real) %>%
+  select(anio, tamano_empresa, posicion_ocupacional, posicion_ocupacional_label, fex, formal_worker, ingreso_hora_real) %>%
   harmonize_occupation() %>%
-  transmute(anio, status = status_labels[occupation_harmonized_code], fex, formal_worker, ingreso_hora_real)
+  transmute(anio, tamano_empresa, status = status_labels$en[match(occupation_harmonized_code, status_labels$code)],
+            fex, formal_worker, ingreso_hora_real)
+
+status_size <- status_sample %>%
+  group_by(anio, status, tamano_empresa) %>%
+  summarise(observations = n(), workers = sum(fex),
+            mean_income = if (n() >= 30L) weighted_mean(ingreso_hora_real, fex) else NA_real_,
+            .groups = "drop_last") %>%
+  tidyr::complete(tamano_empresa, fill = list(observations = 0L, workers = 0)) %>%
+  mutate(worker_share = workers / sum(workers)) %>%
+  ungroup()
+write.csv(status_size, "Paper/tables/descriptive_wage_by_status_year_size.csv", row.names = FALSE)
 
 status_by_year <- bind_rows(status_sample, mutate(status_sample, status = "All workers")) %>%
-  mutate(status = factor(status, levels = c(status_labels, "All workers"))) %>%
+  mutate(status = factor(status, levels = c(status_labels$en, "All workers"))) %>%
   group_by(anio, status, .drop = FALSE) %>%
   summarise(
     observations = n(),
@@ -2452,7 +2459,7 @@ wage_gaps_2025 <- bind_rows(
     )
   ) %>%
   group_by(dimension_en, dimension_es) %>%
-  mutate(ratio_to_lowest = mean_income / min(mean_income, na.rm = TRUE)) %>%
+  mutate(ratio_to_highest = mean_income / max(mean_income, na.rm = TRUE)) %>%
   ungroup()
 
 write.csv(
@@ -2495,7 +2502,7 @@ wage_gap_rows_2025 <- paste0(
   " & ",
   format_pct_value(wage_gap_table_data$gap_to_overall),
   " & ",
-  format_number(wage_gap_table_data$ratio_to_lowest, 2),
+  format_number(wage_gap_table_data$ratio_to_highest, 2),
   " \\\\"
 )
 
@@ -2506,9 +2513,9 @@ write_latex_table(
     "  \\caption{Mean real hourly labor income gaps by worker group, 2025}",
     "  \\label{tab:descriptive-wage-gaps-2025}",
     "  \\scriptsize",
-    "  \\begin{tabular}{lp{0.34\\textwidth}rrrr}",
+    "  \\begin{tabular}{lp{0.29\\textwidth}rrrr}",
     "    \\toprule",
-    "    Dimension & Group & Employment share & Mean income & Gap & Ratio \\\\",
+    "    Dimension & Group & Employment share & Mean income & \\shortstack{Gap to\\\\overall mean} & \\shortstack{Ratio to\\\\highest mean} \\\\",
     "    \\midrule",
     wage_gap_rows_2025,
     "    \\bottomrule",
@@ -2516,7 +2523,7 @@ write_latex_table(
     "  \\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}",
     "  \\footnotesize",
-    "  Notes: Statistics use 2025 observations and GEIH expansion weights. Employment shares are computed within each dimension. Mean income is real hourly labor income in constant 2025 pesos. The gap is the percent difference in each group's weighted mean relative to the overall 2025 weighted mean. The ratio divides each group's mean by the lowest mean within the same dimension. Formality rows exclude pensioned occupied workers. Industry rows omit extraterritorial organizations.",
+    "  Notes: Statistics use 2025 observations and GEIH expansion weights. Employment shares are computed within each dimension. Mean income is real hourly labor income in constant 2025 pesos. The gap is the percent difference in each group's weighted mean relative to the overall 2025 weighted mean. The ratio divides each group's mean hourly income by the highest group mean within the same dimension. Formality rows exclude pensioned occupied workers. Industry rows omit extraterritorial organizations.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
