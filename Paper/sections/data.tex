@@ -2,37 +2,24 @@
 
 The empirical analysis uses microdata from the Gran Encuesta Integrada de Hogares (GEIH), Colombia's nationally representative labor force survey produced by the National Administrative Department of Statistics (DANE). Our sample covers 2008--2019 and 2021--2025. We exclude 2020 because of pandemic-related data limitations \citep{DANE2020GEIH}. The data combine separate annual samples rather than following the same workers over time.
 
-The sample is restricted to employed workers aged 15--120 with positive income from the main job, valid weekly hours in that job, and complete information on the regression variables. It contains 5,426,316 observations and covers all twelve months of each included year.
+The sample is restricted to employed workers aged 15--120 with positive income from the main job, valid weekly hours in that job, and complete information on the regression variables.\footnote{Before the other sample restrictions, the unweighted share of employed respondents aged 15--120 with missing or nonpositive main-job income is 16.0 percent in 2017, 8.5 percent in 2019, and 3.1 percent in 2025. In each year, most of these respondents have missing data on every component of main-job income.} It contains 5,426,316 observations and covers all twelve months of each included year.
 
 We map each year's economic activity codes to a common set of 17 categories.
 Throughout the paper, a \emph{region} is one of Colombia's 32 departments or
 Bogot\'a, the Capital District. Departments are the level of government between
 the national government and municipalities.
 
-Workers are classified by their status in employment in the main job. The questionnaire distinguishes nine categories: private-sector employees, government employees, domestic workers, own-account workers, employers, unpaid family workers, unpaid workers in businesses of other households, day laborers, and other workers. The positive-income sample contains observations in eight categories. Only two observations are unpaid family workers, and none are unpaid workers in businesses of other households.
+The GEIH distinguishes nine categories of status in employment for the main job (Appendix Table~\ref{tab:status-cells}). Eight appear in the positive-income sample. Only two observations are unpaid family workers, and none are unpaid workers in businesses of other households.
 
-We construct monthly labor income from reported main-job cash earnings, food and housing payments in kind, and earnings from self-employment or business ownership. Income from a second job is excluded.
-
-Before the remaining sample restrictions, the positive-income criterion excludes
-16.0 percent of employed workers aged 15--120 in 2017, 8.5 percent in 2019,
-and 3.1 percent in 2025. Most of these exclusions in each of these years
-reflect missing values for all main-job income components rather than reported zero or negative income.
-
-Let \(i\) index workers and \(t\) survey years. Denote monthly labor income from the main job by \(MonthlyIncome_{it}\), weekly hours in that job by \(WeeklyHours_{it}\), and the end-of-year Consumer Price Index by \(CPI_t\). Real hourly labor income in constant 2025 Colombian pesos, \(w_{it}\), is
-
-\begin{equation}
-  w_{it} =
-  \frac{12 \times MonthlyIncome_{it}}{52 \times WeeklyHours_{it}}\times
-  \frac{CPI_{2025}}{CPI_t}.    
-\end{equation}
+We construct monthly labor income from reported main-job cash earnings, food and housing payments in kind, and earnings from self-employment or business ownership. Income from a second job is excluded. We multiply monthly income by \(12/52\), divide by weekly hours in the main job, and use the year-end consumer price index to express hourly labor income in 2025 Colombian pesos.
 
 We use DANE expansion weights based on population projections from the 2018 census. For 2010--2019, these also incorporate DANE's adjustment linking the old and new survey frames \citep{DANE2022GEIHEmpalme}. For 2008--2009, we use the retrospective population-calibrated weights, and for 2021--2025 the new-frame weights. Annual employment counts are averages of the monthly estimates.
 
-Firm size is measured using the worker-reported firm-size variable for the main job in GEIH. We recode responses into categories that are comparable across survey years: Solo, 2--3, 4--5, 6--10, 11--19, 20--30, 31--50, 51--100, and 101+. Solo identifies respondents who report working alone, irrespective of status in employment. For example, a household's sole domestic employee is classified as a solo worker. Own-account workers can report larger units when they work with partners or unpaid family helpers, or as contractors for public or private entities. The GEIH explicitly assigns state contractors to 101+ despite their own-account status \citep[pp.~89--90, 115]{DANE2025GEIHManual}. In every month from 2021 through 2025, GEIH question P3069 distinguishes 101--200 workers from 201 or more \citep{DANE2025GEIHQuestionnaire}. We pool the two categories for comparisons with earlier years and retain the original responses for Section~\ref{sec:upper-tail}. The data do not contain employer identifiers, so we cannot link respondents who work for the same firm.
+Workers report firm size for their main job. We use nine categories across survey years (Table~\ref{tab:descriptive-core-size-2008-2025}). The solo category includes anyone who reports working alone, such as a household's sole domestic employee. Own-account workers can report larger units if they work with partners or unpaid family helpers. Those who contract with a private firm can report 101+ if the firm has more than 100 workers, and the GEIH assigns government contractors to 101+ \citep[pp.~89--90, 115]{DANE2025GEIHManual}. The 2021--2025 surveys distinguish firms with 101--200 workers from those with 201 or more \citep{DANE2025GEIHQuestionnaire}. We pool these categories for the full period and compare them in Section~\ref{sec:upper-tail}. The survey does not identify employers, so we cannot link respondents who work for the same firm.
 
 %The education variable distinguishes no education, preschool, primary, lower secondary, upper secondary, and higher education, as well as a separate ``does not know/not reported'' response. The descriptive education comparisons combine no education and preschool into ``preschool or less,'' and the two secondary categories into ``secondary.'' Only these descriptive education comparisons omit the ``does not know/not reported'' group.
 
-Formality is defined using pension contribution status. Workers who report already receiving a pension are excluded from the entire analysis sample. Workers who contribute to pensions are classified as formal, while workers who do not contribute are classified as informal. This definition follows the social-protection approach used in Latin American labor-market measurement, which identifies informality through lack of access to social-security benefits such as pension or health insurance \citep{WorldBankLACInformality2026}. This is a worker-level measure of formality, not a measure of the firm's formality status.
+We exclude workers who report already receiving a pension. Among the remaining workers, we classify pension contributors as formal and noncontributors as informal. This worker-level measure follows the social-protection approach used in Latin America \citep{WorldBankLACInformality2026}.
 
 %We recode status in employment so that each code denotes the same employment relationship across survey questionnaires \citep{DANE2025GEIHQuestionnaire}.
 
