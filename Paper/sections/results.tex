@@ -16,12 +16,13 @@ are statistically significant, and all four columns use the same sample.
 
 \input{Paper/sections/regression_firm_size_table}
 
-Worker characteristics, industry-year conditions, and formality account for much of the raw
-earnings gap between solo workers and those in 101+ firms. A gap remains after adjustment,
-as other studies have found when accounting for worker composition
-\citep{BrownMedoff1989,troske1999evidence,Schaffner1998,SoderbomTealWambugu2005,reed2019large,iregui2012diferenciales}.
-In this specification, formal and informal workers can have different average earnings but
-share the same firm-size coefficients.
+Observed worker characteristics, industry-year conditions, and formality account
+for a substantial part of the raw association between size and pay. Solo workers still earn less per hour than workers in 101+ firms after adjustment. This pattern is consistent with evidence that worker
+composition accounts for part, but not all, of size-related wage differences
+\citep{BrownMedoff1989,troske1999evidence,Schaffner1998,
+SoderbomTealWambugu2005,reed2019large,iregui2012diferenciales}.
+Adding formality as a control allows a level difference between formal
+and informal workers, but does not allow their firm-size premiums to differ.
 
 Table~\ref{tab:firm-size-local-geography-robustness} keeps that restriction
 and adds geographic and status-in-employment controls. The solo coefficient
@@ -35,11 +36,12 @@ corresponds to a solo earnings shortfall of 29.1 percent.
 \input{Paper/sections/regression_local_geography_robustness_table}
 \FloatBarrier
 
-For workers in firms of 11--19, the estimated gap relative to 101+ narrows from \(-0.394\)
-log points without controls to \(-0.071\) under
-Equation~(\ref{eq:common-premium-geography}). With the full controls, they earn 6.8 percent
-less per hour than their counterparts in 101+ firms. For solo workers the gap is 29.1
-percent.
+For workers in firms with 11--19 workers, the gap relative to 101+ narrows
+from \(-0.394\) log points without controls to
+\(-0.071\) under Equation~(\ref{eq:common-premium-geography}).
+The latter implies a shortfall of 6.8 percent,
+considerably smaller than the 29.1 percent shortfall
+for solo work.
 
 \subsection{Firm-Size Wage Gaps Within Formal and Informal Employment}
 \label{subsec:preferred-results}
@@ -51,17 +53,20 @@ Table~\ref{tab:firm-size-local-geography-robustness}. Column (4) is the M0 bench
 
 \input{Paper/sections/regression_local_geography_formality_robustness_table}
 
-Informal workers who report working alone earn 27.0 percent less per hour than informal
-workers in 101+ firms (column (4) of
-Table~\ref{tab:firm-size-local-geography-formality-robustness}). The estimated gap narrows
-to 18.3 percent in firms of 2--3 and 5.6 percent in firms of 4--5. In each category from 6
-to 100 workers, the point estimate is above the informal 101+ level. Workers in firms of
-11--19, for example, earn an estimated 4.0 percent more.
+Within informal employment, Table~\ref{tab:firm-size-local-geography-formality-robustness},
+column (4), puts solo earnings 27.0 percent
+below the 101+ level. The shortfall falls to 18.3 percent
+for 2--3 workers and 5.6 percent for 4--5.
+The point estimates for firms with 6--100 workers are all above the 101+ level.
+Workers in 11--19 firms, for example, earn an estimated 4.0
+percent more than 101+ workers.
 
-Among formal workers, estimated hourly earnings are below the formal 101+ level in every
-smaller category (Figure~\ref{fig:preferred-formality-premium}). Those working alone earn
-14.7 percent less. The gap is largest in firms of 2--3, at 20.8 percent, and is 6.8 percent
-in firms of 51--100.
+All smaller formal categories have lower estimated earnings than the formal
+101+ category. Earnings are 14.7 percent lower in solo
+work, 20.8 percent lower for 2--3 workers,
+and 6.8 percent lower for 51--100 workers.
+Figure~\ref{fig:preferred-formality-premium} displays both within-formality
+profiles. The lowest formal point estimate is in the 2--3 category.
 
 \begin{figure}[htbp]
   \centering
@@ -131,13 +136,14 @@ within-formal comparisons against 101+, and Table~\ref{tab:formal-wage-gap-by-si
 \subsection{Benchmarking the Firm-Size Wage Elasticity}
 \label{subsec:elasticity-benchmark}
 
-For Colombia, the elasticity of hourly earnings with respect to assigned firm size is 0.205
-before adding controls. \citet{DiegmannMullerSchoefer2026} report a mean of 0.062 for
-estimates without worker-heterogeneity controls. With worker characteristics, status in
-employment, industry-region-year effects, and formality, the Colombian estimate falls to
-0.060 when we impose a common slope. The literature mean with observable worker controls is
-0.036. Table~\ref{tab:preferred-elasticities} gives these benchmarks alongside the estimates
-from Equation~(\ref{eq:preferred-elasticity}).
+Table~\ref{tab:preferred-elasticities} compares the approximate elasticities
+from Equation~(\ref{eq:preferred-elasticity}) and its raw and common-slope
+variants with the literature means without worker-heterogeneity controls and
+with observable worker controls reported by \citet{DiegmannMullerSchoefer2026}.
+The raw Colombian elasticity is 0.205, compared with their mean of 0.062
+without worker-heterogeneity controls. After worker characteristics, status in employment,
+industry-region-year effects, and formality are added, a model imposing
+a common slope gives 0.060, compared with the literature mean of 0.036.
 
 \input{Paper/sections/regression_preferred_elasticity_table}
 
@@ -152,10 +158,11 @@ Appendix Table~\ref{tab:preferred-clustering-comparison} shows that both
 slopes and their difference remain significant under all the clustering
 procedures examined.
 
-The studies behind the literature means differ in their populations, size measures, and
-controls. We use those means to compare magnitudes. Each Colombian elasticity summarizes the
-entire size distribution, so the positive slope for informal workers is compatible with
-earnings in several intermediate categories exceeding those in 101+ firms.
+The literature comparison concerns magnitudes across different populations,
+size measures, and controls, not tests against a common population parameter.
+The assigned-size slopes also summarize the entire size distribution.
+A positive informal slope does not contradict the lower categorical estimate
+for informal 101+ workers than for several intermediate categories.
 
 Appendix Table~\ref{tab:firm-size-elasticity-benchmark} reports the simpler
 elasticities of 0.029 for formal workers and 0.132 for informal workers.
@@ -168,8 +175,8 @@ estimates from Equation~(\ref{eq:main}).
 The tests in Table~\ref{tab:quadratic-preferred-sensitivity} reject the quadratic restriction on
 Equation~(\ref{eq:main}) within
 both formality groups, including under alternative assignments for 101+.
-We use the quadratic curves to describe the pattern across sizes and retain M0's categorical
-estimates for the individual gaps.
+The quadratic is therefore a descriptive approximation, not a replacement
+for M0's categorical estimates.
 
 \FloatBarrier
 \input{Paper/sections/status_income_results}
