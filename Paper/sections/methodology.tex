@@ -72,20 +72,38 @@ Thus, M1 compares sizes within the same employment relationship but imposes
 the same size contrasts for its formal and informal workers. M0 and M1
 relax different restrictions and are not nested.
 
-Our most flexible specification, M2, allows every observed combination of
-status in employment, firm size, and formality to have its own intercept:
+Our most flexible specification, M2, interacts firm size, status in employment,
+and formality in a single regression. Let \(O_{ik}\) indicate that worker \(i\)
+belongs to employment category \(k\), and let \(I_i=1-F_i\) indicate informal
+work. The reference cell consists of formal private-sector employees
+(\(k=k_0\)) in firms with 101 or more workers (\(g=g_0\)).
 \begin{equation}\label{eq:status-size-formality}
-  \ln(w_{iosdt}) = a_{o,g(i),F_i}+X_i'\gamma
-  +\lambda_{s\times d\times t}+\varepsilon_{iosdt}.
+  \begin{aligned}
+    \ln(w_{iosdt}) ={}&
+      \sum_{g\ne g_0} b_g D_{ig} + \sum_{k\ne k_0} c_k O_{ik} + \pi I_i \\
+    &+ \sum_{\substack{g\ne g_0\\k\ne k_0}} d_{gk} D_{ig} O_{ik}
+     + \sum_{g\ne g_0} \eta_g D_{ig} I_i
+     + \sum_{k\ne k_0} \xi_k O_{ik} I_i \\
+    &+ \sum_{\substack{g\ne g_0\\k\ne k_0}} \tau_{gk} D_{ig} O_{ik} I_i
+     + X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
+  \end{aligned}
 \end{equation}
+Within each employment category, we compare log hourly income in size \(g\)
+with log hourly income in 101+ firms, separately for formal and informal workers.
+For private-sector employees, subtracting the formal size gap from the informal
+size gap gives \(\eta_g\). For another category \(k\), the same difference is
+\(\eta_g+\tau_{gk}\) whenever both gaps can be estimated.
+
 M2 contains both M0 and M1 as restricted cases. All three models use the
 same sample and retain common worker-control coefficients and
 industry-region-year effects. We estimate them jointly across employment
 categories using GEIH expansion weights. Dropping 142 singleton observations
 from industry-region-year cells leaves 5,426,174 observations in each model.
-The cell-intercept notation includes the main effects and lower-order
-interactions. In estimation we normalize the cell for formal private-sector employees in 101+ firms to zero. An empty cell has
-no estimated intercept and cannot serve as a destination or reference.
+
+We estimate Equation~(\ref{eq:status-size-formality}) using one indicator
+for each observed combination of employment category \(o\), size \(g\), and
+formality \(F_i=f\), omitting the reference cell. We denote the resulting
+cell coefficients by \(a_{o,g,f}\), with \(a_{k_0,g_0,1}=0\).
 
 For status \(o\) and formality \(f\), the M2 log-wage gap for size \(g\) is
 \(\Delta_{o,g,f}=a_{o,g,f}-a_{o,g_0,f}\), where \(g_0\) denotes 101+.
