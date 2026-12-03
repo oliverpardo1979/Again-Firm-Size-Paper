@@ -33,11 +33,13 @@ status-in-employment categories and regions.
   + \varepsilon_{iosdt}.
 \end{equation}
 
-In the benchmark model M0 we interact each size indicator with \(F_i\). For size \(g\), the
-log-wage gap relative to 101+ workers in the same formality group is \(\beta_g\) for
-informal workers and \(\beta_g+\theta_g\) for formal workers. We set
-\(\beta_{g_0}=\theta_{g_0}=0\), so \(\phi\) is the formal-informal log-wage gap within the
-101+ category.
+The formality-interacted benchmark, M0, allows each size coefficient to differ
+between formal and informal workers by interacting the size indicators with
+\(F_i\). For size \(g\), the log-wage gap relative to 101+ workers of the
+same formality status is \(\beta_g\) for informal workers and
+\(\beta_g+\theta_g\) for formal workers. We normalize
+\(\beta_{g_0}=\theta_{g_0}=0\), making \(\phi\) the formal-informal
+log-wage gap within the 101+ category.
 \begin{equation}\label{eq:main}
   \ln(w_{iosdt}) = \alpha + \phi F_i
   + \sum_{g\neq g_0}(\beta_g+\theta_g F_i)D_{ig}
@@ -57,30 +59,33 @@ informal workers and \(\beta_g+\theta_g\) for formal workers. We set
 %  \Delta^{I\to F}_{g} &= \phi+\theta_g. \nonumber
 %\end{align}
 
-M0 treats the size gaps within each formality group as common across employment categories.
-Model M1 allows those gaps to differ by status in employment. Let \(g(i)\) denote worker
-\(i\)'s size category. Each employment category has its own set of size coefficients and its
-own formal-informal earnings difference \(\phi_o\).
+M0 permits different size profiles by formality but constrains each profile
+to be common across status-in-employment categories. We relax this restriction
+in two steps. Let \(g(i)\) denote worker \(i\)'s size category.
+Model M1 includes a separate size profile for each status in employment
+and a status-specific formal-informal level difference:
 \begin{equation}\label{eq:status-size}
   \ln(w_{iosdt}) = a_{o,g(i)}+\phi_o F_i+X_i'\gamma
   +\lambda_{s\times d\times t}+\varepsilon_{iosdt}.
 \end{equation}
-Within an employment category, M1 imposes the same size gaps for formal and informal
-workers. M0 and M1 are therefore nonnested. Model M2 allows the size gaps to differ by both
-formality and status in employment. It assigns a separate intercept to each observed
-combination of employment category, size, and formality.
+Thus, M1 compares sizes within the same employment relationship but imposes
+the same size contrasts for its formal and informal workers. M0 and M1
+relax different restrictions and are not nested.
+
+Our most flexible specification, M2, allows every observed combination of
+status in employment, firm size, and formality to have its own intercept:
 \begin{equation}\label{eq:status-size-formality}
   \ln(w_{iosdt}) = a_{o,g(i),F_i}+X_i'\gamma
   +\lambda_{s\times d\times t}+\varepsilon_{iosdt}.
 \end{equation}
-M0 and M1 are restricted cases of M2. We fit one regression for each model, using all
-employment categories together, GEIH expansion weights, common coefficients on the worker
-controls, and industry-region-year fixed effects. Dropping 142 observations that are alone
-in their industry-region-year cell leaves the same 5,426,174 observations in each
-regression. The M2 cell intercepts include the main effects and lower-order interactions. We
-normalize the intercept for formal private-sector employees in 101+ firms to zero. Only
-cells with observations have estimated intercepts and can serve as destinations or reference
-groups.
+M2 contains both M0 and M1 as restricted cases. All three models use the
+same sample and retain common worker-control coefficients and
+industry-region-year effects. We estimate them jointly across employment
+categories using GEIH expansion weights. Dropping 142 singleton observations
+from industry-region-year cells leaves 5,426,174 observations in each model.
+The cell-intercept notation includes the main effects and lower-order
+interactions. In estimation we normalize the cell for formal private-sector employees in 101+ firms to zero. An empty cell has
+no estimated intercept and cannot serve as a destination or reference.
 
 For status \(o\) and formality \(f\), the M2 log-wage gap for size \(g\) is
 \(\Delta_{o,g,f}=a_{o,g,f}-a_{o,g_0,f}\), where \(g_0\) denotes 101+.
@@ -89,19 +94,21 @@ The formal-informal contrast at a fixed size and status is
 interest and 101+ are observed for that group. The tables identify comparisons
 omitted for limited support.
 
-We convert the estimated log-wage gap into a percentage using
-\(100[\exp(\widehat{\Delta}_{o,g,f})-1]\). A value of \(-20\) means that workers in size
-\(g\) earn 20 percent less per hour than their group's 101+ counterparts, comparing
+We express the log-wage contrast as \(100[\exp(\widehat{\Delta}_{o,g,f})-1]\).
+A value of \(-20\) means that conditional hourly earnings in size \(g\)
+are 20 percent below those in the group's 101+ category. These ratios use
 exponentiated conditional mean log incomes.
 
-We cluster standard errors by industry for Equation~(\ref{eq:common-premium}) and by
-industry-region for Equation~(\ref{eq:common-premium-geography}) and models M0--M2. For a
-comparison under the same clustering rule, the first column of
+Standard errors are clustered by industry for Equation~(\ref{eq:common-premium})
+and by industry-region for Equations~(\ref{eq:common-premium-geography})
+and models M0--M2.
 Table~\ref{tab:firm-size-local-geography-robustness} also reports
-Equation~(\ref{eq:common-premium}) with industry-region clustering. Its coefficients match
-column (4) of Table~\ref{tab:firm-size-wage-premium-regressions}. The appendix gives results
-under alternative clustering procedures. We report \(p\)-values without adjustment for
-multiple comparisons.
+Equation~(\ref{eq:common-premium}) with industry-region clustering to
+compare the geographic specifications under the same clustering convention.
+The coefficients in its first column match Table~\ref{tab:firm-size-wage-premium-regressions},
+column (4), but the standard errors use the different grouping.
+Reported \(p\)-values are unadjusted for multiple comparisons.
+The appendix details the alternative clustering procedures.
 
 \subsection{Changes over Time}
 
@@ -167,18 +174,19 @@ firm size, status in employment, or formality. We combine the estimated
 hourly earnings differences with workers' initial earnings and hours to
 calculate changes for reassigned workers and for the workforce as a whole.
 
-We apply the full-period estimates to the 22.6 million workers represented by the 2025
-sample. In four of the five scenarios, workers keep their original status in employment. We
-first assign informal workers to formal employment at their current firm size. Two further
-scenarios assign workers to firms with 101 or more workers, one for formal workers and one
-for informal workers, preserving formality in each. The fourth assigns everyone to formal
-employment in firms with 101 or more workers.
-
-The fifth scenario assigns all informal own-account workers, whatever the size they
-originally reported, to formal private salaried jobs in firms with 2--3 workers. We repeat
-the calculation for workers whose industry and region contain at least one such formal
-employee in the 2025 survey. Both calculations use the same earnings coefficients. We use
-the survey expansion weights for all population and income totals.
+Using the full-period estimates, we consider five scenarios for the 22.6 million
+workers represented by the 2025 sample. First, informal workers become formal without changing
+firm size. Second, formal workers move to firms with 101 or more workers
+while remaining formal. Third, informal workers move to that size category
+while remaining informal. Fourth, all workers are assigned to formal
+employment in firms with 101 or more workers. These four assignments leave
+status in employment unchanged. The fifth moves every informal own-account
+worker, at any original firm size, to a formal private salaried job in a
+firm with 2--3 workers. As a check, we repeat the assignment only where the
+2025 survey records at least one formal private employee in a firm of that
+size in the worker's own industry and region. We use the same earnings
+coefficients in both calculations and expansion weights for all population
+and income totals.
 For a reassigned worker whose original size category is \(g\), the change in fitted
 log hourly income is
 \(\widehat a_{\mathrm{private},\,2\text{--}3,\,1}-\widehat a_{\mathrm{own},\,g,\,0}\).
