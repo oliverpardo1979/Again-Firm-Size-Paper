@@ -25,15 +25,16 @@ def numeric_row(line):
 
 
 names = [
-    'descriptive_core_size_2008_2025_table', 'descriptive_wage_gaps_2025_table',
+    'descriptive_core_size_2008_2025_table', 'descriptive_status_2008_2025_table',
+    'descriptive_wage_gaps_2025_table',
     'descriptive_worker_characteristics_2025_table', 'descriptive_formal_worker_profile_2025_table',
     'minimum_wage_bunching_2025_table', 'minimum_wage_monthly_bunching_2025_table',
 ]
 for name in names:
     new = (STAGE / 'sections' / (name + '.tex')).read_text(encoding='utf-8-sig')
     target = PAPER / 'sections' / (name + '.tex')
-    if name == 'descriptive_core_size_2008_2025_table':
-        # Its two wage-ratio headers and notes are generated with the denominators.
+    if name in ('descriptive_core_size_2008_2025_table', 'descriptive_status_2008_2025_table'):
+        # Keep the generated headers and notes with their denominators.
         target.write_text(new, encoding='utf-8')
         continue
     old = target.read_text(encoding='utf-8-sig')

@@ -644,6 +644,68 @@ write_latex_table(
   "Paper/sections/descriptive_core_size_2008_2025_table.tex"
 )
 
+source(file.path(paper, "replication/harmonize_occupation.R"))
+status_labels <- c(
+  "Private-sector employees", "Government employees", "Domestic workers",
+  "Own-account workers", "Employers", "Unpaid family workers",
+  "Unpaid workers in businesses of other households", "Day laborers", "Other workers"
+)
+status_sample <- geih_model %>%
+  filter(anio %in% c(2008, 2025)) %>%
+  select(anio, posicion_ocupacional, posicion_ocupacional_label, fex, formal_worker, ingreso_hora_real) %>%
+  harmonize_occupation() %>%
+  transmute(anio, status = status_labels[occupation_harmonized_code], fex, formal_worker, ingreso_hora_real)
+
+status_by_year <- bind_rows(status_sample, mutate(status_sample, status = "All workers")) %>%
+  mutate(status = factor(status, levels = c(status_labels, "All workers"))) %>%
+  group_by(anio, status, .drop = FALSE) %>%
+  summarise(
+    observations = n(),
+    workers = sum(fex),
+    formal_share = if (n() > 1L) weighted_mean(formal_worker, fex) else NA_real_,
+    mean_income = if (n() > 1L) weighted_mean(ingreso_hora_real, fex) else NA_real_,
+    .groups = "drop_last"
+  ) %>%
+  mutate(employment_share = workers / workers[status == "All workers"]) %>%
+  ungroup()
+write.csv(status_by_year, "Paper/tables/descriptive_status_2008_2025.csv", row.names = FALSE)
+
+status_table <- status_by_year %>%
+  select(-workers) %>%
+  tidyr::pivot_wider(names_from = anio, values_from = c(observations, employment_share, formal_share, mean_income)) %>%
+  filter(observations_2008 + observations_2025 > 0)
+status_percent <- function(x) {
+  ifelse(is.na(x), "---", ifelse(x > 0 & x < 0.001, "$<0.1$", sprintf("%.1f", 100 * x)))
+}
+status_rows <- with(status_table, paste0(
+  if_else(status == "All workers", "    \\addlinespace\n    ", "    "), status, " & ",
+  status_percent(employment_share_2008), " & ", status_percent(employment_share_2025), " & ",
+  status_percent(formal_share_2008), " & ", status_percent(formal_share_2025), " & ",
+  ifelse(is.na(mean_income_2008), "---", format_money(mean_income_2008)), " & ",
+  ifelse(is.na(mean_income_2025), "---", format_money(mean_income_2025)), " \\\\"
+))
+write_latex_table(
+  c(
+    "\\begin{table}[htbp]",
+    "  \\centering\\small",
+    "  \\caption{Status in employment, 2008 and 2025}",
+    "  \\label{tab:descriptive-status-2008-2025}",
+    "  \\begin{tabular}{lrrrrrr}",
+    "    \\toprule",
+    "    & \\multicolumn{2}{c}{Employment share (\\%)} & \\multicolumn{2}{c}{Formal share (\\%)} & \\multicolumn{2}{c}{Mean hourly income} \\\\",
+    "    \\cmidrule(lr){2-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-7}",
+    "    Status in employment & 2008 & 2025 & 2008 & 2025 & 2008 & 2025 \\\\",
+    "    \\midrule", status_rows, "    \\bottomrule",
+    "  \\end{tabular}",
+    "  \\par\\vspace{0.3em}",
+    "  \\begin{minipage}{0.95\\textwidth}\\footnotesize",
+    "  Employment shares use the full analysis sample in each year. The formal share is the percentage of workers in each category who contribute to a pension. Hourly income from the main job is in 2025 Colombian pesos. All estimates use GEIH expansion weights. The sample includes one unpaid family worker in 2008 and none in 2025, so the formal share and mean income are omitted for this category. Neither year includes unpaid workers in businesses of other households.",
+    "  \\end{minipage}",
+    "\\end{table}"
+  ),
+  "Paper/sections/descriptive_status_2008_2025_table.tex"
+)
+
 wage_groups_2008_rows <- format_wage_group_rows(wage_groups_2008)
 wage_groups_2025_rows <- format_wage_group_rows(wage_groups_2025)
 
