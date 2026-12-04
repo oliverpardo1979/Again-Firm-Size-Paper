@@ -2,7 +2,7 @@
 
 This repository contains the manuscript files for *Beyond Formality: The Firm-Size Wage Premium in Colombia*.
 
-The repository contains the LaTeX sources, tables, figures, bibliography, and replication code for the regressions, descriptives, and illustrative income counterfactuals. The current results use main-job income and hours, complete annual coverage, and consistent age and population-weight criteria. See [replication instructions](replication/README.md). Raw GEIH microdata are not stored here and should be obtained directly from DANE.
+The repository contains the LaTeX sources, tables, figures, bibliography, and replication code for the regressions, descriptives, and illustrative income counterfactuals. All three analyses use the same seven employment categories and require positive observed income from the main job. The sample covers all twelve months of each included year and uses GEIH expansion weights. See [replication instructions](replication/README.md). Raw GEIH microdata are not stored here and should be obtained directly from DANE.
 
 ## Main files
 

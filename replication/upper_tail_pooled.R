@@ -9,6 +9,7 @@ dir.create(out,recursive=TRUE,showWarnings=FALSE)
 dir.create(private,recursive=TRUE,showWarnings=FALSE)
 suppressPackageStartupMessages({library(haven); library(dplyr); library(fixest)})
 source(file.path(root,"replication/status_pooled_wls.R"))
+source(file.path(root,"replication/harmonize_occupation.R"))
 setFixest_nthreads(2)
 write_result <- function(x, filename, folder=out) {
   path <- file.path(folder,filename)
@@ -21,15 +22,16 @@ write_result <- function(x, filename, folder=out) {
 keys <- c("anio","MES","DIRECTORIO","SECUENCIA_P","ORDEN")
 cols <- c(keys,"depto","sector","edad","mujer","educacion","posicion_ocupacional",
           "posicion_ocupacional_label","formal","tamano_hom_cod","tamano_empresa","fex","horas","log_ingreso_hora_real")
-raw <- read_dta(input,col_select=all_of(cols))
+raw <- harmonize_occupation(read_dta(input,col_select=all_of(cols)))
+raw <- filter(raw,occupation_harmonized_code %in% analysis_status_codes)
 sizes_detailed <- c("Solo","2-3","4-5","6-10","11-19","20-30","31-50","51-100","101-200","201+")
-status_names <- c("Private-company employee","Government employee","Domestic worker","Own-account worker","Employer",
-                  "Unpaid family worker","Unpaid worker in another household","Day laborer","Other")
+status_names <- setNames(c("Private-company employee","Government employee","Domestic worker",
+                           "Own-account worker","Employer","Day laborer","Other"),analysis_status_codes)
 stopifnot(!anyNA(raw), setequal(raw$anio,2021:2025), all(raw$edad>=15 & raw$edad<=120),
           all(raw$horas>0 & raw$horas<=168), all(is.finite(raw$log_ingreso_hora_real)),
           all(is.finite(raw$fex) & raw$fex>0), all(raw$formal %in% 0:1), all(raw$mujer %in% 0:1),
           n_distinct(raw$anio,raw$MES,raw$DIRECTORIO,raw$SECUENCIA_P,raw$ORDEN)==nrow(raw),
-          all(raw$posicion_ocupacional %in% seq_along(status_names)),
+          all(raw$posicion_ocupacional==raw$occupation_harmonized_code),
           all(raw$tamano_hom_cod %in% seq_along(sizes_detailed)),
           all(sizes_detailed[raw$tamano_hom_cod]==raw$tamano_empresa))
 # Positions are already harmonized in the published input schema.
@@ -169,10 +171,10 @@ for (classification in c("collapsed","detailed")) {
   cell_data <- d %>% group_by(occupation,size_id,formal) %>%
     summarise(n=n(),weight_sum=sum(fex),clusters_sd=n_distinct(sector_depto),clusters_sector=n_distinct(sector),
               years=n_distinct(anio),kish_n=sum(fex)^2/sum(fex^2),.groups="drop")
-  grid <- expand.grid(occupation=seq_along(status_names),size_id=seq_along(sizes),formal=0:1)
+  grid <- expand.grid(occupation=analysis_status_codes,size_id=seq_along(sizes),formal=0:1)
   cells[[classification]] <- left_join(grid,cell_data,by=c("occupation","size_id","formal")) %>%
     mutate(across(c(n,weight_sum,clusters_sd,clusters_sector,years,kish_n),~coalesce(.x,0)),
-           classification=classification,status=status_names[occupation],size=sizes[size_id]) %>%
+           classification=classification,status=unname(status_names[as.character(occupation)]),size=sizes[size_id]) %>%
     select(classification,occupation,status,formal,size_id,size,everything())
   stopifnot(sum(cell_data$n)==nrow(d),abs(sum(cell_data$weight_sum)-sum(d$fex))<1e-5)
   supports <- list(
@@ -199,10 +201,10 @@ for (classification in c("collapsed","detailed")) {
       covariances[[paste(tag,cl)]] <- cbind(classification=classification,model=model,clustering=cl,v)
     }
     support <- supports[[model]]
-    for (o in if (model=="M0") 0L else seq_along(status_names)) for (f in if (model=="M1") -1L else 0:1) {
+    for (o in if (model=="M0") 0L else analysis_status_codes) for (f in if (model=="M1") -1L else 0:1) {
       src <- endpoint(support,o,ref_id,f)
       base <- profile(model,fit,o,ref_id,f,sizes,ref_id)
-      label <- if (o==0L) "Common profile" else status_names[o]
+      label <- if (o==0L) "Common profile" else unname(status_names[as.character(o)])
       for (g in seq_len(ref_id-1L)) {
         dst <- endpoint(support,o,g,f)
         target <- profile(model,fit,o,g,f,sizes,ref_id)
@@ -226,7 +228,7 @@ for (classification in c("collapsed","detailed")) {
       validation[[classification]] <- cbind(classification=classification,connected_cells=connected,
         bridge_count_error=max(abs(bridge$n-bridge$n_published)),
         bridge_workers_error=max(abs(bridge$workers-bridge$workers_published)),predicted$check)
-      if (detailed) for (o in seq_along(status_names)) {
+      if (detailed) for (o in analysis_status_codes) {
         gap <- lapply(0:1,function(f) {
           a <- profile(model,fit,o,9L,f,sizes,ref_id); b <- profile(model,fit,o,ref_id,f,sizes,ref_id)
           if (!is.null(a) && !is.null(b)) a-b
@@ -237,7 +239,7 @@ for (classification in c("collapsed","detailed")) {
         for (cl in clusterings) {
           e <- inference(fit,z,cl); q <- qt(.975,e$df)
           equality[[length(equality)+1L]] <- data.frame(classification=classification,model=model,occupation=o,
-            status=status_names[o],size=sizes[9L],reference=ref_size,clustering=cl,log_difference=e$log_gap,se=e$se,
+            status=unname(status_names[as.character(o)]),size=sizes[9L],reference=ref_size,clustering=cl,log_difference=e$log_gap,se=e$se,
             df=e$df,p=e$p,ci_low_log=e$log_gap-q*e$se,ci_high_log=e$log_gap+q*e$se,reportable=ok)
         }
       }

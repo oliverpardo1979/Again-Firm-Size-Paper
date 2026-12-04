@@ -1,6 +1,6 @@
 year,n,salaried_n,workers,minimum_age,weight_variable,weight_method
-2008,292977,146526,15210383.593329847,15.0,FEX_C18,CNPV2018 retrospective population calibration
-2009,293993,142465,15874304.357823282,15.0,FEX_C18,CNPV2018 retrospective population calibration
+2008,292976,146526,15210368.546702743,15.0,FEX_C18,CNPV2018 retrospective population calibration
+2009,293992,142465,15874294.939570982,15.0,FEX_C18,CNPV2018 retrospective population calibration
 2010,312384,149830,16500269.352934211,15.0,FEX_C,"Official GEIH empalme, CNPV2018 population calibration and frame bridge"
 2011,323764,154144,17091047.370310266,15.0,FEX_C,"Official GEIH empalme, CNPV2018 population calibration and frame bridge"
 2012,316284,153567,17438183.213247925,15.0,FEX_C,"Official GEIH empalme, CNPV2018 population calibration and frame bridge"

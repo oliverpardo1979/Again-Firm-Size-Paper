@@ -34,7 +34,7 @@ assert math.isclose(total_workers, sample["target_weight_sum"], rel_tol=1e-12)
 profiles = {(r["size"], int(r["formal"])): float(r["log_profile"])
             for r in read("estimated_size_formality_profiles.csv")}
 diagnostics = {r["scenario"]: r for r in read("support_diagnostics.csv")}
-assert sum(int(g["n"]) for g in groups) == 341056
+assert sum(int(g["n"]) for g in groups) == sample["target_2025_n"] == 341056
 assert math.isclose(sum(float(g["worker_share_pct"]) for g in groups), 100, abs_tol=1e-9)
 checks = read("coefficient_replication_check.csv")
 assert len(checks) == 8
@@ -104,7 +104,7 @@ assert math.isclose(gain("both_to_best_fixed_status"),
                     gain("formal_to_101") + gain("informal_to_best"), abs_tol=1e-9)
 
 with (OUT / "independent_arithmetic_checks.csv").open("w", encoding="utf-8", newline="") as handle:
-    writer = csv.DictWriter(handle, fieldnames=list(validation[0]))
+    writer = csv.DictWriter(handle, fieldnames=list(validation[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(validation)
 

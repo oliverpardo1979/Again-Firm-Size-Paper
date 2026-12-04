@@ -63,7 +63,7 @@ if (is.null(saved) || !identical(saved$signature, signature)) {
   message("Estimation complete: ", nobs(fit), " observations")
   used <- obs(fit)
   d <- d[used, ]
-  stopifnot(nrow(d) == nobs(fit), nobs(fit) == 5426174L)
+  stopifnot(nrow(d) == nobs(fit), nobs(fit) == 5426172L)
   d$eta <- fitted(fit)
   d$log_residual <- residuals(fit)
   pooled_cells <- d %>% group_by(sector, depto, posicion_ocupacional_label, tamano_empresa, formal) %>%
@@ -164,6 +164,12 @@ write_table(groups, "baseline_groups_2025.csv")
 write_table(t %>% group_by(posicion_ocupacional_label, formal, tamano_empresa) %>%
               summarise(n = n(), sum_w = sum(fex), .groups = "drop"), "occupation_size_formality_counts.csv")
 write_table(target_cells %>% select(-key), "destination_support_cells_2025.csv")
+large_informal <- target_cells %>%
+  filter(formal == 0, tamano_empresa %in% c("51-100", "101+")) %>%
+  group_by(informal_size = tamano_empresa) %>%
+  summarise(observations_2025 = sum(n), largest_local_sector_occupation_cell_n = max(n),
+    share_of_all_workers_pct = 100 * sum(sum_w) / sum(t$fex), .groups = "drop")
+write_table(large_informal, "large_informal_destination_counts.csv")
 
 best_i <- which.max(profiles$log_profile[1:9])
 best_f <- 9 + which.max(profiles$log_profile[10:18])
@@ -175,6 +181,11 @@ scenarios <- list(
   informal_to_best = ifelse(t$formal == 0, best_i, t$origin),
   both_to_best_fixed_status = ifelse(t$formal == 0, best_i, best_f)
 )
+losses <- lapply(sort(names(scenarios)), function(name) {
+  loses <- profiles$log_profile[scenarios[[name]]] < profiles$log_profile[t$origin]
+  data.frame(scenario = name, worker_share_predicted_loss_pct = 100 * sum(t$fex[loses]) / sum(t$fex))
+})
+write_table(bind_rows(losses), "workers_with_predicted_losses.csv")
 results <- list()
 breakdowns <- list()
 diagnostics <- list()

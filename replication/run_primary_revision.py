@@ -9,10 +9,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--rscript', default=shutil.which('Rscript') or r'C:\Program Files\R\R-4.5.2\bin\Rscript.exe')
-parser.add_argument('--suite', choices=('primary', 'upper-tail'), default='primary')
+parser.add_argument('--suite', choices=('primary', 'upper-tail', 'worker-profiles'), default='primary')
 parser.add_argument('--start', help='Resume at this script within the selected suite')
 parser.add_argument('--records', type=Path, default=ROOT / 'data/primary_records',
-                    help='Complete annual person records for the upper-tail reconstruction')
+                    help='Complete annual person records for the upper tail and the detailed 2025 activity profiles')
 args = parser.parse_args()
 primary_steps = [
     'reconcile_regressions.R', 'update_regression_tables.py',
@@ -32,21 +32,27 @@ upper_tail_steps = [
     'upper_tail_benchmarks.R', 'upper_tail_scenarios.py', 'verify_upper_tail.py',
     'build_upper_tail_benchmarks.py', 'build_upper_tail_appendix.py', 'plot_upper_tail.R',
 ]
-steps = upper_tail_steps if args.suite == 'upper-tail' else primary_steps
+worker_profile_steps = ['primary_worker_profiles.py', 'audit_formal_solo_education.R',
+                        'audit_own_account_large_firms.R']
+steps = {'primary': primary_steps, 'upper-tail': upper_tail_steps, 'worker-profiles': worker_profile_steps}[args.suite]
 if args.start:
     if args.start not in steps:
         parser.error(f'{args.start} is not in the {args.suite} suite')
     steps = steps[steps.index(args.start):]
 raw_dir = os.environ.get('GEIH_RAW_DIR')
-if set(steps) & {'prepare_upper_tail.py', 'verify_upper_tail.py'} and not raw_dir:
+if set(steps) & {'prepare_upper_tail.py', 'verify_upper_tail.py', 'primary_worker_profiles.py'} and not raw_dir:
     parser.error('Set GEIH_RAW_DIR to the directory containing the DANE archives.')
-logs = ROOT / 'build' / ('upper_tail_logs' if args.suite == 'upper-tail' else 'primary_revision_logs')
+log_directories = {'primary': 'primary_revision_logs', 'upper-tail': 'upper_tail_logs',
+                   'worker-profiles': 'worker_profile_logs'}
+logs = ROOT / 'build' / log_directories[args.suite]
 logs.mkdir(parents=True, exist_ok=True)
 for step in steps:
     command = ([args.rscript, '--vanilla'] if step.endswith('.R') else [sys.executable])
     command.append(str(ROOT / 'replication' / step))
     if step == 'prepare_upper_tail.py':
         command.extend(['--records', str(args.records.resolve())])
+    if step == 'primary_worker_profiles.py':
+        command.append(str(args.records.resolve()))
     if step == 'verify_upper_tail.py':
         command.extend(['--raw-dir', str(Path(raw_dir).resolve()),
                         '--baseline-records', str(args.records.resolve())])

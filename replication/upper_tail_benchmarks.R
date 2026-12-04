@@ -5,12 +5,14 @@ script <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), valu
 root <- dirname(dirname(script))
 args <- commandArgs(trailingOnly = TRUE)
 input <- if (length(args)) args[1] else file.path(root, "data/upper_tail_2021_2025.dta")
+source(file.path(root, "replication/harmonize_occupation.R"))
 out <- file.path(root, "replication/upper_tail_output")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 setFixest_nthreads(1)
 columns <- c("anio", "sector_hom_cod", "depto", "tamano_hom_cod", "formal", "mujer", "edad",
-             "educ_hom_cod", "posicion_ocupacional", "fex", "log_ingreso_hora_real")
-d <- as.data.frame(read_dta(input, col_select = all_of(columns)))
+             "educ_hom_cod", "posicion_ocupacional", "posicion_ocupacional_label", "fex", "log_ingreso_hora_real")
+d <- harmonize_occupation(read_dta(input, col_select = all_of(columns)))
+d <- as.data.frame(d[d$occupation_harmonized_code %in% analysis_status_codes, ])
 stopifnot(!anyNA(d), all(d$fex > 0), setequal(d$anio, 2021:2025),
           setequal(d$tamano_hom_cod, 1:10), all(d$formal %in% 0:1))
 d$sector <- factor(d$sector_hom_cod)

@@ -1,43 +1,45 @@
 {
-  "publication_commit": "8e279a1af28574fae002f9cdb85dd54cca3357cd",
+  "nine_to_seven_status_reconciliation": {
+    "upstream_estimation_observations": 5426174,
+    "current_estimation_observations": 5426172,
+    "affected_years": {
+      "2008": 1,
+      "2009": 1
+    },
+    "annual_max_log_gap_difference": 5.926370505449086e-13,
+    "annual_max_adjusted_se_difference": 1.127986593019159e-13,
+    "contrasts_maximum_change": {
+      "log_gap": 1.5759752794441972e-08,
+      "se": 5.458063090379994e-08,
+      "p": 9.801712463897161e-08,
+      "premium": 1.4654183537743393e-06
+    },
+    "endpoint_changes_maximum_change": {
+      "log_gap": 1.900701818158268e-13,
+      "se": 0.00011980134882982885,
+      "p": 0.00010145651615312001,
+      "premium": 1.56035184772918e-11
+    }
+  },
+  "comparison": "Current published rounding and seven-status microdata fits. Pooled and joint estimate changes relative to the nine-code study are reported separately.",
+  "publication_commit": "0eede01ff59f0c439e4f5294484874b3588d90dc",
+  "population": "seven paid statuses",
   "scope": "direct",
   "checks": {
-    "M1/M2 main table reverse percentages": 29,
-    "M1/M2 main table two-sided stars": 29,
-    "M1/M2 re-based percentages from paper": 223,
-    "M2 pooled p-values from paper": 28,
-    "Frozen support counts": 672,
-    "Frozen pooled log_gap (log units)": 368,
-    "Frozen pooled se (log units)": 368,
-    "Frozen pooled ci_low (log units)": 368,
-    "Frozen pooled ci_high (log units)": 368,
-    "Frozen annual log-gap": 2590,
-    "Frozen annual reverse-pair SE": 352,
-    "Frozen annual reverse-pair CI (log units)": 704,
-    "Distinct annual estimates verified": 1480,
-    "Annual estimates absent from both archived normalizations": 10,
-    "M2 joint endpoint p-values from paper": 32,
-    "M2 annual endpoint percentages from paper": 16,
-    "M2 original percentage-point changes from paper": 7,
-    "Frozen joint endpoints log_gap (log units)": 336,
-    "Frozen joint endpoints se (log units)": 336,
-    "Frozen joint endpoints ci_low (log units)": 336,
-    "Frozen joint endpoints ci_high (log units)": 336
+    "Current M1/M2 publication support": 210,
+    "Current M1/M2 percentage gaps": 161,
+    "Current M1/M2 significance stars": 161,
+    "Current M2 joint endpoint results": 28,
+    "Current M2 endpoint clustering p-values": 32,
+    "Current reported estimation sample": 1,
+    "Current printed employment-cell counts": 35,
+    "Annual M2 same coefficients and predicted finite-sample SE adjustment": 1490
   },
   "max_absolute_errors": {
-    "M1/M2 main table two-sided stars": 0.0,
-    "Frozen support counts": 0.0,
-    "Frozen pooled log_gap (log units)": 7.034928195537304e-13,
-    "Frozen pooled se (log units)": 2.671474153004283e-13,
-    "Frozen pooled ci_low (log units)": 8.914535776227694e-13,
-    "Frozen pooled ci_high (log units)": 8.78394579295616e-13,
-    "Frozen annual log-gap": 5.846434447676074e-13,
-    "Frozen annual reverse-pair SE": 5.2513549064769904e-14,
-    "Frozen annual reverse-pair CI (log units)": 4.353462035311395e-13,
-    "Frozen joint endpoints log_gap (log units)": 1.9184653865522705e-13,
-    "Frozen joint endpoints se (log units)": 4.4947379151949463e-13,
-    "Frozen joint endpoints ci_low (log units)": 9.232614672782802e-13,
-    "Frozen joint endpoints ci_high (log units)": 9.825473767932635e-13
+    "Current M1/M2 publication support": 0.0,
+    "Current M1/M2 significance stars": 0.0,
+    "Current reported estimation sample": 0.0,
+    "Current printed employment-cell counts": 0.0
   },
   "mismatch_count": 0,
   "first_mismatches": [],

@@ -1,14 +1,23 @@
 {
   "status": "PASS",
   "pooled_contrasts_checked": 368,
-  "pooled_max_error": 2.2026824808563106e-12,
-  "endpoint_max_error": 8.739675649849232e-13,
+  "pooled_max_error": 2.4442670110147446e-12,
+  "endpoint_max_error": 9.094947017729282e-13,
   "income_max_error": 3.91155481338501e-08,
   "occupational_cell_contrasts": 18,
   "occupational_unrestricted_intervals": 4,
   "small_firm_unrestricted_intervals": 2,
   "reported_scenario_breakdowns": 6,
-  "N": 5426174,
-  "nonempty_cells": 127,
+  "N": 5426172,
+  "paid_status_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+  ],
+  "nonempty_cells": 126,
   "scope": "Checks of exported pooled and joint regressions and income assignments against fitted coefficients, covariance matrices and population aggregates."
 }

@@ -1,5 +1,6 @@
-Input MD5: e3633290827ffbc784a6d0d8b7571ace
-N: 5426174
+Input MD5: b59c7b1efd227f2d6a4be6a8d7cb3e28
+N: 5426172
+Analysis population: GEIH primary income, seven paid status categories, aligned occupation codes
 Occupation harmonization: P6430-framework-2026-10-21-v2
 Quadratic only. One interacted regression per assigned 101+ size (101, 150, 250).
 Same preferred controls, estimation sample, GEIH weights, and sector-department inference.

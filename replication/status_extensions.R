@@ -5,7 +5,7 @@ paper <- dirname(dirname(normalizePath(script, winslash = "/")))
 .libPaths(c(file.path(dirname(paper), "CJC-Monitor/.Rlib"), .libPaths()))
 suppressPackageStartupMessages({library(haven); library(dplyr); library(fixest)})
 source(file.path(paper, "replication/harmonize_occupation.R"))
-setFixest_nthreads(2)
+setFixest_nthreads(1)
 out <- if (length(args) >= 2L) args[2] else file.path(paper, "replication/status_output")
 dir.create(out, recursive=TRUE, showWarnings=FALSE)
 cache <- file.path(paper, "build/status_extensions")
@@ -28,14 +28,16 @@ reference_cell <- "o1_g09_f1"
 cols <- c("anio", "depto", "edad", "sector", "tamano_empresa", "educacion", "posicion_ocupacional",
   "posicion_ocupacional_label", "mujer", "formal", "fex", "horas", "log_ingreso_hora_real")
 message("Reading current primary-income data")
-d <- harmonize_occupation(read_dta(input, col_select = all_of(cols))) %>%
+d <- read_dta(input, col_select = all_of(cols))
+stopifnot(identical(attr(d,"label"), analysis_input_label), nrow(d) == 5426314L)
+d <- harmonize_occupation(d) %>%
   mutate(across(c(anio, depto, sector, educacion), factor), edad = as.numeric(edad), edad2 = edad^2,
     tamano_empresa = factor(tamano_empresa, levels = sizes), occupation = occupation_harmonized_code,
     size_id = as.integer(tamano_empresa), osf = factor(sprintf("o%d_g%02d_f%d", occupation, size_id, formal)),
     sector_depto = interaction(sector, depto, drop = TRUE), sector_depto_year = interaction(sector, depto, anio, drop = TRUE))
 counts <- tabulate(as.integer(d$sector_depto_year), nbins = nlevels(d$sector_depto_year))
 d <- droplevels(d[counts[as.integer(d$sector_depto_year)] > 1L, ])
-stopifnot(nrow(d) == 5426174L, !anyNA(d), all(d$horas > 0))
+stopifnot(nrow(d) == 5426172L, !anyNA(d), all(d$horas > 0), setequal(d$occupation, analysis_status_codes))
 edu <- grep("secundaria", levels(d$educacion), value = TRUE, ignore.case = TRUE)
 controls <- paste0("mujer + edad + edad2 + i(educacion, ref = '", edu, "')")
 pooled <- readRDS(file.path(out, "models.rds"))$M2
@@ -193,6 +195,8 @@ message("M2 income scenarios completed")
 print(bind_rows(results) %>% filter(method == "predicted", support == reported_support[scenario] |
   (scenario == "informal_own_to_formal_private_2_3" & support == "both_present_2025")))
 rm(t,support,origin); invisible(gc())
+d <- select(d, anio, sector, depto, occupation, size_id, formal, osf, mujer, edad, edad2,
+            educacion, sector_depto, sector_depto_year, log_ingreso_hora_real, fex)
 
 fit_model <- function(name, rhs, dat, joint = FALSE) {
   path <- file.path(cache,paste0(name,".rds"))
@@ -240,7 +244,7 @@ for(yr in levels(d$anio)) {
   cell_counts <- dat %>% group_by(occupation, formal, size_id) %>%
     summarise(n = n(), clusters = n_distinct(sector_depto), .groups="drop")
   cell_counts$key <- with(cell_counts, sprintf("o%d_g%02d_f%d", occupation, size_id, formal))
-  for(o in c(1:5,8:9)) for(f in 0:1) for(g in setdiff(seq_along(sizes),ref)) {
+  for(o in analysis_status_codes) for(f in 0:1) for(g in setdiff(seq_along(sizes),ref)) {
     z<-diffvec(m,o,g,f,ref); e<-estimate(m,z)
     if(is.null(e)) next
     origin <- match(sprintf("o%d_g%02d_f%d",o,ref,f),cell_counts$key)
@@ -289,7 +293,7 @@ write_csv(data.frame(raw_covariance_error=raw_error,
 em$V[["Sector and department"]] <- fixed_two_way
 changes<-list();checks<-list()
 ref <- reference_id
-for(o in c(1:5,8:9)) for(f in 0:1) for(g in setdiff(seq_along(sizes),ref)) {
+for(o in analysis_status_codes) for(f in 0:1) for(g in setdiff(seq_along(sizes),ref)) {
   early<-diffvec(em,o,g,f,ref,2008);late<-diffvec(em,o,g,f,ref,2025)
   if(is.null(early)||is.null(late)) next
   for(yr in c(2008,2025)) {

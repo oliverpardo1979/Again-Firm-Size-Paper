@@ -24,6 +24,7 @@ cols <- c("anio", "depto", "sector", "edad", "educacion", "mujer", "formal", "fe
           "log_ingreso_hora_real")
 message("Reading original upper-tail size codes and the manuscript's primary-income records")
 data <- harmonize_occupation(read_dta(input, col_select = all_of(cols)))
+data <- filter(data, occupation_harmonized_code %in% analysis_status_codes)
 stopifnot(setequal(data$anio, years), all(data$fex > 0), !anyNA(data), setequal(data$formal, 0:1),
           setequal(data$tamano_hom_cod, 1:10), all(data$tamano_empresa == split_sizes[data$tamano_hom_cod]))
 data <- transmute(data, anio = as.integer(anio), depto = factor(depto), sector = factor(sector),
@@ -105,7 +106,7 @@ cell_support <- function(dat, spec, year) {
     summarise(n = n(), workers = sum(fex), clusters = n_distinct(sector_depto),
               sectors = n_distinct(sector), departments = n_distinct(depto),
               kish_n = sum(fex)^2/sum(fex^2), .groups = "drop")
-  grid <- expand.grid(occupation = 1:9, formal = 0:1, size_id = seq_along(sizes))
+  grid <- expand.grid(occupation = analysis_status_codes, formal = 0:1, size_id = seq_along(sizes))
   left_join(grid, x, by = c("occupation", "formal", "size_id")) %>%
     mutate(across(c(n, workers, clusters, sectors, departments, kish_n), ~coalesce(.x, 0)),
            specification = spec, year = year, size = sizes[size_id],

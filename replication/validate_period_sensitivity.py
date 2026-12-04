@@ -3,6 +3,7 @@
 Writes only aggregate comparisons and validation receipts in period_sensitivity_output.
 """
 from pathlib import Path
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -17,6 +18,7 @@ import numpy as np
 import pandas as pd
 import scipy
 from scipy.stats import t
+from verify_retained_records import check_person_files
 
 OUT = ROOT / "replication/period_sensitivity_output"
 YEARS = list(range(2010, 2020)) + list(range(2021, 2026))
@@ -63,11 +65,12 @@ def md5(path):
 
 metadata = read("run_metadata").set_index("field").value
 assert metadata["status"] == "complete"
-assert metadata["input_definition"] == "primary-income-2026-10-21"
+assert metadata["input_definition"] == "primary-income-seven-status"
 assert metadata["years"] == ",".join(map(str, YEARS))
 assert int(metadata["threads"]) == 2
 assert metadata["script_md5"] == md5(ROOT / "replication/period_sensitivity.R")
 assert metadata["harmonization_md5"] == md5(ROOT / "replication/harmonize_occupation.R")
+assert metadata["solver_md5"] == md5(ROOT / "replication/status_pooled_wls.R")
 for row in read("baseline_manifest").itertuples(index=False):
     assert md5(ROOT / row.file) == row.md5, ("Baseline changed", row.file)
 
@@ -110,8 +113,8 @@ def unit(b, *candidates):
     return z
 
 
-def profile(b, size, formal, post=False):
-    if size == "Solo":
+def profile(b, size, formal, post=False, reference="Solo"):
+    if size == reference:
         return np.zeros(len(b))
     term = "tamano_empresa::" + size
     z = unit(b, term)
@@ -230,6 +233,23 @@ old_annual = old_annual.loc[old_annual.reference.eq("Solo") & old_annual.year.is
 assert len(annual) == 480
 same_rows(annual, old_annual, ["sample", "year", "reference", "size", "group"],
           ["estimate", "std.error", "p.value", "premium", "ci_low", "ci_high", "df"], "Annual reuse")
+current_annual = read("annual_profiles", ROOT / "replication/preferred_output")
+current_annual = current_annual.loc[current_annual.year.isin(YEARS)].assign(sample="All")
+archived = read("annual_profiles", baseline)
+archived = archived.loc[archived.year.isin(YEARS) & archived['sample'].eq('All') & archived['size'].eq('101+')]
+overlap = current_annual.loc[current_annual['size'].isin(archived.reference.unique())].copy()
+overlap['reference'], overlap['size'] = overlap['size'].copy(), '101+'
+overlap['estimate'] *= -1
+overlap['premium'] = 100 * np.expm1(overlap['estimate'])
+overlap['ci_low'], overlap['ci_high'] = 100*np.expm1(-overlap['conf.high']), 100*np.expm1(-overlap['conf.low'])
+same_rows(overlap, archived, ["sample", "year", "reference", "size", "group"],
+          ["estimate", "std.error", "p.value", "premium", "ci_low", "ci_high", "df"],
+          "Current and archived 101+ annual gaps versus Solo and 11-19")
+for (year, group), rows in current_annual.groupby(["year", "group"]):
+    b = rows.set_index("size").estimate.copy()
+    b.loc["101+"] = 0.0
+    rebased = annual.loc[annual["sample"].eq("All") & annual.year.eq(year) & annual.group.eq(group)]
+    close(rebased.estimate, rebased["size"].map(b) - b["Solo"], "Current annual regressions in the Solo reference")
 same_rows(levels.loc[levels.clustering.eq("Sector-department")], annual.loc[annual.year.isin([2010, 2025])],
           ["sample", "year", "reference", "size", "group"], ["estimate", "premium"], "Joint/separate annual coefficients")
 
@@ -312,24 +332,59 @@ for row in scenarios.to_dict("records"):
 for row in read("replication_checks").itertuples(index=False):
     assert abs(row.error) < row.tolerance, row.check
 
-# Comparisons use the adopted 2008-based outputs, never refit or overwritten here.
-pooled_old = read("contrasts", ROOT / "replication/salaried_output")
-pooled_old = pooled_old.loc[pooled_old.reference.eq("Solo") & pooled_old.clustering.isin(CLUSTERS)]
+# Current full-window M0 uses 101+ as its reference. Re-express its fitted coefficients
+# and both covariance matrices in this sensitivity exercise's Solo normalization.
+preferred = ROOT / "replication/preferred_output"
+long_models = read("models", preferred).set_index("model")
+long_coefs = read("coefficients", preferred)
+long_pooled, long_endpoints = [], []
+for model, output in (("preferred", long_pooled), ("endpoints", long_endpoints)):
+    b = long_coefs.loc[long_coefs.model.eq(model)].set_index("term").estimate
+    covariance = read("covariance_" + model, preferred)
+    for cl in CLUSTERS:
+        v = covariance.loc[covariance.clustering.eq(cl)].pivot(index="term1", columns="term2", values="covariance").loc[b.index, b.index].to_numpy()
+        df = long_models.loc[model, 'df' if cl == 'Sector-department' else 'df_sector']
+        for size in SIZES[1:]:
+            for f in (0, 1):
+                key_row = dict(sample="All", reference="Solo", size=size, group=("Informal", "Formal")[f], clustering=cl)
+                early = profile(b, size, f, reference="101+") - profile(b, "Solo", f, reference="101+")
+                z = early
+                if model == "endpoints":
+                    late = profile(b, size, f, True, reference="101+") - profile(b, "Solo", f, True, reference="101+")
+                    z = late - early
+                    key_row.update(premium_2008=100*np.expm1(early @ b), premium_2025=100*np.expm1(late @ b))
+                    key_row['change_pp'] = key_row['premium_2025'] - key_row['premium_2008']
+                estimate = z @ b
+                se = np.sqrt(z @ v @ z)
+                output.append(dict(key_row, estimate=estimate, premium=100*np.expm1(estimate),
+                                   **{'p.value': 2*t.sf(abs(estimate/se), df)}))
+pooled_salary = read("contrasts", ROOT / "replication/salaried_output")
+pooled_salary = pooled_salary.loc[pooled_salary['sample'].eq('Salaried') & pooled_salary.reference.eq("Solo") & pooled_salary.clustering.isin(CLUSTERS)]
+pooled_old = pd.concat([pooled_salary, pd.DataFrame(long_pooled)], ignore_index=True)
 key = ["sample", "reference", "size", "group", "clustering"]
 pooled_comparison = profiles.merge(pooled_old[key + ["premium", "p.value", "estimate"]], on=key,
                                   validate="one_to_one", suffixes=("_2010_start", "_2008_start"))
 assert len(pooled_comparison) == 64
 pooled_comparison["premium_difference_pp"] = pooled_comparison.premium_2010_start-pooled_comparison.premium_2008_start
 old_endpoints = read("endpoint_changes", baseline)
-old_endpoints = old_endpoints.loc[old_endpoints.reference.eq("Solo") & old_endpoints.clustering.isin(CLUSTERS)]
+old_endpoints = old_endpoints.loc[old_endpoints["sample"].eq("Salaried") & old_endpoints.reference.eq("Solo") & old_endpoints.clustering.isin(CLUSTERS)]
+old_endpoints = pd.concat([old_endpoints, pd.DataFrame(long_endpoints)], ignore_index=True)
 endpoint_comparison = endpoints.merge(old_endpoints[key + ["premium_2008", "premium_2025", "change_pp", "p.value"]],
                                      on=key, validate="one_to_one", suffixes=("_2010_start", "_2008_start"))
 assert len(endpoint_comparison) == 64
 close(endpoint_comparison.premium_2025_2010_start, endpoint_comparison.premium_2025_2008_start,
       "Unchanged 2025 endpoint")
 old_scenarios = read("income_scenarios", baseline)
-old_scenarios = old_scenarios.loc[old_scenarios.support.eq("unrestricted") & old_scenarios.method.eq("predicted")
+old_scenarios = old_scenarios.loc[old_scenarios["sample"].eq("Salaried") & old_scenarios.support.eq("unrestricted") & old_scenarios.method.eq("predicted")
                                 & old_scenarios.metric.eq("weekly")]
+current_scenarios = read("full_window_income_scenarios")
+assert set(current_scenarios["sample"]) == {"All", "Salaried_full_coefficients"} and len(current_scenarios) == 24
+all_checks = read("scenario_results", ROOT / 'replication/output')
+all_checks = all_checks.loc[all_checks.scenario.isin(SCENARIOS) & all_checks.support.eq("unrestricted") &
+                            all_checks.method.eq("predicted_common_smear") & all_checks.metric.eq("weekly")]
+same_rows(current_scenarios.loc[current_scenarios['sample'].eq('All')], all_checks,
+          ['scenario', 'population'], ['gain_pct'], 'Current all-worker 2008 M0 scenarios')
+old_scenarios = pd.concat([old_scenarios, current_scenarios], ignore_index=True)
 income_comparison = scenarios.merge(old_scenarios[scenario_keys + ["gain_pct", "workers_moved", "workers_total"]],
                                    on=scenario_keys, validate="one_to_one", suffixes=("_2010_start", "_2008_start"))
 assert len(income_comparison) == 36
@@ -342,13 +397,30 @@ income_comparison.to_csv(OUT / "income_baseline_comparison.csv", index=False)
 precision.to_csv(OUT / "endpoint_precision.csv", index=False)
 differences.to_csv(OUT / "dynamic_formality_tests.csv", index=False)
 versions = {"python": platform.python_version(), "numpy": np.__version__, "pandas": pd.__version__, "scipy": scipy.__version__}
-report = {"status": "passed", "numerical_comparisons": checked, "models": 4, "sample_months": 360,
-          "annual_profiles_reused": 480, "pooled_profiles": 64, "formality_gaps": 36,
+identity = read("retained_records")
+assert set(identity.year) == set(YEARS) and identity.year.is_unique
+assert identity.before_sha256.eq(identity.after_sha256).all()
+assert identity.matched_observations.sum() == EXPECTED['All'][0]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--records', type=Path, default=ROOT / 'data/primary_records')
+parser.add_argument('--prior-records', type=Path, help='Optional prior annual person files for all-column comparisons by key')
+args = parser.parse_args()
+identity_checks = {}
+if args.records.is_dir() or args.prior_records is not None:
+    for row in identity.itertuples(index=False):
+        name = f'complete_{row.year}_private.csv'
+        identity_checks[row.year] = check_person_files(args.records / name, row.after_sha256, row.matched_observations,
+            args.prior_records / name if args.prior_records is not None else None)
+report = {"status": "passed", "archived_observations_identical_to_prior_window": int(identity.matched_observations.sum()),
+          "current_and_prior_person_files": identity_checks, "numerical_comparisons": checked, "models": 4, "sample_months": 360,
+          "annual_profiles_reused": 480, "annual_profiles_checked_against_current_M0": len(current_annual),
+          "annual_tests_checked_against_current_M0": len(overlap),
+          "pooled_profiles": 64, "formality_gaps": 36,
           "endpoint_levels": 128, "joint_endpoint_changes": 64, "income_scenarios": 36,
           "dynamic_formality_tests": 12, "saved_2010_fit_contrasts": saved_annual_checks,
           "R_Python_precision_contrasts": cross_language,
           "input_md5": metadata["input_md5"], "versions": versions,
-          "scope": "Adopted processed input. No fresh raw reconstruction or bootstrap.",
+          "scope": "Seven paid employment categories, with 2010–2025 person records identical to the earlier sensitivity. Long-window full-sample comparisons use current M0 coefficients and covariance matrices.",
           "endpoint_comparison": "2010/2025 versus 2008/2025 changes cover different intervals."}
 (OUT / "validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(report, indent=2))

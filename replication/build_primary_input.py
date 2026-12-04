@@ -4,12 +4,15 @@ The input directory contains complete_YEAR_private.csv, produced by the public
 GEIH reconstruction. The Stata file is local only and is excluded from Git.
 """
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import argparse
 import json
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+ANALYSIS_STATUS_CODES = (1, 2, 3, 4, 5, 8, 9)
+ANALYSIS_INPUT_LABEL = 'GEIH primary income, seven paid status categories, aligned occupation codes'
 YEARS = list(range(2008, 2020)) + list(range(2021, 2026))
 SIZES = ['Solo', '2-3', '4-5', '6-10', '11-19', '20-30', '31-50', '51-100', '101+']
 SECTORS = ['Agricultura, ganader\u00eda, silvicultura y pesca', 'Minas y canteras',
@@ -30,6 +33,7 @@ OCCUPATIONS = ['Obrero o empleado de empresa particular', 'Obrero o empleado del
 
 def stata_frame(x, size_labels=SIZES):
     """Apply the manuscript Stata schema to one complete year of person records."""
+    assert x.occupation.isin(ANALYSIS_STATUS_CODES).all() and x.primary_monthly.gt(0).all()
     hourly = 12 * x.primary_monthly / (52 * x.hours)
     assert np.max(np.abs(np.log(hourly * x.price_factor) - x.log_primary)) < 1e-10
     d = pd.DataFrame({
@@ -63,6 +67,8 @@ def main():
     frames, audit = [], []
     for year in YEARS:
         x = pd.read_csv(args.source / f'complete_{year}_private.csv')
+        # Earlier complete-year files include two unpaid family workers with positive income.
+        x = x.loc[x.occupation.isin(ANALYSIS_STATUS_CODES)]
         assert x.year.eq(year).all() and set(x.MES) == set(range(1, 13))
         assert x.age.between(15, 120).all() and x.weight.gt(0).all()
         assert x.primary_monthly.gt(0).all() and x.hours.between(0, 168, inclusive='right').all()
@@ -73,15 +79,17 @@ def main():
         frames.append(d)
         print(f'{year}: {len(d):,}', flush=True)
     d = pd.concat(frames, ignore_index=True)
-    assert len(d) == 5426316
+    assert len(d) == 5426314 and set(d.posicion_ocupacional) == set(ANALYSIS_STATUS_CODES)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    d.to_stata(args.output, write_index=False, version=118,
-               data_label='GEIH primary income 2026-10-21, aligned occupation codes')
+    with TemporaryDirectory(dir=args.output.parent) as directory:
+        staged = Path(directory) / args.output.name
+        d.to_stata(staged, write_index=False, version=118, data_label=ANALYSIS_INPUT_LABEL)
+        staged.replace(args.output)
     out = ROOT / 'replication/primary_income_output'
     out.mkdir(exist_ok=True)
     pd.DataFrame(audit).to_csv(out / 'input_coverage.csv', index=False)
     (out / 'input_definition.json').write_text(json.dumps({
-        'version': 'primary-income-2026-10-21', 'observations': len(d),
+        'version': 'primary-income-seven-status', 'observations': len(d),
         'income_components': ['P6500', 'P6590S1', 'P6600S1', 'P6750'],
         'excluded_second_job_component': 'P7070', 'missing_codes': [98, 99],
         'age_bounds_inclusive': [15, 120], 'positive_primary_income': True,
@@ -90,6 +98,7 @@ def main():
         'weight_2010_2019': 'official empalme FEX_C, not bare CNPV 2018 factors',
         'weight_2021_2025': 'marco 2018 FEX_C18',
         'occupation_codes': 'aligned across questionnaires, not raw post-2020 codes',
+        'included_occupation_codes': list(ANALYSIS_STATUS_CODES),
         'formality_responses': {'formal': 1, 'informal': 2, 'excluded_pension_recipient': 3},
         'price_conversion': 'same annual end-of-year CPI factors as the previous paper',
     }, indent=2) + '\n')

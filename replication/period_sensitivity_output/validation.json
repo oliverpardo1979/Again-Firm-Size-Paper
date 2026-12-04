@@ -1,9 +1,119 @@
 {
   "status": "passed",
-  "numerical_comparisons": 27072,
+  "archived_observations_identical_to_prior_window": 4839346,
+  "current_and_prior_person_files": {
+    "2010": {
+      "current_sha256": "a6f4f5bda7d3620a546154f06ffb9fd7efe07ef98a5a0acd15e3b00e61c94836",
+      "archived_sha256": "a6f4f5bda7d3620a546154f06ffb9fd7efe07ef98a5a0acd15e3b00e61c94836",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 312384
+    },
+    "2011": {
+      "current_sha256": "0f3ed20364c7f66c882098462b514e3df1c2fa91b2f282c52bae01afd8969f8c",
+      "archived_sha256": "0f3ed20364c7f66c882098462b514e3df1c2fa91b2f282c52bae01afd8969f8c",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 323764
+    },
+    "2012": {
+      "current_sha256": "14a0f9b6c1610f470ab47d22998e0dbb69fcf3b767539a8edbdfa95a75efce15",
+      "archived_sha256": "14a0f9b6c1610f470ab47d22998e0dbb69fcf3b767539a8edbdfa95a75efce15",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 316284
+    },
+    "2013": {
+      "current_sha256": "5cb23adeff49ac9b62c75d125971c00f0b168d329694ff6c7dfdd3de150a0c73",
+      "archived_sha256": "5cb23adeff49ac9b62c75d125971c00f0b168d329694ff6c7dfdd3de150a0c73",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 309144
+    },
+    "2014": {
+      "current_sha256": "77b687160509b18052df8448392cf981600d1704f9308561cd13a58fd388b132",
+      "archived_sha256": "77b687160509b18052df8448392cf981600d1704f9308561cd13a58fd388b132",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 319469
+    },
+    "2015": {
+      "current_sha256": "1d128c3999f94645f6e1aa5f98045803f793828aac0bd2c2860cabfe2b405557",
+      "archived_sha256": "1d128c3999f94645f6e1aa5f98045803f793828aac0bd2c2860cabfe2b405557",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 325822
+    },
+    "2016": {
+      "current_sha256": "9c25df45f41ba85321f31b69d70689420a03caa3d3b503a0240cb3b8eda74128",
+      "archived_sha256": "9c25df45f41ba85321f31b69d70689420a03caa3d3b503a0240cb3b8eda74128",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 319063
+    },
+    "2017": {
+      "current_sha256": "29145ee2e54c87e275133f7c5260c662f3bdfc7fde33846260e760da67379e1e",
+      "archived_sha256": "29145ee2e54c87e275133f7c5260c662f3bdfc7fde33846260e760da67379e1e",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 307686
+    },
+    "2018": {
+      "current_sha256": "fae3290036b9096809471c43ca35366c5815d932578b19c5023635cd62251930",
+      "archived_sha256": "fae3290036b9096809471c43ca35366c5815d932578b19c5023635cd62251930",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 304986
+    },
+    "2019": {
+      "current_sha256": "8195155b9a88a62b20613e67e951a2af9ead9714b0cbf8fdf38d6f22a3bd44dd",
+      "archived_sha256": "8195155b9a88a62b20613e67e951a2af9ead9714b0cbf8fdf38d6f22a3bd44dd",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 321322
+    },
+    "2021": {
+      "current_sha256": "1a6de9c9e6ae917064fa73b89a48a8ff1fb71a9daa1f86e47434c83035f80bce",
+      "archived_sha256": "1a6de9c9e6ae917064fa73b89a48a8ff1fb71a9daa1f86e47434c83035f80bce",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 311787
+    },
+    "2022": {
+      "current_sha256": "bb3ccc6801032bc71443af9452d313a57a772c1f8e4d38524e9409ee5e8b653e",
+      "archived_sha256": "bb3ccc6801032bc71443af9452d313a57a772c1f8e4d38524e9409ee5e8b653e",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 354027
+    },
+    "2023": {
+      "current_sha256": "374bdd828b243dd897c3f3135ccd7816622a170ea098635b5c488e7a934b0031",
+      "archived_sha256": "374bdd828b243dd897c3f3135ccd7816622a170ea098635b5c488e7a934b0031",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 342719
+    },
+    "2024": {
+      "current_sha256": "62ca30b256f7f403e1bb3125efe1b1983c3569e90b4feb793a2005eccd935b61",
+      "archived_sha256": "62ca30b256f7f403e1bb3125efe1b1983c3569e90b4feb793a2005eccd935b61",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 329823
+    },
+    "2025": {
+      "current_sha256": "49523f9dcd405ea02468a76cf3f603b526db502d1a59c4e4433c9939752cbbf2",
+      "archived_sha256": "49523f9dcd405ea02468a76cf3f603b526db502d1a59c4e4433c9939752cbbf2",
+      "matches_archived_bytes": true,
+      "prior_file_comparison": "identical bytes",
+      "prior_file_rows_checked": 341066
+    }
+  },
+  "numerical_comparisons": 27744,
   "models": 4,
   "sample_months": 360,
   "annual_profiles_reused": 480,
+  "annual_profiles_checked_against_current_M0": 240,
+  "annual_tests_checked_against_current_M0": 60,
   "pooled_profiles": 64,
   "formality_gaps": 36,
   "endpoint_levels": 128,
@@ -12,13 +122,13 @@
   "dynamic_formality_tests": 12,
   "saved_2010_fit_contrasts": 32,
   "R_Python_precision_contrasts": 20,
-  "input_md5": "9c8532a90e3ec255de1ff3b9b292ed0d",
+  "input_md5": "b59c7b1efd227f2d6a4be6a8d7cb3e28",
   "versions": {
     "python": "3.12.14",
-    "numpy": "2.5.3",
-    "pandas": "3.0.1",
-    "scipy": "1.18.1"
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
   },
-  "scope": "Adopted processed input. No fresh raw reconstruction or bootstrap.",
+  "scope": "Seven paid employment categories, with 2010\u20132025 person records identical to the earlier sensitivity. Long-window full-sample comparisons use current M0 coefficients and covariance matrices.",
   "endpoint_comparison": "2010/2025 versus 2008/2025 changes cover different intervals."
 }

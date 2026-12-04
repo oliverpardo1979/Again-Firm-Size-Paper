@@ -1,6 +1,41 @@
 {
-  "records_compared": 5426316,
-  "chunks_compared": 28,
+  "records_compared": 5426314,
+  "chunks_compared": 55,
+  "excluded_from_baseline_before_record_comparison": 2,
+  "baseline_sha256": "75560f45aa2c7929df0ea60470df1922ac9986db45e036435d43bccbca57efa6",
+  "all_columns_equal_rtol": 1e-12,
+  "all_columns_equal_atol": 1e-10,
+  "records_checked": 5426314,
+  "estimation_observations": 5426172,
+  "eligible_singletons": 142,
+  "upstream_singletons": 142,
+  "excluded_by_year_and_status": [
+    {
+      "year": 2008,
+      "occupation": 6,
+      "excluded_n": 1
+    },
+    {
+      "year": 2009,
+      "occupation": 6,
+      "excluded_n": 1
+    }
+  ],
+  "max_abs_coverage_minus_stata_workers": 6.984919309616089e-10,
+  "nine_code_historical_monthly_check": "PASS",
+  "upstream_comparator": "Provided original Stata records",
+  "nine_code_upstream_records": 5426316,
+  "max_abs_upstream_projected_minus_rebuilt_workers": 6.984919309616089e-10,
+  "estimated_population_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+  ],
+  "original_occupation_income_and_weights_verified": true,
   "months_rebuilt": 204,
   "years_rebuilt": [
     2008,
@@ -21,10 +56,7 @@
     2024,
     2025
   ],
-  "baseline_sha256": "8af266035f0095e67d5c2becf352f9184b083d5726fe5ef4a09edeb3205d3b27",
-  "rebuilt_sha256": "6fb3e215d7036f2dd35842bb508658252c52ddccff20fe3db1b2d64c3a993513",
-  "all_columns_equal_rtol": 1e-12,
-  "all_columns_equal_atol": 1e-10,
+  "rebuilt_sha256": "e16df80666b09291aadc0c13321ddd4c9b0e092370e4443a9f41e1922aec4f49",
   "source_archives": 86,
   "note": "Stata file byte hashes can differ because of creation timestamps."
 }

@@ -13,8 +13,8 @@
     "detailed": 1.1368683772161603e-13
   },
   "long_panel_benchmark_rows": 26,
-  "max_long_panel_gain_difference_pp": 3.765876499528531e-13,
-  "long_panel_check": "Archived 2008–25 M2 slopes and 2025 microdata reproduce the published gains and movers for both baselines under the nationally estimable and 2025 minimum-30 rules, as well as the observed-local-destination check for small firms.",
+  "max_long_panel_gain_difference_pp": 5.044853423896711e-13,
+  "long_panel_check": "Current seven-status 2008–25 M2 slopes and 2025 microdata reproduce the published gains and movers for both baselines under the nationally estimable and 2025 minimum-30 rules, as well as the observed-local-destination check for small firms.",
   "population": "The same 2025 people and FEX_C18/12 weights as in the long-panel M2. Hours stay fixed.",
   "baseline": "All-worker gain is the change in weighted total real weekly income over the full baseline total. Predicted income uses each model's exp(fitted log hourly income) times hours. A common smear cancels. The observed sensitivity uses the same observed weekly income in both models and preserves each worker's residual.",
   "destinations": "The small-firm assignment moves only informal own-account workers to formal private salaried work in firms of 2–3. The main assignment includes all such workers. The local check requires one observed destination worker in their sector and department in 2025. A separate occupational comparison preserves size and formality. The remaining scenarios fix occupation. Unidentified national cells and locally screened-out destinations leave intended movers in their origin with their baseline income. They remain in every all-worker denominator. Local screens count sector × department × occupation × size × formality among estimation records. Target denotes 2025. Kish n is (sum w)^2/sum(w^2).",

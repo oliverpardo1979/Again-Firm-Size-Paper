@@ -5,8 +5,11 @@ paper <- dirname(dirname(normalizePath(script, winslash = "/")))
 suppressPackageStartupMessages({library(dplyr); library(haven)})
 args <- commandArgs(trailingOnly = TRUE)
 input <- if (length(args)) args[1] else file.path(paper, "data/GEIH_primary_income_2008_2025.dta")
-d <- read_dta(input, col_select = c(anio, tamano_empresa, log_ingreso_hora_real, fex))
-ep <- d %>% filter(anio %in% c(2008, 2025))
+source(file.path(paper, "replication/harmonize_occupation.R"))
+ep <- read_dta(input, col_select = c(anio, tamano_empresa, log_ingreso_hora_real, fex,
+                                    posicion_ocupacional, posicion_ocupacional_label)) %>%
+  filter(anio %in% c(2008, 2025)) %>% harmonize_occupation() %>%
+  filter(occupation_harmonized_code %in% analysis_status_codes)
 cells <- ep %>% group_by(anio, tamano_empresa) %>% summarise(
   weight = sum(fex), hourly_income = weighted.mean(exp(log_ingreso_hora_real), fex), .groups = "drop")
 total <- ep %>% group_by(anio) %>% summarise(tamano_empresa = "All workers", weight = sum(fex),

@@ -4,6 +4,8 @@ paper <- dirname(dirname(normalizePath(script, winslash = "/")))
 .libPaths(c(file.path(dirname(paper), "CJC-Monitor/.Rlib"), .libPaths()))
 suppressPackageStartupMessages({library(ggplot2); library(dplyr); library(scales)})
 out <- file.path(paper, "replication/regression_output")
+auxiliary_figures <- file.path(paper, "build/benchmark_figures")
+dir.create(auxiliary_figures, recursive = TRUE, showWarnings = FALSE)
 read_output <- function(name) read.csv(file.path(out, paste0(name, ".csv")))
 sizes <- c("Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+")
 contrasts <- read_output("contrasts") %>% mutate(size = factor(size, levels = sizes), significant = p.value < .05)
@@ -19,8 +21,8 @@ shape_scale <- function(es) scale_shape_manual(values = c(`FALSE` = 1, `TRUE` = 
     c(`FALSE` = "Not significant", `TRUE` = "Significant at 5%"), name = NULL)
 group_names <- function(es) c(Formal = if (es) "Formales" else "Formal", Informal = if (es) "Informales" else "Informal")
 group_factor <- function(x, es) factor(group_names(es)[x], levels = unname(group_names(es)))
-save_plot <- function(p, name, lang, width = 11, height = 6) {
-  ggsave(file.path(paper, "Paper/figures", paste0(name, "_101_", lang, ".png")), p,
+save_plot <- function(p, name, lang, width = 11, height = 6, directory = file.path(paper, "Paper/figures")) {
+  ggsave(file.path(directory, paste0(name, "_101_", lang, ".png")), p,
     width = width, height = height, dpi = 300, bg = "white")
 }
 for (lang in c("en", "es")) {
@@ -119,5 +121,5 @@ for (lang in c("en", "es")) {
         "Lines: quadratic functions. Points: categorical estimates with industry-year controls",
       x = if (es) "Tama\u00f1o asignado de empresa, escala logar\u00edtmica" else "Assigned firm size, log scale",
       y = ylab, color = NULL, linetype = NULL, shape = NULL) + theme_paper
-  save_plot(p, "fig78", lang, 11, 6)
+  save_plot(p, "fig78", lang, 11, 6, directory = auxiliary_figures)
 }

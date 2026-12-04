@@ -82,6 +82,7 @@ table("regression_preferred_elasticity_table.tex", "Approximate firm-size elasti
       r"* $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
 
 sensitivity = read("clustering_sensitivity")
+preferred_n = int(select(read("models"), model="preferred")["n"])
 rows = []
 for group in ("Formal", "Informal"):
     if rows:
@@ -96,7 +97,7 @@ table("regression_preferred_clustering_table.tex", "Solo work relative to 101+ f
       "tab:preferred-clustering-sensitivity", "lrrrrr",
       ["Controls", "Gap (\\%)", "S.E. (IR)", "$p$ (IR)", "S.E. (Ind.)", "$p$ (Ind.)"], rows,
       r"Specifications from columns (1), (3), and (4) of Table~\ref{tab:firm-size-local-geography-formality-robustness}, "
-      r"estimated on the same 5,426,174 observations. The reference is workers in 101+ firms within each formality group. IR denotes "
+      f"estimated on the same {preferred_n:,} observations. The reference is workers in 101+ firms within each formality group. IR denotes "
       r"industry-region clustering and Ind. denotes industry clustering. Standard errors are in log points. Two-sided tests "
       r"use 558 and 16 degrees of freedom, respectively.", size="scriptsize")
 rows = []

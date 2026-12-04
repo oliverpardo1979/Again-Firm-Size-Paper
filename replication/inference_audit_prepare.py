@@ -5,8 +5,8 @@ is removed by weighted centering of cross-products. Compression preserves
 X'X and X'y within each sector-department cluster, not individual records.
 """
 import os
-os.environ["OPENBLAS_NUM_THREADS"] = "2"
-os.environ["OMP_NUM_THREADS"] = "2"
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
 import json
 from pathlib import Path
 import sys
@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build/qa_dependenc
 import numpy as np
 import pandas as pd
 from scipy.stats import t
+from build_primary_input import ANALYSIS_INPUT_LABEL, ANALYSIS_STATUS_CODES, OCCUPATIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "replication/inference_audit_output"
@@ -21,6 +22,8 @@ CACHE = ROOT / "build/inference_audit"
 OUT.mkdir(exist_ok=True)
 CACHE.mkdir(exist_ok=True)
 SOURCE = ROOT / "data/GEIH_primary_income_2008_2025.dta"
+with pd.io.stata.StataReader(SOURCE) as reader:
+    assert reader.data_label == ANALYSIS_INPUT_LABEL, reader.data_label
 coefs = pd.read_csv(ROOT / "replication/preferred_output/coefficients.csv")
 terms = coefs.loc[coefs.model.eq("preferred"), "term"].tolist()
 all_terms = terms + ["log_size", "formal:log_size"]
@@ -29,10 +32,7 @@ scales[all_terms.index("edad")] = 100
 scales[all_terms.index("edad2")] = 10000
 sizes = ["Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+"]
 midpoints = dict(zip(sizes, [1, 2.5, 4.5, 8, 15, 25, 40.5, 75.5, 150]))
-occupation = ["Obrero o empleado de empresa particular", "Obrero o empleado del gobierno",
-              "Empleado dom\u00e9stico", "Trabajador por cuenta propia", "Patr\u00f3n o empleador",
-              "Trabajador familiar sin remuneraci\u00f3n", "Trabajador sin remuneraci\u00f3n en otros hogares",
-              "Jornalero o pe\u00f3n", "Otro"]
+occupation = [OCCUPATIONS[code - 1] for code in ANALYSIS_STATUS_CODES]
 cols = ["anio", "depto", "edad", "sector", "tamano_empresa", "educacion", "posicion_ocupacional_label",
         "mujer", "formal", "fex", "log_ingreso_hora_real"]
 cache_file = CACHE / "cell_moments.npz"
@@ -94,9 +94,9 @@ else:
     (CACHE / "cell_keys.json").write_text(json.dumps(keys), encoding="utf-8")
     (CACHE / "signature.json").write_text(json.dumps(signature), encoding="utf-8")
 
-assert counts.sum() == 5426316, counts.sum()
+assert counts.sum() == 5426314, counts.sum()
 keep = counts > 1
-assert counts[keep].sum() == 5426174
+assert counts[keep].sum() == 5426172
 moments, counts = moments[keep], counts[keep]
 keys = [k for k, take in zip(keys, keep) if take]
 within = moments[:, 1:, 1:] - (moments[:, 1:, :1] @ moments[:, :1, 1:]) / moments[:, :1, :1]

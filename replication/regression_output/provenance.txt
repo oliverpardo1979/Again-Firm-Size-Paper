@@ -1,6 +1,7 @@
-Input MD5: e3633290827ffbc784a6d0d8b7571ace
+Input MD5: b59c7b1efd227f2d6a4be6a8d7cb3e28
+Analysis population: GEIH primary income, seven paid status categories, aligned occupation codes
 Occupation harmonization: P6430-framework-2026-10-21-v2
-Input rows in common sample: 5426316
+Input rows in common sample: 5426314
 Inference: two-sided Student t with fixest cluster degrees of freedom for all contrasts.
 R version 4.5.2 (2025-10-31)
 Platform: x86_64-conda-linux-gnu

@@ -1,5 +1,6 @@
 {
   "source": "GEIH_primary_income_2008_2025.dta",
+  "dataset_label": "GEIH primary income, seven paid status categories, aligned occupation codes",
   "variables_and_labels": {
     "anio": "",
     "edad": "",

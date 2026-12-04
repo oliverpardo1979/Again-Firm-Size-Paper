@@ -38,7 +38,8 @@ if (is.null(d) || !identical(attr(d, "cache_signature"), cache_signature)) {
   dir.create(dirname(cache_path), recursive = TRUE, showWarnings = FALSE)
   saveRDS(d, cache_path, compress = FALSE)
 }
-stopifnot(!anyNA(d$depto), !anyNA(d$posicion_ocupacional_label), !any(as.character(d$anio) == "2020"))
+stopifnot(!anyNA(d$depto), !anyNA(d$posicion_ocupacional_label), !any(as.character(d$anio) == "2020"),
+  setequal(d$occupation_harmonized_code, analysis_status_codes))
 edu <- grep("secundaria", levels(d$educacion), value = TRUE, ignore.case = TRUE)
 stopifnot(length(edu) == 1)
 controls <- paste0("mujer + edad + edad2 + i(educacion, ref = '", edu, "')")
@@ -246,6 +247,7 @@ if (length(args) >= 2) {
   rm(old)
 }
 writeLines(c(paste("Input MD5:", unname(tools::md5sum(input))),
+  paste("Analysis population:", analysis_input_label),
   paste("Occupation harmonization:", occupation_harmonization_version),
   paste("Input rows in common sample:", nrow(d)),
   "Inference: two-sided Student t with fixest cluster degrees of freedom for all contrasts.",

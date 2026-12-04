@@ -5,8 +5,8 @@ paper <- dirname(dirname(normalizePath(script,winslash="/")))
 suppressPackageStartupMessages({library(ggplot2);library(dplyr)})
 out <- file.path(paper,"replication/status_output")
 sizes <- c("Solo","2-3","4-5","6-10","11-19","20-30","31-50","51-100","101+")
-statuses <- c(`1`="Private-sector employees",`2`="Government employees",`3`="Domestic workers",
-              `4`="Own-account workers",`5`="Employers",`8`="Day laborers")
+dictionary <- read.csv(file.path(paper,"replication/employment_status_labels.csv"))
+statuses <- setNames(dictionary$en, dictionary$code)
 gap_axis <- "Hourly income relative to 101+ (%)"
 theme_paper <- theme_classic(base_size=14) +
   theme(legend.position="bottom",strip.background=element_rect(fill="white",color="gray40"),
@@ -28,7 +28,8 @@ supported <- function(data) {
                   !(occupation %in% c(2,5) & size == "Solo"),is.finite(premium))
 }
 contrasts <- read.csv(file.path(out,"contrasts.csv"))
-stopifnot(all(contrasts$reference == "101+"))
+stopifnot(all(contrasts$reference == "101+"),
+          setequal(contrasts$occupation[contrasts$model=="M2"],dictionary$code))
 pooled <- contrasts %>% filter(model=="M2",clustering=="Sector-department") %>% supported() %>%
   mutate(status=factor(statuses[as.character(occupation)],levels=unname(statuses)),
          formality=factor(formality,levels=c("Formal","Informal"))) %>%

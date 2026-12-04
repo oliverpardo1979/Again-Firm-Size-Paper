@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 import geih_public_reader as geih
-from build_primary_input import ROOT, SIZES, stata_frame
+from build_primary_input import ANALYSIS_STATUS_CODES, ROOT, SIZES, stata_frame
 
 YEARS = range(2021, 2026)
 LABELS = SIZES[:-1] + ['101-200', '201+']
@@ -47,6 +47,7 @@ def original_responses(year):
 def restore_year(year, records, coverage):
     original = original_responses(year)
     x = pd.read_csv(records / f'complete_{year}_private.csv')
+    x = x.loc[x.occupation.isin(ANALYSIS_STATUS_CODES)]
     assert x.year.eq(year).all() and set(x.MES) == set(range(1, 13))
     x = x.merge(original, on=geih.KEY, how='left', validate='one_to_one', sort=False)
     assert x.P3069.isin(range(1, 11)).all() and x.FEX_C18.gt(0).all()

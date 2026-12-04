@@ -1,6 +1,6 @@
 {
-  "version": "primary-income-2026-10-21",
-  "observations": 5426316,
+  "version": "primary-income-seven-status",
+  "observations": 5426314,
   "income_components": [
     "P6500",
     "P6590S1",
@@ -23,5 +23,19 @@
   "weight_2010_2019": "official empalme FEX_C, not bare CNPV 2018 factors",
   "weight_2021_2025": "marco 2018 FEX_C18",
   "occupation_codes": "aligned across questionnaires, not raw post-2020 codes",
+  "included_occupation_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+  ],
+  "formality_responses": {
+    "formal": 1,
+    "informal": 2,
+    "excluded_pension_recipient": 3
+  },
   "price_conversion": "same annual end-of-year CPI factors as the previous paper"
 }

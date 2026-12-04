@@ -9,10 +9,10 @@ stopifnot(nrow(rows) > 0, !anyDuplicated(rows[c("occupation", "formality")]),
           all(is.finite(rows$ci_low) & is.finite(rows$ci_high)),
           all(rows$ci_low <= rows$premium & rows$premium <= rows$ci_high))
 
-statuses <- c("Private-sector employees", "Government employees", "Domestic workers",
-              "Own-account workers", "Employers", "Unpaid family workers",
-              "Unpaid workers in other households", "Day laborers", "Other workers")
+labels <- read.csv(file.path(root, "replication/employment_status_labels.csv"), fileEncoding = "UTF-8")
+statuses <- setNames(labels$en, labels$code)
 included <- rev(sort(unique(rows$occupation)))
+stopifnot(all(included %in% labels$code))
 rows$row <- match(rows$occupation, included) + ifelse(rows$formality == "Formal", .12, -.12)
 rows$formality <- factor(rows$formality, levels = c("Formal", "Informal"))
 p <- ggplot(rows, aes(premium, row, colour = formality, shape = formality)) +
@@ -20,7 +20,7 @@ p <- ggplot(rows, aes(premium, row, colour = formality, shape = formality)) +
   geom_segment(aes(x = ci_low, xend = ci_high, yend = row), linewidth = .72) +
   geom_point(size = 2.8) +
   scale_x_continuous(breaks = scales::breaks_width(10)) +
-  scale_y_continuous(breaks = seq_along(included), labels = statuses[included],
+  scale_y_continuous(breaks = seq_along(included), labels = unname(statuses[as.character(included)]),
                      expand = expansion(add = .45)) +
   scale_colour_manual(values = c(Formal = "#0072B2", Informal = "#D55E00")) +
   scale_shape_manual(values = c(Formal = 16, Informal = 17)) +

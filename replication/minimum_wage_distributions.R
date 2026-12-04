@@ -61,12 +61,14 @@ minimum_wage <- tibble::tribble(
     smmlv_hourly = smmlv_monthly * 12 / (legal_weekly_hours * 52)
   )
 
-geih <- read_dta(geih_personas_data_path())
 source(file.path(paper, "replication/harmonize_occupation.R"))
+cols <- c("anio", "formal", "fex", "ingreso_laboral_hora", "posicion_ocupacional",
+          "posicion_ocupacional_label", "primary_monthly", "tamano_empresa")
 
-sample_2025 <- geih |>
+sample_2025 <- read_dta(geih_personas_data_path(), col_select = all_of(cols)) |>
   filter(anio == 2025) |>
   harmonize_occupation() |>
+  filter(occupation_harmonized_code %in% analysis_status_codes) |>
   mutate(
     tamano_empresa = factor(as.character(tamano_empresa), levels = size_levels),
     formality_en = if_else(formal == 1, "Formal workers", "Informal workers"),
@@ -206,6 +208,7 @@ size_shares <- share_table |>
 stopifnot(nrow(size_curves) == 18L * 512L)
 
 status_labels <- read.csv(file.path(paper, "replication/employment_status_labels.csv"), fileEncoding = "UTF-8")
+stopifnot(identical(status_labels$code, analysis_status_codes))
 status_summary <- sample_2025 |>
   group_by(formality_en, code = occupation_harmonized_code) |>
   summarise(observations = n(), workers = sum(fex),

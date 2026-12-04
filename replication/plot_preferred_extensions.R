@@ -4,6 +4,8 @@ paper <- dirname(dirname(normalizePath(script, winslash = "/")))
 .libPaths(c(file.path(dirname(paper), "CJC-Monitor/.Rlib"), .libPaths()))
 suppressPackageStartupMessages({library(ggplot2); library(dplyr); library(scales)})
 out <- file.path(paper, "replication/preferred_output")
+auxiliary_figures <- file.path(paper, "build/benchmark_figures")
+dir.create(auxiliary_figures, recursive = TRUE, showWarnings = FALSE)
 sizes <- c("Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+")
 profiles <- read.csv(file.path(out, "profiles.csv"))
 annual <- read.csv(file.path(out, "annual_profiles.csv"))
@@ -17,7 +19,7 @@ for (lang in c("en", "es")) {
   group_labels <- if (es) c("Formales", "Informales") else c("Formal", "Informal")
   annotate <- function(x) x %>% mutate(group = factor(group, levels = c("Formal", "Informal"), labels = group_labels),
     size = factor(size, levels = sizes), significant = p.value < .05)
-  save_plot <- function(p, name) ggsave(file.path(paper, "Paper/figures", paste0(name, "_101_", lang, ".png")),
+  save_plot <- function(p, name) ggsave(file.path(auxiliary_figures, paste0(name, "_101_", lang, ".png")),
     p, width = 12, height = 6, dpi = 300, bg = "white")
   shape_scale <- function() scale_shape_manual(values = c(`FALSE` = 1, `TRUE` = 16), name = NULL,
     labels = if (es) c("No significativo", "Significativo al 5%") else c("Not significant", "Significant at 5%"))

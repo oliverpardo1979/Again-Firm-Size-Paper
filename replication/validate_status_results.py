@@ -9,6 +9,7 @@ from scipy.stats import t
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "replication/status_output"
 SIZES = ["Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+"]
+PAID_STATUS_CODES = {1, 2, 3, 4, 5, 8, 9}
 
 
 def read(name):
@@ -61,6 +62,15 @@ errors = []
 contrasts = read("contrasts")
 assert {r["reference"] for r in contrasts} == {"101+"}
 assert {r["size"] for r in contrasts} == set(SIZES[:-1])
+for model in ("M0", "M1", "M2"):
+    group = [r for r in contrasts if r["model"] == model]
+    assert {int(r["occupation"]) for r in group} == ({0} if model == "M0" else PAID_STATUS_CODES)
+dfs = {}
+for cl in ("Sector-department", "Sector"):
+    values = {int(float(r["df"])) for r in contrasts if r["model"] == "M2"
+              and r["clustering"] == cl and r["df"] != "NA"}
+    assert len(values) == 1
+    dfs[cl] = values.pop()
 for r in contrasts:
     if r["log_gap"] == "NA": continue
     name = r["model"]; o = int(r["occupation"]); f = int(r["formality"] == "Formal")
@@ -83,7 +93,7 @@ for r in between:
     z=(profile("M2",4,size,f)-profile("M2",4,ref,f)
        -profile("M2",1,size,f)+profile("M2",1,ref,f))
     est=z@b;se=np.sqrt(z@Vs[cl]@z)
-    df=558 if cl=="Sector-department" else 16
+    df=dfs[cl]
     for k,v in {"log_difference":est,"se":se,"p":2*t.sf(abs(est/se),df)}.items():
         assert abs(float(r[k])-v)<1e-7
 
@@ -236,16 +246,25 @@ small_groups = {"workforce": origin, "informal_own_account": source}
 check_occupational_summary(small_firm, read(small_firm), small_groups,
                            dict.fromkeys(small_groups, small_increment), dict.fromkeys(small_groups, small_grad))
 stats=read("model_statistics")
-assert {int(r["n"]) for r in stats}=={5426174}
-assert sum(int(r["n"]) for r in read("cells_pooled"))==5426174
-assert len([r for r in read("cells_pooled") if int(r["n"])>0])==127
-assert {r["anio"] for r in read("cells_by_year")}=={str(y) for y in range(2008,2026) if y!=2020}
+cells = read("cells_pooled")
+sample_n = sum(int(r["n"]) for r in cells)
+nonempty = sum(int(r["n"]) > 0 for r in cells)
+assert sample_n == 5426172 and {int(r["n"]) for r in stats} == {sample_n}
+expected = {(o,g,f) for o in PAID_STATUS_CODES for g in range(1,len(SIZES)+1) for f in (0,1)}
+observed = {(int(r["occupation"]),int(r["size_id"]),int(r["formal"])) for r in cells}
+assert len(cells) == nonempty == len(expected) and observed == expected
+assert {int(r["occupation"]) for r in read("status_totals")} == PAID_STATUS_CODES
+annual_cells = read("cells_by_year")
+assert {r["anio"] for r in annual_cells} == {str(y) for y in range(2008,2026) if y!=2020}
+for source in (annual_cells, read("status_size_cells"), origin, breakdown,
+               read("formal_minus_informal_101_contrasts"), read("annual_profiles"), read("endpoint_changes")):
+    assert {int(r["occupation"]) for r in source} == PAID_STATUS_CODES
 result={"status":"PASS","pooled_contrasts_checked":checks,"pooled_max_error":max(errors),
         "endpoint_max_error":max(endpoint_errors),"income_max_error":max(income_errors),
         "occupational_cell_contrasts":len(pairs),"occupational_unrestricted_intervals":len(groups),
         "small_firm_unrestricted_intervals":len(small_groups),
         "reported_scenario_breakdowns":len(support),
-        "N":5426174,"nonempty_cells":127,
+        "N":sample_n,"paid_status_codes":sorted(PAID_STATUS_CODES),"nonempty_cells":nonempty,
         "scope":"Checks of exported pooled and joint regressions and income assignments against fitted coefficients, covariance matrices and population aggregates."}
 (OUT/"validation.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
 print(json.dumps(result,indent=2))

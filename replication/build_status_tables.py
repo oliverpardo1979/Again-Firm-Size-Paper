@@ -7,9 +7,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "replication/status_output"
 SEC = ROOT / "Paper/sections"
 SIZES = ["Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+"]
-NAMES = {1: "Private-sector employees", 2: "Government employees", 3: "Domestic workers",
-         4: "Own-account workers", 5: "Employers", 6: "Unpaid family workers",
-         7: "Unpaid workers, other households", 8: "Day laborers", 9: "Other workers"}
 
 
 def read(name, directory=OUT):
@@ -47,6 +44,10 @@ def table(file, caption, label, spec, header, rows, notes, placement="htbp"):
 
 C = read("contrasts")
 cells = read("cells_pooled")
+NAMES = {int(r["code"]): r["en"] for r in read("employment_status_labels", ROOT / "replication")}
+assert set(NAMES) == {int(r["occupation"]) for r in cells}
+sample_n = sum(int(r["n"]) for r in cells)
+assert {int(r["n"]) for r in read("model_statistics")} == {sample_n}
 
 
 def contrast(o, ref, size, model="M2", f="Formal", cl="Sector-department"):
@@ -70,7 +71,7 @@ def entry(r):
 notes = (r"Percentage gaps in hourly labor income relative to 101+ within each employment category. "
          r"M1, Equation~(\ref{eq:status-size}), estimates a common size profile across formality. "
          r"M2, Equation~(\ref{eq:status-size-formality}), compares workers within the same formality group. "
-         r"All use 5,426,174 observations. Standard errors are clustered by industry-region. "
+         f"All use {sample_n:,} observations. Standard errors are clustered by industry-region. "
          r"Dashes suppress contrasts with fewer than 30 observations or 10 industry-region clusters at either endpoint, "
          r"and solo comparisons for government employees and employers. "
          r"* $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
@@ -79,21 +80,21 @@ ref = "101+"
 for size in ("Solo", "11-19"):
     if rows: rows.append(r"\midrule")
     rows.append(r"\multicolumn{4}{l}{\textit{" + size.replace("-", "--") + r" relative to 101+}} \\")
-    for o in (1,2,3,4,5,8,9):
+    for o in NAMES:
         rows.append(line([NAMES[o],entry(contrast(o,ref,size,"M1")),
                           entry(contrast(o,ref,size,f="Formal")),entry(contrast(o,ref,size,f="Informal"))]))
 table("status_premiums_table", "Hourly income relative to 101+ by status in employment (\\%)", "tab:status-premiums",
       "lrrr", ["Status in employment", "M1", "M2 formal", "M2 informal"], rows, notes, placement="!ht")
 
 rows=[]
-for o in range(1,10):
+for o in NAMES:
     total=sum(int(r["n"]) for r in cells if r["occupation"]==str(o))
     vals=[str(int(one(cells,occupation=o,size=g,formal=f)["n"])) for g,f in (("Solo",1),("Solo",0),("101+",1),("101+",0))]
     rows.append(line([NAMES[o],f"{total:,}",*vals]))
 table("status_cells_table","Observations by status in employment and endpoint cell","tab:status-cells",
       "p{0.31\\textwidth}rrrrr",["Status in employment","Total",r"\shortstack{Solo\\formal}",r"\shortstack{Solo\\informal}",r"\shortstack{101+\\formal}",r"\shortstack{101+\\informal}"],rows,
-      r"Estimation observations, not expanded worker counts, pooled over 2008--2019 and 2021--2025. "
-      r"The total covers all nine sizes. Empty cells do not identify a premium. The two unpaid family observations occur in only one cell. "
+      r"Counts pool estimation observations over 2008--2019 and 2021--2025. "
+      r"The total covers all nine sizes. Estimating a premium requires observations in both comparison cells. "
       r"Solo observations for government employees and employers enter estimation. Their solo contrasts are omitted from the size profiles.")
 
 def write_profiles():
@@ -102,7 +103,7 @@ def write_profiles():
       r"\toprule",line(["Firm size","M1","M2 formal","M2 informal"]),r"\midrule\endfirsthead",
       r"\toprule",line(["Firm size","M1","M2 formal","M2 informal"]),r"\midrule\endhead",
       r"\bottomrule\endfoot"]
-    for o in (1,2,3,4,5,8,9):
+    for o in NAMES:
         content.append(r"\multicolumn{4}{l}{\textit{"+NAMES[o]+r"}}\\*")
         group_rows = []
         for size in SIZES:

@@ -2,8 +2,8 @@
 
 ## Current Data and Results
 
-The manuscript uses the corrected primary-job-income sample adopted on October
-21, 2026. Earlier replication notes are retained in
+The manuscript uses the main-job income definition adopted on October 21, 2026
+and restricts the analysis to seven harmonized employment categories. Earlier replication notes are retained in
 [HISTORICAL_REPLICATION.md](HISTORICAL_REPLICATION.md). Their numerical results
 refer to earlier data definitions and must not be read as current estimates.
 
@@ -14,8 +14,14 @@ The stored clustering label `Sector-department` denotes an industry-region inter
 The current sample includes all twelve months in 2008-2019 and 2021-2025,
 workers aged 15-120, positive observed main-job income, positive usual weekly
 hours in the main job (at most 168), positive weights, and complete controls.
-There are 5,426,316 complete records. Removing fixed-effect singletons leaves
-5,426,174 observations in each of M0, M1, and M2. The manuscript no longer
+The seven harmonized codes are 1–5, 8, and 9. They cover private-sector
+employees, government employees, domestic workers, own-account workers,
+employers, day laborers, and other workers. Codes 6 and 7, the two unpaid
+categories, are excluded before the income screen. The redesigned survey
+records day laborers and other workers under raw codes 7 and 8, respectively,
+so eligibility is applied after harmonization. There are 5,426,314 complete
+records. Removing 142 fixed-effect singletons leaves 5,426,172 observations
+in each of M0, M1, and M2. The manuscript no longer
 includes a separate salaried-workers analysis. Its earlier scripts and outputs
 remain in the repository for historical comparison, not as current paper results.
 
@@ -248,7 +254,7 @@ excluded from Git and must not be synced through Overleaf.
 
 ```text
 python replication/run_primary_revision.py --rscript /path/to/Rscript
-python replication/primary_worker_profiles.py data/primary_records
+python replication/run_primary_revision.py --suite worker-profiles --rscript /path/to/Rscript
 ```
 
 The runner refreshes common-premium specifications, geographic and employment-status
@@ -267,17 +273,23 @@ rescaled to the same peak height. The curves show distributional shape, not
 relative population mass. Separate share labels report each size category's
 weight within its formality group.
 
-The 2025 worker-profile script also uses `GEIH_RAW_DIR` to verify detailed
-activities against the original person keys. It supersedes the historical
-`audit_formal_solo_education.R` for the corrected sample.
+The separate `worker-profiles` suite takes the complete 2025 annual records,
+the primary Stata input, and the 12 monthly DANE archives in `GEIH_RAW_DIR`.
+It links detailed economic activity to individual workers, checks the expansion
+weights and harmonized employment codes, and reproduces the education,
+activity, and earnings profiles of formal solo workers and own-account workers
+in 101+ firms. The tables in `formal_solo_output/` and `own_account_output/`
+use the descriptive sample before removal of fixed-effect singletons. The
+individual activity crosswalk stays in the Git-excluded `data/activity_audit/`
+directory.
 
 All contrasts use the full coefficient covariance matrix and two-sided tests.
 Annual models allow all slopes to vary by year. Endpoint tests use joint
 fully interacted 2008/2025 fits. Coefficients and samples stay fixed across
 clustering conventions. Quadratics stop at degree two.
 
-The published income calculations use pooled M2 coefficients and the full 2025
-population. Historical salaried-worker calculations remain in their archived
+The published income calculations use pooled M2 coefficients and the weighted
+2025 analysis sample. Historical salaried-worker calculations remain in their archived
 outputs but are not refreshed or included in the paper. Workers already at the destination retain
 their baseline predictions. All-worker totals and reassigned-worker means have
 different denominators. The common retransformation factor cancels from ratios.
@@ -355,30 +367,36 @@ To rebuild the new tables and figure from the aggregate results only:
 python replication/run_primary_revision.py --suite upper-tail --start build_upper_tail_benchmarks.py --rscript Rscript
 ~~~
 
-### Checking the 101+ revision against the previous manuscript
+### Checking the seven-category sample and the 101+ results
 
-For this revision the 86 archives in `primary_income_output/raw_source_manifest.json`
-were downloaded from DANE and verified by SHA-256. The rebuilt Stata input
-contains 5,426,316 complete records. To compare its 204 monthly observation
-counts and expansion-weight totals with the published sample, run from the
-repository root after rebuilding the input:
+The 86 DANE archives are listed in `primary_income_output/raw_source_manifest.json`.
+To compare the 204 monthly counts and expansion-weight totals in the rebuilt
+input with the published coverage, run from the repository root:
 
 ```sh
 python replication/validate_reconstruction.py --records data/primary_records --rebuilt data/GEIH_primary_income_2008_2025.dta --published-coverage replication/primary_income_output/monthly_coverage.csv --source-dir "$GEIH_RAW_DIR" --output build/reference_sample_check
 ```
 
-The following checks are independent of typesetting. The first fits the
-weighted regressions from the individual annual records, projects out the
-fixed effects, and compares estimates and clustered uncertainty with the
-production M0–M2 results. The second treats the LaTeX tables at commit
-`8e279a1af28574fae002f9cdb85dd54cca3357cd` as a frozen publication and
-accounts for their printed precision. It also uses earlier full covariance
-matrices to check standard errors for comparisons that the rounded tables
-alone do not identify.
+The first check fits the weighted regressions from individual annual records
+after projecting out the fixed effects. The next two compare the production
+and independent estimates with the current manuscript tables. They also
+compare the annual estimates for 2010–2025 with the earlier 101+ results.
+The two records removed from the earlier complete sample are unpaid family
+workers observed in December 2008 and March 2009, so pooled and 2008 endpoint
+estimates can differ across versions.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python replication/verify_101_microdata.py --out build/verify_101_microdata --compare replication/status_output
 python replication/validate_101_published.py --results replication --json replication/status_output/published_101_validation.json
+python replication/validate_101_published.py --scope direct --results build/verify_101_microdata --json replication/status_output/direct_101_published_check.json
+```
+
+To reproduce the original change of reference on its historical sample of
+5,426,316 complete records, use the 101+ aggregates at commit `0eede01` and
+a full clone with the earlier published tables at `8e279a1`:
+
+```sh
+python replication/validate_101_published.py --historical --results /path/to/archived-101-checkout/replication --publication-repository /path/to/full-clone
 ```
 
 ### Comparing two local Stata inputs
@@ -392,24 +410,35 @@ python replication/validate_reconstruction.py --records /path/to/clean/data/prim
 ```
 
 With `--baseline` the validator compares every rebuilt record
-and column with the adopted Stata input in chunks, checks the fresh annual
+and column with the reference Stata input in chunks. If that input predates
+the seven-category restriction, it applies the same rule to its harmonized
+codes before comparing. It also checks the fresh annual
 coverage and attrition for all 17 years and 204 months, and hashes the source
-ZIPs. Its output is separate from the adopted baseline. A successful estimator
+ZIPs. Checking the 2008–2009 SAV sources requires `Rscript` on the path and
+the R package `haven`. In a shallow clone without `0eede01`, pass the earlier
+monthly coverage CSV with `--upstream-coverage`. Its output is separate from
+the reference data. A successful estimator
 run from processed data does not establish successful reconstruction from raw
-archives. The historical `validate_primary_revision.py` instead compares with
-the pre-adoption audit, imports its coverage summaries, and checks reconstructed
-records only for 2025. These are different validation scopes.
+archives. To compare the coverage of the seven-category reconstruction with
+the last sample that admitted both unpaid categories, run
+`python replication/validate_primary_revision.py`. It writes
+`build/primary_revision_comparison/primary_revision_checks.csv`. The original
+pre-adoption audit can be supplied as an optional positional argument. The
+current monthly coverage in `primary_income_output/` comes from the
+seven-category sample.
 
 The earlier independent rebuild from local copies of the 86 DANE archives
-reproduced all 5,426,316 records and all columns of the adopted input at
+reproduced all 5,426,316 records and all columns of the earlier input at
 `rtol=1e-12` and `atol=1e-10`, covering all 204 months. This validates
 reconstruction from the local archive copies. The 101+ revision separately
 downloaded the 86 archives and checked their hashes against the same manifest.
 
-The reconstruction also writes `income_selection_YEAR.csv` with observed,
-all-missing, and nonpositive income counts among employed, age-eligible
-respondents, grouped by salaried status, formality, and firm size. These
-diagnostics describe selection without changing the adopted sample definition.
+The reconstruction also writes `income_selection_YEAR.csv` with positive,
+all-missing, and nonpositive main-job income counts among employed respondents
+aged 15–120 in the seven eligible categories. These unweighted counts are
+calculated before the remaining sample restrictions and are grouped by
+salaried status, formality, and firm size. They underpin the data-section
+footnote on missing and nonpositive income.
 
 Validate the annual price factors against the downloaded DANE national CPI
 workbook with:
@@ -452,6 +481,7 @@ For the adopted estimation outputs, run:
 python replication/validate_regression_outputs.py
 python replication/validate_regression_tables.py
 python replication/validate_preferred_extensions.py
+python replication/validate_descriptive_status.py
 python replication/validate_status_results.py
 python replication/validate_quadratic_preferred.py
 python replication/inference_audit_validate.py
@@ -462,6 +492,9 @@ errors, p-values, confidence intervals, and income ratios from aggregate
 outputs. They check reference invariance, sample counts, table values, equation
 references, and consistency of the two abstracts. The separate approved
 pre-adoption audit provides another comparison against the integrated pipeline.
+The descriptive-status check uses the individual annual records to verify
+the 17 annual populations, the employment-status table and figure, and
+the hourly and monthly minimum-wage comparisons.
 
 Compile `main.tex` for the author version and
 `manuscript_no_author_details.tex` for the anonymous version. Both use the same
@@ -479,6 +512,9 @@ It uses the adopted processed input, not a new reconstruction of the raw
 archives. It does not replace the 2008-based manuscript results. Income, prices,
 hours, occupation codes, formality, firm-size categories, and weights are
 unchanged. In particular, monthly weights remain divided by 12.
+Both complete observations excluded by the seven-category rule fall in
+2008–2009. The retained-person counts and hashes for each later year are
+recorded in [retained_records.csv](period_sensitivity_output/retained_records.csv).
 
 Run from this repository with R packages installed in a standard library or an
 absolute directory supplied through `R_LIBS_USER`. For the existing Windows

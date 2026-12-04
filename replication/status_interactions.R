@@ -1,7 +1,11 @@
 args <- commandArgs(trailingOnly = TRUE)
 bounded_memory <- !("--dense" %in% args)
-args <- setdiff(args, "--dense")
-resume <- FALSE
+# A full run both estimates the models and checks M0. These two modes allow
+# the independent M0 benchmark to run concurrently with the status fits.
+fit_only <- "--fit-only" %in% args
+benchmark_only <- "--benchmark-only" %in% args
+stopifnot(!(fit_only && benchmark_only))
+args <- setdiff(args, c("--dense","--fit-only","--benchmark-only"))
 if (.Platform$OS.type == "windows") invisible(Sys.setlocale("LC_CTYPE", "English_United States.utf8"))
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
 paper <- dirname(dirname(normalizePath(script, winslash = "/")))
@@ -11,28 +15,47 @@ dir.create(out, recursive = TRUE, showWarnings = FALSE)
 suppressPackageStartupMessages({library(haven); library(dplyr); library(fixest)})
 source(file.path(paper, "replication/harmonize_occupation.R"))
 source(file.path(paper, "replication/status_pooled_wls.R"))
-setFixest_nthreads(2)
-Sys.setenv(OMP_NUM_THREADS = 2, OPENBLAS_NUM_THREADS = 2, MKL_NUM_THREADS = 2)
+setFixest_nthreads(1)
 input <- if (length(args)) args[1] else file.path(paper, "data/GEIH_primary_income_2008_2025.dta")
 sizes <- c("Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+")
-labels <- c("Private-company employee", "Government employee", "Domestic worker", "Own-account worker",
-  "Employer", "Unpaid family worker", "Unpaid worker in another household", "Day laborer", "Other")
+labels <- c(`1`="Private-company employee", `2`="Government employee", `3`="Domestic worker",
+  `4`="Own-account worker", `5`="Employer", `8`="Day laborer", `9`="Other")
+stopifnot(identical(as.integer(names(labels)), analysis_status_codes))
 write_csv <- function(x, name) write.csv(x, file.path(out, paste0(name, ".csv")), row.names = FALSE, fileEncoding = "UTF-8")
+benchmark_path <- if (length(args) >= 3L) args[3] else file.path(paper, "replication/preferred_output/aggregate_models.rds")
+check_benchmark <- function(m0) {
+  benchmark <- readRDS(benchmark_path)$preferred
+  terms <- names(benchmark$b)
+  stopifnot(setequal(names(m0$b), terms))
+  check <- data.frame(coef_error=max(abs(m0$b[terms]-benchmark$b)),
+    vcov_error=max(abs(m0$V[terms,terms]-benchmark$V)),
+    sector_vcov_error=max(abs(m0$V_sector[terms,terms]-benchmark$V_sector)), n_error=m0$n-benchmark$n)
+  stopifnot(max(abs(as.matrix(check))) < 1e-7)
+  write_csv(check, "baseline_replication_check")
+}
+if (benchmark_only) {
+  provenance <- readLines(file.path(out, "provenance.txt"))
+  stopifnot(paste("Input MD5:", unname(tools::md5sum(input))) %in% provenance)
+  check_benchmark(readRDS(file.path(out, "models.rds"))$M0)
+  message("PASS: independent M0 benchmark")
+  quit(save="no")
+}
 cols <- c("anio", "depto", "edad", "sector", "tamano_empresa", "educacion", "posicion_ocupacional",
   "posicion_ocupacional_label", "mujer", "formal", "fex", "log_ingreso_hora_real")
 message("Reading adopted main-job income data")
 d <- read_dta(input, col_select = all_of(cols))
-stopifnot(identical(attr(d, "label"), "GEIH primary income 2026-10-21, aligned occupation codes"))
+stopifnot(identical(attr(d, "label"), analysis_input_label))
 d <- harmonize_occupation(d) %>%
   mutate(across(c(anio, depto, sector, educacion, posicion_ocupacional_label), factor),
     edad = as.numeric(edad), edad2 = edad^2, tamano_empresa = factor(tamano_empresa, levels = sizes),
     occ = factor(occupation_harmonized_code)) %>%
   mutate(sector_depto = interaction(sector, depto, drop = TRUE),
     sector_depto_year = interaction(sector, depto, anio, drop = TRUE))
-stopifnot(nrow(d) == 5426316L, !anyNA(d), all(d$fex > 0), !any(as.character(d$anio) == "2020"))
+stopifnot(nrow(d) == 5426314L, !anyNA(d), all(d$fex > 0), !any(as.character(d$anio) == "2020"),
+          setequal(d$occupation_harmonized_code, analysis_status_codes))
 nn <- tabulate(as.integer(d$sector_depto_year), nbins = nlevels(d$sector_depto_year))
 d <- droplevels(d[nn[as.integer(d$sector_depto_year)] > 1L, ])
-stopifnot(nrow(d) == 5426174L)
+stopifnot(nrow(d) == 5426172L, setequal(d$occupation_harmonized_code, analysis_status_codes))
 d$size_id <- as.integer(d$tamano_empresa)
 d$occupation <- d$occupation_harmonized_code
 d$os <- factor(sprintf("o%d_g%02d", d$occupation, d$size_id))
@@ -41,10 +64,10 @@ message("Auditing all size-status-formality cells for the full period")
 cell_obs <- d %>% group_by(occupation, size_id, formal) %>% summarise(n = n(), years = n_distinct(anio),
   clusters_sd = n_distinct(sector_depto), clusters_sector = n_distinct(sector),
   weight_sum = sum(fex), kish_n = sum(fex)^2/sum(fex^2), .groups = "drop")
-grid <- expand.grid(occupation = 1:9, size_id = 1:9, formal = 0:1)
+grid <- expand.grid(occupation = analysis_status_codes, size_id = seq_along(sizes), formal = 0:1)
 cells <- left_join(grid, cell_obs, by = c("occupation", "size_id", "formal")) %>%
   mutate(across(c(n, years, clusters_sd, clusters_sector, weight_sum, kish_n), ~coalesce(.x, 0)),
-    status = labels[occupation], size = sizes[size_id],
+    status = unname(labels[as.character(occupation)]), size = sizes[size_id],
     diagnostic = case_when(n == 0 ~ "Empty", n < 30 ~ "Under 30 observations",
       clusters_sd < 10 ~ "Under 10 sector-department clusters", TRUE ~ "No small-cell flag"))
 write_csv(cells, "cells_pooled")
@@ -61,7 +84,8 @@ os_cells <- d %>% group_by(occupation, size_id) %>% summarise(n = n(), years = n
 write_csv(os_cells, "status_size_cells")
 status_totals <- d %>% group_by(occupation) %>% summarise(n = n(), workers_2025 = sum(fex[anio == "2025"]),
   formal_share = sum(fex*formal)/sum(fex), size_categories = n_distinct(size_id), .groups = "drop")
-write_csv(left_join(data.frame(occupation = 1:9, status = labels), status_totals, by = "occupation"), "status_totals")
+write_csv(left_join(data.frame(occupation = analysis_status_codes, status = unname(labels)),
+                    status_totals, by = "occupation"), "status_totals")
 edu <- grep("secundaria", levels(d$educacion), value = TRUE, ignore.case = TRUE)
 stopifnot(length(edu) == 1L)
 controls <- paste0("mujer + edad + edad2 + i(educacion, ref = '", edu, "')")
@@ -89,14 +113,7 @@ fit_pooled <- function(rhs) {
   fit_individual(rhs,d)
 }
 models <- list(); stats <- list(); all_coef <- list(); all_cov <- list()
-if (resume) {
-  models <- readRDS(file.path(out, "models.rds"))
-  stopifnot(identical(names(models), names(specs)),
-    all(vapply(models, function(m) m$n == nrow(d), logical(1))),
-    all(vapply(names(specs), function(k) identical(models[[k]]$rhs, specs[[k]]), logical(1))))
-  message("Resuming contrast extraction from this run's completed, checked fits")
-}
-for (name in if (resume) character(0) else names(specs)) {
+for (name in names(specs)) {
   message("Estimating ", name)
   start <- Sys.time()
   fit <- fit_pooled(specs[[name]])
@@ -163,7 +180,7 @@ support <- function(o, g, f) {
   c(n = x$n[1], clusters = x$clusters_sd[1], years = x$years[1])
 }
 rows <- list()
-for (name in names(models)) for (o in if (name == "M0") 0 else 1:9) {
+for (name in names(models)) for (o in if (name == "M0") 0L else analysis_status_codes) {
   ref <- reference_id
   for (f in if (name == "M1") NA_integer_ else 0:1) for (g in setdiff(seq_along(sizes), ref)) {
     a <- profile(name, o, g, f); b <- profile(name, o, ref, f)
@@ -174,7 +191,7 @@ for (name in names(models)) for (o in if (name == "M0") 0 else 1:9) {
       if (is.null(z)) "Collinear contrast" else if (min(s['n'], r['n']) < 30) "Under 30 observations at endpoint" else
       if (min(s['clusters'], r['clusters']) < 10) "Under 10 clusters at endpoint" else "No small-cell flag"
     for (cl in c("Sector-department", "Sector")) rows[[length(rows)+1L]] <- cbind(
-      model = name, occupation = o, status = if (o == 0) "Common profile" else labels[o],
+      model = name, occupation = o, status = if (o == 0) "Common profile" else unname(labels[as.character(o)]),
       formality = if (is.na(f)) "Common within status" else if (f) "Formal" else "Informal",
       reference = sizes[ref], size = sizes[g], clustering = cl,
       n_origin = unname(r['n']), n_destination = unname(s['n']),
@@ -184,11 +201,11 @@ for (name in names(models)) for (o in if (name == "M0") 0 else 1:9) {
 }
 write_csv(bind_rows(rows), "contrasts")
 diffs <- list()
-for (o in 1:9) for (g in setdiff(seq_along(sizes), reference_id)) {
+for (o in analysis_status_codes) for (g in setdiff(seq_along(sizes), reference_id)) {
   p <- lapply(list(c(g, 1L), c(reference_id, 1L), c(g, 0L), c(reference_id, 0L)), function(x) profile("M2", o, x[1], x[2]))
   z <- if (any(vapply(p, is.null, logical(1)))) NULL else p[[1]]-p[[2]]-p[[3]]+p[[4]]
   for (cl in c("Sector-department", "Sector")) diffs[[length(diffs)+1L]] <- cbind(occupation = o,
-    status = labels[o], size = sizes[g], reference = sizes[reference_id], clustering = cl, contrast(models$M2, z, cl))
+    status = unname(labels[as.character(o)]), size = sizes[g], reference = sizes[reference_id], clustering = cl, contrast(models$M2, z, cl))
 }
 write_csv(bind_rows(diffs), "formal_minus_informal_101_contrasts")
 between <- list()
@@ -211,7 +228,7 @@ alt <- fit_pooled(alt_rhs)
 am <- c(alt[c("b","V","df")],list(reference="o1_g05_f1",osf_levels=levels(d$osf)))
 rebase <- list()
 ref <- reference_id
-for (o in 1:9) for (f in 0:1) for (g in setdiff(seq_along(sizes), ref)) {
+for (o in analysis_status_codes) for (f in 0:1) for (g in setdiff(seq_along(sizes), ref)) {
   a <- profile("M2", o, g, f); b <- profile("M2", o, ref, f)
   aa <- profile("M2", o, g, f, am); bb <- profile("M2", o, ref, f, am)
   if (any(vapply(list(a, b, aa, bb), is.null, logical(1)))) next
@@ -226,6 +243,7 @@ rm(alt); invisible(gc())
 if (bounded_memory) {
   message("Checking all three moment regressions against individual feols for 2025")
   sample_2025 <- droplevels(d[d$anio=="2025", ])
+  rm(d,moments); invisible(gc())
   stopifnot(nrow(sample_2025)==341056L)
   sample_moments <- status_moments(sample_2025,edu)
   solver_checks <- lapply(names(specs), function(name) {
@@ -243,22 +261,13 @@ if (bounded_memory) {
   stopifnot(max(as.matrix(solver_checks[,-c(1,2)]))<1e-7)
   write_csv(solver_checks,"pooled_solver_check_2025")
   rm(sample_2025,sample_moments)
-}
-rm(d); invisible(gc())
-benchmark_path <- if (length(args) >= 3L) args[3] else file.path(paper, "replication/preferred_output/aggregate_models.rds")
-benchmark <- readRDS(benchmark_path)$preferred
-terms <- names(benchmark$b)
-stopifnot(setequal(names(models$M0$b), terms))
-baseline_check <- data.frame(coef_error = max(abs(models$M0$b[terms]-benchmark$b)),
-  vcov_error = max(abs(models$M0$V[terms, terms]-benchmark$V)),
-  sector_vcov_error = max(abs(models$M0$V_sector[terms, terms]-benchmark$V_sector)),
-  n_error = models$M0$n-benchmark$n)
-stopifnot(max(abs(as.matrix(baseline_check))) < 1e-7)
-write_csv(baseline_check, "baseline_replication_check")
+} else rm(d)
+invisible(gc())
 writeLines(c(paste("Run:", Sys.time()), paste("Input:", basename(input)), paste("Input MD5:", unname(tools::md5sum(input))),
   paste("R:", R.version.string), paste("fixest:", packageVersion("fixest")),
   paste("Pooled estimator:",if (bounded_memory) "weighted within-FE moments from individual observations" else "individual feols"),
-  "All models use the same 5,426,174 observations from 2008-2019 and 2021-2025.",
+  sprintf("All models use the same %s observations in the seven paid employment categories from 2008-2019 and 2021-2025.",
+          format(models$M2$n, big.mark=",", scientific=FALSE)),
   "M0: existing full-sample preferred model, size x formality plus status level indicators.",
   "M1: unrestricted status x size cell intercepts and status-specific formal level differences.",
   "M1 imposes a common size profile across formality within each status. M0 and M1 are not nested.",
@@ -267,7 +276,11 @@ writeLines(c(paste("Run:", Sys.time()), paste("Input:", basename(input)), paste(
   "Published size gaps compare each size with 101+ within the indicated employment and formality group.",
   "Cell-intercept parameterization is equivalent to the requested categorical interactions on observed cells.",
   "Empty cells are not estimated. Flags at N<30 or fewer than 10 clusters are descriptive warnings, not deletion rules or guarantees of precision.",
-  "No observations or statuses are dropped beyond the current preferred model's FE singletons.",
+  "The fixed-effect singleton rule is applied to the seven-category sample before fitting each model.",
   "This script estimates pooled M0, M1, and M2. Run status_extensions.R for M2 dynamics and income scenarios."), file.path(out, "provenance.txt"))
-print(if (resume) read.csv(file.path(out, "model_statistics.csv")) else bind_rows(stats))
-message("PASS: baseline reproduction and M2 reference invariance")
+print(bind_rows(stats))
+message("PASS: M2 reference invariance")
+if (!fit_only) {
+  check_benchmark(models$M0)
+  message("PASS: independent M0 benchmark")
+}

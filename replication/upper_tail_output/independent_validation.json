@@ -20,7 +20,14 @@
       "unmatched_rows": 0,
       "original_weight_max_absolute_error": 2.2737367544323206e-13,
       "observations_101_200": 10958,
-      "observations_201_plus": 46547
+      "observations_201_plus": 46547,
+      "record_identity": {
+        "current_sha256": "bf4aea03aeddb1ea81c1743c2cbecdaf31ae4cb613f3fa2055a6f5758ae8ad24",
+        "archived_sha256": "bf4aea03aeddb1ea81c1743c2cbecdaf31ae4cb613f3fa2055a6f5758ae8ad24",
+        "matches_archived_bytes": true,
+        "prior_file_comparison": "identical bytes",
+        "prior_file_rows_checked": 311787
+      }
     },
     {
       "year": 2022,
@@ -30,7 +37,14 @@
       "unmatched_rows": 0,
       "original_weight_max_absolute_error": 2.2737367544323206e-13,
       "observations_101_200": 11631,
-      "observations_201_plus": 67436
+      "observations_201_plus": 67436,
+      "record_identity": {
+        "current_sha256": "8bd7feef8ae7a7b5e7ff7c0c092b86870714ed3633f46540ec5e742916488ed5",
+        "archived_sha256": "8bd7feef8ae7a7b5e7ff7c0c092b86870714ed3633f46540ec5e742916488ed5",
+        "matches_archived_bytes": true,
+        "prior_file_comparison": "identical bytes",
+        "prior_file_rows_checked": 354027
+      }
     },
     {
       "year": 2023,
@@ -40,7 +54,14 @@
       "unmatched_rows": 0,
       "original_weight_max_absolute_error": 2.2737367544323206e-13,
       "observations_101_200": 11629,
-      "observations_201_plus": 68165
+      "observations_201_plus": 68165,
+      "record_identity": {
+        "current_sha256": "7ec0b3e112857ede01b1486e6001a1d58567243f45875381e72bcc4f979da2c0",
+        "archived_sha256": "7ec0b3e112857ede01b1486e6001a1d58567243f45875381e72bcc4f979da2c0",
+        "matches_archived_bytes": true,
+        "prior_file_comparison": "identical bytes",
+        "prior_file_rows_checked": 342719
+      }
     },
     {
       "year": 2024,
@@ -50,7 +71,14 @@
       "unmatched_rows": 0,
       "original_weight_max_absolute_error": 2.2737367544323206e-13,
       "observations_101_200": 11051,
-      "observations_201_plus": 68943
+      "observations_201_plus": 68943,
+      "record_identity": {
+        "current_sha256": "21a44f80bd634924d5cd4144d66c09d44678b6f82e1b97814c6b1657e71398df",
+        "archived_sha256": "21a44f80bd634924d5cd4144d66c09d44678b6f82e1b97814c6b1657e71398df",
+        "matches_archived_bytes": true,
+        "prior_file_comparison": "identical bytes",
+        "prior_file_rows_checked": 329823
+      }
     },
     {
       "year": 2025,
@@ -60,7 +88,14 @@
       "unmatched_rows": 0,
       "original_weight_max_absolute_error": 2.2737367544323206e-13,
       "observations_101_200": 10586,
-      "observations_201_plus": 72934
+      "observations_201_plus": 72934,
+      "record_identity": {
+        "current_sha256": "d86c9741afb8a7be982cbe028d7adda0991cf3227cb0d0a6adbc8036ada05671",
+        "archived_sha256": "d86c9741afb8a7be982cbe028d7adda0991cf3227cb0d0a6adbc8036ada05671",
+        "matches_archived_bytes": true,
+        "prior_file_comparison": "identical bytes",
+        "prior_file_rows_checked": 341066
+      }
     }
   ],
   "method": "Independent individual WLS with weighted sector-department-year centering",
@@ -98,7 +133,7 @@
       }
     },
     "pooled_cells": {
-      "rows": 342,
+      "rows": 266,
       "excluded_unestimable_rows": 0,
       "max_absolute_error": {
         "n": 0.0,
@@ -111,7 +146,7 @@
     },
     "pooled_contrasts": {
       "rows": 764,
-      "excluded_unestimable_rows": 222,
+      "excluded_unestimable_rows": 18,
       "max_absolute_error": {
         "log_gap": 4.691802502065912e-13,
         "se": 2.4409085863652535e-12,
@@ -129,7 +164,7 @@
     },
     "pooled_formality_tests": {
       "rows": 12,
-      "excluded_unestimable_rows": 6,
+      "excluded_unestimable_rows": 2,
       "max_absolute_error": {
         "log_difference": 1.1546319456101628e-14,
         "se": 7.93809462606987e-15,
@@ -193,7 +228,7 @@
       }
     },
     "annual_cell_support": {
-      "rows": 1710,
+      "rows": 1330,
       "excluded_unestimable_rows": 0,
       "max_absolute_error": {
         "n": 0.0,

@@ -116,7 +116,7 @@ for row in read("extension_clustering_sensitivity"):
         if row["group"] == "Formal":
             z[term(model, "log_size_midpoint", "formal")] = 1
     check_contrast(model, row, z, row["clustering"])
-assert sum(int(r["n"]) for k, r in models.items() if k.startswith("year")) == int(models["preferred"]["n"]) == 5426174
+assert sum(int(r["n"]) for k, r in models.items() if k.startswith("year")) == int(models["preferred"]["n"]) == 5426172
 assert int(models["endpoints"]["n"]) == int(models["year2008"]["n"])+int(models["year2025"]["n"])
 assert len(annual) == 17*8*2 and not any(k[0] == "2020" for k in annual)
 assert max(abs(float(r["error"])) for r in read("endpoint_replication_check")) < 1e-7
@@ -212,5 +212,5 @@ assert abstracts[0] == abstracts[1]
 report = dict(models=len(models), arithmetic_rows_checked=checked, reference_contrasts_checked=len(read("profiles")),
               endpoint_tests=len(read("endpoint_changes")), annual_profiles=len(annual), labels=len(labels), displayed_table_cells_checked=table_cells,
               cited_bibliography_entries=len(citations), appendix_tables_figures_referenced=len(appendix_labels),
-              approved_abstract_words=len(abstracts[0].split()), preferred_sample=5426174, status="passed")
+              approved_abstract_words=len(abstracts[0].split()), preferred_sample=5426172, status="passed")
 print(json.dumps(report, indent=2))

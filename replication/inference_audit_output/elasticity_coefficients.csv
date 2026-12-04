@@ -1,20 +1,19 @@
 term,original_term,estimate
-v00,formal,0.37317723999483254
-v01,mujer,-0.20640619999870788
-v02,edad,3.481882333774976
-v03,edad2,-3.5004170075990544
-v04,educacion::Básica primaria,-0.12399975038089008
-v05,educacion::Media,0.08103259928051293
-v06,educacion::Ninguno,-0.26326641523663624
-v07,"educacion::No sabe, no informa",-0.12236878604503865
-v08,educacion::Preescolar,-0.29562436027677474
-v09,educacion::Superior o universitaria,0.5389063138661242
-v10,posicion_ocupacional_label::Jornalero o peón,-0.19418325641076706
-v11,posicion_ocupacional_label::Obrero o empleado de empresa particular,-0.34522041247295476
-v12,posicion_ocupacional_label::Obrero o empleado del gobierno,-0.04683545471887385
-v13,posicion_ocupacional_label::Otro,-0.7824383209491401
-v14,posicion_ocupacional_label::Patrón o empleador,0.23427736484121908
-v15,posicion_ocupacional_label::Trabajador familiar sin remuneración,-0.9102821446200977
-v16,posicion_ocupacional_label::Trabajador por cuenta propia,-0.33947628287474174
-v17,log_size,0.09660546261732604
-v18,formal:log_size,-0.055298194601776596
+v00,formal,0.3731772388250236
+v01,mujer,-0.20640619434690152
+v02,edad,3.481882403607896
+v03,edad2,-3.500417074865676
+v04,educacion::Básica primaria,-0.12399975168485756
+v05,educacion::Media,0.08103259902789922
+v06,educacion::Ninguno,-0.26326641656088806
+v07,"educacion::No sabe, no informa",-0.1223687864940474
+v08,educacion::Preescolar,-0.29562436114813967
+v09,educacion::Superior o universitaria,0.538906313891989
+v10,posicion_ocupacional_label::Jornalero o peón,-0.19418325571291842
+v11,posicion_ocupacional_label::Obrero o empleado de empresa particular,-0.3452204121881237
+v12,posicion_ocupacional_label::Obrero o empleado del gobierno,-0.04683545526477717
+v13,posicion_ocupacional_label::Otro,-0.7824383199122517
+v14,posicion_ocupacional_label::Patrón o empleador,0.23427736347524453
+v15,posicion_ocupacional_label::Trabajador por cuenta propia,-0.3394762830784433
+v16,log_size,0.09660546277120606
+v17,formal:log_size,-0.055298194555413516

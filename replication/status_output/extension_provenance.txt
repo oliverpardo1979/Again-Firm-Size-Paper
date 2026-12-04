@@ -1,4 +1,4 @@
-Input MD5: e3633290827ffbc784a6d0d8b7571ace
+Input MD5: b59c7b1efd227f2d6a4be6a8d7cb3e28
 R: R version 4.5.2 (2025-10-31)
 fixest: 0.14.1
 M2 dynamics: separate annual observed status-size-formality cell intercepts and all worker-control slopes.

@@ -1,5 +1,5 @@
 Input: upper_tail_2021_2025.dta
-Input MD5: 9d6d1a9900e817661f25e25e019ba4aa
+Input MD5: 41745819796ecf6dbd74b592f1c6fe27
 R: R version 4.5.2 (2025-10-31)
 fixest: 0.14.1
 M2 fits observed employment status x formality x size cell intercepts with GEIH expansion weights.

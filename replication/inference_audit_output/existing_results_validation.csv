@@ -1,100 +1,100 @@
 contrast,clustering,field,error
-Informal change solo/101+ 2008-2025,Sector-department,estimate,1.950301031783397e-12
-Informal change solo/101+ 2008-2025,Sector-department,se,4.0599468231761193e-14
-Informal change solo/101+ 2008-2025,Sector-department,p,2.0709996217949111e-13
-Informal elasticity,Sector-department,estimate,7.889522368742519e-14
-Informal elasticity,Sector-department,se,3.7001651742585295e-15
-Informal elasticity,Sector-department,p,7.294188347603703e-97
-Informal change solo/101+ 2008-2025,Sector,estimate,1.950301031783397e-12
-Informal change solo/101+ 2008-2025,Sector,se,2.546990396368187e-13
-Informal change solo/101+ 2008-2025,Sector,p,1.4616016730251147e-12
-Informal elasticity,Sector,estimate,7.889522368742519e-14
-Informal elasticity,Sector,se,8.401265794155677e-15
-Informal elasticity,Sector,p,5.2724492244129984e-21
-Formal change solo/101+ 2008-2025,Sector-department,estimate,2.393016340640486e-13
-Formal change solo/101+ 2008-2025,Sector-department,se,9.096889908022376e-15
-Formal change solo/101+ 2008-2025,Sector-department,p,3.9573899712763705e-12
-Formal elasticity,Sector-department,estimate,4.649752805008234e-14
-Formal elasticity,Sector-department,se,1.700029006457271e-15
-Formal elasticity,Sector-department,p,8.47923784011524e-28
-Formal change solo/101+ 2008-2025,Sector,estimate,2.393016340640486e-13
-Formal change solo/101+ 2008-2025,Sector,se,5.310335504660202e-14
-Formal change solo/101+ 2008-2025,Sector,p,4.031774913926256e-12
-Formal elasticity,Sector,estimate,4.649752805008234e-14
-Formal elasticity,Sector,se,7.398595625041082e-15
-Formal elasticity,Sector,p,7.700003828992052e-15
-Informal Solo/101+,Sector-department,estimate,2.496891582381977e-13
-Informal Solo/101+,Sector-department,se,4.909961326404755e-14
-Informal Solo/101+,Sector-department,p,3.113681233734874e-61
-Formal Solo/101+,Sector-department,estimate,7.8909101475233e-14
-Formal Solo/101+,Sector-department,se,1.4988010832439613e-15
-Formal Solo/101+,Sector-department,p,1.8289135397114853e-16
-Informal 2-3/101+,Sector-department,estimate,2.1591062271397732e-13
-Informal 2-3/101+,Sector-department,se,4.410014020628239e-14
-Informal 2-3/101+,Sector-department,p,2.818501803065274e-43
-Formal 2-3/101+,Sector-department,estimate,1.2601031329495527e-13
-Formal 2-3/101+,Sector-department,se,2.501471252358556e-15
-Formal 2-3/101+,Sector-department,p,1.2344153122501965e-43
-Informal 4-5/101+,Sector-department,estimate,2.0689699953280183e-13
-Informal 4-5/101+,Sector-department,se,3.570060913560269e-14
-Informal 4-5/101+,Sector-department,p,9.400032835449323e-15
-Formal 4-5/101+,Sector-department,estimate,6.8833827526759706e-15
-Formal 4-5/101+,Sector-department,se,5.4001941807158005e-15
-Formal 4-5/101+,Sector-department,p,1.568861978846572e-54
-Informal 6-10/101+,Sector-department,estimate,2.0249947552120062e-13
-Informal 6-10/101+,Sector-department,se,3.3601593729670753e-14
-Informal 6-10/101+,Sector-department,p,9.021450253499097e-12
-Formal 6-10/101+,Sector-department,estimate,5.6066262743570405e-15
-Formal 6-10/101+,Sector-department,se,2.3991225672759242e-15
-Formal 6-10/101+,Sector-department,p,3.1755994521525875e-48
-Informal 11-19/101+,Sector-department,estimate,1.4459961006352273e-13
-Informal 11-19/101+,Sector-department,se,3.759839661832132e-14
-Informal 11-19/101+,Sector-department,p,6.559024157137827e-13
-Formal 11-19/101+,Sector-department,estimate,3.211320098728265e-14
-Formal 11-19/101+,Sector-department,se,2.9004576518332215e-15
-Formal 11-19/101+,Sector-department,p,1.2201890940780661e-27
-Informal 20-30/101+,Sector-department,estimate,2.0030505032408996e-13
-Informal 20-30/101+,Sector-department,se,3.35009797680641e-14
-Informal 20-30/101+,Sector-department,p,1.5690010055080528e-13
-Formal 20-30/101+,Sector-department,estimate,1.700029006457271e-14
-Formal 20-30/101+,Sector-department,se,1.700029006457271e-15
-Formal 20-30/101+,Sector-department,p,2.911765334670452e-32
-Informal 31-50/101+,Sector-department,estimate,7.098488463697095e-15
-Informal 31-50/101+,Sector-department,se,4.3298697960381105e-14
-Informal 31-50/101+,Sector-department,p,6.690004453191456e-14
-Formal 31-50/101+,Sector-department,estimate,1.2795320358804929e-14
-Formal 31-50/101+,Sector-department,se,2.0001361678012586e-15
-Formal 31-50/101+,Sector-department,p,1.0456903501338166e-25
-Informal 51-100/101+,Sector-department,estimate,1.739580701709542e-14
-Informal 51-100/101+,Sector-department,se,3.060052211623088e-14
-Informal 51-100/101+,Sector-department,p,3.300013257448442e-15
-Formal 51-100/101+,Sector-department,estimate,2.789435349370706e-15
-Formal 51-100/101+,Sector-department,se,2.1007501294079134e-15
-Formal 51-100/101+,Sector-department,p,3.2450295430455276e-21
-Formal-informal at Solo,Sector-department,estimate,8.132383655379272e-14
-Formal-informal at Solo,Sector-department,se,8.3995310706797e-15
-Formal-informal at Solo,Sector-department,p,2.768305915491186e-58
-Formal-informal at 2-3,Sector-department,estimate,1.6214807274650411e-13
-Formal-informal at 2-3,Sector-department,se,1.8995222061946038e-15
-Formal-informal at 2-3,Sector-department,p,4.738240282137818e-78
-Formal-informal at 4-5,Sector-department,estimate,3.8219427622721014e-14
-Formal-informal at 4-5,Sector-department,se,2.9004576518332215e-15
-Formal-informal at 4-5,Sector-department,p,1.0779344170663156e-51
-Formal-informal at 6-10,Sector-department,estimate,4.388156504830931e-14
-Formal-informal at 6-10,Sector-department,se,4.701100619897147e-15
-Formal-informal at 6-10,Sector-department,p,9.729442948807658e-41
-Formal-informal at 11-19,Sector-department,estimate,1.3972156764907595e-13
-Formal-informal at 11-19,Sector-department,se,1.3010426069826053e-15
-Formal-informal at 11-19,Sector-department,p,7.874659754756232e-45
-Formal-informal at 20-30,Sector-department,estimate,3.419486915845482e-14
-Formal-informal at 20-30,Sector-department,se,6.002143226879753e-16
-Formal-informal at 20-30,Sector-department,p,1.2935011862285562e-47
-Formal-informal at 31-50,Sector-department,estimate,2.571831636544175e-13
-Formal-informal at 31-50,Sector-department,se,7.400330348517059e-15
-Formal-informal at 31-50,Sector-department,p,1.2565605485624827e-50
-Formal-informal at 51-100,Sector-department,estimate,2.6681434839304075e-13
-Formal-informal at 51-100,Sector-department,se,3.301178774783864e-15
-Formal-informal at 51-100,Sector-department,p,5.086894936120228e-55
-Formal-informal at 101+,Sector-department,estimate,2.5202062658991053e-13
-Formal-informal at 101+,Sector-department,se,6.598888102615774e-15
-Formal-informal at 101+,Sector-department,p,5.825325918228799e-67
+Informal change solo/101+ 2008-2025,Sector-department,estimate,1.652677994457008e-12
+Informal change solo/101+ 2008-2025,Sector-department,se,3.740063814205996e-14
+Informal change solo/101+ 2008-2025,Sector-department,p,1.7429981069572165e-13
+Informal elasticity,Sector-department,estimate,7.940870183631432e-14
+Informal elasticity,Sector-department,se,3.900525735733851e-15
+Informal elasticity,Sector-department,p,9.598808111988545e-97
+Informal change solo/101+ 2008-2025,Sector,estimate,1.652677994457008e-12
+Informal change solo/101+ 2008-2025,Sector,se,2.303990331853356e-13
+Informal change solo/101+ 2008-2025,Sector,p,1.2032042029375134e-12
+Informal elasticity,Sector,estimate,7.940870183631432e-14
+Informal elasticity,Sector,se,9.10035935497433e-15
+Informal elasticity,Sector,p,7.347638586155407e-21
+Formal change solo/101+ 2008-2025,Sector-department,estimate,1.4498818812214154e-14
+Formal change solo/101+ 2008-2025,Sector-department,se,6.3976601794024646e-15
+Formal change solo/101+ 2008-2025,Sector-department,p,1.585953590677036e-13
+Formal elasticity,Sector-department,estimate,4.739958425759028e-14
+Formal elasticity,Sector-department,se,2.3002433291452462e-15
+Formal elasticity,Sector-department,p,7.440006042123888e-28
+Formal change solo/101+ 2008-2025,Sector,estimate,1.4498818812214154e-14
+Formal change solo/101+ 2008-2025,Sector,se,2.3800406090401793e-14
+Formal change solo/101+ 2008-2025,Sector,p,1.2323475573339238e-14
+Formal elasticity,Sector,estimate,4.739958425759028e-14
+Formal elasticity,Sector,se,9.200973316580985e-15
+Formal elasticity,Sector,p,5.4001941807158005e-15
+Informal Solo/101+,Sector-department,estimate,2.1438406605511773e-13
+Informal Solo/101+,Sector-department,se,4.8998999302440893e-14
+Informal Solo/101+,Sector-department,p,3.2912453832156614e-61
+Formal Solo/101+,Sector-department,estimate,3.058664432842306e-14
+Formal Solo/101+,Sector-department,se,1.9984014443252818e-15
+Formal Solo/101+,Sector-department,p,8.495401647781731e-17
+Informal 2-3/101+,Sector-department,estimate,2.0988766280538584e-13
+Informal 2-3/101+,Sector-department,se,4.530056885165834e-14
+Informal 2-3/101+,Sector-department,p,2.9737941367875203e-43
+Formal 2-3/101+,Sector-department,estimate,1.1649015085879455e-13
+Formal 2-3/101+,Sector-department,se,2.9004576518332215e-15
+Formal 2-3/101+,Sector-department,p,1.1942289049963111e-43
+Informal 4-5/101+,Sector-department,estimate,2.1709717357154545e-13
+Informal 4-5/101+,Sector-department,se,3.7098796257239997e-14
+Informal 4-5/101+,Sector-department,p,9.999921897485553e-15
+Formal 4-5/101+,Sector-department,estimate,3.802513859341161e-15
+Formal 4-5/101+,Sector-department,se,5.200700980978468e-15
+Formal 4-5/101+,Sector-department,p,1.601739413162568e-54
+Informal 6-10/101+,Sector-department,estimate,2.1189994203751894e-13
+Informal 6-10/101+,Sector-department,se,3.490263633665336e-14
+Informal 6-10/101+,Sector-department,p,9.43733979852368e-12
+Formal 6-10/101+,Sector-department,estimate,6.6058269965196814e-15
+Formal 6-10/101+,Sector-department,se,2.1007501294079134e-15
+Formal 6-10/101+,Sector-department,p,2.774141840307021e-48
+Informal 11-19/101+,Sector-department,estimate,1.6219664500383146e-13
+Informal 11-19/101+,Sector-department,se,3.879882526369727e-14
+Informal 11-19/101+,Sector-department,p,7.139011604095913e-13
+Formal 11-19/101+,Sector-department,estimate,3.60961260881254e-14
+Formal 11-19/101+,Sector-department,se,2.7009644520958886e-15
+Formal 11-19/101+,Sector-department,p,1.274786896885511e-27
+Informal 20-30/101+,Sector-department,estimate,2.135028265293215e-13
+Informal 20-30/101+,Sector-department,se,3.409772464380012e-14
+Informal 20-30/101+,Sector-department,p,1.6459967069892834e-13
+Formal 20-30/101+,Sector-department,estimate,1.4988010832439613e-14
+Formal 20-30/101+,Sector-department,se,1.5994150448506161e-15
+Formal 20-30/101+,Sector-department,p,8.498165879608678e-33
+Informal 31-50/101+,Sector-department,estimate,2.4001634013615103e-14
+Informal 31-50/101+,Sector-department,se,4.450259605270901e-14
+Informal 31-50/101+,Sector-department,p,7.669993112857654e-14
+Formal 31-50/101+,Sector-department,estimate,1.790234627208065e-14
+Formal 31-50/101+,Sector-department,se,1.8006429680639258e-15
+Formal 31-50/101+,Sector-department,p,1.1955344790805478e-25
+Informal 51-100/101+,Sector-department,estimate,6.203371150093062e-15
+Informal 51-100/101+,Sector-department,se,3.0900629277574865e-14
+Informal 51-100/101+,Sector-department,p,3.700002543932657e-15
+Formal 51-100/101+,Sector-department,estimate,4.2049697057677804e-15
+Formal 51-100/101+,Sector-department,se,1.8995222061946038e-15
+Formal 51-100/101+,Sector-department,p,5.094812187867236e-21
+Formal-informal at Solo,Sector-department,estimate,8.260059303211165e-14
+Formal-informal at Solo,Sector-department,se,8.298917109073045e-15
+Formal-informal at Solo,Sector-department,p,2.7625022244849776e-58
+Formal-informal at 2-3,Sector-department,estimate,1.72029057665668e-13
+Formal-informal at 2-3,Sector-department,se,3.0999508515705543e-15
+Formal-informal at 2-3,Sector-department,p,4.194567603676419e-78
+Formal-informal at 4-5,Sector-department,estimate,4.571343303894082e-14
+Formal-informal at 4-5,Sector-department,se,2.3002433291452462e-15
+Formal-informal at 4-5,Sector-department,p,1.0495595384187533e-51
+Formal-informal at 6-10,Sector-department,estimate,4.779510121011299e-14
+Formal-informal at 6-10,Sector-department,se,4.4998726966838376e-15
+Formal-informal at 6-10,Sector-department,p,9.910981164860938e-41
+Formal-informal at 11-19,Sector-department,estimate,1.411093464298574e-13
+Formal-informal at 11-19,Sector-department,se,1.0998146837692957e-15
+Formal-informal at 11-19,Sector-department,p,7.867742639686514e-45
+Formal-informal at 20-30,Sector-department,estimate,3.7719827261639693e-14
+Formal-informal at 20-30,Sector-department,se,4.0072112295064244e-16
+Formal-informal at 20-30,Sector-department,p,1.29859196776231e-47
+Formal-informal at 31-50,Sector-department,estimate,2.6059709945513987e-13
+Formal-informal at 31-50,Sector-department,se,7.599823548254392e-15
+Formal-informal at 31-50,Sector-department,p,1.2714810650600906e-50
+Formal-informal at 51-100,Sector-department,estimate,2.763900219804327e-13
+Formal-informal at 51-100,Sector-department,se,3.599551212651875e-15
+Formal-informal at 51-100,Sector-department,p,5.197300561672401e-55
+Formal-informal at 101+,Sector-department,estimate,2.663980147588063e-13
+Formal-informal at 101+,Sector-department,se,7.601558271730369e-15
+Formal-informal at 101+,Sector-department,p,6.319913150717768e-67

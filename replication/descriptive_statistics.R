@@ -120,7 +120,12 @@ write_latex_table <- function(lines, path) {
   writeLines(lines, path)
 }
 
-geih <- read_dta(geih_personas_data_path()) %>%
+source(file.path(paper, "replication/harmonize_occupation.R"))
+cols <- c("anio", "edad", "educacion", "fex", "formal", "formalidad", "horas",
+          "ingreso_hora_real", "log_ingreso_hora_real", "mujer", "posicion_ocupacional",
+          "posicion_ocupacional_label", "sector", "tamano_empresa")
+geih <- harmonize_occupation(read_dta(geih_personas_data_path(), col_select = all_of(cols))) %>%
+  filter(occupation_harmonized_code %in% analysis_status_codes) %>%
   mutate(
     anio = as.integer(anio),
     tamano_empresa = as.character(tamano_empresa),
@@ -644,12 +649,10 @@ write_latex_table(
   "Paper/sections/descriptive_core_size_2008_2025_table.tex"
 )
 
-source(file.path(paper, "replication/harmonize_occupation.R"))
 status_labels <- read.csv(file.path(paper, "replication/employment_status_labels.csv"), fileEncoding = "UTF-8")
+stopifnot(identical(status_labels$code, analysis_status_codes))
 status_sample <- geih_model %>%
   filter(anio %in% c(2008, 2025)) %>%
-  select(anio, tamano_empresa, posicion_ocupacional, posicion_ocupacional_label, fex, formal_worker, ingreso_hora_real) %>%
-  harmonize_occupation() %>%
   transmute(anio, tamano_empresa, status = status_labels$en[match(occupation_harmonized_code, status_labels$code)],
             fex, formal_worker, ingreso_hora_real)
 
@@ -706,7 +709,7 @@ write_latex_table(
     "  \\end{tabular}",
     "  \\par\\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}\\footnotesize",
-    "  Employment shares use the full analysis sample in each year. The formal share is the percentage of workers in each category who contribute to a pension. Hourly income from the main job is in 2025 Colombian pesos. All estimates use GEIH expansion weights. The sample includes one unpaid family worker in 2008 and none in 2025, so the formal share and mean income are omitted for this category. Neither year includes unpaid workers in businesses of other households.",
+    "  Employment shares use the seven employment categories in the analysis sample in each year. The formal share is the percentage of workers in each category who contribute to a pension. Hourly income from the main job is in 2025 Colombian pesos. All estimates use GEIH expansion weights.",
     "  \\end{minipage}",
     "\\end{table}"
   ),

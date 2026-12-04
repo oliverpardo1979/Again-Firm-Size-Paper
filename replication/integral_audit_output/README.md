@@ -1,0 +1,5 @@
+# Scope of the audit files
+
+`reconstruction_validation.json` compares the seven-status Stata input with the same workers in the original nine-code input. The comparison covers every retained row and column. It also checks the monthly projection from the nine-code sample and verifies the exclusions in the original GEIH occupied-worker modules and expansion-factor archives. `annual_reconstruction.csv` reports the retained annual counts and weights. `income_selection_diagnostics.csv` contains the pre-income-screen tabulations for the seven included statuses in the three years selected for the historical audit.
+
+`numeric_replication_validation.json`, `numeric_replication_checks.csv`, and `figure_replication.json` preserve the earlier clean-run comparisons on the nine-code primary-income sample. The updated independent estimates and manuscript checks appear in `../status_output/independent_101_validation.json` and `../status_output/published_101_validation.json`. The CPI and source-archive checks apply to both samples.

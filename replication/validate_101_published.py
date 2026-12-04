@@ -1,7 +1,7 @@
-"""Compare new 101+ regressions with the frozen pre-revision paper and estimates.
+"""Compare seven-status 101+ estimates with the paper and with the nine-code upstream fit.
 
-Run after estimating the models on microdata. This reader never writes inputs to
-the regressions, paper, or plots. The only optional output is the check summary.
+Use --historical for the earlier, same-sample reference change against 8e279a1.
+The seven-status check distinguishes exact invariances from changes in sample.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -14,11 +14,16 @@ from pathlib import Path
 import re
 import subprocess
 
+import numpy as np
+import pandas as pd
 from scipy.stats import t
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "8e279a1af28574fae002f9cdb85dd54cca3357cd"
+NINE_STATUS_101 = "0eede01ff59f0c439e4f5294484874b3588d90dc"
+PUBLICATION_REPO = ROOT
+ACTIVE_SECTIONS = None
 SIZES = ("Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+")
 TOP = "101+"
 STATUS = {"Private-sector employees": "1", "Government employees": "2",
@@ -30,8 +35,13 @@ SD = "Sector-department"
 CLUSTERS = (SD, "Sector", "Department", "Sector and department")
 
 
-def frozen(path):
-    return subprocess.check_output(["git", "-C", str(ROOT), "show", f"{BASELINE}:{path}"])
+def frozen(path, revision=BASELINE):
+    try:
+        return subprocess.check_output(["git", "-C", str(PUBLICATION_REPO), "show", f"{revision}:{path}"],
+                                       stderr=subprocess.PIPE)
+    except (FileNotFoundError, subprocess.CalledProcessError) as exc:
+        raise SystemExit(f"The historical comparison needs {revision}:{path}. "
+                         "Use --publication-repository with a Git clone containing this revision.") from exc
 
 
 def fit_csv(path):
@@ -54,7 +64,8 @@ def indexed(rows, *fields):
 
 
 def tex(name):
-    data = frozen(f"Paper/sections/{name}.tex").decode("utf-8")
+    data = ((ACTIVE_SECTIONS / (name + ".tex")).read_text(encoding="utf-8") if ACTIVE_SECTIONS is not None
+            else frozen(f"Paper/sections/{name}.tex").decode("utf-8"))
     return [line.strip().rstrip("*").removesuffix(r"\\").strip() for line in data.splitlines()]
 
 
@@ -107,7 +118,7 @@ class Checks:
         self.between(kind, key, float(actual), limits(token))
 
 
-def benchmark(results, checks):
+def benchmark(results, checks, historical=True):
     out = results / "regression_output"
     terms = {r["term"] for r in fit_csv(out/"coefficients.csv") if r["model"] == "common1"}
     if "tamano_empresa::Solo" not in terms or "tamano_empresa::101+" in terms:
@@ -119,6 +130,10 @@ def benchmark(results, checks):
               "regression_formality_interaction_coefficients_101_reference": "simple",
               "regression_firm_size_trend_test_101_reference": "trend"}
     for table, family in tables.items():
+        if not historical:
+            table = table.replace("_101_reference", "")
+            if family == "simple":
+                table += "_table"
         lines = tex(table)
         group = None
         checked = 0
@@ -151,6 +166,8 @@ def benchmark(results, checks):
         if checked != {"common": 32, "geo_common": 32, "geo_interacted": 64,
                        "simple": 24, "trend": 8}[family]:
             raise ValueError(f"Incomplete TeX coverage for {family}: {checked}")
+    if not historical:
+        return
     old = old_csv("regression_output", "contrasts.csv")
     for r in old:
         if r["reference"] == TOP:
@@ -581,6 +598,224 @@ def direct(results, checks):
     exact_contrasts("joint endpoints", endpoints, checks)
 
 
+PAID_STATUS = {label: code for label, code in STATUS.items() if code not in ("6", "7")}
+
+
+def prior_101(directory, name):
+    return pd.read_csv(io.BytesIO(frozen(f"replication/{directory}/{name}.csv", NINE_STATUS_101)))
+
+
+def current_descriptives(repo, checks):
+    core = indexed(fit_csv(repo/"Paper/tables/descriptive_core_size_2008_2025.csv"), "firm_size")
+    fields = ["employment_share_2008", "employment_share_2025", "mean_income_2008", "mean_income_2025",
+              "wage_ratio_2008", "wage_ratio_2025", "annualized_change"]
+    for line in tex("descriptive_core_size_2008_2025_table"):
+        size, *tokens = line.split(" & ")
+        if (size,) not in core:
+            continue
+        for field, token in zip(fields, tokens, strict=True):
+            value = float(core[size,][field]) * (100 if field.startswith("employment_share") else 1)
+            checks.printed((size, field), value, token, "Current descriptive size table")
+    by_status = indexed(fit_csv(repo/"Paper/tables/descriptive_status_2008_2025.csv"), "status", "anio")
+    expected = set(PAID_STATUS) | {"All workers"}
+    seen = set()
+    for line in tex("descriptive_status_2008_2025_table"):
+        label, *tokens = line.split(" & ")
+        if label not in expected:
+            if label in STATUS:
+                raise ValueError(f"Excluded status in the current descriptive table: {label}")
+            continue
+        seen.add(label)
+        for (field, year), token in zip([(f, y) for f in ("employment_share", "formal_share", "mean_income")
+                                        for y in ("2008", "2025")], tokens, strict=True):
+            value = float(by_status[label, year][field]) * (1 if field == "mean_income" else 100)
+            checks.printed((label, year, field), value, token, "Current descriptive employment-status table")
+    if seen != expected or set(row[0] for row in by_status) != expected:
+        raise ValueError("Descriptive sample must contain every included employment status and the all-worker total")
+
+
+def current_profiles(out, checks):
+    pooled = indexed(fit_csv(out/"contrasts.csv"), "model", "occupation", "formality", "reference", "size", "clustering")
+    def reportable(key):
+        row = pooled.get(key)
+        return (row is not None and row["premium"] != "NA" and
+                min(float(row["n_origin"]), float(row["n_destination"])) >= 30 and
+                min(float(row["clusters_origin"]), float(row["clusters_destination"])) >= 10 and
+                (key[4] != "Solo" or key[1] not in ("2", "5")))
+    for table in ("status_premiums_table", "status_profiles_101_table"):
+        seen = set()
+        for line in tex(table):
+            heading = panel(line)
+            label, *tokens = line.split(" & ")
+            if heading:
+                if table == "status_premiums_table":
+                    size = heading.split(" relative to ")[0].replace("--", "-")
+                elif heading in PAID_STATUS:
+                    occ = PAID_STATUS[heading]
+                elif heading in STATUS:
+                    raise ValueError(f"Excluded status panel: {heading}")
+                continue
+            if table == "status_profiles_101_table" and "Insufficient observations or clusters" in line:
+                for model, f in MODELS:
+                    for g in SIZES[:-1]:
+                        key = (model, occ, f, TOP, g, SD)
+                        checks.exact("Current M1/M2 publication support", key, int(reportable(key)), 0, 0)
+                        seen.add(key)
+                continue
+            if table == "status_premiums_table" and label in PAID_STATUS:
+                occ = PAID_STATUS[label]
+            elif table == "status_profiles_101_table" and label in SIZES[:-1]:
+                size = label
+            else:
+                continue
+            for (model, f), token in zip(MODELS, tokens, strict=True):
+                key = (model, occ, f, TOP, size, SD)
+                row = pooled.get(key)
+                show = reportable(key)
+                checks.exact("Current M1/M2 publication support", key, int(token != "--"), int(show), 0)
+                if show:
+                    checks.printed(key, row["premium"], token, "Current M1/M2 percentage gaps")
+                    stars = sum(float(row["p"]) < level for level in (.1, .05, .01))
+                    checks.exact("Current M1/M2 significance stars", key, token.count("*"), stars, 0)
+                seen.add(key)
+        expected_n = len(PAID_STATUS)*len(MODELS)*(2 if table == "status_premiums_table" else len(SIZES)-1)
+        if len(seen) != expected_n:
+            raise ValueError(f"Current table omitted or repeated an employment category or size in {table}")
+    endpoints = indexed(fit_csv(out/"endpoint_changes.csv"), "occupation", "formal", "reference", "size", "clustering")
+    for line in tex("status_endpoint_table"):
+        heading = panel(line)
+        if heading:
+            size = heading.split(" relative to ")[0].replace("--", "-")
+        label, *tokens = line.split(" & ")
+        if label in PAID_STATUS and tokens[1] != "--":
+            key = (PAID_STATUS[label], str(int(tokens[0] == "Formal")), TOP, size, SD)
+            row = endpoints[key]
+            first, last = (float(row["premium_"+year]) for year in ("2008", "2025"))
+            for number, token in zip((first, last, last-first, row["p"]), tokens[1:], strict=True):
+                checks.printed(key, number, token, "Current M2 joint endpoint results")
+    for line in tex("status_endpoint_clustering_table"):
+        label, *tokens = line.split(" & ")
+        if label in PAID_STATUS and tokens[2] != "--":
+            for cl, token in zip(CLUSTERS, tokens[4:], strict=True):
+                key = (PAID_STATUS[label], str(int(tokens[1] == "F")), TOP, tokens[0], cl)
+                checks.printed(key, endpoints[key]["p"], token, "Current M2 endpoint clustering p-values")
+
+
+def current_extensions(results, checks):
+    fits = indexed(fit_csv(results/"preferred_output/endpoint_changes.csv"), "group", "size")
+    for line in tex("regression_preferred_endpoint_changes_table"):
+        if panel(line):
+            group = panel(line).split()[0]
+        size, *tokens = line.split(" & ")
+        if size in SIZES[:-1]:
+            row = fits[group, size]
+            first, last = float(row["premium_2008"]), float(row["premium_2025"])
+            for value, token in zip((first, last, last-first, row["p.value"]), tokens, strict=True):
+                checks.printed((group, size), value, token, "Current M0 endpoint results")
+    pred = indexed(fit_csv(results/"quadratic_output/category_predictions.csv"), "top", "group", "size")
+    tests = indexed(fit_csv(results/"quadratic_output/restriction_tests.csv"), "top", "group", "clustering")
+    for line in tex("regression_preferred_quadratic_sensitivity_table"):
+        if panel(line):
+            cl = SD if "region" in panel(line).lower() else "Sector"
+        top, *tokens = line.split(" & ")
+        if top in ("101", "150", "250"):
+            values = [pred[top, f, "Solo"]["premium"] for f in ("Formal", "Informal")]
+            values.extend(tests[top, f, cl]["p.value"] for f in ("Formal", "Informal", "Joint"))
+            for value, token in zip(values, tokens, strict=True):
+                checks.printed((top, cl), value, token, "Current quadratic sensitivity")
+
+
+def current_scenarios(results, checks):
+    printed_scenarios(results/"status_output", checks)
+    keys = ["scenario", "support", "method", "metric", "population"]
+    fresh = pd.read_csv(results/"output/scenario_results.csv").set_index(keys).sort_index()
+    old = prior_101("output", "scenario_results").set_index(keys).sort_index()
+    pd.testing.assert_index_equal(fresh.index, old.index)
+    fields = ["moved_worker_share_pct", "denominator_worker_share_pct"]
+    np.testing.assert_allclose(fresh[fields], old[fields], rtol=1e-11, atol=1e-10)
+    checks.counts["Identical 2025 M0 scenario worker shares"] = 2 * len(fresh)
+    prose = " ".join(tex("status_income_results"))
+    matches = re.findall(r"([\d.]+) percent under M0 and ([\d.]+) percent under M2", prose)
+    if len(matches) != 2:
+        raise ValueError("Expected predicted and observed comparisons for the joint M0/M2 scenario")
+    by_m2 = indexed(fit_csv(results/"status_output/income_scenarios.csv"), "scenario", "support", "method")
+    for (m0, m2), method, observed in zip(matches, ("predicted_common_smear", "observed_residual_preserved"),
+                                         ("predicted", "observed"), strict=True):
+        key = ("combined_formal_101", "unrestricted", method, "weekly", "all")
+        checks.printed(key, fresh.loc[key, "gain_pct"], m0, "Current M0 scenario quoted in text")
+        checks.printed(key, by_m2["combined_formal_101", "unrestricted", observed]["gain_pct"], m2,
+                       "Current M2 scenario quoted in text")
+    return float((fresh.gain_pct-old.gain_pct).abs().max())
+
+
+def reconcile_universes(out, checks, direct_fit):
+    """Exact checks use common cell counts, unchanged years, and saturated-cell identities."""
+    original = prior_101("status_output", "cells_by_year")
+    original_n = original.groupby("anio").n.sum()
+    eligible = original.loc[original.occupation.isin([int(i) for i in PAID_STATUS.values()])]
+    eligible_n = eligible.groupby("anio").n.sum()
+    sample = pd.read_csv(out/"model_statistics.csv")
+    assert set(sample.model) == {"M0", "M1", "M2"} and set(sample.n) == {int(eligible_n.sum())}
+    note = re.search(r"All use ([\d,]+) observations", " ".join(tex("status_premiums_table")))
+    if not note:
+        raise ValueError("Missing estimation sample in the pooled status table")
+    checks.exact("Current reported estimation sample", "M0/M1/M2", int(note[1].replace(",", "")), int(eligible_n.sum()), 0)
+    counts = eligible.groupby(["occupation", "size_id", "formal"]).n.sum()
+    seen = set()
+    for line in tex("status_cells_table"):
+        label, *tokens = line.split(" & ")
+        if label in STATUS:
+            if label not in PAID_STATUS:
+                raise ValueError(f"Excluded status in the estimation counts table: {label}")
+            occ = int(PAID_STATUS[label])
+            by_cell = counts.loc[occ]
+            values = [by_cell.sum(), *[by_cell.get((size, f), 0) for size in (1,9) for f in (1,0)]]
+            for value, token in zip(values, tokens, strict=True):
+                checks.exact("Current printed employment-cell counts", label, int(token.replace(",", "")), int(value), 0)
+            seen.add(label)
+    if seen != set(PAID_STATUS):
+        raise ValueError("Incomplete employment categories in the estimation counts table")
+    if direct_fit:
+        current_n = pd.read_csv(out/"annual_statistics.csv").set_index("year").n
+    else:
+        cells = pd.read_csv(out/"cells_by_year.csv")
+        assert set(cells.loc[cells.n.gt(0), "occupation"]) == set(eligible.occupation)
+        keys = ["anio", "occupation", "formal", "size_id"]
+        original_cells = eligible.loc[eligible.n.gt(0)].set_index(keys).sort_index()
+        current_cells = cells.loc[cells.n.gt(0)].set_index(keys).sort_index()
+        pd.testing.assert_index_equal(current_cells.index, original_cells.index)
+        np.testing.assert_array_equal(current_cells.n, original_cells.n)
+        np.testing.assert_allclose(current_cells.workers, original_cells.workers, rtol=1e-10, atol=1e-9)
+        checks.counts["Unchanged employment-size-formality-year cell counts and weights"] = len(current_cells)
+        current_n = cells.groupby("anio").n.sum()
+    np.testing.assert_array_equal(current_n.reindex(eligible_n.index), eligible_n)
+    removed = original.loc[~original.occupation.isin(eligible.occupation.unique()) & original.n.gt(0)]
+    singleton = removed.groupby(["anio","occupation","formal","size_id"]).n.sum()
+    assert singleton.eq(1).all(), "The affected annual intercepts no longer identify individual excluded workers"
+    keys = ["year", "occupation", "formal", "reference", "size"]
+    previous = prior_101("status_output", "annual_profiles").set_index(keys).sort_index()
+    current = pd.read_csv(out/"annual_profiles.csv").set_index(keys).sort_index()
+    pd.testing.assert_index_equal(current.index, previous.index)
+    # Each excluded person was the sole member of their annual M2 cell. Dropping that saturated
+    # intercept leaves retained fitted contrasts intact. The cluster correction changes (N-1).
+    factors = np.sqrt((eligible_n-1)/(original_n-1)).reindex(current.index.get_level_values("year")).to_numpy()
+    np.testing.assert_allclose(current.log_gap, previous.log_gap, rtol=0, atol=1e-9)
+    np.testing.assert_allclose(current.se, previous.se*factors, rtol=1e-8, atol=1e-9)
+    checks.counts["Annual M2 same coefficients and predicted finite-sample SE adjustment"] = len(current)
+    differences = {"upstream_estimation_observations": int(original_n.sum()), "current_estimation_observations": int(current_n.sum()),
+                   "affected_years": {str(y): int(n) for y,n in (original_n-eligible_n).items() if n},
+                   "annual_max_log_gap_difference": float((current.log_gap-previous.log_gap).abs().max()),
+                   "annual_max_adjusted_se_difference": float(np.max(np.abs(current.se-previous.se*factors)))}
+    for table, keys in (("contrasts", ["model", "occupation", "formality", "reference", "size", "clustering"]),
+                        ("endpoint_changes", ["occupation", "formal", "reference", "size", "clustering"])):
+        left = pd.read_csv(out/(table+".csv")).dropna(subset=["log_gap"]).set_index(keys).sort_index()
+        right = prior_101("status_output", table).dropna(subset=["log_gap"]).set_index(keys).sort_index()
+        pd.testing.assert_index_equal(left.index, right.index)
+        differences[table+"_maximum_change"] = (left[["log_gap","se","p","premium"]]-
+                                                right[["log_gap","se","p","premium"]]).abs().max().to_dict()
+    return differences
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, required=True,
@@ -588,15 +823,40 @@ if __name__ == "__main__":
     parser.add_argument("--scope", choices=("benchmark", "extensions", "status", "descriptives", "scenarios", "direct", "all"), default="all",
                         help="For direct, pass the independent FWL output directory as --results")
     parser.add_argument("--json", type=Path, help="optional file for the aggregate check result")
+    parser.add_argument("--historical", action="store_true",
+                        help="run the original same-sample nine-code reference change against 8e279a1")
+    parser.add_argument("--publication-repository", type=Path, default=ROOT,
+                        help="Git clone containing the frozen publication commit")
     args = parser.parse_args()
+    PUBLICATION_REPO = args.publication_repository
     checks = Checks()
-    scopes = {"benchmark": benchmark, "extensions": extensions, "status": status,
-              "descriptives": descriptives, "scenarios": m0_scenarios, "direct": direct}
-    for name in (("benchmark", "extensions", "status", "descriptives", "scenarios") if args.scope == "all" else (args.scope,)):
-        scopes[name](args.results, checks)
-    summary = {"publication_commit": BASELINE, "scope": args.scope, "checks": dict(checks.counts),
+    summary = {}
+    if args.historical:
+        scopes = {"benchmark": benchmark, "extensions": extensions, "status": status,
+                  "descriptives": descriptives, "scenarios": m0_scenarios, "direct": direct}
+        for name in (("benchmark", "extensions", "status", "descriptives", "scenarios") if args.scope == "all" else (args.scope,)):
+            scopes[name](args.results, checks)
+    else:
+        ACTIVE_SECTIONS = ROOT/"Paper/sections"
+        if args.scope in ("benchmark", "all"):
+            benchmark(args.results, checks, historical=False)
+        if args.scope in ("extensions", "all"):
+            current_extensions(args.results, checks)
+        if args.scope in ("descriptives", "all"):
+            current_descriptives(ROOT, checks)
+        if args.scope in ("scenarios", "all"):
+            summary["max_change_to_m0_scenario_gain_pp"] = current_scenarios(args.results, checks)
+        if args.scope in ("status", "direct", "all"):
+            out = args.results if args.scope == "direct" else args.results/"status_output"
+            current_profiles(out, checks)
+            summary["nine_to_seven_status_reconciliation"] = reconcile_universes(out, checks, args.scope == "direct")
+        summary["comparison"] = "Current published rounding and seven-status microdata fits. Pooled and joint " \
+                                "estimate changes relative to the nine-code study are reported separately."
+    summary.update({"publication_commit": BASELINE if args.historical else NINE_STATUS_101,
+               "population": "nine-code historical reparametrization" if args.historical else "seven paid statuses",
+               "scope": args.scope, "checks": dict(checks.counts),
                "max_absolute_errors": dict(checks.max_errors), "mismatch_count": len(checks.errors),
-               "first_mismatches": checks.errors[:20], "result": "FAIL" if checks.errors else "PASS"}
+               "first_mismatches": checks.errors[:20], "result": "FAIL" if checks.errors else "PASS"})
     text = json.dumps(summary, indent=2, allow_nan=False)
     if args.json:
         args.json.write_text(text+"\n", encoding="utf-8")

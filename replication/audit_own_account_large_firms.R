@@ -6,21 +6,20 @@ cjc <- file.path(dirname(paper), "CJC-Monitor")
 .libPaths(c(file.path(cjc, ".Rlib"), .libPaths()))
 suppressPackageStartupMessages({library(haven); library(dplyr)})
 source(file.path(paper, "replication/harmonize_occupation.R"))
-# Historical input. The primary-income reconstruction retains the original person keys.
-input <- if (length(args)) args[1] else file.path(cjc, "Datos/Processed/Paper-GEIH_base_modelo_personas_2008_2025.dta")
+source(file.path(paper, "replication/read_worker_profile_2025.R"))
+input <- if (length(args)) args[1] else file.path(paper, "data/GEIH_primary_income_2008_2025.dta")
 out <- file.path(paper, "replication/own_account_output")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
-cols <- c("anio", "edad", "sector", "subrama_det", "tamano_empresa",
+cols <- c("anio", "edad", "sector", "tamano_empresa",
   "educacion", "posicion_ocupacional", "posicion_ocupacional_label", "mujer", "formal",
   "fex", "horas", "ingreso_hora_real", "log_ingreso_hora_real")
-d <- read_dta(input, col_select = all_of(cols)) %>% filter(anio == 2025)
-d <- harmonize_occupation(d)
+d <- read_worker_profile_2025(input, cols, "subrama_det")
 sizes <- c("Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+")
 # Match the descriptive-table sample, not the regression's singleton-cell exclusions.
 d <- d %>% filter(!is.na(log_ingreso_hora_real), !is.na(ingreso_hora_real),
   tamano_empresa %in% sizes, !is.na(mujer), !is.na(educacion), !is.na(formal),
   !is.na(sector), is.finite(fex), fex > 0) %>%
-  mutate(own_account = occupation_raw_code == 4L,
+  mutate(own_account = occupation_harmonized_code == 4L,
     higher_education = educacion == "Superior o universitaria",
     group = if_else(formal == 1, "Formal", "Informal"),
     size_group = case_when(tamano_empresa == "Solo" ~ "Solo",
@@ -32,8 +31,9 @@ composition <- d %>% group_by(group, size_group) %>% summarise(
   observations = n(), own_account_observations = sum(own_account),
   own_account_pct = 100 * weighted.mean(own_account, fex), .groups = "drop")
 formal_composition <- composition %>% filter(group == "Formal")
-expected <- c("Solo" = 82.1, "2-100" = 7.7, "101+" = 9.6)
-stopifnot(all(abs(formal_composition$own_account_pct - expected[formal_composition$size_group]) < .05))
+published <- read.csv(file.path(paper, "Paper/tables/descriptive_formal_worker_profile_2025.csv"))
+expected <- setNames(100*published$own_account, sub("^Formal ", "", published$formal_size_group))
+stopifnot(all(abs(formal_composition$own_account_pct - expected[tolower(formal_composition$size_group)]) < 1e-8))
 write_csv(composition, "size_composition_2025")
 target <- d %>% filter(own_account, tamano_empresa == "101+")
 profile <- function(x) x %>% group_by(group) %>% summarise(observations = n(),
@@ -63,7 +63,7 @@ for (variable in c("sector", "subrama_det", "educacion")) {
   write_csv(tab, paste0(variable, "_2025"))
 }
 write_csv(data.frame(check = c("Occupation code 4 agrees with own-account label",
-  "All three formal own-account shares reproduce Table 4 to one decimal",
+  "All three formal own-account shares match the descriptive table at full precision",
   "Within-group composition shares sum to 100", "No individual records exported"), passed = TRUE), "checks")
 print(composition)
 print(profiles)

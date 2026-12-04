@@ -20,7 +20,7 @@ import pandas as pd
 from scipy.linalg import cho_factor, cho_solve
 from scipy.stats import t
 
-from build_primary_input import EDUCATION, OCCUPATIONS, ROOT, SIZES, YEARS
+from build_primary_input import ANALYSIS_STATUS_CODES as PAID_STATUSES, EDUCATION, OCCUPATIONS, ROOT, SIZES, YEARS
 
 CELLS = np.array(list(itertools.product(range(1, 10), range(1, 10), range(2))))
 N_CELLS = len(CELLS)
@@ -38,9 +38,13 @@ def cell_id(occupation, size, formal):
 def collect_year(directory, year):
     d = pd.read_csv(directory / f'complete_{year}_private.csv', usecols=COLUMNS)
     if not (d.year.eq(year).all() and d.notna().all().all() and d.weight.gt(0).all()
-            and d.occupation.between(1, 9).all() and d['size'].between(1, 9).all()
+            and d.occupation.isin(PAID_STATUSES).all() and d['size'].between(1, 9).all()
             and d.formal.isin([0, 1]).all() and d.education.isin(EDUCATION.keys()).all()):
         raise ValueError(f'Invalid analysis records in {year}')
+    coverage = pd.read_csv(directory / f'coverage_{year}.csv')
+    if not (coverage.year.eq(year).all() and sorted(coverage.month) == list(range(1, 13))
+            and len(d) == coverage.n.sum()):
+        raise ValueError(f'Annual records and monthly eligible sample counts differ in {year}')
     groups = {}
     for key, group in d.groupby(['sector', 'department'], sort=False):
         if len(group) == 1:  # Match the singleton rule for the absorbed fixed effect.
@@ -88,17 +92,17 @@ def design(model, count):
         for g in range(1, 9):
             terms['tamano_empresa::' + SIZES[g-1]] = size == g
         terms['formal'] = formal
-        for o in [8, 1, 2, 9, 5, 6, 4, 7]:  # Omit domestic employees, as in the R formula.
+        for o in [8, 1, 2, 9, 5, 4]:  # Omit domestic employees, as in the R formula.
             if np.any(observed & (occ == o)):
                 terms['posicion_ocupacional_label::' + OCCUPATIONS[o-1]] = occ == o
         for g in range(1, 9):
             terms['formal:tamano_empresa::' + SIZES[g-1]] = (size == g) & (formal == 1)
     elif model == 'M1':
-        for o, g in itertools.product(range(1, 10), range(1, 10)):
+        for o, g in itertools.product(PAID_STATUSES, range(1, 10)):
             mask = (occ == o) & (size == g)
             if (o, g) != (1, 9) and np.any(observed & mask):
                 terms[f'os::o{o}_g{g:02}'] = mask
-        for o in range(1, 10):
+        for o in PAID_STATUSES:
             mask = (occ == o) & (formal == 1)
             if np.any(observed & mask):
                 terms[f'occ::{o}:formal'] = mask
@@ -176,7 +180,7 @@ def contrasted(beta, covariance, z, df):
 
 def contrast_rows(fit, model, covariance):
     n = fit['counts']
-    for o in ([0] if model == 'M0' else range(1, 10)):
+    for o in ([0] if model == 'M0' else PAID_STATUSES):
         for f in ([0] if model == 'M1' else [0, 1]):
             formality = 'Common within status' if model == 'M1' else ['Informal', 'Formal'][f]
             for g in range(1, 9):
@@ -249,7 +253,7 @@ def endpoint_changes(early, late):
         vp = (vectors * np.maximum(eigenvalues, 1e-16)) @ vectors.T
     inverse = np.linalg.inv(transform)
     covariance['Sector and department'] = (inverse @ vp @ inverse.T, df)
-    for o, f, g in itertools.product(range(1, 10), range(2), range(1, 9)):
+    for o, f, g in itertools.product(PAID_STATUSES, range(2), range(1, 9)):
         top, num = cell_id(o, 9, f), cell_id(o, g, f)
         if any((m['counts'][:, [top, num]].sum(axis=0) == 0).any() for m in [early, late]):
             continue
@@ -300,8 +304,11 @@ def compare_production(direct, official):
         # Percent endpoints magnify errors relative to logs for large ratios.
         np.testing.assert_allclose(x, y, rtol=1e-7, atol=1e-8, equal_nan=True, err_msg=table)
         summaries[table] = dict(rows=len(x), maximum_absolute_error=error.to_dict())
-    result = dict(result='PASS', years=YEARS, reference='101+',
-                  records=5426316, estimation_observations=5426174,
+    annual = pd.read_csv(direct / 'annual_statistics.csv').set_index('year')
+    if list(annual.index) != YEARS:
+        raise ValueError('Incomplete annual sample for the production comparison')
+    result = dict(result='PASS', years=YEARS, reference='101+', employment_status_codes=PAID_STATUSES,
+                  records=int(annual.raw_records.sum()), estimation_observations=int(annual.n.sum()),
                   relative_tolerance=1e-7, absolute_tolerance=1e-8,
                   comparison='Independent WLS from annual individual records against R estimates',
                   checks=summaries)
@@ -323,7 +330,6 @@ def main():
         p.error('The comparison with the manuscript requires the complete period.')
     args.out.mkdir(exist_ok=True, parents=True)
     groups, annual, annual_stats, endpoints = {}, [], [], {}
-    records = 0
     for year in args.years:
         raw, n = collect_year(args.records, year)
         fit_year = fit(raw, 'M2')
@@ -336,11 +342,8 @@ def main():
         pool(groups, raw)
         if year in (2008, 2025):
             endpoints[year] = fit_year
-        records += n
         print(f'{year} M2, {fit_year["stats"]["n"]:,} estimation observations', flush=True)
         del raw, fit_year
-    if args.years == YEARS and records != 5426316:
-        raise ValueError(f'Unexpected record count: {records}')
     pd.DataFrame(annual).to_csv(args.out / 'annual_profiles.csv', index=False)
     pd.DataFrame(annual_stats).to_csv(args.out / 'annual_statistics.csv', index=False)
     if set(endpoints) == {2008, 2025}:
@@ -349,7 +352,7 @@ def main():
     rows, stats, coefficients, covariances = [], [], [], []
     for name in ['M0', 'M1', 'M2']:
         m = fit(groups, name)
-        if args.years == YEARS and m['stats']['n'] != 5426174:
+        if m['stats']['n'] != sum(r['n'] for r in annual_stats):
             raise ValueError('Unexpected estimation sample')
         v = {s: item for s, item in vcovs(m).items() if s != 'Department'}
         rows.extend(contrast_rows(m, name, v))

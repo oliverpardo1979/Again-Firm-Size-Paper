@@ -43,7 +43,8 @@ summary.to_csv(OUT / "comparison_all_contrasts.csv")
 source = ROOT / "data/GEIH_primary_income_2008_2025.dta"
 with pd.io.stata.StataReader(source) as reader:
     labels = reader.variable_labels()
-metadata = {"source": source.name, "variables_and_labels": labels,
+    dataset_label = reader.data_label
+metadata = {"source": source.name, "dataset_label": dataset_label, "variables_and_labels": labels,
             "note": "Original person and household merge keys are retained. Explicit survey PSU, segment and sampling-stratum identifiers are not retained. Historical bootstrap outputs were not re-estimated for this input."}
 (OUT / "model_data_metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=True), encoding="utf-8")
 

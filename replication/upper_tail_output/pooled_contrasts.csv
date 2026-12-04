@@ -111,38 +111,6 @@
 "collapsed","M1",5,"Employer","Common within status","101+","31-50","Sector",78,187,49,109,"No small-cell flag",TRUE,0.111279494380734,0.280286678970835,16,0.696598244781874,11.7707256099881,-38.3009542814649,102.4779307021
 "collapsed","M1",5,"Employer","Common within status","101+","51-100","Sector-department",78,102,49,72,"No small-cell flag",TRUE,0.161193380331388,0.275550547753432,555,0.558794466638695,17.4912151748064,-31.6176955148694,101.867804064052
 "collapsed","M1",5,"Employer","Common within status","101+","51-100","Sector",78,102,49,72,"No small-cell flag",TRUE,0.161193380331388,0.241217397032323,16,0.513499980256022,17.4912151748064,-29.542793319125,95.9229764213701
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",6,"Unpaid family worker","Common within status","101+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M1",7,"Unpaid worker in another household","Common within status","101+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
 "collapsed","M1",8,"Day laborer","Common within status","101+","Solo","Sector-department",1388,1360,20,29,"No small-cell flag",TRUE,-0.112058269126099,0.0592162294064264,555,0.0589635377693584,-10.600783615948,-20.4173117585734,0.426613710721763
 "collapsed","M1",8,"Day laborer","Common within status","101+","Solo","Sector",1388,1360,20,29,"No small-cell flag",TRUE,-0.112058269126099,0.00559629294503113,16,9.39616531961121e-13,-10.600783615948,-11.6551146961883,-9.53386987149424
 "collapsed","M1",8,"Day laborer","Common within status","101+","2-3","Sector-department",1388,17284,20,35,"No small-cell flag",TRUE,-0.0771094831835766,0.0466157672048627,555,0.0986623998044059,-7.42115102134006,-15.5216070076628,1.45604070606503
@@ -335,70 +303,6 @@
 "collapsed","M2",5,"Employer","Formal","101+","31-50","Sector",63,147,44,90,"No small-cell flag",TRUE,-0.0670577198156537,0.31456123659487,16,0.833880218864669,-6.48587764000373,-51.996571579448,82.1722191204233
 "collapsed","M2",5,"Employer","Formal","101+","51-100","Sector-department",63,82,44,60,"No small-cell flag",TRUE,0.0359645049656854,0.267697971427949,555,0.893176640799972,3.66190510091124,-38.7288183162824,75.3808278844726
 "collapsed","M2",5,"Employer","Formal","101+","51-100","Sector",63,82,44,60,"No small-cell flag",TRUE,0.0359645049656854,0.276125105335442,16,0.897994375988667,3.66190510091124,-42.2700780605883,86.1390109002431
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Informal","101+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",6,"Unpaid family worker","Formal","101+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Informal","101+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"collapsed","M2",7,"Unpaid worker in another household","Formal","101+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
 "collapsed","M2",8,"Day laborer","Informal","101+","Solo","Sector-department",89,1262,16,29,"No small-cell flag",TRUE,-0.291174407318944,0.116362566852143,555,0.0126253693702245,-25.2614682818908,-40.5324435141697,-6.06898192109525
 "collapsed","M2",8,"Day laborer","Informal","101+","Solo","Sector",89,1262,16,29,"No small-cell flag",TRUE,-0.291174407318944,0.00530238257419968,16,1.18516738200715e-19,-25.2614682818908,-26.0968664407348,-24.4166268146214
 "collapsed","M2",8,"Day laborer","Informal","101+","2-3","Sector-department",89,16382,16,35,"No small-cell flag",TRUE,-0.2494918622046,0.0986928835030422,555,0.0117489650524012,-22.0803378253851,-35.8116922652322,-5.41153104559139
@@ -589,42 +493,6 @@
 "detailed","M1",5,"Employer","Common within status","201+","51-100","Sector",42,102,34,72,"No small-cell flag",TRUE,0.149184595229401,0.363769641031572,16,0.687166066294262,16.0887263682202,-46.3115662720674,151.014817420237
 "detailed","M1",5,"Employer","Common within status","201+","101-200","Sector-department",42,36,34,25,"No small-cell flag",TRUE,-0.0282878879608848,0.45768996554264,555,0.950739746647657,-2.7891531811206,-60.4381244514588,138.865033778513
 "detailed","M1",5,"Employer","Common within status","201+","101-200","Sector",42,36,34,25,"No small-cell flag",TRUE,-0.0282878879608848,0.339687408633389,16,0.934664883013154,-2.7891531811206,-52.6873756063375,99.7341906171972
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","101-200","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",6,"Unpaid family worker","Common within status","201+","101-200","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","101-200","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M1",7,"Unpaid worker in another household","Common within status","201+","101-200","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
 "detailed","M1",8,"Day laborer","Common within status","201+","Solo","Sector-department",1064,1360,19,29,"No small-cell flag",TRUE,-0.0920639188305172,0.0605267188997733,555,0.12881781264565,-8.79531492861608,-19.0188177853796,2.71885827654087
 "detailed","M1",8,"Day laborer","Common within status","201+","Solo","Sector",1064,1360,19,29,"No small-cell flag",TRUE,-0.0920639188305172,0.00570020510504986,16,2.50903290916152e-11,-8.79531492861608,-9.89079063052162,-7.68652130924282
 "detailed","M1",8,"Day laborer","Common within status","201+","2-3","Sector-department",1064,17284,19,35,"No small-cell flag",TRUE,-0.0572036342613399,0.0468318506564292,555,0.222427243523796,-5.55982627656877,-13.8597135544083,3.53978122124415
@@ -841,78 +709,6 @@
 "detailed","M2",5,"Employer","Formal","201+","51-100","Sector",34,82,30,60,"No small-cell flag",TRUE,0.141781266107199,0.433153132416196,16,0.747666653137269,15.2324568530145,-53.9969438966357,188.644282296079
 "detailed","M2",5,"Employer","Formal","201+","101-200","Sector-department",34,29,30,21,"Under 30 observations at endpoint",FALSE,0.247948477194553,0.449759687073278,555,0.581656061471229,28.1393909484099,-47.0324579991823,209.995572616452
 "detailed","M2",5,"Employer","Formal","201+","101-200","Sector",34,29,30,21,"Under 30 observations at endpoint",FALSE,0.247948477194553,0.415708609950221,16,0.559221275662848,28.1393909484099,-46.9170503392393,209.32161113057
-"detailed","M2",6,"Unpaid family worker","Informal","201+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","101-200","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Informal","201+","101-200","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","101-200","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",6,"Unpaid family worker","Formal","201+","101-200","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","101-200","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Informal","201+","101-200","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","Solo","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","Solo","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","2-3","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","2-3","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","4-5","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","4-5","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","6-10","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","6-10","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","11-19","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","11-19","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","20-30","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","20-30","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","31-50","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","31-50","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","51-100","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","51-100","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","101-200","Sector-department",0,0,0,0,"Empty endpoint",FALSE,NA,NA,555,NA,NA,NA,NA
-"detailed","M2",7,"Unpaid worker in another household","Formal","201+","101-200","Sector",0,0,0,0,"Empty endpoint",FALSE,NA,NA,16,NA,NA,NA,NA
 "detailed","M2",8,"Day laborer","Informal","201+","Solo","Sector-department",48,1262,12,29,"No small-cell flag",TRUE,-0.327076057960324,0.148446538128643,555,0.0279818509107983,-27.8971099046496,-46.1335204953943,-3.48679163898823
 "detailed","M2",8,"Day laborer","Informal","201+","Solo","Sector",48,1262,12,29,"No small-cell flag",TRUE,-0.327076057960324,0.00570651300566984,16,5.9933350843328e-20,-27.8971099046496,-28.7641031316154,-27.0195647328266
 "detailed","M2",8,"Day laborer","Informal","201+","2-3","Sector-department",48,16382,12,35,"No small-cell flag",TRUE,-0.285487698011615,0.138831451493769,555,0.0402146560434238,-24.8352412118641,-42.7754413685547,-1.27069393290027

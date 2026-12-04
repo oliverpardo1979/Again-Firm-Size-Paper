@@ -1,0 +1,47 @@
+divisions,subrama_det
+1,Agricultura y ganadería
+2,Silvicultura
+3,Pesca y acuicultura
+5 6 9,"Carbón, petróleo y gas"
+7 8,Otras minas y canteras
+10 11 12,"Alimentos, bebidas y tabaco"
+13 14,Textiles y confecciones
+15,Cuero y calzado
+16 17,Madera y papel
+18,Impresión y reproducción
+19 20 21,"Refinación, químicos y farmacéuticos"
+22 23,"Caucho, plástico y minerales no metálicos"
+24 25,Metales y productos metálicos
+26 27 28,"Maquinaria, equipo eléctrico y electrónico"
+29 30,Vehículos y equipo de transporte
+31 32 33,Muebles y otras manufacturas
+35,Electricidad y gas
+36 37 38 39,"Agua, saneamiento y residuos"
+41 42 43,Construcción
+45,Comercio de vehículos
+46,Comercio al por mayor
+47,Comercio al por menor
+55,Alojamiento
+56,Restaurantes y servicios de comida
+49,Transporte terrestre
+50 51,Transporte acuático y aéreo
+52 53,"Auxiliares transporte, almacenamiento y correo"
+61,Telecomunicaciones
+58,Editorial y publicaciones
+59 60,"Audiovisual, radio, TV y noticias"
+62,"Software, informática y sistemas"
+63,Servicios de información y datos
+64,Intermediación financiera
+65 66,Seguros y auxiliares financieros
+68,Actividades inmobiliarias
+69 70 71 73 74 75,"Profesionales, científicas y técnicas"
+72,Investigación y desarrollo
+77 78 79 80 81 82,Administrativas y servicios de apoyo
+84,Administración pública y defensa
+85,Educación
+86,Salud humana
+87 88,Servicios sociales y cuidado
+90 91 92 93,"Artes, entretenimiento y recreación"
+94 95 96,Otros servicios personales y asociaciones
+97 98,Hogares como empleadores
+99,Organizaciones extraterritoriales

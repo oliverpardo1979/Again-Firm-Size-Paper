@@ -32,7 +32,7 @@ stopifnot(!anyNA(d$depto), !anyNA(d$posicion_ocupacional_label), !any(as.charact
 # Hold the preferred estimation sample fixed when comparing controls and clustering.
 cell_n <- tabulate(as.integer(d$sector_depto_year), nbins = nlevels(d$sector_depto_year))
 d <- d[cell_n[as.integer(d$sector_depto_year)] > 1L, ]
-stopifnot(nrow(d) == 5426174L)
+stopifnot(nrow(d) == 5426172L)
 edu <- grep("secundaria", levels(d$educacion), value = TRUE, ignore.case = TRUE)
 stopifnot(length(edu) == 1)
 controls <- paste0("mujer + edad + edad2 + i(educacion, ref = '", edu, "')")
@@ -194,6 +194,7 @@ write_csv(bind_rows(lapply(names(models), function(name) {
 })), "coefficients")
 saveRDS(models, file.path(out, "aggregate_models.rds"))
 writeLines(c(paste("Input MD5:", unname(tools::md5sum(input))),
+  paste("Analysis population:", analysis_input_label),
   paste("Occupation harmonization:", occupation_harmonization_version),
   "All models use the preferred sample, GEIH weights, and two-sided cluster-t inference.",
   "Annual models allow all slopes to vary by year. Endpoint changes use a joint fully interacted model.",

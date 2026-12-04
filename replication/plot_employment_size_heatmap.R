@@ -8,11 +8,12 @@ root <- dirname(dirname(normalizePath(script)))
 source_dir <- file.path(root, "replication/status_output")
 cells <- read.csv(file.path(source_dir, "cells_by_year.csv")) %>% filter(anio == 2025)
 sizes <- c("Solo", "2–3", "4–5", "6–10", "11–19", "20–30", "31–50", "51–100", "101+")
-statuses <- c("Private-sector\nemployees", "Government\nemployees", "Domestic workers",
-              "Own-account\nworkers", "Employers", "Unpaid family\nworkers",
-              "Unpaid workers in\nother households", "Day laborers", "Other workers")
+dictionary <- read.csv(file.path(root, "replication/employment_status_labels.csv"))
+statuses <- setNames(dictionary$en, dictionary$code)
+wrapped <- c("1", "2", "4")
+statuses[wrapped] <- sub(" ", "\n", statuses[wrapped], fixed = TRUE)
 stopifnot(!anyNA(cells), !anyDuplicated(cells[c("occupation", "formal", "size_id")]),
-          all(cells$occupation %in% seq_along(statuses)), all(cells$formal %in% 0:1),
+          setequal(cells$occupation, dictionary$code), all(cells$formal %in% 0:1),
           all(cells$size_id %in% seq_along(sizes)), all(cells$n >= 0), all(cells$workers >= 0),
           all((cells$n > 0) == (cells$workers > 0)))
 
@@ -22,7 +23,7 @@ groups <- cells %>% group_by(occupation, formal) %>%
 order_by_workers <- groups %>% group_by(occupation) %>%
   summarise(total = sum(workers), .groups = "drop") %>% arrange(desc(total)) %>% pull(occupation)
 groups <- groups %>% mutate(
-  status = factor(statuses[occupation], levels = statuses[order_by_workers]),
+  status = factor(statuses[as.character(occupation)], levels = statuses[as.character(order_by_workers)]),
   formality = factor(formal, levels = 0:1, labels = c("Informal", "Formal")),
   worker_label = format(round(workers), big.mark = ",", trim = TRUE))
 

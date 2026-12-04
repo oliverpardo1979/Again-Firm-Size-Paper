@@ -10,11 +10,8 @@ FULL = ROOT / 'replication/status_output'
 SECTIONS = ROOT / 'Paper/sections'
 CLUSTER = 'Sector-department'
 SIZES = ('Solo', '2-3', '4-5', '6-10', '11-19', '20-30', '31-50', '51-100', '101-200')
-STATUS = {
-    1: 'Private-sector employees', 2: 'Government employees', 3: 'Domestic workers',
-    4: 'Own-account workers', 5: 'Employers', 6: 'Unpaid family workers',
-    7: 'Unpaid workers in other households', 8: 'Day laborers', 9: 'Other workers',
-}
+with (ROOT / 'replication/employment_status_labels.csv').open(encoding='utf-8-sig', newline='') as labels:
+    STATUS = {int(row['code']): row['en'] for row in csv.DictReader(labels)}
 FORMALITIES = ('Formal', 'Informal')
 SMALL_FIRM = 'informal_own_to_formal_private_2_3'
 SCENARIOS = {
@@ -142,8 +139,8 @@ def support_table(cells, tests, size_sample):
         line(['', r'\multicolumn{2}{c}{101--200 workers}', r'\multicolumn{2}{c}{201+ workers}', '', '']),
         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
         line(['Status in employment', 'Formal', 'Informal', 'Formal', 'Informal', r'\(p_{F-I}\)', r'\shortstack{201+ share\\in 2025 (\%)}'])], rows,
-        r'Counts are observations/distinct industry-region clusters. The \(p\)-value tests equality of formal and informal M2 log-wage gaps using industry-region clustering and the support conditions of Table~\ref{tab:upper-tail-profiles}. The share is the GEIH-weighted percentage of 101+ workers in 201+ in 2025 within each employment category. Dashes mark unavailable estimates. '
-        + ('Rows with no observations in either size are omitted (' + ' and '.join(empty) + ').' if empty else ''))
+        r'Counts are observations/distinct industry-region clusters. The \(p\)-value tests equality of formal and informal M2 log-wage gaps using industry-region clustering and the support conditions of Table~\ref{tab:upper-tail-profiles}. The share is the GEIH-weighted percentage of 101+ workers in 201+ in 2025 within each employment category. Dashes mark unavailable estimates.'
+        + (' Rows with no observations in either size are omitted (' + ' and '.join(empty) + ').' if empty else ''))
 
 
 def profiles_table(recent):

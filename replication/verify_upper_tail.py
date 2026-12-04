@@ -16,11 +16,12 @@ from zipfile import ZipFile
 
 import numpy as np
 import pandas as pd
-from build_primary_input import OCCUPATIONS, ROOT, SIZES
+from build_primary_input import ANALYSIS_STATUS_CODES, OCCUPATIONS, ROOT, SIZES
 from scipy import sparse
 from scipy.linalg import cho_factor, cho_solve
 from scipy.stats import t
 from verify_101_microdata import CONTROLS, EDU_CODES, contrasted, pool, vcovs
+from verify_retained_records import check_person_files
 
 YEARS = list(range(2021, 2026))
 KEY = ['MES', 'DIRECTORIO', 'SECUENCIA_P', 'ORDEN']
@@ -39,11 +40,13 @@ COVARIATES = [
     'log_primary',
 ]
 LEVELS = {'collapsed': SIZES, 'detailed': [*SIZES[:-1], '101-200', '201+']}
-RAW_CELLS = np.array(list(product(range(1, 10), range(1, 11), range(2))))
+STATUS_INDEX = {code: i for i, code in enumerate(ANALYSIS_STATUS_CODES)}
+RAW_CELLS = np.array(list(product(ANALYSIS_STATUS_CODES, range(1, 11), range(2))))
 
 
 def verify_year_input(year, records, archives, manifest, enriched=None):
     baseline = pd.read_csv(records / f'complete_{year}_private.csv', usecols=KEY + COVARIATES)
+    baseline = baseline.loc[baseline.occupation.isin(ANALYSIS_STATUS_CODES)]
     if not baseline.year.eq(year).all() or baseline[KEY].duplicated().any():
         raise ValueError(f'Invalid original annual records in {year}')
     pieces, hashes = [], []
@@ -138,7 +141,7 @@ def within_year(d):
     data = d.loc[keep].copy().sort_values(['sector', 'department']).reset_index(drop=True)
     n = len(data)
     codes = (
-        (data.occupation.to_numpy(int) - 1) * 10 + data['size'].to_numpy(int) - 1
+        data.occupation.map(STATUS_INDEX).to_numpy(int) * 10 + data['size'].to_numpy(int) - 1
     ) * 2 + data.formal.to_numpy(int)
     cells = sparse.csr_matrix((np.ones(n), (np.arange(n), codes)), shape=(n, len(RAW_CELLS)))
     age = data.age.to_numpy() / 100
@@ -175,7 +178,7 @@ def model_design(classification, model, group_counts):
     top = len(LEVELS[classification])
     occ, raw_size, formal = RAW_CELLS.T
     size = np.minimum(raw_size, top)
-    counts = group_counts.reshape(len(group_counts), 9, 10, 2)
+    counts = group_counts.reshape(len(group_counts), len(STATUS_INDEX), 10, 2)
     if top == 9:
         counts = np.concatenate([counts[:, :, :8], counts[:, :, 8:].sum(axis=2, keepdims=True)], axis=2)
     observed = counts.sum(axis=0)
@@ -184,21 +187,21 @@ def model_design(classification, model, group_counts):
         for g in range(1, top):
             terms['tamano_empresa::' + LEVELS[classification][g - 1]] = size == g
         terms['formal'] = formal
-        for o, label in enumerate(OCCUPATIONS, 1):
-            if o != 3 and observed[o - 1].sum():
-                terms['posicion_ocupacional_label::' + label] = occ == o
+        for o in ANALYSIS_STATUS_CODES:
+            if o != 3 and observed[STATUS_INDEX[o]].sum():
+                terms['posicion_ocupacional_label::' + OCCUPATIONS[o - 1]] = occ == o
         for g in range(1, top):
             terms['formal:tamano_empresa::' + LEVELS[classification][g - 1]] = (size == g) & (formal == 1)
     elif model == 'M1':
-        for o, g in product(range(1, 10), range(1, top + 1)):
-            if (o, g) != (1, top) and observed[o - 1, g - 1].sum():
+        for o, g in product(ANALYSIS_STATUS_CODES, range(1, top + 1)):
+            if (o, g) != (1, top) and observed[STATUS_INDEX[o], g - 1].sum():
                 terms[f'os::o{o}_g{g:02}'] = (occ == o) & (size == g)
-        for o in range(1, 10):
-            if observed[o - 1, :, 1].sum():
+        for o in ANALYSIS_STATUS_CODES:
+            if observed[STATUS_INDEX[o], :, 1].sum():
                 terms[f'occ::{o}:formal'] = (occ == o) & (formal == 1)
     elif model == 'M2':
-        for o, g, f in product(range(1, 10), range(1, top + 1), [0, 1]):
-            if (o, g, f) != (1, top, 1) and observed[o - 1, g - 1, f]:
+        for o, g, f in product(ANALYSIS_STATUS_CODES, range(1, top + 1), [0, 1]):
+            if (o, g, f) != (1, top, 1) and observed[STATUS_INDEX[o], g - 1, f]:
                 terms[f'osf::o{o}_g{g:02}_f{f}'] = (occ == o) & (size == g) & (formal == f)
     else:
         raise ValueError(model)
@@ -235,7 +238,7 @@ def fit(groups, classification, model):
         'clusters_sd': len(groups),
         'clusters_sector': len({key[0] for key in groups}),
     }
-    vectors = design[: len(RAW_CELLS)].reshape(9, 10, 2, len(names))
+    vectors = design[: len(RAW_CELLS)].reshape(len(STATUS_INDEX), 10, 2, len(names))
     return {
         'names': names,
         'classification': classification,
@@ -284,8 +287,8 @@ def contrast_profiles(m, covariance, include_missing=False):
     model = m['model']
     levels = LEVELS[m['classification']]
     top = len(levels) - 1
-    for o in [0] if model == 'M0' else range(1, 10):
-        ix = max(o - 1, 0)
+    for o in [0] if model == 'M0' else ANALYSIS_STATUS_CODES:
+        ix = 0 if model == 'M0' else STATUS_INDEX[o]
         for f in [0] if model == 'M1' else [0, 1]:
             formality = 'Common within status' if model == 'M1' else ['Informal', 'Formal'][f]
             for g in range(top):
@@ -349,7 +352,7 @@ def endpoint_change(early, late):
     cov = multiway(joint, transform)
     levels = LEVELS[early['classification']]
     top = len(levels) - 1
-    for o, g, f in product(range(9), range(top), [0, 1]):
+    for o, g, f in product(range(len(STATUS_INDEX)), range(top), [0, 1]):
         if any((m['counts'][:, o, [g, top], f].sum(axis=0) == 0).any() for m in [early, late]):
             continue
         a = early['cell'][o, g, f] - early['cell'][o, top, f]
@@ -362,7 +365,7 @@ def endpoint_change(early, late):
             covariance_years = a @ v[:k0, k0:] @ b
             yield dict(
                 classification=early['classification'],
-                occupation=o + 1,
+                occupation=ANALYSIS_STATUS_CODES[o],
                 formal=f,
                 reference=levels[top],
                 size=levels[g],
@@ -378,14 +381,14 @@ def endpoint_change(early, late):
 
 
 def formality_tests(m, covariance):
-    for o in range(9):
+    for o in range(len(STATUS_INDEX)):
         empty = (m['counts'][:, o, 8:10, :].sum(axis=0) == 0).any()
         z = m['cell'][o, 8, 1] - m['cell'][o, 9, 1] - (m['cell'][o, 8, 0] - m['cell'][o, 9, 0])
         for cl, (v, df) in covariance.items():
             if empty:
                 yield {
                     'classification': 'detailed',
-                    'occupation': o + 1,
+                    'occupation': ANALYSIS_STATUS_CODES[o],
                     'size': '101-200',
                     'reference': '201+',
                     'clustering': cl,
@@ -396,7 +399,7 @@ def formality_tests(m, covariance):
             ci = t.ppf(0.975, df) * stat['se']
             yield {
                 'classification': 'detailed',
-                'occupation': o + 1,
+                'occupation': ANALYSIS_STATUS_CODES[o],
                 'size': '101-200',
                 'reference': '201+',
                 'clustering': cl,
@@ -412,7 +415,7 @@ def formality_tests(m, covariance):
 def cell_support(support, cl):
     levels = LEVELS[cl]
     grid = pd.MultiIndex.from_product(
-        [range(1, 10), range(1, len(levels) + 1), [0, 1]], names=['occupation', 'size_id', 'formal']
+        [ANALYSIS_STATUS_CODES, range(1, len(levels) + 1), [0, 1]], names=['occupation', 'size_id', 'formal']
     )
     x = support.assign(size_id=support['size'].clip(upper=len(levels)), department=support.cluster % 1000)
     table = (
@@ -732,6 +735,8 @@ def main():
         help='Yearly records prepared for the R fit',
     )
     p.add_argument('--production', type=Path, default=ROOT / 'replication/upper_tail_output')
+    p.add_argument('--prior-enriched', type=Path,
+                   help='Optional earlier P3069 person files to compare by individual key and all columns')
     p.add_argument('--work', type=Path, default=ROOT / 'build/upper_tail_independent')
     p.add_argument(
         '--report', type=Path, default=ROOT / 'replication/upper_tail_output/independent_validation.json'
@@ -739,11 +744,19 @@ def main():
     args = p.parse_args()
     args.work.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((ROOT / 'replication/primary_income_output/raw_source_manifest.json').read_text())
+    retained = pd.read_csv(args.production / 'retained_records.csv').set_index('year', verify_integrity=True)
+    if set(retained.index) != set(YEARS) or not retained.before_sha256.eq(retained.after_sha256).all():
+        raise ValueError('Incomplete before/after record identity for the five P3069 years')
     source = []
 
     def records():
         for year in YEARS:
             d, audit = verify_year_input(year, args.baseline_records, args.raw_dir, manifest, args.enriched)
+            if len(d) != retained.at[year, 'matched_observations']:
+                raise ValueError(f'Person count differs from the verified seven-status file for {year}')
+            name = f'complete_{year}_private.csv'
+            audit['record_identity'] = check_person_files(args.enriched / name, retained.at[year, 'after_sha256'],
+                len(d), args.prior_enriched / name if args.prior_enriched is not None else None)
             source.append(audit)
             yield year, d
 

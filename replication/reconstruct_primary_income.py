@@ -1,17 +1,18 @@
 """Reconstruct the adopted complete-calendar sample from public DANE records."""
 from pathlib import Path
 import argparse
+import hashlib
 import os
 import sys
 import json
 import zipfile
 import numpy as np
 import pandas as pd
+from build_primary_input import ANALYSIS_STATUS_CODES
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/primary_records'
 RAW = Path(os.environ["GEIH_RAW_DIR"]).resolve()
-OUT.mkdir(parents=True, exist_ok=True)
 import geih_public_reader as src
 KEY, MAIN = src.KEY, src.MAIN
 YEARS = list(range(2008, 2020)) + list(range(2021, 2026))
@@ -63,16 +64,19 @@ def build(year):
     industry, rname = src.choose(d, ['RAMA2D_R4', 'RAMA2D'])
     d['sector'] = src.sector(industry, rname == 'RAMA2D_R4')
     d['department'] = d.DPTO.where(d.DPTO.gt(0))
-    d['occupation'] = d.P6430.where(d.P6430.between(1, 9))
     if year >= 2021:
-        d['occupation'] = d.occupation.replace({7: 8, 8: 9})
+        # In the redesigned questionnaire 7 is day laborer and 8 is other.
+        d['occupation'] = d.P6430.where(d.P6430.between(1, 8)).replace({7: 8, 8: 9})
+    else:
+        d['occupation'] = d.P6430.where(d.P6430.between(1, 9))
     d['salaried'] = d.occupation.isin([1, 2, 3, 8]).astype(int)
     for c in MAIN + ['P7070']:
         if c not in d:
             d[c] = np.nan
         d[c + '_observed'] = d[c].mask(d[c].isin([98, 99]))
     d['primary_monthly'] = d[[c + '_observed' for c in MAIN]].sum(axis=1, min_count=1)
-    eligible = d.OCI.eq(1) & age.between(15, 120)
+    paid_status = d.occupation.isin(ANALYSIS_STATUS_CODES)
+    eligible = d.OCI.eq(1) & age.between(15, 120) & paid_status
     income_status = pd.Series('positive', index=d.index)
     income_status.loc[d.primary_monthly.le(0)] = 'zero_or_negative'
     income_status.loc[d.primary_monthly.isna()] = 'all_components_missing'
@@ -93,11 +97,14 @@ def build(year):
         'valid_primary_hours': d.hours.notna(),
         'positive_weight': d.weight.gt(0),
         'complete_controls': d[controls].notna().all(axis=1),
+        'eligible_employment_status': paid_status,
     }
     keep = pd.Series(True, index=d.index)
     attrition = []
     for name, mask in masks.items():
         before = keep.sum()
+        if name == 'eligible_employment_status':
+            excluded_unpaid = keep & d.occupation.isin([6, 7])
         keep &= mask
         attrition.append(dict(year=year, step=name, removed=int(before-keep.sum()), remaining=int(keep.sum())))
     pd.DataFrame(attrition).to_csv(OUT / f'attrition_{year}.csv', index=False)
@@ -120,19 +127,46 @@ def build(year):
     assert np.isfinite(x.log_primary).all()
     cols = [c for c in src.MODELCOLS if c != 'log_income'] + KEY + ['primary_monthly', 'log_primary']
     x[cols].to_csv(OUT / f'complete_{year}_private.csv', index=False)
-    x.loc[x.occupation.isin([6, 7]), cols].to_csv(OUT / f'unpaid_positive_{year}_private.csv', index=False)
+    d.loc[excluded_unpaid, cols].to_csv(OUT / f'unpaid_positive_{year}_private.csv', index=False)
     result = dict(year=year, n=len(x), salaried_n=int(x.salaried.sum()), workers=float(x.weight.sum()),
                   months=sorted(int(m) for m in x.MES.unique()), minimum_age=float(x.age.min()),
                   weight_variable=wname, weight_method=provenance, weight_divisor=12,
-                  unpaid_positive_n=int(x.occupation.isin([6, 7]).sum()),
+                  unpaid_positive_excluded_n=int(excluded_unpaid.sum()),
                   variables=dict(age=aname, sex=xname, size=sname, education=ename, industry=rname))
     (OUT / f'validation_{year}.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result), flush=True)
 
 
+def write_sample_summaries(records, destination):
+    """Publish aggregate coverage and checksums without any survey respondent records."""
+    destination.mkdir(parents=True, exist_ok=True)
+    validation = [json.loads((records / f'validation_{year}.json').read_text()) for year in YEARS]
+    assert sum(v['n'] for v in validation) == 5426314
+    assert sum(v['unpaid_positive_excluded_n'] for v in validation) == 2
+    pd.json_normalize(validation).to_csv(destination / 'data_validation_summary.csv', index=False)
+    for prefix, filename in [('coverage', 'monthly_coverage.csv'), ('attrition', 'sample_attrition.csv')]:
+        tables = [pd.read_csv(records / f'{prefix}_{year}.csv') for year in YEARS]
+        pd.concat(tables, ignore_index=True).to_csv(destination / filename, index=False)
+    hashes = []
+    for year in YEARS:
+        path = records / f'complete_{year}_private.csv'
+        with path.open('rb') as stream:
+            hashes.append({'file': path.name, 'bytes': path.stat().st_size,
+                           'sha256': hashlib.file_digest(stream, 'sha256').hexdigest()})
+    pd.DataFrame(hashes).to_csv(destination / 'local_input_hashes.csv', index=False)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--years', type=int, nargs='+', default=YEARS)
+    parser.add_argument('--output', type=Path, default=OUT)
+    parser.add_argument('--summaries', type=Path, help='Directory for full-period aggregate diagnostics')
     args = parser.parse_args()
+    OUT = args.output.resolve()
+    OUT.mkdir(parents=True, exist_ok=True)
     for year in args.years:
         build(year)
+    if set(args.years) == set(YEARS):
+        destination = args.summaries or (ROOT / 'replication/primary_income_output'
+                                         if OUT == ROOT / 'data/primary_records' else OUT)
+        write_sample_summaries(OUT, destination)

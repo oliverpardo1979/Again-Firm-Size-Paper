@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t as student_t
 
-from build_primary_input import EDUCATION
+from build_primary_input import ANALYSIS_STATUS_CODES, EDUCATION
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "replication/upper_tail_output"
@@ -33,6 +33,7 @@ def read_sample(path):
     with pd.read_stata(path, columns=fields, convert_categoricals=False, chunksize=50_000) as chunks:
         for chunk in chunks:
             chunk = chunk.rename(columns=rename)
+            chunk = chunk.loc[chunk.occupation.isin(ANALYSIS_STATUS_CODES)]
             if chunk.isna().any().any() or not chunk["anio"].between(2021, 2025).all():
                 raise ValueError("Incomplete records or dates outside the 2021–25 estimation window")
             counts.append(chunk.groupby(["anio"] + LOCAL, sort=False).size())
@@ -314,7 +315,7 @@ def check_long_panel(people, cells, output_names):
         np.testing.assert_allclose(compare[fresh], compare[old], rtol=1e-11, atol=1e-10, equal_nan=True)
     return {"long_panel_benchmark_rows": len(compare),
             "max_long_panel_gain_difference_pp": (compare.gain_all_pct-compare.gain_pct).abs().max(),
-            "long_panel_check": "Archived 2008–25 M2 slopes and 2025 microdata reproduce the published gains and "
+            "long_panel_check": "Current seven-status 2008–25 M2 slopes and 2025 microdata reproduce the published gains and "
                                 "movers for both baselines under the nationally estimable and 2025 minimum-30 rules, "
                                 "as well as the observed-local-destination check for small firms."}
 

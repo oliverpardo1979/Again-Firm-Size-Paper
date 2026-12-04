@@ -31,7 +31,7 @@ if (is.null(d) || !identical(attr(d, "cache_signature"), signature)) {
 stopifnot(!anyNA(d$depto), !anyNA(d$posicion_ocupacional_label), !any(as.character(d$anio) == "2020"))
 cell_n <- tabulate(as.integer(d$sector_depto_year), nbins = nlevels(d$sector_depto_year))
 d <- d[cell_n[as.integer(d$sector_depto_year)] > 1L, ]
-stopifnot(nrow(d) == 5426174L)
+stopifnot(nrow(d) == 5426172L)
 preferred <- readRDS(file.path(paper, "replication/preferred_output/aggregate_models.rds"))$preferred
 input_md5 <- unname(tools::md5sum(input))
 stopifnot(paste("Input MD5:", input_md5) %in% readLines(file.path(paper, "replication/preferred_output/provenance.txt")))
@@ -151,6 +151,7 @@ write_csv(bind_rows(tests), "restriction_tests")
 write_csv(bind_rows(summaries), "summaries")
 saveRDS(models, file.path(out, "aggregate_models.rds"))
 writeLines(c(paste("Input MD5:", input_md5), paste("N:", nrow(d)),
+  paste("Analysis population:", analysis_input_label),
   paste("Occupation harmonization:", occupation_harmonization_version),
   "Quadratic only. One interacted regression per assigned 101+ size (101, 150, 250).",
   "Same preferred controls, estimation sample, GEIH weights, and sector-department inference.",
