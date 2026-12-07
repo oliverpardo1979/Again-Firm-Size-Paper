@@ -68,6 +68,7 @@ Rscript replication/status_interactions.R
 Rscript replication/status_extensions.R
 python replication/build_status_tables.py
 Rscript replication/plot_status_results.R
+Rscript replication/plot_status_coefficients.R
 Rscript replication/plot_employment_size_heatmap.R
 python replication/validate_status_results.py
 ```
@@ -110,8 +111,13 @@ Sparse or absent cells do not produce artificial zero contrasts. The main
 reported size contrasts use 101+ within the same employment status and formality
 group. Government and employer solo records contribute to estimation and are
 flagged in the reporting code. An occupied 101+ cell is required to estimate a
-within-group gap. Published pooled estimates require at least 30 observations
-and ten sector-department clusters at both sizes. Dynamic figures compare
+within-group gap. The pooled tables require at least 30 observations
+and ten sector-department clusters at both sizes. The two appendix coefficient
+figures show every estimable M2 contrast, with one panel per employment category.
+They flag small cells and solo government employees or employers. Their shared
+vertical scale is in log points, and 101+ is fixed at zero within each panel.
+Both figures can be rebuilt from the saved contrasts without the microdata.
+Dynamic figures compare
 11–19 with 101+ for private employees and solo with 101+ for own-account workers.
 The percentages are `100 * expm1(log_income_at_size - log_income_at_101_plus)`.
 Confidence intervals use the covariance of the two estimated log incomes.
