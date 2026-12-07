@@ -1,56 +1,9 @@
 \section{Results}
 
-\begin{frame}{\insertsectionhead}{Observable differences explain much of the solo earnings gap}
-  How much less do solo workers earn per hour than workers in 101+ firms?
-  \medskip
-  \begin{center}
-    \begin{tabular}{@{}ll@{}}
-      \toprule
-      Controls in the regression & Solo earnings shortfall \\
-      \midrule
-      None & \talkbar{64.2}{cjcgray}{64.2\%} \\
-      Economic activity by year & \talkbar{56.5}{cjcgray}{56.5\%} \\
-      Add sex, age and education & \talkbar{45.8}{cjcgray}{45.8\%} \\
-      Add pension contribution status & \talkbar{31.1}{cjcgray}{31.1\%} \\
-      Full controls, common gradient & \talkbar{29.1}{cjcblue}{\textbf{29.1\%}} \\
-      \bottomrule
-    \end{tabular}
-  \end{center}
-  \medskip
-  \small The last row adds status in employment and compares workers within the same economic activity, region, and year.
-  \source{Paper Tables~\paperref{tab:firm-size-wage-premium-regressions} and~\paperref{tab:firm-size-local-geography-robustness}. Shortfall is $100(1-\exp(\widehat\beta_{\rm solo}))$.}
-\end{frame}
-
-\begin{frame}{\insertsectionhead}{The solo gap is larger among informal workers}
-  \begin{center}
-    \includegraphics[width=.91\textwidth,height=.67\textheight,keepaspectratio]{status_M0_comparison_en.png}
-  \end{center}
-  \small With a size-by-formality interaction, solo workers earn \idea{14.7\% less} in formal jobs and \idea{27.0\% less} in informal jobs than 101+ workers of the same formality. Bars show 95\% confidence intervals.
-  \source{Paper Figure~\paperref{fig:preferred-formality-premium}, pooled M0 estimates.}
-\end{frame}
-
-\begin{frame}{\insertsectionhead}{Among private employees, the solo gap is 14\% in both groups}
-  The triple interaction compares workers in the same employment relationship
-  and with the same pension contribution status.
-  \medskip
-  \begin{center}
-    \begin{tabular}{@{}lcc@{}}
-      \toprule
-      & \multicolumn{2}{c}{Earnings shortfall for solo workers relative to 101+} \\
-      \cmidrule(l){2-3}
-      Status in employment & Formal & Informal \\
-      \midrule
-      Private-sector employees & \textbf{14.0\%} [10.6, 17.2] & \textbf{14.1\%} [10.4, 17.7] \\
-      Own-account workers & 35.0\% [28.8, 40.7] & 31.6\% [27.9, 35.1] \\
-      \bottomrule
-    \end{tabular}
-  \end{center}
-  \small Brackets give 95\% confidence intervals.
-  \medskip
-
-  \normalsize Within both formal and informal employment, the gap for
-  own-account workers is more than twice the gap for private employees.
-  \source{Paper Table~\paperref{tab:status-premiums} and Figure~\paperref{fig:status-formality-premiums}. Confidence intervals from the pooled M2 contrasts.}
+\begin{frame}{\insertsectionhead}{The common gradient in hourly earnings relative to 101+ \hfill Table~\paperref{tab:firm-size-local-geography-robustness}}
+  \resulttable[\footnotesize]{common_geography}
+  \small Solo workers earn 64.2\% less per hour before controls (Table~\paperref{tab:firm-size-wage-premium-regressions}). With the controls in Equation~(\paperref{eq:common-premium-geography}), column (4) gives \(-0.343\), or \idea{29.1\% less per hour} than comparable 101+ workers.
+  \note{The percentage shortfall is \(100(1-\exp(\widehat\beta_{\rm solo}))\). Parentheses contain clustered standard errors.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Earlier Colombian surveys also found a size premium}
@@ -62,25 +15,48 @@
   \source{Ortiz, Uribe and Badillo (2009), Table 2, $100(1-\exp(-0.4103))$. Paper Table~\paperref{tab:firm-size-local-geography-robustness}.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{How does Colombia compare with the international literature?}
-  An elasticity measures the percent difference in hourly pay associated with a 1\% difference in firm size.
-  \medskip
-  \begin{center}
-    \begin{tabular}{@{}lrr@{}}
-      \toprule
-      Wage elasticity & Colombia & Literature mean \\
-      \midrule
-      Without worker controls & 0.205 & 0.062 \\
-      With controls, common slope & \textbf{0.060} & \textbf{0.036} \\
-      \addlinespace
-      \quad Formal workers & 0.041 & \\
-      \quad Informal workers & 0.097 & \\
-      \bottomrule
-    \end{tabular}
-  \end{center}
-  \small Literature means are from Diegmann, Müller and Schoefer (2026).
-  The Colombian estimates assign a worker count to each survey size category, including 150 for 101+. Samples and controls vary across studies.
-  \source{Paper Table~\paperref{tab:preferred-elasticities}. The last two slopes come from one regression that interacts log assigned size with formality.}
+\begin{frame}{\insertsectionhead}{The solo earnings gap is larger in informal jobs \hfill Figure~\paperref{fig:preferred-formality-premium}}
+  {\centering\includegraphics[width=\textwidth,height=.65\paperheight,keepaspectratio]{status_M0_comparison_en.png}\par}
+  \smallskip
+  \small Equation~(\paperref{eq:main}) compares solo workers with 101+ workers of the same formality. The solo shortfall is \idea{14.7\%} for formal workers and \idea{27.0\%} for informal workers. Bars show 95\% confidence intervals.
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{How does Colombia compare with the international literature? \hfill Table~\paperref{tab:preferred-elasticities}}
+  \resulttable{preferred_elasticities}
+  \small With controls, a 1\% increase in firm size is associated with \idea{0.060\%} higher hourly earnings in Colombia. The average estimate across studies with worker controls is \idea{0.036\%}.
+  \note{We assign a worker count to each survey size category, including 150 for 101+. Formal and informal elasticities come from a single regression. Samples and controls vary across studies.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{How does the solo earnings gap vary by status in employment? \hfill Table~\paperref{tab:status-premiums}}
+  \resulttable{solo_by_status}
+  {\small Under M2, Equation~(\paperref{eq:status-size-formality}), the solo shortfall is about \idea{14\%} for private employees and \idea{over 30\%} for own-account workers in both groups. M1 pools the groups within each employment category.\par}
+  \smallskip
+  {\footnotesize In Figures~\paperref{fig:m2-coefficients-formal} and~\paperref{fig:m2-coefficients-informal}, \(N\) counts survey responses across all sizes. Diamonds mark 101+. Open symbols flag fewer than 30 observations or fewer than 10 clusters at either size. Triangles flag government employees and employers reporting solo work.\par}
+  \note{Dashes mark solo comparisons for government employees and employers or a comparison with too few observations or clusters.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients for formal workers (1/2) \hfill Figure~\paperref{fig:m2-coefficients-formal}}
+  \coefficientpanels{17bp 357bp 4bp 22bp}{m2_coefficients_formal.pdf}
+  {\footnotesize Solo shortfalls are \idea{14.0\%} for private employees and \idea{35.0\%} for own-account workers.\par}
+  \note{Equation~(\paperref{eq:status-size-formality}). Each panel reports the unweighted number of observations across all firm sizes. Open symbols mark comparisons with fewer than 30 observations or fewer than 10 clusters at either size. The 101+ reference contains only 18 formal domestic workers.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients for formal workers (2/2) \hfill Figure~\paperref{fig:m2-coefficients-formal}}
+  \coefficientpanels{17bp 65bp 4bp 317bp}{m2_coefficients_formal.pdf}
+  {\footnotesize In 11--19 units, formal employers earn \idea{36.5\% less} than in 101+ units.\par}
+  \note{Diamonds mark 101+. Triangles flag government employees and employers who report working alone. The vertical scale varies by employment category but is the same for each category in both figures.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients for informal workers (1/2) \hfill Figure~\paperref{fig:m2-coefficients-informal}}
+  \coefficientpanels{17bp 357bp 4bp 22bp}{m2_coefficients_informal.pdf}
+  {\footnotesize Solo shortfalls are \idea{14.1\%} for private employees and \idea{31.6\%} for own-account workers.\par}
+  \note{Equation~(\paperref{eq:status-size-formality}). Informal government employees report no current pension contribution. The 101+ reference contains only nine informal domestic workers.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients for informal workers (2/2) \hfill Figure~\paperref{fig:m2-coefficients-informal}}
+  \coefficientpanels{17bp 65bp 4bp 317bp}{m2_coefficients_informal.pdf}
+  {\footnotesize Informal day laborers earn \idea{16.7\% less} when working alone than in 101+ units.\par}
+  \note{N counts observations across all sizes in the panel. Open symbols flag sparse comparisons. Triangles mark solo observations for employers and government employees.}
 \end{frame}
 
 \subsection{Reallocation and productivity}
@@ -95,35 +71,19 @@
   \source{Paper Section~\paperref{subsec:income-counterfactual-method}. The calculation weights each worker's predicted weekly earnings by their survey expansion factor.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Changing scale alone raises predicted weekly income by 19.7\%}
-  Percentage change in \textbf{mean weekly labor income across all workers}, 2025
-  \medskip
-  \begin{center}
-    \input{Slides/generated/income_movers}
-  \end{center}
-  \medskip
-  In the last row, 17.00 million workers change size or formality.
-  Their mean predicted weekly income rises by 76.6\%. Own-account workers account for 28.8 percentage points of the gain across all workers.
-  \note{Requiring at least 30 destination observations in the same economic activity and region leaves more workers in their original jobs. The joint gain then falls to 26.1\% using pooled observations, or 6.3\% using only 2025 observations.}
-  \source{Paper Tables~\paperref{tab:income-counterfactuals-2025} and~\paperref{tab:status-income-contributions}. The first row combines the two disjoint moves to 101+ at unchanged formality using their common all-worker baseline.}
+\begin{frame}{\insertsectionhead}{How much would mean weekly labor income rise in 2025? \hfill Table~\paperref{tab:income-counterfactuals-2025}}
+  \resulttable{reallocation_2025}
+  \small Under M2, a change in size alone raises mean weekly income by \idea{19.7\%} across all workers. Assigning everyone to formal 101+ jobs raises it by \idea{44.9\%}.
+  \note{The size-only result adds the two disjoint moves to 101+ at unchanged formality, using unrounded values and a common all-worker baseline. In the joint scenario 17.00 million workers move and their mean weekly income rises by 76.6 percent.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{How much of the productivity gap would that close?}
-  GDP per hour at purchasing power parity (United States = 100). OECD, 2024 data.
-  \medskip
-  \begin{center}
-    \begin{tabular}{@{}ll@{}}
-      Colombia, observed in 2024 & \talkbar{22.2}{cjcgray}{22.2} \\
-      Colombia, all in 101+ at current formality & \talkbar{26.6}{cjcblue}{26.6} \\
-      Colombia, all formal in 101+ units & \talkbar{32.2}{cjcblue}{\textbf{32.2}} \\
-      United States & \talkbar{100}{cjcgray}{100} \\
-    \end{tabular}
-  \end{center}
-  \medskip
-  \small Suppose output per hour rose in the same proportion as predicted labor
-  income. Even the joint assignment would close only 10 of the initial 77.8 points.
-  \idea{About 87\% of the productivity gap would remain.}
-  \source{OECD Compendium of Productivity Indicators 2026, Figure 2.1. GDP per hour at purchasing power parity in 2024. The scenarios apply 2025 income gains to that benchmark.}
+\begin{frame}{\insertsectionhead}{How much of the Colombia--US productivity gap would that close?}
+  \begin{itemize}\setlength\itemsep{.6em}
+    \item In 2024, Colombia produced \idea{22.2\%} as much per hour worked as the United States, measured at purchasing power parity (OECD).
+    \item Suppose output per hour rose in proportion to the predicted income gains. Moving everyone to 101+ firms at their current formality would bring Colombia to \idea{26.6\% of the US level}.
+    \item If everyone also worked formally, Colombia would reach \idea{32.2\% of the US level}. That closes 10 of the initial 77.8 percentage points. About \idea{87\% of the productivity gap} would remain.
+  \end{itemize}
+  \source{Paper discussion and OECD Compendium of Productivity Indicators 2026, Figure 2.1. The scenarios apply 2025 income gains to the 2024 productivity benchmark.}
 \end{frame}
 
 \section{Conclusions}

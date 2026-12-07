@@ -1,4 +1,4 @@
-"""Export the paper's current tables to Beamer without copying estimates by hand.
+"""Export the paper's current equations, figures and tables to Beamer.
 
 Run after compiling main.tex, then compile presentacion_javeriana.tex.
 Generated TeX is committed, so Overleaf does not need Python.
@@ -13,6 +13,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "Slides/generated"
 SOURCES = {}
+TALK_EQUATIONS = {
+    "eq:common-premium-geography": "equation_common",
+    "eq:main": "equation_formality",
+    "eq:status-size-formality": "equation_status_formality",
+}
 
 
 def group(text, start):
@@ -187,10 +192,19 @@ def main():
     reference_tex += [r"\expandafter\def\csname paperref@" + key + r"\endcsname{" + value + "}"
                       for key, value in refs.items()]
     (OUT / "paper_references.tex").write_text("\n".join(reference_tex) + "\n", encoding="utf-8")
+    for label, name in TALK_EQUATIONS.items():
+        equation = re.search(
+            r"\\begin\{equation\}\s*\\label\{" + re.escape(label) + r"\}\s*(.*?)\s*\\end\{equation\}",
+            expanded, re.S,
+        )
+        if equation is None or label not in refs:
+            raise ValueError(f"Missing manuscript equation {label}")
+        (OUT / f"{name}.tex").write_text(equation[1] + "\n", encoding="utf-8")
     aliases = {
         "tab:firm-size-wage-premium-regressions": "sequential_controls.tex",
         "tab:firm-size-local-geography-robustness": "common_geography.tex",
         "tab:preferred-elasticities": "preferred_elasticities.tex",
+        "tab:income-counterfactuals-2025": "reallocation_2025.tex",
     }
     expected_files = set()
 
@@ -208,6 +222,10 @@ def main():
         if label in aliases:
             assert len(parts) == 1, label
             (OUT / aliases[label]).write_text(resolve(parts[0]) + "\n", encoding="utf-8")
+        if label == "tab:status-premiums":
+            solo, other = parts
+            assert "Solo relative to 101+" in solo and "11--19 relative to 101+" in other
+            (OUT / "solo_by_status.tex").write_text(resolve(solo) + "\n", encoding="utf-8")
         notes_match = re.search(r"\\begin\{minipage\}\{[^}]+\}(.+?)\\end\{minipage\}", block, re.S)
         if notes_match:
             note_text = re.sub(r"^\s*(?:\\footnotesize|\\scriptsize)?\s*(?:Notes:\s*)?", "", notes_match[1])

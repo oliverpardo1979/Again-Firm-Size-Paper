@@ -70,12 +70,18 @@
   \end{frame}
 }
 
-% A common zero and a fixed width per unit within each chart.
-\newcommand{\talkbar}[3]{%
-  \begin{tikzpicture}[x=.057cm,y=1cm,baseline=-.02cm]
-    \fill[#2] (0,-.04) rectangle (#1,.17);
-    \node[anchor=west,inner xsep=4pt,font=\small] at (#1,.065) {#3};
-  \end{tikzpicture}%
+\newcommand{\resulttable}[2][\small]{%
+  {\centering #1\setlength{\tabcolsep}{4pt}%
+    \begin{adjustbox}{max width=\linewidth,max totalheight=.63\paperheight}
+      \input{Slides/generated/#2}
+    \end{adjustbox}\par}
+  \medskip
+}
+
+% Keep both halves of each portrait figure at the same scale on the projector.
+\newcommand{\coefficientpanels}[2]{%
+  {\centering\includegraphics[trim=#1,clip,width=\textwidth,height=.70\paperheight,keepaspectratio]{#2}\par}
+  {\scriptsize Log hourly income gap to 101+ by firm size (workers). Bars show 95\% confidence intervals.\par}
 }
 
 \title{Beyond Formality: The Firm-Size Wage Premium in Colombia}
@@ -142,38 +148,45 @@
   \source{Paper Section~\paperref{sec:data}.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Who reports working alone or in a 101+ unit?}
-  \small Share of workers in each row by reported firm size, 2025
-  \medskip
-  \begin{center}
-    \begin{tabular}{@{}llrr@{}}
-      \toprule
-      Status in employment & Pension contributions & Solo & 101+ \\
-      \midrule
-      Private-sector employees & Yes & 0.1\% & 56.3\% \\
-                               & No  & 0.9\% & 2.4\% \\
-      \addlinespace
-      Own-account workers      & Yes & 38.9\% & 39.1\% \\
-                               & No  & 83.0\% & 0.6\% \\
-      \bottomrule
-    \end{tabular}
-  \end{center}
-  \medskip
-  These two employment categories account for 87.5\% of workers.
-  For an own-account contractor, the GEIH can record the size of the client organization.
-  \source{Weighted GEIH, Table~\paperref{tab:descriptive-status-2008-2025} and Figure~\paperref{fig:firm-size-by-status-formality-2025}. The seven intermediate sizes are included in each row's denominator.}
+\begin{frame}{\insertsectionhead}{Who works at each firm size? \hfill Figure~\paperref{fig:firm-size-by-status-formality-2025}}
+  {\centering\includegraphics[width=\textwidth,height=.69\paperheight,keepaspectratio]{firm_size_by_status_formality_2025_en.pdf}\par}
+  \smallskip
+  {\small In 2025, \idea{83.0\%} of informal own-account workers worked alone. For contractors, reported size can include the client organization.\par}
+  \note{Each row adds to 100 percent across firm sizes. The last column is the number of workers represented by the 2025 expansion weights.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Three ways to compare pay across firm sizes}
-  \begin{itemize}\setlength\itemsep{.35em}
-    \item We estimate \(\log w_i=a_{gfo}+X_i'\gamma+\lambda_{srt}+\varepsilon_i\).
-    \(X_i\) controls for sex, age, age squared, and education. We compare workers within the same economic activity, region, and year.
-    \item \idea{Common gradient.} \(a_{gfo}=\beta_g+\phi f+\rho_o\). The gap between size \(g\) and 101+ is the same for all workers.
-    \item \idea{Size by formality (M0).} \(a_{gfo}=\beta_{gf}+\rho_o\). Each size gap can differ by pension contribution status \(f\).
-    \item \idea{Triple interaction (M2).} Each size gap can also differ by status in employment \(o\). We estimate all \(9\times2\times7\) cell intercepts \(a_{gfo}\) in one regression on 5,426,172 observations.
+\begin{frame}{\insertsectionhead}{One firm-size gradient \hfill Equation~(\paperref{eq:common-premium-geography})}
+  \[
+    \input{Slides/generated/equation_common}
+  \]
+  \begin{itemize}\setlength\itemsep{.45em}
+    \item Each \(\beta_g\) measures the gap in log hourly labor income between workers at size \(g\) and workers in the reference group, firms with \idea{101 or more workers}. This gap is common to all workers.
+    \item \(X_i\) includes sex, age, age squared, and education. \(F_i\) indicates pension contributions and \(\rho_o\) controls for status in employment.
+    \item \(\lambda_{s\times d\times t}\) compares workers in the same economic activity, region, and year.
   \end{itemize}
-  \note{Standard errors are clustered by economic activity--region pair. The reference size is 101+ within each group.}
-  \source{Paper Equations~(\paperref{eq:common-premium-geography}), (\paperref{eq:main}), and (\paperref{eq:status-size-formality}).}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Two firm-size gradients, by formality \hfill Equation~(\paperref{eq:main})}
+  \[
+    \input{Slides/generated/equation_formality}
+  \]
+  \begin{itemize}\setlength\itemsep{.55em}
+    \item \idea{Informal workers} have \(F_i=0\). At size \(g\), their log earnings gap relative to informal workers in 101+ firms is \(\beta_g\).
+    \item \idea{Formal workers} have \(F_i=1\). Their gap relative to formal workers in 101+ firms is \(\beta_g+\theta_g\).
+    \item One regression (M0) estimates both gradients. Within each formality group, the size gaps are common across employment categories.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Fourteen gradients by status in employment and formality \hfill Equation~(\paperref{eq:status-size-formality})}
+  {\small
+  \[
+    \input{Slides/generated/equation_status_formality}
+  \]}
+  \begin{itemize}\setlength\itemsep{.3em}
+    \item \(O_{ik}\) identifies employment category \(k\). Here \(I_i=1-F_i\) indicates informal work. The omitted cell is formal private-sector employees in 101+ firms.
+    \item One regression (M2) estimates seven formal and seven informal gradients on 5,426,172 observations. Each size is compared with 101+ \idea{within the same employment category and formality status}.
+  \end{itemize}
+  \note{The three equations use GEIH expansion weights. Inference clusters standard errors by economic activity and region.}
 \end{frame}
 
 \input{Slides/main_results}

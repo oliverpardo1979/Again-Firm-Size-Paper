@@ -1,19 +1,20 @@
 # Academic presentation
 
-The English presentation has 16 slides for a 20-minute talk, including the title and contents. Open
+The English presentation has 22 slides, including the title and contents. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
 In Overleaf, compile the root file `presentacion_javeriana.tex`. The final slide
 contains the conclusions and can stay on screen for questions.
 
-| Slides | Discussion | Time |
+| Slides | Discussion | Suggested time |
 | --- | --- | --- |
 | 1–2 | Title and contents | ½ min |
-| 3 | Motivation | 1½ min |
-| 4 | Review of Results | 1 min |
-| 5–7 | Methodology, including the GEIH sample and the three wage specifications | 4 min |
-| 8–12 | Results on wage gaps and comparison with the literature | 7½ min |
-| 13–15 | Results on reallocation and the Colombia–US productivity gap | 4½ min |
-| 16 | Conclusions | 1 min |
+| 3–4 | Motivation and review of results | 2½ min |
+| 5–6 | GEIH sample, firm size, status in employment, and pension contributions | 2 min |
+| 7–9 | Three wage equations from the manuscript | 4 min |
+| 10–13 | Common and formality-specific gradients and literature comparisons | 4 min |
+| 14–18 | The solo earnings gap and the formal and informal coefficients for all seven employment categories | 5 min |
+| 19–21 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
+| 22 | Conclusions | 1 min |
 
 The contents slide links to the five main sections. Each substantive slide
 uses the section name as its title, with the specific question or finding
@@ -26,8 +27,15 @@ size with pension contribution status. M2 interacts size, pension contributions,
 and status in employment in one regression. The common-gradient benchmark
 also includes the full controls.
 
-The reallocation slide uses the pooled M2 estimates and the survey weights
-for the 2025 population. Its size-only row combines the formal-to-formal 101+
+The main deck shows the 2025 employment heatmap, the common-gradient regression
+table, the formality figure, the elasticity table, and the solo panel of the
+status-in-employment table. Each of the two seven-panel coefficient figures is
+shown across two slides at the original axis scales. The first slide shows
+private employees, government employees, domestic workers, and own-account
+workers. The second shows employers, day laborers, and other workers.
+
+The reallocation slide presents the paper's full 2025 scenario table. The
+19.7% size-only comparison below it combines the formal-to-formal 101+
 and informal-to-informal 101+ assignments. These groups are disjoint and both
 gains use the same baseline income for all workers. The joint assignment to
 formal 101+ jobs comes directly from its own scenario. The OECD comparison
@@ -57,5 +65,8 @@ latexmk -pdf -usepretex -pretex='\def\showpaperappendix{1}' -jobname=presentacio
 ```
 
 The exporter reads the current manuscript, its compiled labels and the saved
-income results. All TeX inputs needed by Overleaf are committed. The older
+income results. For the three displayed equations, it copies the mathematical
+expressions directly from the manuscript. The validator checks the projected
+figure crops, their survey counts and the PDF contents links when run with
+`--render`. All TeX inputs needed by Overleaf are committed. The older
 manual backup files are retained as sources for earlier versions of the talk.

@@ -8,7 +8,7 @@ import math
 import re
 from pathlib import Path
 
-from build_presentation_assets import ROOT, expand, group
+from build_presentation_assets import ROOT, TALK_EQUATIONS, expand, group
 
 
 def read(path):
@@ -57,45 +57,74 @@ def backup_coverage(paper, manifest):
         assert numbers(body) <= numbers(generated), (entry["label"], numbers(body) - numbers(generated))
 
 
+def validate_primary_sources(methodology, results, paper, manifest):
+    output = ROOT / "Slides/generated"
+    inputs = re.findall(r"\\input\{Slides/generated/(equation_\w+)\}", methodology)
+    assert inputs == list(TALK_EQUATIONS.values()), inputs
+    for label, name in TALK_EQUATIONS.items():
+        body = paper.split(r"\label{" + label + "}", 1)[1].split(r"\end{equation}", 1)[0].strip()
+        assert body == read(output / f"{name}.tex").strip(), label
+
+    # The main deck uses the same table bodies as the numbered paper appendix.
+    tables = {t["label"]: t for t in manifest["tables"]}
+    for alias, label in {
+        "common_geography": "tab:firm-size-local-geography-robustness",
+        "preferred_elasticities": "tab:preferred-elasticities",
+        "solo_by_status": "tab:status-premiums",
+        "reallocation_2025": "tab:income-counterfactuals-2025",
+    }.items():
+        assert re.search(r"\\resulttable(?:\[[^\]]*\])?\{" + alias + r"\}", results), alias
+        first_part = output / f"table_{tables[label]['number']:02d}_1.tex"
+        assert read(output / f"{alias}.tex") == read(first_part).split("\n", 1)[1], alias
+
+    figures = {f["label"]: f["file"] for f in manifest["figures"]}
+    assert "{" + figures["fig:firm-size-by-status-formality-2025"] + "}" in methodology
+    evidence = ["{common_geography}", "{" + figures["fig:preferred-formality-premium"] + "}",
+                "{solo_by_status}", "{" + figures["fig:m2-coefficients-formal"] + "}",
+                "{" + figures["fig:m2-coefficients-informal"] + "}", "{reallocation_2025}",
+                r"\section{Conclusions}"]
+    positions = [results.index(marker) for marker in evidence]
+    assert positions == sorted(positions), "Results must follow the three equations before reallocation."
+
+
 def validate_wages(talk, results):
-    sections = ROOT / "Paper/sections"
     outputs = ROOT / "replication/status_output"
-    common = {r["model"]: float(r["premium"]) for r in csv_rows(ROOT / "replication/regression_output/contrasts.csv")
+    tables = ROOT / "Slides/generated"
+    common = {r["model"]: r for r in csv_rows(ROOT / "replication/regression_output/contrasts.csv")
               if (r["reference"], r["size"], r["parameter"]) == ("101+", "Solo", "common")}
-    for model in ("common1", "common2", "common3", "common4", "geo_common4"):
-        shortfall = f"{-common[model]:.1f}"
-        assert r"\talkbar{" + shortfall + "}" in results, shortfall
+    for model in ("common1", "geo_common4"):
+        assert f"{-float(common[model]['premium']):.1f}\\%" in results
+    assert f"{float(common['geo_common4']['estimate']):.3f}" in results
 
-    labels = {1: "Private-sector employees", 4: "Own-account workers"}
-    solo = [r for r in csv_rows(outputs / "contrasts.csv") if r["size"] == "Solo"
-            and r["reference"] == "101+" and r["clustering"] == "Sector-department"]
-    for r in solo:
-        if r["model"] == "M0":
-            assert f"{-float(r['premium']):.1f}\\% less" in results
-    contrasts = {(int(r["occupation"]), r["formality"]): r for r in solo if r["model"] == "M2"}
-    for code, label in labels.items():
-        row, = [line for line in results.splitlines() if line.strip().startswith(label + " &")]
-        for column, formality in zip(row.split("&")[1:], ("Formal", "Informal")):
-            source = contrasts[code, formality]
-            expected = [f"{-float(source[k]):.1f}" for k in ("premium", "ci_high", "ci_low")]
-            assert re.findall(r"\d+\.\d+", column) == expected, (label, formality)
+    contrasts = [r for r in csv_rows(outputs / "contrasts.csv")
+                 if r["reference"] == "101+" and r["clustering"] == "Sector-department"]
+    for r in contrasts:
+        if r["model"] == "M0" and r["size"] == "Solo":
+            assert f"{-float(r['premium']):.1f}\\%}} for {r['formality'].lower()} workers" in results
+    m2 = {(int(r["occupation"]), r["formality"], r["size"]): float(r["premium"])
+          for r in contrasts if r["model"] == "M2" and r["premium"] != "NA"}
+    solo_table = read(tables / "solo_by_status.tex")
+    for code, label in ((1, "Private-sector employees"), (4, "Own-account workers")):
+        row, = [line for line in solo_table.splitlines() if line.startswith(label + " &")]
+        for column, formality in zip(row.split("&")[2:], ("Formal", "Informal"), strict=True):
+            premium = m2[code, formality, "Solo"]
+            assert f"{premium:.1f}*" in column
+            assert f"{-premium:.1f}\\%" in results
+    for key in ((5, "Formal", "11-19"), (8, "Informal", "Solo")):
+        assert f"{-m2[key]:.1f}\\% less" in results
 
-    cells = [r for r in csv_rows(outputs / "cells_by_year.csv") if int(r["anio"]) == 2025]
-    for code, label in labels.items():
-        start = re.search(re.escape(label) + r"\s*& Yes", talk).start()
-        lines = talk[start:].splitlines()[:2]
-        for line, formal in zip(lines, ("1", "0")):
-            jobs = {int(r["size_id"]): float(r["workers"]) for r in cells
-                    if int(r["occupation"]) == code and r["formal"] == formal}
-            expected = [f"{100 * jobs[i] / sum(jobs.values()):.1f}" for i in (1, 9)]
-            assert re.findall(r"([\d.]+)\\%", line) == expected, (label, formal)
-    statistics = csv_rows(outputs / "model_statistics.csv")
-    model_n, = [int(r["n"]) for r in statistics if r["model"] == "M2"]
+    own_account = [r for r in csv_rows(outputs / "cells_by_year.csv")
+                   if (r["anio"], r["occupation"], r["formal"]) == ("2025", "4", "0")]
+    share = sum(float(r["workers"]) for r in own_account if r["size_id"] == "1")
+    share /= sum(float(r["workers"]) for r in own_account)
+    assert f"{100 * share:.1f}\\%}} of informal own-account workers" in talk
+    model_n, = [int(r["n"]) for r in csv_rows(outputs / "model_statistics.csv") if r["model"] == "M2"]
     assert f"{model_n:,} observations" in talk
 
-    elasticities = read(sections / "regression_preferred_elasticity_table.tex")
-    estimates = re.findall(r" & (0\.\d{3})(?:\*+)? & (?:n\.a\.|\()", elasticities)
-    assert len(estimates) == 6 and all(value in results for value in estimates)
+    elasticities = read(tables / "preferred_elasticities.tex")
+    for specification in ("Common-slope model", "Observable worker controls"):
+        estimate = re.search(specification + r" & (0\.\d+)", elasticities)[1]
+        assert estimate + r"\%" in results
     prior = 100 * (1 - math.exp(-0.4103))
     assert f"{prior:.1f}\\% less per hour" in results
 
@@ -125,13 +154,18 @@ def validate_scenarios(results, income_table):
                 moved_baseline += old
                 moved_income += new
         ratio = new_income / baseline
-        assert f"+{100*(ratio - 1):.1f}\\%" in income_table
+        gain = 100 * (ratio - 1)
         if move_size:
+            assert f"{gain:.1f}\\%" in results
             level = productivity * ratio
-            assert r"\talkbar{" + f"{level:.1f}" + "}" in results
+            assert f"{level:.1f}\\% of the US level" in results
+        if formalize:
+            assignment = "All workers to formal 101+ (M2)" if move_size else "Informal to formal, same size"
+            row, = [line for line in income_table.splitlines() if line.startswith(assignment + " &")]
+            values = re.findall(r"&\s*([\d.]+)", row)
+            assert values == [f"{moved_workers / 1e6:.2f}", f"{100 * (moved_income / moved_baseline - 1):.1f}",
+                              f"{gain:.1f}"], assignment
         if move_size and formalize:
-            assert f"{moved_workers / 1e6:.2f} million workers" in results
-            assert f"{100*(moved_income / moved_baseline - 1):.1f}\\%" in results
             assert f"{100*(100-level)/(100-productivity):.0f}\\% of the productivity gap" in results
 
 
@@ -153,17 +187,19 @@ def validate():
         for frame in frames:
             assert frame.startswith(r"{\insertsectionhead}"), name
             evidence = any(marker in frame for marker in (
-                r"\includegraphics", r"\begin{tabular}", r"\input{Slides/generated/income_movers}"))
+                r"\includegraphics", r"\begin{tabular}", r"\resulttable", r"\coefficientpanels"))
             assert evidence or (r"\begin{itemize}" in frame and r"\item " in frame), name
-    assert r"\input{Slides/generated/income_movers}" in talk
     refs = read(ROOT / "Slides/generated/paper_references.tex")
     for label in re.findall(r"\\paperref\{([^}]+)\}", talk):
         assert f"paperref@{label}\\endcsname" in refs, label
     for source, digest in manifest["summary_sources"].items():
         assert hashlib.sha256((ROOT / source).read_bytes()).hexdigest() == digest, source
-    backup_coverage(expand(ROOT / "main.tex"), manifest)
+    paper = expand(ROOT / "main.tex")
+    backup_coverage(paper, manifest)
+    methodology = dict(zip(sections[1::2], sections[2::2]))["Methodology"]
+    validate_primary_sources(methodology, results, paper, manifest)
     validate_wages(talk, results)
-    validate_scenarios(results, read(ROOT / "Slides/generated/income_movers.tex"))
+    validate_scenarios(results, read(ROOT / "Slides/generated/reallocation_2025.tex"))
     for path in (ROOT / "build/presentacion_javeriana.log", ROOT / "build/talk-backup/presentacion_con_anexo.log"):
         if path.exists():
             defects = re.findall(r".*(?:Overfull|undefined references|Undefined control sequence|Missing character).*", read(path))
@@ -171,7 +207,31 @@ def validate():
     frame_count = talk.count(r"\begin{frame}")
     print(f"PASS: {frame_count} talk slides, contents, five section titles, and bullets on text-only slides.")
     print(f"PASS: {len(manifest['figures'])} current paper figures and {len(manifest['tables'])} tables.")
-    print("PASS: weighted employment composition, wage gaps and intervals, literature benchmarks, M2 reallocations and productivity arithmetic.")
+    print("PASS: three manuscript equations, main tables and figures, GEIH estimates, literature benchmarks, and M2 reallocation arithmetic.")
+
+
+def validate_figure_crops():
+    """Check the original vector art inside each audience-visible crop."""
+    import pypdfium2 as pdfium
+
+    slides = read(ROOT / "Slides/main_results.tex")
+    cells = csv_rows(ROOT / "replication/status_output/cells_pooled.csv")
+    labels = csv_rows(ROOT / "replication/employment_status_labels.csv")
+    for group, formal in (("formal", "1"), ("informal", "0")):
+        filename = f"m2_coefficients_{group}.pdf"
+        crops = re.findall(r"\\coefficientpanels\{([^}]+)\}\{" + re.escape(filename) + r"\}", slides)
+        assert len(crops) == 2, filename
+        with pdfium.PdfDocument(ROOT / "Paper/figures" / filename) as document:
+            page = document[0]
+            words = page.get_textpage()
+            for crop, group_labels in zip(crops, (labels[:4], labels[4:]), strict=True):
+                left, bottom, right, top = [float(v.removesuffix("bp")) for v in crop.split()]
+                text = words.get_text_bounded(left, bottom, page.get_width() - right, page.get_height() - top)
+                assert text.count("Solo") == text.count("101+") == text.count("(N =") == len(group_labels)
+                for label in group_labels:
+                    n = sum(int(r["n"]) for r in cells if r["occupation"] == label["code"] and r["formal"] == formal)
+                    assert f"{label['en']} (N = {n:,})" in text, (filename, label)
+    print("PASS: all 14 plotted groups, sample counts and endpoint labels are inside the projected crops.")
 
 
 def render():
@@ -185,6 +245,14 @@ def render():
     pdf = pdfium.PdfDocument(str(pdf_path))
     reader = PdfReader(pdf_path)
     text_pages = [page.extract_text() or "" for page in reader.pages]
+    headings = [text.splitlines()[0].strip() for text in text_pages]
+    sections = ["Motivation", "Review of Results", "Methodology", "Results", "Conclusions"]
+    links = [ref.get_object()["/A"]["/D"] for ref in reader.pages[1]["/Annots"]]
+    destinations = [reader.get_destination_page_number(reader.named_destinations[link]) for link in links]
+    assert destinations == [headings.index(section) for section in sections]
+    assert headings[-1] == "Conclusions"
+    print("PASS: the five PDF contents links open the first slide of their section.")
+    validate_figure_crops()
     index = []
     for i, text in enumerate(text_pages, 1):
         index.append({"page": i, "title": text.splitlines()[0] if text else ""})
