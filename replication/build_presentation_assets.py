@@ -89,6 +89,7 @@ def merge_se_rows(items):
 
 
 def table_parts(block):
+    block = block.replace(r"\\*", r"\\")
     start = block.index(r"\begin{tabular}") + len(r"\begin{tabular}")
     spec, end = group(block, start)
     body = block[end:block.index(r"\end{tabular}", end)].strip()
@@ -144,99 +145,36 @@ def table_parts(block):
     return output
 
 
-def slide_notes(label, original):
-    stars = r" SEs in parentheses. * $p<0.10$, ** $p<0.05$, *** $p<0.01$."
-    preferred_bases = {
-        "tab:firm-size-local-geography-formality-robustness": "solo",
-        "tab:firm-size-local-geography-formality-robustness-101-reference": "101+",
-        "tab:firm-size-local-geography-formality-robustness-11-19-reference": "11--19",
-    }
-    common_bases = {
-        "tab:firm-size-local-geography-robustness": "solo",
-        "tab:firm-size-local-geography-robustness-101-reference": "101+",
-        "tab:firm-size-local-geography-robustness-11-19-reference": "11--19",
-    }
-    if label in preferred_bases:
-        base = preferred_bases[label]
-        return ("Within-formality log contrasts relative to " + base + " workers. "
-                r"All columns include worker controls and GEIH weights. FE: (1) $s\times t$, "
-                r"(2) $s\times t$ and $d\times t$, (3)--(4) $s\times d\times t$. "
-                "Column (4) adds status in employment and is preferred. "
-                "SEs cluster by sector-department." + stars)
-    if label == "tab:salaried-robustness":
-        return (r"Main rows are log contrasts relative to 11--19 workers within formality. "
-                r"Summary premiums instead use solo work. Same preferred controls and weights. "
-                r"Salaried workers include private, government, and domestic employees and day laborers. "
-                r"SEs cluster by sector-department (559 full-sample, 555 salaried clusters). "
-                r"Equality tests use the full covariance matrix." + stars)
-    if label in common_bases:
-        base = common_bases[label]
-        return ("Common-premium model with " + base + " as the reference. "
-                "All columns include worker characteristics and formality. "
-                r"FE: (1) $s\times t$, (2) $s\times t$ and $d\times t$, "
-                r"(3)--(4) $s\times d\times t$. "
-                "Column (4) adds status in employment. SEs cluster by sector-department." + stars)
-    return original
+def longtable_parts(block):
+    """Use one employment panel per slide, repeating the original column headings."""
+    spec, _ = group(block, block.index(r"\begin{longtable}") + len(r"\begin{longtable}"))
+    header = block[block.index(r"\toprule"):block.index(r"\endfirsthead")]
+    end_footer = r"\endlastfoot" if r"\endlastfoot" in block else r"\endfoot"
+    data = block.split(end_footer, 1)[1].split(r"\end{longtable}", 1)[0]
+    panels = re.split(r"(?=\\multicolumn\{\d+\}\{l\}\{\\textit)", data)
+    return [
+        r"\begin{tabular}{" + spec + "}\n" + header + "\n" +
+        panel.strip().removesuffix(r"\addlinespace").replace(r"\\*", r"\\").strip() +
+        "\n" + r"\bottomrule\end{tabular}"
+        for panel in panels if r"\textit" in panel
+    ]
 
 
-def export_summary_tables():
-    """Use current saved estimates for the mover comparisons in both samples."""
-    scenario_path = ROOT / "replication/output/scenario_results.csv"
-    sample_path = ROOT / "replication/output/sample_audit.csv"
-    salary_path = ROOT / "replication/salaried_extensions_output/income_scenarios.csv"
-    with scenario_path.open(encoding="utf-8", newline="") as stream:
-        scenarios = {(r["scenario"], r["population"]): r for r in csv.DictReader(stream)
-                     if r["support"] == "unrestricted" and r["metric"] == "weekly"
-                     and r["method"] == "predicted_common_smear"}
-    with sample_path.open(encoding="utf-8", newline="") as stream:
-        sample = {r["item"]: float(r["value"]) for r in csv.DictReader(stream)}
-    workers_millions = sample["target_weight_sum"] / 1e6
-    lines = [rf"{{\small Workers represented in 2025: {workers_millions:.1f} million.\par}}",
-             r"\vspace{0.2cm}",
-             r"\begin{tabular}{p{0.36\textwidth}rrr}", r"\toprule",
-             r"Allocation & \shortstack{Workers\\reassigned\\(millions)}"
-             r" & \shortstack{Reassigned workers\\Mean income\\gain (\%)}"
-             r" & \shortstack{All workers\\Total income\\gain (\%)} \\", r"\midrule"]
-    for scenario, label in (
-        ("formalize_same_size", "Informal to formal, same size"),
-        ("formal_to_101", "Formal to formal 101+"),
-        ("informal_to_101", "Informal to informal 101+"),
-        ("combined_formal_101", "All workers to formal 101+"),
-    ):
-        if scenario == "combined_formal_101":
-            lines.append(r"\midrule")
-        movers = float(scenarios[(scenario, "movers")]["gain_pct"])
-        all_workers = float(scenarios[(scenario, "all")]["gain_pct"])
-        moved_share = float(scenarios[(scenario, "all")]["moved_worker_share_pct"])
-        moved_millions = workers_millions * moved_share / 100
-        lines.append(f"{label} & {moved_millions:.2f} & {movers:.1f} & {all_workers:.1f}" + r" \\")
-    lines.append(r"\bottomrule\end{tabular}")
+def export_income_table():
+    """The two size-only moves have disjoint origins and the same income denominator."""
+    path = ROOT / "replication/status_output/income_scenarios.csv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        gains = {r["scenario"]: float(r["gain_pct"]) for r in csv.DictReader(stream)
+                 if r["support"] == "unrestricted" and r["method"] == "predicted"}
+    size_only = gains["formal_to_101"] + gains["informal_to_101"]
+    lines = [r"\begin{tabular}{@{}lr@{}}", r"\toprule", r"Assignment & Change \\",
+             r"\midrule",
+             rf"All workers to 101+, keeping their formality & \textbf{{+{size_only:.1f}\%}} \\",
+             rf"Informal workers to formal jobs, keeping their firm size & +{gains['formalize_same_size']:.1f}\% \\",
+             rf"All workers to formal jobs in 101+ units & \textbf{{+{gains['combined_formal_101']:.1f}\%}} \\",
+             r"\bottomrule", r"\end{tabular}"]
     (OUT / "income_movers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    with salary_path.open(encoding="utf-8", newline="") as stream:
-        salary = {(r["scenario"], r["population"]): r for r in csv.DictReader(stream)
-                  if r["sample"] == "Salaried" and r["support"] == "unrestricted"
-                  and r["metric"] == "weekly" and r["method"] == "predicted"}
-    workers = float(salary[("combined_formal_101", "all")]["workers_total"])
-    lines = [rf"{{\small Salaried workers represented in 2025: {workers / 1e6:.2f} million.\par}}",
-             r"\vspace{0.2cm}", r"\begin{tabular}{p{0.36\textwidth}rrr}", r"\toprule",
-             r"Allocation & \shortstack{Workers\\reassigned\\(millions)}"
-             r" & \shortstack{Reassigned workers\\Mean income\\gain (\%)}"
-             r" & \shortstack{All salaried workers\\Total income\\gain (\%)} \\", r"\midrule"]
-    for scenario, label in (
-        ("formalize_same_size", "Informal to formal, same size"),
-        ("formal_to_101", "Formal to formal 101+"),
-        ("informal_to_101", "Informal to informal 101+"),
-        ("combined_formal_101", "All workers to formal 101+"),
-    ):
-        if scenario == "combined_formal_101":
-            lines.append(r"\midrule")
-        total, moved = salary[(scenario, "all")], salary[(scenario, "movers")]
-        lines.append(f"{label} & {float(total['workers_moved']) / 1e6:.2f}"
-                     f" & {float(moved['gain_pct']):.1f} & {float(total['gain_pct']):.1f}" + r" \\")
-    lines.append(r"\bottomrule\end{tabular}")
-    (OUT / "salaried_income_movers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (scenario_path, sample_path, salary_path)}
+    return {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
 def main():
@@ -253,7 +191,6 @@ def main():
         "tab:firm-size-wage-premium-regressions": "sequential_controls.tex",
         "tab:firm-size-local-geography-robustness": "common_geography.tex",
         "tab:preferred-elasticities": "preferred_elasticities.tex",
-        "tab:salaried-dynamic-comparison": "salaried_dynamics.tex",
     }
     expected_files = set()
 
@@ -262,16 +199,27 @@ def main():
         return re.sub(r"\\cite[tp]\{([^}]+)\}", lambda m: citations[m[1]], text)
 
     entries, frames = [], []
-    for number, match in enumerate(re.finditer(r"\\begin\{table\}.*?\\end\{table\}", expanded, re.S), 1):
+    table_pattern = r"\\begin\{(table|longtable)\}.*?\\end\{\1\}"
+    for number, match in enumerate(re.finditer(table_pattern, expanded, re.S), 1):
         block = match[0]
         label, caption = command(block, "label"), command(block, "caption")
         assert str(number) == refs[label], (number, label, refs[label])
-        parts = table_parts(block)
+        parts = longtable_parts(block) if match[1] == "longtable" else table_parts(block)
         if label in aliases:
             assert len(parts) == 1, label
             (OUT / aliases[label]).write_text(resolve(parts[0]) + "\n", encoding="utf-8")
-        notes_match = re.search(r"Notes:\s*(.*?)\\end\{minipage\}", block, re.S)
-        notes = resolve(notes_match[1].strip()) if notes_match else ""
+        notes_match = re.search(r"\\begin\{minipage\}\{[^}]+\}(.+?)\\end\{minipage\}", block, re.S)
+        if notes_match:
+            note_text = re.sub(r"^\s*(?:\\footnotesize|\\scriptsize)?\s*(?:Notes:\s*)?", "", notes_match[1])
+        else:
+            long_note = re.search(r"\{Notes:\s*(.*?)\}\\\\\\endlastfoot", block, re.S)
+            note_text = long_note[1] if long_note else ""
+        if match[1] == "longtable" and not note_text:
+            source = (ROOT / SOURCES[label]).read_text(encoding="utf-8")
+            after_table = source.split(r"\end{longtable}", 1)[1]
+            if "Notes:" in after_table:
+                note_text = after_table.split("Notes:", 1)[1].split(r"\endgroup", 1)[0]
+        notes = resolve(note_text.strip())
         entry = {"number": number, "label": label, "source": SOURCES[label],
                  "sha256": hashlib.sha256((ROOT / SOURCES[label]).read_bytes()).hexdigest(),
                  "parts": len(parts)}
@@ -281,11 +229,6 @@ def main():
             expected_files.add(filename)
             (OUT / filename).write_text("% Generated from " + SOURCES[label] + "\n" + resolve(tabular) + "\n", encoding="utf-8")
             suffix = f" ({i}/{len(parts)})" if len(parts) > 1 else ""
-            comparison = "Comparison specification. " if label.startswith((
-                "tab:firm-size-wage-premium-regressions-", "tab:firm-size-local-geography-robustness-",
-                "tab:formality-interaction-coefficients", "tab:firm-size-premium-trend-test"
-            )) or label in {"tab:formal-101-contrasts", "tab:formal-wage-gap-by-size",
-                           "tab:firm-size-elasticity-benchmark"} else ""
             frame = (r"\begin{frame}{Paper Table " + str(number) + suffix + "}\n"
                      + r"\begin{minipage}{\textwidth}\small\textbf{" + resolve(caption) + "}"
                      + r"\end{minipage}\par\vspace{0.15cm}" + "\n"
@@ -294,12 +237,12 @@ def main():
                      + r"\begin{adjustbox}{max width=\textwidth,max totalheight=0.64\textheight}" + "\n"
                      + r"\input{Slides/generated/" + filename + "}\n"
                      + r"\end{adjustbox}\endgroup\par\vspace{0.10cm}" + "\n"
-                     + r"{\fontsize{6.5}{7.5}\selectfont\raggedright " + comparison + slide_notes(label, notes) + r"\par}" + "\n"
+                     + r"{\fontsize{6.5}{7.5}\selectfont\raggedright " + notes + r"\par}" + "\n"
                      + r"\note{" + notes + "}\n"
                      + r"\end{frame}" + "\n")
             frames.append(frame)
 
-    figures = []
+    figures, figure_frames = [], []
     for number, match in enumerate(re.finditer(r"\\begin\{figure\}.*?\\end\{figure\}", expanded, re.S), 1):
         label = command(match[0], "label")
         name = re.search(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", match[0])[1]
@@ -307,6 +250,13 @@ def main():
         assert str(number) == refs[label]
         assert (ROOT / "Paper/figures" / name).exists(), name
         figures.append({"number": number, "label": label, "file": name})
+        caption = resolve(command(match[0], "caption"))
+        figure_frames.append(
+            rf"\begin{{frame}}{{Paper Figure {number}}}" + "\n" +
+            rf"{{\small\textbf{{{caption}}}\par}}" + "\n" + r"\medskip\centering" + "\n" +
+            rf"\includegraphics[width=.98\textwidth,height=.73\textheight,keepaspectratio]{{{name}}}" +
+            "\n" + r"\end{frame}" + "\n")
+    (OUT / "all_paper_figures.tex").write_text("\n".join(figure_frames), encoding="utf-8")
     (OUT / "all_paper_tables.tex").write_text("% Generated by replication/build_presentation_assets.py\n" + "\n".join(frames), encoding="utf-8")
     # Remove only obsolete files owned by this exporter after table renumbering.
     for stale in OUT.glob("table_[0-9][0-9]_*.tex"):
@@ -314,7 +264,7 @@ def main():
             assert stale.resolve().parent == OUT.resolve()
             assert stale.read_text(encoding="utf-8").startswith("% Generated from ")
             stale.unlink()
-    summary_sources = export_summary_tables()
+    summary_sources = export_income_table()
     (OUT / "coverage.json").write_text(json.dumps({
         "tables": entries, "figures": figures, "summary_sources": summary_sources
     }, indent=2) + "\n", encoding="utf-8")

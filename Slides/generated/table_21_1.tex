@@ -1,22 +1,18 @@
-% Generated from Paper/sections/regression_local_geography_robustness_101_reference_table.tex
-\begin{tabular}{lcccc}
+% Generated from Paper/sections/regression_inference_clustering_table.tex
+\begin{tabular}{@{}p{0.40\textwidth}rrrrr@{}}
 \toprule
-    & \multicolumn{4}{c}{Dependent variable: log real hourly labor income} \\
-    \cmidrule(lr){2-5}
-    & (1) & (2) & (3) & (4) \\
+    Contrast & Estimate & $p$ (IR) & $p$ (Ind.) & $p$ (Reg.) & $p$ (I+R) \\
     \midrule
-Firm size: Solo & -0.372*** \sereg{0.024} & -0.352*** \sereg{0.024} & -0.337*** \sereg{0.024} & -0.343*** \sereg{0.022} \\
-Firm size: 2-3 & -0.179*** \sereg{0.018} & -0.178*** \sereg{0.018} & -0.165*** \sereg{0.017} & -0.242*** \sereg{0.016} \\
-Firm size: 4-5 & -0.056*** \sereg{0.013} & -0.066*** \sereg{0.014} & -0.056*** \sereg{0.014} & -0.117*** \sereg{0.014} \\
-Firm size: 6-10 & -0.049*** \sereg{0.012} & -0.063*** \sereg{0.013} & -0.053*** \sereg{0.013} & -0.078*** \sereg{0.012} \\
-Firm size: 11-19 & -0.062*** \sereg{0.014} & -0.072*** \sereg{0.015} & -0.064*** \sereg{0.015} & -0.071*** \sereg{0.013} \\
-Firm size: 20-30 & -0.090*** \sereg{0.014} & -0.100*** \sereg{0.015} & -0.091*** \sereg{0.014} & -0.082*** \sereg{0.012} \\
-Firm size: 31-50 & -0.090*** \sereg{0.012} & -0.096*** \sereg{0.014} & -0.088*** \sereg{0.013} & -0.076*** \sereg{0.011} \\
-Firm size: 51-100 & -0.072*** \sereg{0.012} & -0.079*** \sereg{0.013} & -0.070*** \sereg{0.012} & -0.058*** \sereg{0.011} \\
-\midrule
-    Worker and formality controls & Yes & Yes & Yes & Yes \\
-Status-in-employment controls & No & No & No & Yes \\
-Fixed effects & $s\times t$ & $s\times t$, $d\times t$ & $s\times d\times t$ & $s\times d\times t$ \\
-Observations & 5,426,316 & 5,426,316 & 5,426,174 & 5,426,174 \\
-$R^2$ & 0.391 & 0.410 & 0.420 & 0.435\\
+\multicolumn{6}{l}{\textit{A. Within-formality log-wage gaps}} \\
+Formal solo/101+ & -0.159 & $<0.001$ & 0.0955 & $<0.001$ & 0.0741 \\
+Informal solo/101+ & -0.315 & $<0.001$ & $<0.001$ & $<0.001$ & $<0.001$ \\
+Formal minus informal, solo/101+ & 0.156 & $<0.001$ & 0.0698 & $<0.001$ & 0.0566 \\
+Formal 2--3/101+ & -0.234 & $<0.001$ & $<0.001$ & $<0.001$ & $<0.001$ \\
+Formal 4--5/101+ & -0.182 & $<0.001$ & $<0.001$ & $<0.001$ & $<0.001$ \\
+Formal 6--10/101+ & -0.146 & $<0.001$ & $<0.001$ & $<0.001$ & $<0.001$ \\
+Formal 11--19/101+ & -0.118 & $<0.001$ & $<0.001$ & $<0.001$ & $<0.001$ \\
+Formal 20--30/101+ & -0.116 & $<0.001$ & $<0.001$ & $<0.001$ & $<0.001$ \\
+Formal 31--50/101+ & -0.095 & $<0.001$ & 0.0012 & $<0.001$ & $<0.001$ \\
+Formal 51--100/101+ & -0.070 & $<0.001$ & 0.0042 & $<0.001$ & 0.0016 \\
+Informal 11--19/101+ & 0.040 & 0.0172 & 0.1915 & 0.0017 & 0.1509\\
 \bottomrule\end{tabular}

@@ -4,259 +4,266 @@
       "number": 1,
       "label": "tab:descriptive-core-size-2008-2025",
       "source": "Paper/sections/descriptive_core_size_2008_2025_table.tex",
-      "sha256": "a3980a58dec33d779cec07ac8baca378899792c4e24f7af956602b86be4fc941",
+      "sha256": "174bb38b8e377a9b9d7f6df5479f0c00d4859f52e03ee4c3fbe555dc8a2f78cf",
       "parts": 1
     },
     {
       "number": 2,
-      "label": "tab:descriptive-wage-gaps-2025",
-      "source": "Paper/sections/descriptive_wage_gaps_2025_table.tex",
-      "sha256": "5db18525ff4eadf14e2d72fddd7d725ccee936f4c9293b45edd01c33d692b282",
-      "parts": 3
-    },
-    {
-      "number": 3,
-      "label": "tab:descriptive-worker-characteristics-2025",
-      "source": "Paper/sections/descriptive_worker_characteristics_2025_table.tex",
-      "sha256": "af1ee2612a226f79f103f4f4e6954a7f7ffba5a0f07233565898f618d80145e5",
+      "label": "tab:descriptive-status-2008-2025",
+      "source": "Paper/sections/descriptive_status_2008_2025_table.tex",
+      "sha256": "605233fd74d60292d971efaf89b4b8b2a9218270548c7a91f6a312cf4f9b69df",
       "parts": 1
     },
     {
+      "number": 3,
+      "label": "tab:descriptive-wage-gaps-2025",
+      "source": "Paper/sections/descriptive_wage_gaps_2025_table.tex",
+      "sha256": "458dc435c7e2669f39e484bdaee3ff9fcd81dffaac9898013d34b835c530013d",
+      "parts": 3
+    },
+    {
       "number": 4,
-      "label": "tab:formal-worker-profile-2025",
-      "source": "Paper/sections/descriptive_formal_worker_profile_2025_table.tex",
-      "sha256": "fbbcdf4729df29cdfe2a4cd975f2c0f2ea898e15c39ea0a5c738f1de1ee5c897",
+      "label": "tab:descriptive-worker-characteristics-2025",
+      "source": "Paper/sections/descriptive_worker_characteristics_2025_table.tex",
+      "sha256": "85ebb9e1cd6e7eecbb9503b2ed8751187f8b3faba86215759fd29707180ec7ed",
       "parts": 1
     },
     {
       "number": 5,
-      "label": "tab:firm-size-wage-premium-regressions",
-      "source": "Paper/sections/regression_firm_size_table.tex",
-      "sha256": "a12b8b32f83248d959d1554b8b0a005e01be87695b83ee4c2107cbc344da4823",
+      "label": "tab:formal-worker-profile-2025",
+      "source": "Paper/sections/descriptive_formal_worker_profile_2025_table.tex",
+      "sha256": "f683d799b4cd56271395cf1db6a9411c7ce0268c9e7f8c131ba33e5c1c4044e8",
       "parts": 1
     },
     {
       "number": 6,
-      "label": "tab:firm-size-local-geography-robustness",
-      "source": "Paper/sections/regression_local_geography_robustness_table.tex",
-      "sha256": "1613bd49958fc0643cd182508f4852a56e9bee696ad644e426e903410a91c00f",
+      "label": "tab:firm-size-wage-premium-regressions",
+      "source": "Paper/sections/regression_firm_size_table.tex",
+      "sha256": "0b9275016f00d8d8f2e00c607a80fc7022705e6fb1785e361be0efa775a1d5cf",
       "parts": 1
     },
     {
       "number": 7,
-      "label": "tab:firm-size-local-geography-formality-robustness",
-      "source": "Paper/sections/regression_local_geography_formality_robustness_table.tex",
-      "sha256": "fed3dc880989590b98062f2b1dae9a912a057a35133bbdc0f43a295f77e3a888",
-      "parts": 2
+      "label": "tab:firm-size-local-geography-robustness",
+      "source": "Paper/sections/regression_local_geography_robustness_table.tex",
+      "sha256": "0451723ea8410b9246b377ecd576e1ed892b66790a30c5b95c021e933af62788",
+      "parts": 1
     },
     {
       "number": 8,
-      "label": "tab:preferred-formality-gap",
-      "source": "Paper/sections/regression_preferred_formality_gap_table.tex",
-      "sha256": "c168b1c77bdee5ef96030bc1feb11899d07965f724d7ce9addf04b90c8fe5c31",
-      "parts": 1
-    },
-    {
-      "number": 9,
-      "label": "tab:salaried-robustness",
-      "source": "Paper/sections/regression_salaried_robustness_table.tex",
-      "sha256": "4a8710bf20a6c0db7953c230acd936ab578c89f5645dec51e0d2dd03d990cc34",
+      "label": "tab:firm-size-local-geography-formality-robustness",
+      "source": "Paper/sections/regression_local_geography_formality_robustness_table.tex",
+      "sha256": "a70c705b5f694b3ba6067b188b8be39ea41a549d9965e1c21faeeedee171421f",
       "parts": 2
     },
     {
-      "number": 10,
-      "label": "tab:salaried-dynamic-comparison",
-      "source": "Paper/sections/regression_salaried_dynamic_comparison_table.tex",
-      "sha256": "ae0203897061eb2c5233db328de13ce645a1156cb647d68b365afe6d43a36468",
+      "number": 9,
+      "label": "tab:preferred-formality-gap",
+      "source": "Paper/sections/regression_preferred_formality_gap_table.tex",
+      "sha256": "e6be7051daa622681a20f605c9f633b288808990e7365a836ebc20ea46ab5aca",
       "parts": 1
     },
     {
+      "number": 10,
+      "label": "tab:status-premiums",
+      "source": "Paper/sections/status_premiums_table.tex",
+      "sha256": "a82fbdcabbff8475a43a7e4d3032569d221a2d60d69f31cc6c581b9ca73a3ba5",
+      "parts": 2
+    },
+    {
       "number": 11,
-      "label": "tab:salaried-income-comparison",
-      "source": "Paper/sections/income_salaried_comparison_table.tex",
-      "sha256": "e50ccdaa19c69cda95cdffa944083fbf6c1196d0d8e46cdf4d097b6ab688bb0d",
+      "label": "tab:status-endpoints",
+      "source": "Paper/sections/status_endpoint_table.tex",
+      "sha256": "e5f033ff20a3315684eceb97b9a6054218e470b3ebc9aee24c659a99ef1129db",
       "parts": 1
     },
     {
       "number": 12,
-      "label": "tab:preferred-endpoint-changes",
-      "source": "Paper/sections/regression_preferred_endpoint_changes_table.tex",
-      "sha256": "236570505570ad41878d59ca5f2681e5e10c966437175ded3c5de36885ef5ab8",
-      "parts": 2
+      "label": "tab:preferred-elasticities",
+      "source": "Paper/sections/regression_preferred_elasticity_table.tex",
+      "sha256": "5927eecb88c872a3354ea2e3f6775064cc9451f2bcb823e5d36461445203384c",
+      "parts": 1
     },
     {
       "number": 13,
-      "label": "tab:preferred-elasticities",
-      "source": "Paper/sections/regression_preferred_elasticity_table.tex",
-      "sha256": "2a994dfce7e0d090e101915e7afab5d39260429295e94598f005d4889fcb0d85",
+      "label": "tab:income-counterfactuals-2025",
+      "source": "Paper/sections/income_counterfactuals_2025_table.tex",
+      "sha256": "11b9fff3bed895065fcab1b03db7b420455f7bd956b7531d252a5aeec0ef3409",
       "parts": 1
     },
     {
       "number": 14,
-      "label": "tab:income-counterfactuals-2025",
-      "source": "Paper/sections/income_counterfactuals_2025_table.tex",
-      "sha256": "b6df7660f87eb1ac5c3510d40daca57383ac331c58f2554b785f52d09c4ae8e6",
-      "parts": 1
+      "label": "tab:minimum-wage-bunching-2025",
+      "source": "Paper/sections/minimum_wage_bunching_2025_table.tex",
+      "sha256": "3a76bd01b739cad5a7a2080a850cebb8c0aabd548fb531431bcf6238a18dfd4f",
+      "parts": 2
     },
     {
       "number": 15,
-      "label": "tab:minimum-wage-bunching-2025",
-      "source": "Paper/sections/minimum_wage_bunching_2025_table.tex",
-      "sha256": "fbc09a38c08652fc70d0836cd2932ac5e041c005f93c7ba757bc72535ce2de2f",
+      "label": "tab:minimum-wage-monthly-bunching-2025",
+      "source": "Paper/sections/minimum_wage_monthly_bunching_2025_table.tex",
+      "sha256": "7170b7246963ececedb15f418126ea4554b665198eb944bc23c66a29c7b8512f",
       "parts": 2
     },
     {
       "number": 16,
-      "label": "tab:minimum-wage-monthly-bunching-2025",
-      "source": "Paper/sections/minimum_wage_monthly_bunching_2025_table.tex",
-      "sha256": "857d9b74ef40b560743da2b8f927233a2e03b72f623203a6bef9f33cd143611f",
-      "parts": 2
+      "label": "tab:status-cells",
+      "source": "Paper/sections/status_cells_table.tex",
+      "sha256": "f7dc28ec09d029082d646cc51f56861236d23625281656bbcd483610b641097b",
+      "parts": 1
     },
     {
       "number": 17,
-      "label": "tab:preferred-clustering-sensitivity",
-      "source": "Paper/sections/regression_preferred_clustering_table.tex",
-      "sha256": "efb8754b848be29de5fca1ef8c58dc4b514e4c20e1280f6ba99ca9526d71e8da",
-      "parts": 2
+      "label": "tab:status-profiles-101",
+      "source": "Paper/sections/status_profiles_101_table.tex",
+      "sha256": "71472535e759f21ef6ccfd86230fd78dcde5fdcf6191a82629dc420d44276622",
+      "parts": 7
     },
     {
       "number": 18,
-      "label": "tab:preferred-clustering-comparison",
-      "source": "Paper/sections/regression_inference_clustering_table.tex",
-      "sha256": "fab8913c4632bfa278bf010d1d8e8d8fb29eef996c4fd1adf73c88f83eecb7b0",
+      "label": "tab:status-clustering",
+      "source": "Paper/sections/status_clustering_table.tex",
+      "sha256": "34b01789351f13da7b188244b5bbdfd0f961865157cbf9764dbec7066ce46e91",
       "parts": 2
     },
     {
       "number": 19,
-      "label": "tab:firm-size-wage-premium-regressions-101-reference",
-      "source": "Paper/sections/regression_firm_size_table_101_reference.tex",
-      "sha256": "353d0643f916f0e76f430579fe38eba91b66583b3bf04683a2bfb7b53b26f7df",
-      "parts": 1
+      "label": "tab:status-endpoint-clustering",
+      "source": "Paper/sections/status_endpoint_clustering_table.tex",
+      "sha256": "6624a9f4dfd1e5098dfa7f9494b2661f7b8cba628a1c8c5f98db045a42229880",
+      "parts": 2
     },
     {
       "number": 20,
-      "label": "tab:firm-size-wage-premium-regressions-11-19-reference",
-      "source": "Paper/sections/regression_firm_size_table_11_19_reference.tex",
-      "sha256": "8dc08558fba5a07c065ff9df56ec1e1f25e02d5983df56aff358a2a558b892f0",
-      "parts": 1
+      "label": "tab:preferred-clustering-sensitivity",
+      "source": "Paper/sections/regression_preferred_clustering_table.tex",
+      "sha256": "3bf4f8898e67a0b90e3f70a569b649d9a29aa23f39cd7dba2634db61badf0460",
+      "parts": 2
     },
     {
       "number": 21,
-      "label": "tab:firm-size-local-geography-robustness-101-reference",
-      "source": "Paper/sections/regression_local_geography_robustness_101_reference_table.tex",
-      "sha256": "063d50846b9f3b08e9502ee424ebd6528acc8f33e1a59815348bfcc5eb61f634",
-      "parts": 1
+      "label": "tab:preferred-clustering-comparison",
+      "source": "Paper/sections/regression_inference_clustering_table.tex",
+      "sha256": "a84bd383752079a4905f92c0cda7a6b0fae335a07760833a2db3792be25375d3",
+      "parts": 2
     },
     {
       "number": 22,
-      "label": "tab:firm-size-local-geography-robustness-11-19-reference",
-      "source": "Paper/sections/regression_local_geography_robustness_11_19_reference_table.tex",
-      "sha256": "79e403891bf137ee442cffc1735e9fbafb74965bc66b84c6aa5c8908a9f18811",
+      "label": "tab:formality-interaction-coefficients",
+      "source": "Paper/sections/regression_formality_interaction_coefficients_table.tex",
+      "sha256": "3995fecd3141442bdd1db29b982f8581639b1a06ce1388357267d0de49d059f4",
       "parts": 1
     },
     {
       "number": 23,
-      "label": "tab:firm-size-local-geography-formality-robustness-101-reference",
-      "source": "Paper/sections/regression_local_geography_formality_robustness_101_reference_table.tex",
-      "sha256": "33a5a2c8e0b3fe45605aa23215785b4941fa897b405af05d5aeb8f3a839d76c4",
-      "parts": 2
+      "label": "tab:formal-101-contrasts",
+      "source": "Paper/sections/regression_formal_101_contrasts_table.tex",
+      "sha256": "89071417d77f212d6dda46d1a8280e5e159960e84004e8b9b617eda29a34ca39",
+      "parts": 1
     },
     {
       "number": 24,
-      "label": "tab:firm-size-local-geography-formality-robustness-11-19-reference",
-      "source": "Paper/sections/regression_local_geography_formality_robustness_11_19_reference_table.tex",
-      "sha256": "f72c7c9a2af83b0e417b623ef55aeaa024512dfb1ccc438643ea6ab951f5ff54",
-      "parts": 2
+      "label": "tab:formal-wage-gap-by-size",
+      "source": "Paper/sections/regression_formality_gap_by_size_table.tex",
+      "sha256": "9b34516cff55490d5c44141466bfd40cb5cd6b654d494e2aa21a5e4b1bd50413",
+      "parts": 1
     },
     {
       "number": 25,
-      "label": "tab:formality-interaction-coefficients",
-      "source": "Paper/sections/regression_formality_interaction_coefficients_table.tex",
-      "sha256": "b7628944cced85690f30d9825b1837f4a579015ed92417845ce30010370264ca",
+      "label": "tab:firm-size-premium-trend-test",
+      "source": "Paper/sections/regression_firm_size_trend_test.tex",
+      "sha256": "5f6fa127b230bbeda215291965f14dab7f7e15b38fd9b7b1cc01bd513ab67a7c",
       "parts": 1
     },
     {
       "number": 26,
-      "label": "tab:formal-101-contrasts",
-      "source": "Paper/sections/regression_formal_101_contrasts_table.tex",
-      "sha256": "be7ed6385ddc9a714240be39e28a9d41524f4f455e50e18bee28c5def820870d",
+      "label": "tab:firm-size-elasticity-benchmark",
+      "source": "Paper/sections/regression_elasticity_benchmark_table.tex",
+      "sha256": "39527913ebd66ac054a5a8bf1dba68a3ebc0ec0608df2d407eda949ef95184f8",
       "parts": 1
     },
     {
       "number": 27,
-      "label": "tab:formal-wage-gap-by-size",
-      "source": "Paper/sections/regression_formality_gap_by_size_table.tex",
-      "sha256": "8fc11d51afe2be056d1d00184e72a8e6df0cec9e8b44f9ba9daba70f21a04d8b",
+      "label": "tab:polynomial-size-profile",
+      "source": "Paper/sections/regression_preferred_quadratic_table.tex",
+      "sha256": "ae381abe620061ff090ef1c501c666c0f0718e30d6feb51b3a816b8f3ffea4ee",
       "parts": 1
     },
     {
       "number": 28,
-      "label": "tab:formality-interaction-coefficients-101-reference",
-      "source": "Paper/sections/regression_formality_interaction_coefficients_101_reference.tex",
-      "sha256": "fbddef75a00211fb1d7f354180803889db57e3b75205079cba4b6713c9229f18",
+      "label": "tab:quadratic-preferred-sensitivity",
+      "source": "Paper/sections/regression_preferred_quadratic_sensitivity_table.tex",
+      "sha256": "9456a646bf23a786b160806710fe40d1e5cf6b6118ba984bf79458cf28a4855f",
       "parts": 1
     },
     {
       "number": 29,
-      "label": "tab:formality-interaction-coefficients-11-19-reference",
-      "source": "Paper/sections/regression_formality_interaction_coefficients_11_19_reference.tex",
-      "sha256": "d7bc22cd6b2cb4d518b4c8f4e89a86e108315c895f1d1b2a3f8ddabde9e86b8e",
+      "label": "tab:income-counterfactual-sensitivity",
+      "source": "Paper/sections/income_counterfactual_sensitivity_table.tex",
+      "sha256": "be162cc52a514b1545a2179f8aec0ba735137243d2b49c5899d693bcb50a6404",
       "parts": 1
     },
     {
       "number": 30,
-      "label": "tab:firm-size-premium-trend-test",
-      "source": "Paper/sections/regression_firm_size_trend_test.tex",
-      "sha256": "e561611ceea23fb91f398b8941c346229d3df46f8caa12addef90bb454475afc",
+      "label": "tab:status-income-contributions",
+      "source": "Paper/sections/status_income_contributions_table.tex",
+      "sha256": "a51c6d541ef2c96f0b524a708a35aa8dc02e01aac35aae05a34f5a85bb3be5f4",
       "parts": 1
     },
     {
       "number": 31,
-      "label": "tab:firm-size-premium-trend-test-101-reference",
-      "source": "Paper/sections/regression_firm_size_trend_test_101_reference.tex",
-      "sha256": "35052bcaf3d3284bcb56ba46550bea6665fb77a802d4e56181c59da79a6b2b43",
+      "label": "tab:income-counterfactual-support",
+      "source": "Paper/sections/income_counterfactual_support_table.tex",
+      "sha256": "910395349359cd80b0985378c0539dddef3c3984af425e9a639bc8fc6ca71efc",
       "parts": 1
     },
     {
       "number": 32,
-      "label": "tab:firm-size-premium-trend-test-11-19-reference",
-      "source": "Paper/sections/regression_firm_size_trend_test_11_19_reference.tex",
-      "sha256": "48589c32a1c7c7c20b443deae3cf691d416835d0aa467afef830ceaafd3ef3c8",
+      "label": "tab:own-account-private",
+      "source": "Paper/sections/own_account_private_table.tex",
+      "sha256": "a165fef05adc3d9ffd4bc03f5fbd1c79a14d3342bce48e9eaf3a20921308e90f",
       "parts": 1
     },
     {
       "number": 33,
-      "label": "tab:firm-size-elasticity-benchmark",
-      "source": "Paper/sections/regression_elasticity_benchmark_table.tex",
-      "sha256": "3c126f1daa0dcebc52056b8467239c95fcec84888c7794389242bd2b1c691249",
+      "label": "tab:upper-tail-period",
+      "source": "Paper/sections/upper_tail_period_table.tex",
+      "sha256": "ca7a1d6c9c7ef89b3d0c95c20ee124cd751270aae201f162523e63e0095fd0a6",
       "parts": 1
     },
     {
       "number": 34,
-      "label": "tab:polynomial-size-profile",
-      "source": "Paper/sections/regression_preferred_quadratic_table.tex",
-      "sha256": "3edc61d96e9f267747d94c18ac2c6f40a59686c8edb907d780372f0041617c99",
+      "label": "tab:upper-tail-support",
+      "source": "Paper/sections/upper_tail_support_table.tex",
+      "sha256": "539f3968aec7ac6429ac603697c276cb3d163214a190c3174ce90b06cb160740",
       "parts": 1
     },
     {
       "number": 35,
-      "label": "tab:quadratic-preferred-sensitivity",
-      "source": "Paper/sections/regression_preferred_quadratic_sensitivity_table.tex",
-      "sha256": "4a2a967f1d7ef01ba6483a72aa26027006072f039c5b88875ec55d0b3c78a1a2",
-      "parts": 1
+      "label": "tab:upper-tail-profiles",
+      "source": "Paper/sections/upper_tail_profiles_table.tex",
+      "sha256": "fd762f5423943d5f695a3370a835ba0f4fd88a10bd155d37e4b62b7abd30bed0",
+      "parts": 7
     },
     {
       "number": 36,
-      "label": "tab:income-counterfactual-sensitivity",
-      "source": "Paper/sections/income_counterfactual_sensitivity_table.tex",
-      "sha256": "2f10e45f869043425bd43507f614de95f0c1de702b736792b8ec45d8ee1a3658",
-      "parts": 1
+      "label": "tab:upper-tail-benchmarks",
+      "source": "Paper/sections/upper_tail_benchmarks_table.tex",
+      "sha256": "80784836c18f2276692657df1245c41bee5bff9438fe6a9f9d0b852da0b8deab",
+      "parts": 2
     },
     {
       "number": 37,
-      "label": "tab:income-counterfactual-support",
-      "source": "Paper/sections/income_counterfactual_support_table.tex",
-      "sha256": "ad8ff08900c330c700a8cefb0ceb4a7bed002f93c1ae97b0a968e0a4b23154b0",
+      "label": "tab:upper-tail-dynamics",
+      "source": "Paper/sections/upper_tail_dynamics_table.tex",
+      "sha256": "c67a3a0725fd8a21f47b69f01be1f4d8d1b96c6f8f153e47dcd5cf937d6588aa",
+      "parts": 2
+    },
+    {
+      "number": 38,
+      "label": "tab:upper-tail-scenarios",
+      "source": "Paper/sections/upper_tail_scenarios_table.tex",
+      "sha256": "65556782640f71db9443ab73a0b91f7d9fd911106b28833833878d9211ceacf8",
       "parts": 2
     }
   ],
@@ -268,78 +275,106 @@
     },
     {
       "number": 2,
+      "label": "fig:firm-size-by-status-formality-2025",
+      "file": "firm_size_by_status_formality_2025_en.pdf"
+    },
+    {
+      "number": 3,
       "label": "fig:minwage-distribution-formality-size",
       "file": "fig77_en.png"
     },
     {
-      "number": 3,
+      "number": 4,
+      "label": "fig:minwage-distribution-formality-status",
+      "file": "minimum_wage_by_status_2025_en.pdf"
+    },
+    {
+      "number": 5,
       "label": "fig:income-sex-comparison",
       "file": "fig70_en.png"
     },
     {
-      "number": 4,
+      "number": 6,
       "label": "fig:income-education-comparison",
       "file": "fig72_en.png"
     },
     {
-      "number": 5,
+      "number": 7,
       "label": "fig:income-sector-comparison",
       "file": "fig71_en.pdf"
     },
     {
-      "number": 6,
-      "label": "fig:preferred-formality-premium",
-      "file": "preferred_formality_premiums_en.png"
-    },
-    {
-      "number": 7,
-      "label": "fig:salaried-formality-premium",
-      "file": "salaried_formality_premiums_en.png"
-    },
-    {
       "number": 8,
-      "label": "fig:preferred-formality-endpoints",
-      "file": "preferred_formality_endpoints_en.png"
+      "label": "fig:income-status-comparison",
+      "file": "income_by_status_and_size_en.pdf"
     },
     {
       "number": 9,
-      "label": "fig:preferred-large-firm-dynamics",
-      "file": "preferred_large_firm_dynamics_en.png"
+      "label": "fig:preferred-formality-premium",
+      "file": "status_M0_comparison_en.png"
     },
     {
       "number": 10,
-      "label": "fig:firm-size-wage-premium",
-      "file": "fig57_en.png"
+      "label": "fig:status-formality-premiums",
+      "file": "status_formality_premiums_en.png"
     },
     {
       "number": 11,
-      "label": "fig:firm-size-formality-premium",
-      "file": "fig74_en.png"
+      "label": "fig:status-endpoints",
+      "file": "status_endpoints_en.png"
     },
     {
       "number": 12,
-      "label": "fig:firm-size-wage-premium-over-time",
-      "file": "fig59_en.png"
+      "label": "fig:status-dynamics",
+      "file": "status_dynamics_en.png"
     },
     {
       "number": 13,
-      "label": "fig:adjusted-formality-endpoints",
-      "file": "fig76_en.png"
+      "label": "fig:upper-tail-status-gap",
+      "file": "upper_tail_101_200_vs_201_en.pdf"
     },
     {
       "number": 14,
-      "label": "fig:large-firm-formality-premium-over-time",
-      "file": "fig75_en.png"
+      "label": "fig:m2-coefficients-formal",
+      "file": "m2_coefficients_formal.pdf"
     },
     {
       "number": 15,
+      "label": "fig:m2-coefficients-informal",
+      "file": "m2_coefficients_informal.pdf"
+    },
+    {
+      "number": 16,
+      "label": "fig:firm-size-wage-premium",
+      "file": "fig57_101_en.png"
+    },
+    {
+      "number": 17,
+      "label": "fig:firm-size-formality-premium",
+      "file": "fig74_101_en.png"
+    },
+    {
+      "number": 18,
+      "label": "fig:firm-size-wage-premium-over-time",
+      "file": "fig59_101_en.png"
+    },
+    {
+      "number": 19,
+      "label": "fig:adjusted-formality-endpoints",
+      "file": "fig76_101_en.png"
+    },
+    {
+      "number": 20,
+      "label": "fig:large-firm-formality-premium-over-time",
+      "file": "fig75_101_en.png"
+    },
+    {
+      "number": 21,
       "label": "fig:polynomial-size-profile",
-      "file": "preferred_quadratic_en.png"
+      "file": "preferred_quadratic_101_en.png"
     }
   ],
   "summary_sources": {
-    "replication/output/scenario_results.csv": "91d006f550cdc301c1d5ec7dac37a794667fe0e0a7a3107527dea4a42a070b89",
-    "replication/output/sample_audit.csv": "59e1db8078cfb3e321ff352c439e8b1e508f644c9b3157dde65cfa9c96663368",
-    "replication/salaried_extensions_output/income_scenarios.csv": "0e772c2de655770c061b348230b814cd87b89d81095a355fe5f8886c15f7073e"
+    "replication/status_output/income_scenarios.csv": "cb09c17b33eca4fa63270df6d679989fdf71209c4df14a29f370906668a761d1"
   }
 }

@@ -5,6 +5,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{graphicx}
+\usepackage{tikz}
 \usepackage{xcolor}
 \usepackage{adjustbox}
 \usepackage{appendixnumberbeamer}
@@ -66,6 +67,14 @@
   \end{frame}
 }
 
+% A common zero and a fixed width per unit within each chart.
+\newcommand{\talkbar}[3]{%
+  \begin{tikzpicture}[x=.057cm,y=1cm,baseline=-.02cm]
+    \fill[#2] (0,-.04) rectangle (#1,.17);
+    \node[anchor=west,inner xsep=4pt,font=\small] at (#1,.065) {#3};
+  \end{tikzpicture}%
+}
+
 \title{Beyond Formality: The Firm-Size Wage Premium in Colombia}
 \subtitle{Faculty of Economics}
 \author{Oliver Pardo \and Jorge Orozco}
@@ -92,145 +101,105 @@
 
 \section{Motivation}
 
-\begin{frame}{Motivation}
-  \idea{What can firm-size wage gaps tell us about the scope for higher labor incomes in Colombia?}
-  \vspace{0.3cm}
-  \begin{itemize}
-    \item Employment is concentrated in solo work and micro-firms.
-    \item Larger firms tend to pay more: the firm-size wage premium.
-    \item How much of the premium survives controls?
-    \item Does the conditional premium differ between formal and informal workers?
-    \item Has it increased or decreased between 2008 and 2025?
-    \item What income gains does the premium imply under hypothetical worker reallocations?
+\begin{frame}{Could larger firms close Colombia's productivity gap?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \bigstat{61\%}{of workers in Colombia worked alone or in units with at most ten workers in 2025}{cjcblue}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \bigstat{22.2\%}{Colombia's GDP per hour worked as a share of the US level in 2024}{cjcblue}
+    \end{column}
+  \end{columns}
+  \medskip
+  Eslava and Meléndez (2026) argue that many Colombians work in small,
+  low-productivity units. Limited skills and technology can also keep firms small.
+  \medskip
+
+  \idea{How much more do comparable workers earn per hour in larger firms?}
+  \source{GEIH, Table~\paperref{tab:descriptive-core-size-2008-2025}. OECD (2026), GDP per hour at purchasing power parity.}
+\end{frame}
+
+\begin{frame}{What we find}
+  \begin{itemize}\setlength\itemsep{.65em}
+    \item Workers who report working alone earn \idea{29\% less per hour} than
+      comparable workers in firms with more than 100 workers (101+).
+    \item Allowing the gap to vary by formality gives 27\% for informal workers and 15\% for formal workers. Among
+      \idea{private-sector employees}, it is about \idea{14\%} in both groups.
+    \item Suppose everyone worked formally in a 101+ unit while keeping their status in employment.
+      If output per hour rose in proportion to predicted labor income, Colombia would reach about
+      \idea{one-third of the US level}.
   \end{itemize}
 \end{frame}
 
-\section{Data and Definitions}
+\section{Data and methodology}
 
-\begin{frame}{Data and Definitions}
-  \small
-  \begin{itemize}
-    \item DANE's GEIH household survey, 2008--2025 excluding 2020.
-    \item Workers aged 15 or older with positive income and valid hours in their main job.
-    \item Outcome: real hourly labor income, using income and hours from the main job.
-    \item The full sample includes salaried workers and non-salaried workers, principally own-account workers and employers. We repeat the analysis for salaried workers.
-    \item Nine firm-size categories:  
-    \begin{itemize}
-        \item Solo, 2--3, 4--5, 6--10, 11--19, 20--30, 31--50, 51--100, and 101+.
-    \end{itemize}
-    %\item Solo work describes reported unit size, not necessarily own-account work.
-    \item Formality defined by contribution to pensions.
-  \end{itemize}
-\end{frame}
+\begin{frame}{What the Colombian household survey measures}
+  We use Colombia's national labor force survey (GEIH) for 2008--2019 and 2021--2025.
+  We select workers with positive main-job income and valid hours, and use survey expansion weights.
+  \medskip
 
-\section{Descriptive Statistics}
-
-\begin{frame}{First Fact: Employment Remains Concentrated at the Bottom}
-  %\begin{columns}[T,totalwidth=\textwidth]
-  %  \begin{column}{0.32\textwidth}
-   %   \bigstat{35\%}{of employment in 2025 was solo work}{cjcblue}
-   % \end{column}
-   % \begin{column}{0.32\textwidth}
-   %   \bigstat{61\%}{was in solo work or firms with up to ten workers}{cjcblue}
-   % \end{column}
-   % \begin{column}{0.32\textwidth}
-    %  \bigstat{25\%}{was in firms with 101 or more workers}{cjcgreen}
-    %\end{column}
-  %\end{columns}
-
-  \vspace{0.45cm}
-  \begin{center}
-  \small
-  \begin{tabular}{lrr}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.70\textwidth}@{}}
     \toprule
-    Firm size & Employment share 2008 & Employment share 2025 \\
-    \midrule
-    Solo & 36.4\% & 34.6\% \\
-    2--10 workers & 32.6\% & 26.5\% \\
-    11--100 workers & 12.6\% & 13.7\% \\
-    101+ workers & 18.5\% & 25.2\% \\
+    Firm size & Solo, 2--3, 4--5, 6--10, 11--19, 20--30, 31--50, 51--100, and 101+ workers.\\[.35em]
+    Formality & A worker is formal if they report contributing to a pension.\\[.35em]
+    Status in employment & Private-sector employees, government employees, domestic workers, own-account workers, employers, day laborers, and other workers.\\
     \bottomrule
   \end{tabular}
-  \end{center}
+  \medskip
 
-  \source{Source: authors' calculations using GEIH.}
+  Our outcome is real hourly labor income from the main job, including self-employment earnings.
+  \source{Paper Section~\paperref{sec:data}.}
 \end{frame}
 
-\begin{frame}{Second Fact: Hourly Pay Rises with Firm Size}
-  \idea{In 2025, hourly income in 101+ firms was 2.6 times hourly income among solo workers.}
-
-  \vspace{0.25cm}
+\begin{frame}{Who reports working alone or in a 101+ unit?}
+  \small Share of workers in each row by reported firm size, 2025
+  \medskip
   \begin{center}
-  \small
-  \begin{tabular}{lrrrr}
-    \toprule
-    Firm size & Income 2008 & Income 2025 & Ratio 2025 & Annual growth \\
-    \midrule
-    Solo & 5,179 & 6,394 & 1.0 & 1.2\% \\
-    2--3 & 5,871 & 7,097 & 1.1 & 1.1\% \\
-    6--10 & 7,481 & 9,426 & 1.5 & 1.4\% \\
-    51--100 & 9,918 & 13,039 & 2.0 & 1.6\% \\
-    101+ & 12,757 & 16,549 & 2.6 & 1.5\% \\
-    \addlinespace
-    All workers & 7,525 & 10,103 & 1.6 & 1.7\% \\
-    \bottomrule
-  \end{tabular}
+    \begin{tabular}{@{}llrr@{}}
+      \toprule
+      Status in employment & Pension contributions & Solo & 101+ \\
+      \midrule
+      Private-sector employees & Yes & 0.1\% & 56.3\% \\
+                               & No  & 0.9\% & 2.4\% \\
+      \addlinespace
+      Own-account workers      & Yes & 38.9\% & 39.1\% \\
+                               & No  & 83.0\% & 0.6\% \\
+      \bottomrule
+    \end{tabular}
   \end{center}
-
-  {\small Hourly labor income in constant 2025 pesos.\par}
-  \source{Source: authors' calculations using GEIH.}
+  \medskip
+  These two employment categories account for 87.5\% of workers.
+  For an own-account contractor, the GEIH can record the size of the client organization.
+  \source{Weighted GEIH, Table~\paperref{tab:descriptive-status-2008-2025} and Figure~\paperref{fig:firm-size-by-status-formality-2025}. The seven intermediate sizes are included in each row's denominator.}
 \end{frame}
 
-\begin{frame}{Firm Size and Formality}
-  \centering
-  \includegraphics[width=0.94\textwidth,height=0.79\textheight,keepaspectratio]{fig69_en.png}
-
-  \source{Bubble size represents the employment share within each formality-year group.}
-\end{frame}
-
-\begin{frame}{Why the Raw Relationship Is Not Enough}
-  \idea{Large firms employ a very different workforce.}
-
-  \vspace{0.25cm}
+\begin{frame}{Three ways to compare pay across firm sizes}
+  Each regression compares log hourly earnings within the same economic
+  activity, region, and year, controlling for sex, age, age squared, and education.
+  \medskip
   \begin{center}
-  \small
-  \begin{tabular}{lrrrr}
-    \toprule
-    Firm size & Women & Formal & Higher education & Mean age \\
-    \midrule
-    Solo & 41.3\% & 8.3\% & 16.7\% & 44.5 \\
-    6--10 & 40.5\% & 46.6\% & 29.9\% & 37.0 \\
-    51--100 & 43.7\% & 94.3\% & 53.4\% & 37.5 \\
-    101+ & 45.8\% & 98.0\% & 62.9\% & 38.0 \\
-    \bottomrule
-  \end{tabular}
+    \begin{tabular}{@{}lp{.57\textwidth}@{}}
+      \toprule
+      Firm-size coefficients & Who shares the same gap relative to 101+?\\
+      \midrule
+      Common gradient & All workers. Formality and status in employment shift the pay level.\\[.35em]
+      Size $\times$ formality (M0) & Workers with the same pension contribution status.\\[.35em]
+      Triple interaction (M2) & Workers with both the same pension contribution status and the same status in employment.\\
+      \bottomrule
+    \end{tabular}
   \end{center}
-
-  \vspace{0.25cm}
-  {\small The econometric question is how much of the firm-size premium remains after controlling for these differences.}
-
-  \source{Source: authors' calculations using GEIH, 2025.}
+  \small M2 estimates a separate intercept for each of the $9\times2\times7$ cells in one regression
+  on 5,426,172 observations. Standard errors are clustered by economic activity--region pair.
+  \source{Paper Equations~(\paperref{eq:common-premium-geography}), (\paperref{eq:main}), and (\paperref{eq:status-size-formality}).}
 \end{frame}
-
-\section{Results}
 
 \input{Slides/main_results}
 
-\appendix
-\input{Slides/backup_talk_details}
-\input{Slides/backup_figures}
-\sectionframe{Appendix. Complete Paper Tables}
-\input{Slides/generated/all_paper_tables}
-
-\begin{frame}{Discussion}
-  \vfill
-  \centering
-  {\Large\color{cjcblue}Beyond Formality}\\[0.3cm]
-  {\large The Firm-Size Wage Premium in Colombia}\\[0.6cm]
-  Oliver Pardo \quad | \quad Jorge Orozco\\[0.3cm]
-  \href{mailto:pardoo@javeriana.edu.co}{pardoo@javeriana.edu.co}\\[0.3cm]
-  \small\href{https://github.com/oliverpardo1979/Again-Firm-Size-Paper}{Paper and replication materials}
-  \vfill
-\end{frame}
-
+% Remove the comment on the following line to append the current paper figures and tables for questions.
+%\def\showpaperappendix{1}
+\ifdefined\showpaperappendix
+  \appendix
+  \input{Slides/generated/all_paper_figures}
+  \input{Slides/generated/all_paper_tables}
+\fi
 \end{document}

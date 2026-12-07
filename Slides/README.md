@@ -1,77 +1,56 @@
 # Academic presentation
 
-Compile `presentacion_javeriana.tex` at the repository root in Overleaf.
-The main talk is in English and has 16 slides for a 20-minute presentation,
-followed by 10 minutes for questions. Backup slides retain all paper figures and tables.
-The appendix is excluded from the main-talk slide denominator.
-The `\source{...}` annotations remain in the TeX for traceability but are not
-displayed in the PDF. Regression interpretation notes and appendix table notes
-remain visible.
+The English presentation has 15 slides for a 20-minute talk. Open
+[presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
+In Overleaf, compile the root file `presentacion_javeriana.tex`. The final slide
+contains the conclusions and can stay on screen for questions.
 
-## Main talk and questions
-
-The main talk has no section-divider or separate closing slide. Leave the
-conclusions (slide 16) visible when questions begin.
-
-Shortening means selecting which slides to present, not deleting the others.
-Consider both the main talk and existing backup slides when making the selection.
-Keep unselected slides after the conclusions. The overview, motivation, full
-data slide, roadmap, and contact slide also remain available there.
-The endpoint-comparison and income-scenario setup slides (formerly 14 and 15)
-are commented out in `main_results.tex`, with their code retained.
-
-| Slides | Content | Suggested time |
+| Slides | Discussion | Time |
 | --- | --- | --- |
-| 1--3 | Question, data, and definitions | 2 minutes |
-| 4--7 | Employment, hourly income, formality, and worker composition | 4 minutes |
-| 8--12 | Sequential controls, preferred model, minimum wages, and conditional comparisons | 6 minutes |
-| 13 | Dynamics | 4 minutes |
-| 14 | Income scenarios and results | 2 minutes |
-| 15--16 | Interpretation, policy, and conclusions | 2 minutes |
+| 1–3 | Motivation, Eslava and Meléndez, and preview of results | 3 min |
+| 4–6 | GEIH sample, the three classifications, and the three wage specifications | 4 min |
+| 7–9 | Common size gap, interaction with formality, and triple interaction | 5 min |
+| 10–11 | Earlier Colombian evidence and the international elasticity benchmark | 2½ min |
+| 12–14 | Reallocation to 101+ in 2025 and the Colombia–US productivity comparison | 4½ min |
+| 15 | Conclusions | 1 min |
 
-`backup_talk_details.tex` retains the additional descriptive figures, full
-variable definitions, detailed regression output and equations, and scenario
-support checks. `backup_figures.tex` retains the salaried-worker exercise and
-other comparison specifications. All paper tables follow in the final appendix.
-The salaried-worker appendix includes the dynamic and income-scenario comparisons.
-The main conclusions summarize what this sample restriction changes.
-The international elasticity comparison follows the approximate-elasticity
-specification in `backup_talk_details.tex`.
+## Data and interpretation
 
-## Updating the evidence
+The main size comparisons use 101+ workers as the reference. M0 interacts firm
+size with pension contribution status. M2 interacts size, pension contributions,
+and status in employment in one regression. The common-gradient benchmark
+also includes the full controls.
 
-1. Compile the latest `main.tex` to `build/main.pdf` and `build/main.aux`.
-2. Run `python replication/build_presentation_assets.py`.
-3. Update the narrative and selected results in `Slides/main_results.tex`.
-4. Run `python replication/validate_presentation.py`.
-5. Compile the presentation, check the log, and inspect rendered slides.
+The reallocation slide uses the pooled M2 estimates and the survey weights
+for the 2025 population. Its size-only row combines the formal-to-formal 101+
+and informal-to-informal 101+ assignments. These groups are disjoint and both
+gains use the same baseline income for all workers. The joint assignment to
+formal 101+ jobs comes directly from its own scenario. The OECD comparison
+uses GDP per hour at purchasing power parity in 2024 and assumes that output
+per hour would rise in proportion to predicted labor income.
 
-`Slides/generated/` contains native LaTeX tables exported from the paper's
-included table files, not new estimates. Parenthesized standard errors use a
-smaller font than coefficients. Long tables are split into consecutive slides.
-`coverage.json` records all figure files, table sources, labels, paper numbers,
-and source hashes. Unreferenced or silenced paper tables are not exported.
+## Compiling and updating
 
-The main results proceed from the sequential-controls table to the preferred
-formality interaction with geographic and status-in-employment controls. The intermediate
-geographic-control table and detailed equations are available for questions.
-Paper references in slides use `\paperref{label}`. The exporter obtains their
-numbers from `build/main.aux`, so moving paper tables does not require manually
-renumbering the slides. The main-talk table aliases are also label-based.
+From the repository root:
 
-Generated files are committed so Overleaf needs neither Python nor the raw
-microdata. Figures remain linked to the same English assets used in the paper.
+```sh
+latexmk -pdf -outdir=build main.tex
+python replication/build_presentation_assets.py
+latexmk -pdf -outdir=build presentacion_javeriana.tex
+python replication/validate_presentation.py --render
+cp build/presentacion_javeriana.pdf Slides/presentacion_javeriana.pdf
+```
 
-Bootstrap results are temporarily omitted from both PDFs. The original summary
-slide is retained in `backup_bootstrap.tex`, without an active input. Its old table
-is preserved but is not regenerated or treated as current evidence.
-The paper's bootstrap table and replication outputs are also retained.
-The income summary uses
-`replication/output/scenario_results.csv` and distinguishes the change in mean
-weekly income among reassigned workers from the change in total weekly income
-across all workers. These source hashes are recorded in `coverage.json`.
-The salaried summary uses `replication/salaried_extensions_output/income_scenarios.csv`.
-Both summaries now use main-job income and the corrected sample. The joint
-scenario gives 25.9% for the full-sample total and 12.3% for the salaried total.
-The sector figure is displayed across two slides using the current vector PDF,
-with the shared size axis and bubble legend repeated for the upper panels.
+The optional appendix includes all figures and tables from the current paper,
+including the formal and informal coefficients for all seven employment
+categories. To append it in Overleaf, uncomment the definition of
+`\showpaperappendix` near the end of `presentacion_javeriana.tex`. From the
+command line, compile a separate copy with:
+
+```sh
+latexmk -pdf -usepretex -pretex='\def\showpaperappendix{1}' -jobname=presentacion_con_anexo -outdir=build/talk-backup presentacion_javeriana.tex
+```
+
+The exporter reads the current manuscript, its compiled labels and the saved
+income results. All TeX inputs needed by Overleaf are committed. The older
+manual backup files are retained as sources for earlier versions of the talk.
