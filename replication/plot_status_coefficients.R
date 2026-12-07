@@ -23,7 +23,6 @@ fits$upper <- fits$log_gap + half_width
 # These are the same contrasts and limits shown in percentage units in the tables.
 stopifnot(isTRUE(all.equal(100 * expm1(fits$lower), fits$ci_low)),
           isTRUE(all.equal(100 * expm1(fits$upper), fits$ci_high)))
-ylim <- range(c(0, fits$lower, fits$upper), finite = TRUE)
 colors <- c(Formal = "#0072B2", Informal = "#B5500B")
 for (group in groups) {
   estimates <- subset(fits, formality == group & is.finite(log_gap))
@@ -31,21 +30,26 @@ for (group in groups) {
   anchor$size <- factor("101+", levels = size_levels)
   anchor$log_gap <- 0
   chart <- ggplot(estimates, aes(x = size, y = log_gap)) +
+    # Use both groups' intervals to set the scale for each employment category.
+    geom_blank(data = fits, aes(y = lower)) +
+    geom_blank(data = fits, aes(y = upper)) +
     geom_hline(yintercept = 0, linetype = "dashed", colour = "grey50", linewidth = .35) +
     geom_errorbar(aes(ymin = lower, ymax = upper),
-                  width = .17, linewidth = .43, colour = colors[[group]], na.rm = TRUE) +
-    geom_point(aes(shape = check_solo, fill = small), size = 2, stroke = .65,
+                  width = .26, linewidth = .43, colour = colors[[group]], na.rm = TRUE) +
+    geom_point(aes(shape = check_solo, fill = small), size = 1.2, stroke = .4,
                colour = colors[[group]], na.rm = TRUE) +
     geom_point(data = anchor, shape = 23, size = 2.2, fill = "grey55", colour = "grey35") +
-    facet_wrap(~status, ncol = 2, axes = "all_x", drop = FALSE) +
+    facet_wrap(~status, ncol = 2, scales = "free_y", axes = "all", drop = FALSE) +
     scale_x_discrete(limits = size_levels) +
-    scale_y_continuous(limits = ylim, breaks = scales::breaks_width(.5)) +
+    scale_y_continuous(breaks = scales::breaks_pretty(n = 5)) +
     scale_shape_manual(values = c("FALSE" = 21, "TRUE" = 24), guide = "none") +
     scale_fill_manual(values = c("FALSE" = colors[[group]], "TRUE" = "white"), guide = "none") +
     labs(title = paste(group, "workers"), x = "Firm size (workers)",
          y = "Difference in log hourly labor income relative to 101+",
-         caption = paste("Bars show 95% confidence intervals. Diamonds mark the reference group.",
-                         "Open symbols mark comparisons with fewer than 30 observations\nor fewer than 10 clusters at either size. Triangles mark government employees and employers reporting solo work.")) +
+         caption = paste("Vertical scales vary by employment category. Each category uses the same scale in both figures.",
+                         "Bars show 95% confidence intervals. Diamonds mark 101+. Triangles mark government employees and employers reporting solo work.",
+                         "Open symbols mark comparisons with fewer than 30 observations or fewer than 10 clusters at either size.",
+                         sep = "\n")) +
     theme_classic(base_size = 11) +
     theme(strip.background = element_blank(), strip.text = element_text(face = "bold"),
           panel.grid.major.y = element_line(colour = "grey92", linewidth = .25),
@@ -56,5 +60,5 @@ for (group in groups) {
           plot.caption = element_text(hjust = 0, size = 9, margin = margin(t = 8)),
           plot.caption.position = "plot")
   ggsave(file.path(root, "Paper", "figures", paste0("m2_coefficients_", tolower(group), ".pdf")),
-         chart, device = grDevices::cairo_pdf, width = 8.6, height = 9.1, bg = "white")
+         chart, device = grDevices::cairo_pdf, width = 8.6, height = 9.25, bg = "white")
 }

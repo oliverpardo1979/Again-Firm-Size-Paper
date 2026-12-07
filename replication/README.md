@@ -114,8 +114,9 @@ flagged in the reporting code. An occupied 101+ cell is required to estimate a
 within-group gap. The pooled tables require at least 30 observations
 and ten sector-department clusters at both sizes. The two appendix coefficient
 figures show every estimable M2 contrast, with one panel per employment category.
-They flag small cells and solo government employees or employers. Their shared
-vertical scale is in log points, and 101+ is fixed at zero within each panel.
+They flag small cells and solo government employees or employers. Each employment
+category has its own vertical scale in log points, shared by its formal and
+informal panels. The 101+ reference is fixed at zero in each panel.
 Both figures can be rebuilt from the saved contrasts without the microdata.
 Dynamic figures compare
 11–19 with 101+ for private employees and solo with 101+ for own-account workers.
