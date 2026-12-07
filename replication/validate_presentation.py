@@ -91,12 +91,12 @@ def validate_primary_sources(data, methodology, results, paper, manifest):
     assert positions == sorted(positions), "Results must follow the three equations before reallocation."
 
 
-def validate_wages(talk, results):
+def validate_wages(results):
     outputs = ROOT / "replication/status_output"
     tables = ROOT / "Slides/generated"
     common = {r["model"]: r for r in csv_rows(ROOT / "replication/regression_output/contrasts.csv")
               if (r["reference"], r["size"], r["parameter"]) == ("101+", "Solo", "common")}
-    for model in ("common1", "geo_common4"):
+    for model in ("geo_raw", "geo_worker", "geo_common4"):
         assert f"{-float(common[model]['premium']):.1f}\\%" in results
     assert f"{float(common['geo_common4']['estimate']):.3f}" in results
 
@@ -116,14 +116,6 @@ def validate_wages(talk, results):
             assert f"{-premium:.1f}\\%" in results
     for key in ((5, "Formal", "11-19"), (8, "Informal", "Solo")):
         assert f"{-m2[key]:.1f}\\% less" in results
-
-    own_account = [r for r in csv_rows(outputs / "cells_by_year.csv")
-                   if (r["anio"], r["occupation"], r["formal"]) == ("2025", "4", "0")]
-    share = sum(float(r["workers"]) for r in own_account if r["size_id"] == "1")
-    share /= sum(float(r["workers"]) for r in own_account)
-    assert f"{100 * share:.1f}\\%}} of informal own-account workers" in talk
-    model_n, = [int(r["n"]) for r in csv_rows(outputs / "model_statistics.csv") if r["model"] == "M2"]
-    assert f"{model_n:,} observations" in talk
 
     elasticities = read(tables / "preferred_elasticities.tex")
     for specification in ("Common-slope model", "Observable worker controls"):
@@ -202,7 +194,7 @@ def validate():
     backup_coverage(paper, manifest)
     section_content = dict(zip(sections[1::2], sections[2::2]))
     validate_primary_sources(section_content["Data"], section_content["Methodology"], results, paper, manifest)
-    validate_wages(talk, results)
+    validate_wages(results)
     validate_scenarios(results, read(ROOT / "Slides/generated/reallocation_2025.tex"))
     for path in (ROOT / "build/presentacion_javeriana.log", ROOT / "build/talk-backup/presentacion_con_anexo.log"):
         if path.exists():
@@ -217,9 +209,22 @@ def validate():
 def validate_figure_crops():
     """Check the original vector art inside each audience-visible crop."""
     import pypdfium2 as pdfium
+    from pypdf import PdfReader
 
     slides = read(ROOT / "Slides/main_results.tex")
-    cells = csv_rows(ROOT / "replication/status_output/cells_pooled.csv")
+    outputs = ROOT / "replication/status_output"
+    cells = csv_rows(outputs / "cells_pooled.csv")
+    model_n, = [int(r["n"]) for r in csv_rows(outputs / "model_statistics.csv") if r["model"] == "M2"]
+    assert sum(int(r["n"]) for r in cells) == model_n
+    # Read the employment share from the chart itself, independently of its slide caption.
+    own_account = [r for r in csv_rows(outputs / "cells_by_year.csv")
+                   if (r["anio"], r["occupation"], r["formal"]) == ("2025", "4", "0")]
+    solo_workers = sum(float(r["workers"]) for r in own_account if r["size_id"] == "1")
+    solo_percent = 100 * solo_workers / sum(float(r["workers"]) for r in own_account)
+    chart = PdfReader(ROOT / "Paper/figures/firm_size_by_status_formality_2025_en.pdf")
+    heatmap = chart.pages[0].extract_text(extraction_mode="layout")
+    row_prefix = r"Own-account[^\n]*\n\s*workers\s+Informal\s+"
+    assert re.search(row_prefix + re.escape(f"{solo_percent:.1f}") + r"\b", heatmap)
     labels = csv_rows(ROOT / "replication/employment_status_labels.csv")
     for group, formal in (("formal", "1"), ("informal", "0")):
         filename = f"m2_coefficients_{group}.pdf"

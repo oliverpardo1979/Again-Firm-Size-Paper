@@ -110,13 +110,17 @@ common_rhs <- c(size_rhs, paste(size_rhs, "| sector_year"),
   paste(size_rhs, "+", controls, "| sector_year"), paste(size_rhs, "+", controls, "+ formal | sector_year"))
 for (j in 1:4) fit_model(paste0("common", j), common_rhs[j])
 fit_model("simple", paste(interacted_rhs, "| sector_year"))
+fit_model("geo_raw", size_rhs, cluster = ~sector_depto)
+fit_model("geo_worker", paste(size_rhs, "+", controls), cluster = ~sector_depto)
 geo_fe <- c("sector_year", "sector_year + depto_year", "sector_depto_year", "sector_depto_year")
 for (j in 1:4) {
   occ <- if (j == 4) "+ i(posicion_ocupacional_label)" else ""
   fit_model(paste0("geo_common", j), paste(size_rhs, "+", controls, "+ formal", occ, "|", geo_fe[j]), cluster = ~sector_depto)
   fit_model(paste0("geo_interacted", j), paste(interacted_rhs, occ, "|", geo_fe[j]), cluster = ~sector_depto)
 }
-stopifnot(max(abs(models$simple$b - models$geo_interacted1$b)) < 1e-10,
+stopifnot(max(abs(models$common1$b - models$geo_raw$b)) < 1e-10,
+  identical(models$geo_raw$sample_hash, models$geo_worker$sample_hash),
+  max(abs(models$simple$b - models$geo_interacted1$b)) < 1e-10,
   max(abs(models$common4$b - models$geo_common1$b)) < 1e-10)
 fit_model("trend", paste(size_rhs, "+ i(tamano_empresa, year_trend, ref = '101+') +", controls, "+ formal | sector_year"))
 dynamic_rhs <- paste("i(anio, tamano_empresa, ref2 = '101+') +", controls, "+ formal | sector_year")
@@ -134,7 +138,7 @@ for (kind in c("elasticity", "polynomial")) {
 
 # A single fit supplies every normalization, so reference changes cannot change a contrast.
 rows <- list()
-for (name in c(paste0("common", 1:4), paste0("geo_common", 1:4), paste0("geo_interacted", 1:4), "simple", "trend")) {
+for (name in c(paste0("common", 1:4), "geo_raw", "geo_worker", paste0("geo_common", 1:4), paste0("geo_interacted", 1:4), "simple", "trend")) {
   m <- models[[name]]
   interacted <- name == "simple" || grepl("geo_interacted", name)
   for (ref in c("Solo", "101+", "11-19")) for (sz in setdiff(sizes, ref)) {

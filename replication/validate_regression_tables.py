@@ -61,25 +61,34 @@ def check_p(cell, row):
         assert abs(float(cell)-p) <= .000500001, (cell, p)
 
 
-def check_model_stats(text, family):
+def check_model_stats(text, names):
     ns = cells(text[row_at(text, "Observations")])
     r2s = cells(text[row_at(text, "$R^2$")])
-    for j in range(1, 5):
-        model = models[f"{family}{j}"]
-        assert int(ns[j].replace(",", "")) == int(model["n"]), (family, j, ns)
-        assert abs(float(r2s[j])-float(model["r2"])) <= .000500001, (family, j, r2s)
+    assert len(ns) == len(r2s) == len(names) + 1
+    for j, name in enumerate(names, 1):
+        model = models[name]
+        assert int(ns[j].replace(",", "")) == int(model["n"]), (name, ns)
+        assert abs(float(r2s[j])-float(model["r2"])) <= .000500001, (name, r2s)
 
 
 ref = "101+"
 for family in ["common", "geo_common"]:
     file = "regression_firm_size_table.tex" if family == "common" else "regression_local_geography_robustness_table.tex"
     text = lines(file)
-    check_model_stats(text, family)
+    names = [f"{family}{j}" for j in range(1, 5)]
+    if family == "geo_common":
+        names = ["geo_raw", "geo_worker", *names]
+        assert cells(text[row_at(text, "Worker characteristics ($X_i$)")])[1:3] == ["No", "Yes"]
+        assert cells(text[row_at(text, "Formality control")])[1:3] == ["No", "No"]
+        assert cells(text[row_at(text, "Status in employment")])[1:3] == ["No", "No"]
+        assert cells(text[row_at(text, "Fixed effects")])[1:3] == ["None", "None"]
+    check_model_stats(text, names)
     for size in (s for s in SIZES if s != ref):
         index = row_at(text, f"Firm size: {size}")
         cs, ses = cells(text[index]), cells(text[index+1])
-        for j in range(1, 5):
-            r = contrasts[f"{family}{j}", ref, size, "common"]
+        assert len(cs) == len(ses) == len(names) + 1
+        for j, name in enumerate(names, 1):
+            r = contrasts[name, ref, size, "common"]
             check_coef(cs[j], r)
             check_se(ses[j], r)
 text = lines("regression_formality_interaction_coefficients_table.tex")
@@ -91,7 +100,7 @@ for size in (s for s in SIZES if s != ref):
         check_coef(cs[j], r)
         check_se(ses[j], r)
 text = lines("regression_local_geography_formality_robustness_table.tex")
-check_model_stats(text, "geo_interacted")
+check_model_stats(text, [f"geo_interacted{j}" for j in range(1, 5)])
 group = "informal"
 for line in text:
     if r"\textit{Formal workers}" in line:

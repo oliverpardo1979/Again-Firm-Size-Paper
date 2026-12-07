@@ -25,14 +25,16 @@ SoderbomTealWambugu2005,reed2019large,iregui2012diferenciales}.
 Adding formality as a control allows a level difference between formal
 and informal workers, but does not allow their firm-size premiums to differ.
 
-Table~\ref{tab:firm-size-local-geography-robustness} keeps that restriction
-and adds geographic and status-in-employment controls. The solo coefficient
-is \(-0.372\) with industry-year effects,
-\(-0.352\) after adding region-year effects, and
-\(-0.337\) with industry-region-year effects.
-Equation~(\ref{eq:common-premium-geography}) also controls for status in
-employment. Its coefficient of \(-0.343\) in column (4)
-corresponds to a solo earnings shortfall of 29.1 percent.
+In Table~\ref{tab:firm-size-local-geography-robustness}, solo workers earn
+64.2 percent less per hour than workers in 101+ firms before controls
+(column 1). The gap narrows to 48.3 percent (\(-0.660\) log points) when
+we adjust only for sex, age, age squared, and education (column 2).
+Column (3) adds formality and
+industry-year effects, giving a solo coefficient of \(-0.372\). The coefficient
+is \(-0.352\) after adding region-year effects and \(-0.337\) with
+industry-region-year effects. Column (6) also controls for status in employment,
+as in Equation~(\ref{eq:common-premium-geography}). Its coefficient of
+\(-0.343\) corresponds to a shortfall of 29.1 percent.
 
 \input{Paper/sections/regression_local_geography_robustness_table}
 \FloatBarrier
@@ -49,7 +51,7 @@ for solo work.
 
 Table~\ref{tab:firm-size-local-geography-formality-robustness} relaxes the
 common-premium restriction by interacting each size indicator with formality.
-Its four columns use the same control sequence as
+Its four columns use the controls in columns (3)--(6) of
 Table~\ref{tab:firm-size-local-geography-robustness}. Column (4) is the M0 benchmark in Equation~(\ref{eq:main}).
 
 \input{Paper/sections/regression_local_geography_formality_robustness_table}

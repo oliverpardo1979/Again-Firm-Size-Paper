@@ -1,9 +1,6 @@
 \begin{aligned}
-    \ln(w_{iosdt}) ={}&
-      \sum_{g\ne g_0} b_g D_{ig} + \sum_{k\ne k_0} c_k O_{ik} + \pi I_i \\
-    &+ \sum_{\substack{g\ne g_0\\k\ne k_0}} d_{gk} D_{ig} O_{ik}
-     + \sum_{g\ne g_0} \eta_g D_{ig} I_i
-     + \sum_{k\ne k_0} \xi_k O_{ik} I_i \\
-    &+ \sum_{\substack{g\ne g_0\\k\ne k_0}} \tau_{gk} D_{ig} O_{ik} I_i
-     + X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
+    \ln(w_{iosdt}) ={}& \sum_k O_{ik}\left[
+      \alpha_k + \phi_k F_i
+      + \sum_{g\ne g_0}(\beta_{gk}+\theta_{gk}F_i)D_{ig}\right] \\
+    &+ X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
   \end{aligned}

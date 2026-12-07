@@ -73,26 +73,24 @@ the same size contrasts for its formal and informal workers. M0 and M1
 relax different restrictions and are not nested.
 
 Our most flexible specification, M2, interacts firm size, status in employment,
-and formality in a single regression. Let \(O_{ik}\) indicate that worker \(i\)
-belongs to employment category \(k\), and let \(I_i=1-F_i\) indicate informal
-work. The reference cell consists of formal private-sector employees
-(\(k=k_0\)) in firms with 101 or more workers (\(g=g_0\)).
+and formality in a single regression. We sum over the seven employment categories,
+with \(O_{ik}=1\) if worker \(i\) belongs to category \(k\) and zero otherwise.
+As in Equation~(\ref{eq:main}), \(F_i=1\) for pension contributors and
+\(F_i=0\) for noncontributors.
 \begin{equation}\label{eq:status-size-formality}
   \begin{aligned}
-    \ln(w_{iosdt}) ={}&
-      \sum_{g\ne g_0} b_g D_{ig} + \sum_{k\ne k_0} c_k O_{ik} + \pi I_i \\
-    &+ \sum_{\substack{g\ne g_0\\k\ne k_0}} d_{gk} D_{ig} O_{ik}
-     + \sum_{g\ne g_0} \eta_g D_{ig} I_i
-     + \sum_{k\ne k_0} \xi_k O_{ik} I_i \\
-    &+ \sum_{\substack{g\ne g_0\\k\ne k_0}} \tau_{gk} D_{ig} O_{ik} I_i
-     + X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
+    \ln(w_{iosdt}) ={}& \sum_k O_{ik}\left[
+      \alpha_k + \phi_k F_i
+      + \sum_{g\ne g_0}(\beta_{gk}+\theta_{gk}F_i)D_{ig}\right] \\
+    &+ X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
   \end{aligned}
 \end{equation}
-Within each employment category, we compare log hourly income in size \(g\)
-with log hourly income in 101+ firms, separately for formal and informal workers.
-For private-sector employees, subtracting the formal size gap from the informal
-size gap gives \(\eta_g\). For another category \(k\), the same difference is
-\(\eta_g+\tau_{gk}\) whenever both gaps can be estimated.
+Within employment category \(k\), the log hourly income gap between size \(g\)
+and 101+ is \(\beta_{gk}\) for informal workers and
+\(\beta_{gk}+\theta_{gk}\) for formal workers. Thus \(\theta_{gk}\) is the
+formal-minus-informal difference in size gaps for that category. We set
+\(\beta_{g_0k}=\theta_{g_0k}=0\), so \(\phi_k\) measures the formal-minus-informal
+gap in log hourly income in 101+ firms within category \(k\).
 
 M2 contains both M0 and M1 as restricted cases. All three models use the
 same sample and retain common worker-control coefficients and
@@ -102,8 +100,9 @@ from industry-region-year cells leaves 5,426,172 observations in each model.
 
 We estimate Equation~(\ref{eq:status-size-formality}) using one indicator
 for each observed combination of employment category \(o\), size \(g\), and
-formality \(F_i=f\), omitting the reference cell. We denote the resulting
-cell coefficients by \(a_{o,g,f}\), with \(a_{k_0,g_0,1}=0\).
+formality \(F_i=f\). The corresponding cell coefficient is
+\(a_{o,g,f}=\alpha_o+\phi_o f+\beta_{go}+\theta_{go}f\). We normalize the
+coefficient for formal private-sector employees in 101+ firms to zero.
 
 For status \(o\) and formality \(f\), the M2 log-wage gap for size \(g\) is
 \(\Delta_{o,g,f}=a_{o,g,f}-a_{o,g_0,f}\), where \(g_0\) denotes 101+.
@@ -120,11 +119,10 @@ exponentiated conditional mean log incomes.
 Standard errors are clustered by industry for Equation~(\ref{eq:common-premium})
 and by industry-region for Equations~(\ref{eq:common-premium-geography})
 and models M0--M2.
-Table~\ref{tab:firm-size-local-geography-robustness} also reports
-Equation~(\ref{eq:common-premium}) with industry-region clustering to
-compare the geographic specifications under the same clustering convention.
-The coefficients in its first column match Table~\ref{tab:firm-size-wage-premium-regressions},
-column (4), but the standard errors use the different grouping.
+All six columns of Table~\ref{tab:firm-size-local-geography-robustness} use
+industry-region clustering. Columns (1) and (3) reproduce the point estimates
+from columns (1) and (4) of Table~\ref{tab:firm-size-wage-premium-regressions},
+respectively.
 Reported \(p\)-values are unadjusted for multiple comparisons.
 The appendix details the alternative clustering procedures.
 

@@ -98,6 +98,8 @@ for family in ("common", "geo_common"):
     else:
         filename = "regression_local_geography_robustness_table.tex"
     model_names = [f"{family}{j}" for j in range(1, 5)]
+    if family == "geo_common":
+        model_names = ["geo_raw", "geo_worker", *model_names]
     rows = {}
     for size in (s for s in SIZES if s != ref):
         values = [estimate(m, ref, size) for m in model_names]

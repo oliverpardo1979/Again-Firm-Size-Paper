@@ -4,6 +4,8 @@
 "common3",5426314,0.380714516476457,16,"~sector","ae1a43b202f5a3955432fb03702b6cb8","i(tamano_empresa, ref = '101+') + mujer + edad + edad2 + i(educacion, ref = 'Básica secundaria') | sector_year"
 "common4",5426314,0.391058128355834,16,"~sector","ae1a43b202f5a3955432fb03702b6cb8","i(tamano_empresa, ref = '101+') + mujer + edad + edad2 + i(educacion, ref = 'Básica secundaria') + formal | sector_year"
 "simple",5426314,0.393638064420516,16,"~sector","ae1a43b202f5a3955432fb03702b6cb8","i(tamano_empresa, ref = '101+') * formal + mujer + edad + edad2 + i(educacion, ref = 'Básica secundaria') | sector_year"
+"geo_raw",5426314,0.218186046834148,560,"~sector_depto","ae1a43b202f5a3955432fb03702b6cb8","i(tamano_empresa, ref = '101+')"
+"geo_worker",5426314,0.356367627302256,560,"~sector_depto","ae1a43b202f5a3955432fb03702b6cb8","i(tamano_empresa, ref = '101+') + mujer + edad + edad2 + i(educacion, ref = 'Básica secundaria')"
 "geo_common1",5426314,0.391058128355834,560,"~sector_depto","ae1a43b202f5a3955432fb03702b6cb8","i(tamano_empresa, ref = '101+') + mujer + edad + edad2 + i(educacion, ref = 'Básica secundaria') + formal  | sector_year"
 "geo_interacted1",5426314,0.393638064420516,560,"~sector_depto","ae1a43b202f5a3955432fb03702b6cb8","i(tamano_empresa, ref = '101+') * formal + mujer + edad + edad2 + i(educacion, ref = 'Básica secundaria')  | sector_year"
 "geo_common2",5426314,0.410212010144442,560,"~sector_depto","ae1a43b202f5a3955432fb03702b6cb8","i(tamano_empresa, ref = '101+') + mujer + edad + edad2 + i(educacion, ref = 'Básica secundaria') + formal  | sector_year + depto_year"
