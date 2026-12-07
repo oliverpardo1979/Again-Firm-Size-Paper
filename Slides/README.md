@@ -1,18 +1,23 @@
 # Academic presentation
 
-The English presentation has 15 slides for a 20-minute talk. Open
+The English presentation has 16 slides for a 20-minute talk, including the title and contents. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
 In Overleaf, compile the root file `presentacion_javeriana.tex`. The final slide
 contains the conclusions and can stay on screen for questions.
 
 | Slides | Discussion | Time |
 | --- | --- | --- |
-| 1–3 | Motivation, Eslava and Meléndez, and preview of results | 3 min |
-| 4–6 | GEIH sample, the three classifications, and the three wage specifications | 4 min |
-| 7–9 | Common size gap, interaction with formality, and triple interaction | 5 min |
-| 10–11 | Earlier Colombian evidence and the international elasticity benchmark | 2½ min |
-| 12–14 | Reallocation to 101+ in 2025 and the Colombia–US productivity comparison | 4½ min |
-| 15 | Conclusions | 1 min |
+| 1–2 | Title and contents | ½ min |
+| 3 | Motivation | 1½ min |
+| 4 | Review of Results | 1 min |
+| 5–7 | Methodology, including the GEIH sample and the three wage specifications | 4 min |
+| 8–12 | Results on wage gaps and comparison with the literature | 7½ min |
+| 13–15 | Results on reallocation and the Colombia–US productivity gap | 4½ min |
+| 16 | Conclusions | 1 min |
+
+The contents slide links to the five main sections. Each substantive slide
+uses the section name as its title, with the specific question or finding
+underneath when needed. Text-only slides use bullet points.
 
 ## Data and interpretation
 

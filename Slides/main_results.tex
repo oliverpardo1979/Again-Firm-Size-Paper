@@ -1,6 +1,6 @@
 \section{Results}
 
-\begin{frame}{Observable differences explain much of the solo earnings gap}
+\begin{frame}{\insertsectionhead}{Observable differences explain much of the solo earnings gap}
   How much less do solo workers earn per hour than workers in 101+ firms?
   \medskip
   \begin{center}
@@ -21,7 +21,7 @@
   \source{Paper Tables~\paperref{tab:firm-size-wage-premium-regressions} and~\paperref{tab:firm-size-local-geography-robustness}. Shortfall is $100(1-\exp(\widehat\beta_{\rm solo}))$.}
 \end{frame}
 
-\begin{frame}{The solo gap is larger among informal workers}
+\begin{frame}{\insertsectionhead}{The solo gap is larger among informal workers}
   \begin{center}
     \includegraphics[width=.91\textwidth,height=.67\textheight,keepaspectratio]{status_M0_comparison_en.png}
   \end{center}
@@ -29,7 +29,7 @@
   \source{Paper Figure~\paperref{fig:preferred-formality-premium}, pooled M0 estimates.}
 \end{frame}
 
-\begin{frame}{Among private employees, the solo gap is 14\% in both groups}
+\begin{frame}{\insertsectionhead}{Among private employees, the solo gap is 14\% in both groups}
   The triple interaction compares workers in the same employment relationship
   and with the same pension contribution status.
   \medskip
@@ -53,32 +53,16 @@
   \source{Paper Table~\paperref{tab:status-premiums} and Figure~\paperref{fig:status-formality-premiums}. Confidence intervals from the pooled M2 contrasts.}
 \end{frame}
 
-\begin{frame}{Earlier Colombian surveys also found a size premium}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.46\textwidth}
-      \idea{13 metropolitan areas, 2006}
-      \medskip
-
-      Ortiz, Uribe and Badillo (2009) found that their one-person segment earned
-      \textbf{33.7\% less per hour} than their large formal segment, which began at
-      \textbf{11 workers}.
-    \end{column}
-    \begin{column}{.48\textwidth}
-      \idea{National GEIH, 2008--2025}
-      \medskip
-
-      With full controls and a common gradient, workers who report working
-      alone earn \textbf{29.1\% less per hour} than workers in firms with
-      \textbf{101 or more workers}.
-    \end{column}
-  \end{columns}
-  \vspace{.55cm}
-
-  \small The earlier one-person segment consisted mainly of nonprofessional own-account and domestic workers. The size thresholds, employment groups and geographic coverage differ across studies.
+\begin{frame}{\insertsectionhead}{Earlier Colombian surveys also found a size premium}
+  \begin{itemize}\setlength\itemsep{.65em}
+    \item \idea{13 metropolitan areas, 2006.} Ortiz, Uribe and Badillo (2009) found that their one-person segment earned \textbf{33.7\% less per hour} than their large formal segment, which began at \textbf{11 workers}.
+    \item \idea{National GEIH, 2008--2025.} With full controls and a common gradient, workers who report working alone earn \textbf{29.1\% less per hour} than workers in firms with \textbf{101 or more workers}.
+    \item The earlier one-person segment consisted mainly of nonprofessional own-account and domestic workers. The studies differ in size thresholds, employment groups, and geographic coverage.
+  \end{itemize}
   \source{Ortiz, Uribe and Badillo (2009), Table 2, $100(1-\exp(-0.4103))$. Paper Table~\paperref{tab:firm-size-local-geography-robustness}.}
 \end{frame}
 
-\begin{frame}{How does Colombia compare with the international literature?}
+\begin{frame}{\insertsectionhead}{How does Colombia compare with the international literature?}
   An elasticity measures the percent difference in hourly pay associated with a 1\% difference in firm size.
   \medskip
   \begin{center}
@@ -99,23 +83,19 @@
   \source{Paper Table~\paperref{tab:preferred-elasticities}. The last two slopes come from one regression that interacts log assigned size with formality.}
 \end{frame}
 
-\section{Reallocation and productivity}
+\subsection{Reallocation and productivity}
 
-\begin{frame}{What if everyone worked in a unit with at least 101 workers?}
-  We apply the pooled triple-interaction estimates to the \idea{22.56 million workers} represented by the 2025 survey.
-  \medskip
-  \begin{enumerate}\setlength\itemsep{.6em}
-    \item Give each worker the predicted hourly earnings of someone in a 101+ unit with the same status in employment and formality.
-    \item Then consider a more optimistic assignment. Everyone works \textbf{formally} in a 101+ unit and keeps their status in employment.
-  \end{enumerate}
-  \medskip
-
-  We hold each worker's hours, characteristics, economic activity and region fixed.
-  Both assignments assume the destination jobs are available at the estimated pay.
+\begin{frame}{\insertsectionhead}{What if everyone worked in a unit with at least 101 workers?}
+  \begin{itemize}\setlength\itemsep{.55em}
+    \item We apply the pooled triple-interaction estimates to the \idea{22.56 million workers} represented by the 2025 survey.
+    \item \idea{Size alone.} Give each worker the predicted hourly earnings of someone in a 101+ unit with the same status in employment and formality.
+    \item \idea{Size and formality.} Everyone works formally in a 101+ unit and keeps their status in employment.
+    \item We hold hours, worker characteristics, economic activity, and region fixed. Both assignments assume the destination jobs are available at the estimated pay.
+  \end{itemize}
   \source{Paper Section~\paperref{subsec:income-counterfactual-method}. The calculation weights each worker's predicted weekly earnings by their survey expansion factor.}
 \end{frame}
 
-\begin{frame}{Changing scale alone raises predicted weekly income by 19.7\%}
+\begin{frame}{\insertsectionhead}{Changing scale alone raises predicted weekly income by 19.7\%}
   Percentage change in \textbf{mean weekly labor income across all workers}, 2025
   \medskip
   \begin{center}
@@ -128,7 +108,7 @@
   \source{Paper Tables~\paperref{tab:income-counterfactuals-2025} and~\paperref{tab:status-income-contributions}. The first row combines the two disjoint moves to 101+ at unchanged formality using their common all-worker baseline.}
 \end{frame}
 
-\begin{frame}{How much of the productivity gap would that close?}
+\begin{frame}{\insertsectionhead}{How much of the productivity gap would that close?}
   GDP per hour at purchasing power parity (United States = 100). OECD, 2024 data.
   \medskip
   \begin{center}
@@ -146,7 +126,9 @@
   \source{OECD Compendium of Productivity Indicators 2026, Figure 2.1. GDP per hour at purchasing power parity in 2024. The scenarios apply 2025 income gains to that benchmark.}
 \end{frame}
 
-\begin{frame}{Conclusions}
+\section{Conclusions}
+
+\begin{frame}{\insertsectionhead}
   \begin{itemize}\setlength\itemsep{.75em}
     \item \idea{Larger firms pay more in Colombia.} The adjusted size premium also appears in earlier Colombian studies. Our estimated wage elasticity of 0.060 exceeds the international literature mean of 0.036 with worker controls.
     \item \idea{The employment relationship matters.} Among private employees, solo work pays about 14\% less per hour in both formal and informal jobs. Among own-account workers the shortfall exceeds 30\% in both groups.

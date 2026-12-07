@@ -229,7 +229,7 @@ def main():
             expected_files.add(filename)
             (OUT / filename).write_text("% Generated from " + SOURCES[label] + "\n" + resolve(tabular) + "\n", encoding="utf-8")
             suffix = f" ({i}/{len(parts)})" if len(parts) > 1 else ""
-            frame = (r"\begin{frame}{Paper Table " + str(number) + suffix + "}\n"
+            frame = (r"\begin{frame}{\insertsectionhead\enspace\textnormal{Paper Table " + str(number) + suffix + "}}\n"
                      + r"\begin{minipage}{\textwidth}\small\textbf{" + resolve(caption) + "}"
                      + r"\end{minipage}\par\vspace{0.15cm}" + "\n"
                      + r"\centering\begingroup\fontsize{8.5}{10}\selectfont" + "\n"
@@ -252,7 +252,7 @@ def main():
         figures.append({"number": number, "label": label, "file": name})
         caption = resolve(command(match[0], "caption"))
         figure_frames.append(
-            rf"\begin{{frame}}{{Paper Figure {number}}}" + "\n" +
+            rf"\begin{{frame}}{{\insertsectionhead\enspace\textnormal{{Paper Figure {number}}}}}" + "\n" +
             rf"{{\small\textbf{{{caption}}}\par}}" + "\n" + r"\medskip\centering" + "\n" +
             rf"\includegraphics[width=.98\textwidth,height=.73\textheight,keepaspectratio]{{{name}}}" +
             "\n" + r"\end{frame}" + "\n")

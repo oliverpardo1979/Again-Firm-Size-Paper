@@ -142,8 +142,19 @@ def validate():
     talk = main.split(r"\begin{document}", 1)[1].split(r"\ifdefined\showpaperappendix", 1)[0]
     talk = talk.replace(r"\input{Slides/main_results}", results)
     talk = re.sub(r"(?m)^\s*%.*$", "", talk)
-    assert talk.count(r"\begin{frame}") == 15
-    assert talk.rstrip().endswith(r"\end{frame}") and r"\begin{frame}{Conclusions}" in talk
+    sections = re.split(r"\\section\{([^}]+)\}", talk)
+    assert sections[1::2] == ["Motivation", "Review of Results", "Methodology", "Results", "Conclusions"]
+    opening = sections[0]
+    assert opening.count(r"\begin{frame}") == 2 and r"\begin{frame}{Contents}" in opening
+    assert r"\tableofcontents" in opening.split(r"\begin{frame}{Contents}", 1)[1]
+    for name, content in zip(sections[1::2], sections[2::2]):
+        frames = re.findall(r"\\begin\{frame\}(.*?)\\end\{frame\}", content, re.S)
+        assert frames, name
+        for frame in frames:
+            assert frame.startswith(r"{\insertsectionhead}"), name
+            evidence = any(marker in frame for marker in (
+                r"\includegraphics", r"\begin{tabular}", r"\input{Slides/generated/income_movers}"))
+            assert evidence or (r"\begin{itemize}" in frame and r"\item " in frame), name
     assert r"\input{Slides/generated/income_movers}" in talk
     refs = read(ROOT / "Slides/generated/paper_references.tex")
     for label in re.findall(r"\\paperref\{([^}]+)\}", talk):
@@ -157,7 +168,9 @@ def validate():
         if path.exists():
             defects = re.findall(r".*(?:Overfull|undefined references|Undefined control sequence|Missing character).*", read(path))
             assert not defects, "\n".join(defects)
-    print(f"PASS: 15 talk slides, {len(manifest['figures'])} current paper figures and {len(manifest['tables'])} tables.")
+    frame_count = talk.count(r"\begin{frame}")
+    print(f"PASS: {frame_count} talk slides, contents, five section titles, and bullets on text-only slides.")
+    print(f"PASS: {len(manifest['figures'])} current paper figures and {len(manifest['tables'])} tables.")
     print("PASS: weighted employment composition, wage gaps and intervals, literature benchmarks, M2 reallocations and productivity arithmetic.")
 
 

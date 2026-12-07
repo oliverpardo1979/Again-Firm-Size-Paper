@@ -35,14 +35,17 @@
 }
 
 \setbeamercolor{frametitle}{fg=cjcblue}
+\setbeamercolor{framesubtitle}{fg=cjcgray}
 \setbeamercolor{title}{fg=cjcblue}
 \setbeamercolor{normal text}{fg=black,bg=white}
 \setbeamercolor{author in head/foot}{fg=white,bg=cjcblue}
 \setbeamercolor{date in head/foot}{fg=white,bg=cjcgray}
 \setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{framesubtitle}{series=\mdseries,size=\normalsize}
 \setbeamerfont{title}{series=\bfseries,size=\LARGE}
 \setbeamertemplate{itemize item}{\color{cjcblue}$\blacktriangleright$}
 \setbeamertemplate{itemize subitem}{\color{cjcblue}$\bullet$}
+\setbeamertemplate{section in toc}{{\usebeamertemplate{itemize item}}\hspace{.6em}\inserttocsection\par}
 
 % Retain source annotations in the TeX without displaying slide footers.
 \newcommand{\source}[1]{}
@@ -96,27 +99,25 @@
   {\normalsize Centro Javeriano de Competitividad}
 \end{frame}
 
+\begin{frame}{Contents}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
 \section{Motivation}
 
-\begin{frame}{Could larger firms close Colombia's productivity gap?}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.47\textwidth}
-      \bigstat{61\%}{of workers in Colombia worked alone or in units with at most ten workers in 2025}{cjcblue}
-    \end{column}
-    \begin{column}{.47\textwidth}
-      \bigstat{22.2\%}{Colombia's GDP per hour worked as a share of the US level in 2024}{cjcblue}
-    \end{column}
-  \end{columns}
-  \medskip
-  Eslava and Meléndez (2026) argue that many Colombians work in small,
-  low-productivity units. Limited skills and technology can also keep firms small.
-  \medskip
-
-  \idea{How much more do comparable workers earn per hour in larger firms?}
+\begin{frame}{\insertsectionhead}{Could larger firms close Colombia's productivity gap?}
+  \begin{itemize}\setlength\itemsep{.6em}
+    \item In 2025, \idea{61\%} of Colombian workers worked alone or in units with at most ten workers.
+    \item In 2024, Colombia's GDP per hour worked was \idea{22.2\%} of the US level.
+    \item Eslava and Meléndez (2026) argue that many Colombians work in small, low-productivity units. Limited skills and technology can also keep firms small.
+    \item How much more do comparable workers earn per hour in larger firms?
+  \end{itemize}
   \source{GEIH, Table~\paperref{tab:descriptive-core-size-2008-2025}. OECD (2026), GDP per hour at purchasing power parity.}
 \end{frame}
 
-\begin{frame}{What we find}
+\section{Review of Results}
+
+\begin{frame}{\insertsectionhead}{What we find}
   \begin{itemize}\setlength\itemsep{.65em}
     \item Workers who report working alone earn \idea{29\% less per hour} than
       comparable workers in firms with more than 100 workers (101+).
@@ -128,27 +129,20 @@
   \end{itemize}
 \end{frame}
 
-\section{Data and methodology}
+\section{Methodology}
 
-\begin{frame}{What the Colombian household survey measures}
-  We use Colombia's national labor force survey (GEIH) for 2008--2019 and 2021--2025.
-  We select workers with positive main-job income and valid hours, and use survey expansion weights.
-  \medskip
-
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.70\textwidth}@{}}
-    \toprule
-    Firm size & Solo, 2--3, 4--5, 6--10, 11--19, 20--30, 31--50, 51--100, and 101+ workers.\\[.35em]
-    Formality & A worker is formal if they report contributing to a pension.\\[.35em]
-    Status in employment & Private-sector employees, government employees, domestic workers, own-account workers, employers, day laborers, and other workers.\\
-    \bottomrule
-  \end{tabular}
-  \medskip
-
-  Our outcome is real hourly labor income from the main job, including self-employment earnings.
+\begin{frame}{\insertsectionhead}{What the Colombian household survey measures}
+  \begin{itemize}\setlength\itemsep{.4em}
+    \item \idea{Sample.} Colombia's national labor force survey (GEIH), 2008--2019 and 2021--2025. We require positive main-job income and valid hours and use survey expansion weights.
+    \item \idea{Outcome.} Real hourly labor income from the main job, including self-employment earnings.
+    \item \idea{Firm size.} Solo, 2--3, 4--5, 6--10, 11--19, 20--30, 31--50, 51--100, or 101+ workers.
+    \item \idea{Formality.} A worker is formal if they report contributing to a pension.
+    \item \idea{Status in employment.} Private-sector employees, government employees, domestic workers, own-account workers, employers, day laborers, and other workers.
+  \end{itemize}
   \source{Paper Section~\paperref{sec:data}.}
 \end{frame}
 
-\begin{frame}{Who reports working alone or in a 101+ unit?}
+\begin{frame}{\insertsectionhead}{Who reports working alone or in a 101+ unit?}
   \small Share of workers in each row by reported firm size, 2025
   \medskip
   \begin{center}
@@ -170,23 +164,15 @@
   \source{Weighted GEIH, Table~\paperref{tab:descriptive-status-2008-2025} and Figure~\paperref{fig:firm-size-by-status-formality-2025}. The seven intermediate sizes are included in each row's denominator.}
 \end{frame}
 
-\begin{frame}{Three ways to compare pay across firm sizes}
-  Each regression compares log hourly earnings within the same economic
-  activity, region, and year, controlling for sex, age, age squared, and education.
-  \medskip
-  \begin{center}
-    \begin{tabular}{@{}lp{.57\textwidth}@{}}
-      \toprule
-      Firm-size coefficients & Who shares the same gap relative to 101+?\\
-      \midrule
-      Common gradient & All workers. Formality and status in employment shift the pay level.\\[.35em]
-      Size $\times$ formality (M0) & Workers with the same pension contribution status.\\[.35em]
-      Triple interaction (M2) & Workers with both the same pension contribution status and the same status in employment.\\
-      \bottomrule
-    \end{tabular}
-  \end{center}
-  \small M2 estimates a separate intercept for each of the $9\times2\times7$ cells in one regression
-  on 5,426,172 observations. Standard errors are clustered by economic activity--region pair.
+\begin{frame}{\insertsectionhead}{Three ways to compare pay across firm sizes}
+  \begin{itemize}\setlength\itemsep{.35em}
+    \item We estimate \(\log w_i=a_{gfo}+X_i'\gamma+\lambda_{srt}+\varepsilon_i\).
+    \(X_i\) controls for sex, age, age squared, and education. We compare workers within the same economic activity, region, and year.
+    \item \idea{Common gradient.} \(a_{gfo}=\beta_g+\phi f+\rho_o\). The gap between size \(g\) and 101+ is the same for all workers.
+    \item \idea{Size by formality (M0).} \(a_{gfo}=\beta_{gf}+\rho_o\). Each size gap can differ by pension contribution status \(f\).
+    \item \idea{Triple interaction (M2).} Each size gap can also differ by status in employment \(o\). We estimate all \(9\times2\times7\) cell intercepts \(a_{gfo}\) in one regression on 5,426,172 observations.
+  \end{itemize}
+  \note{Standard errors are clustered by economic activity--region pair. The reference size is 101+ within each group.}
   \source{Paper Equations~(\paperref{eq:common-premium-geography}), (\paperref{eq:main}), and (\paperref{eq:status-size-formality}).}
 \end{frame}
 
@@ -196,6 +182,7 @@
 %\def\showpaperappendix{1}
 \ifdefined\showpaperappendix
   \appendix
+  \section{Appendix}
   \input{Slides/generated/all_paper_figures}
   \input{Slides/generated/all_paper_tables}
 \fi
