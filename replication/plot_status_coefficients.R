@@ -8,6 +8,10 @@ fits <- read.csv(file.path(input, "status_output", "contrasts.csv"))
 fits <- subset(fits, model == "M2" & reference == "101+" & clustering == "Sector-department")
 sizes <- c("Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100")
 groups <- c("Formal", "Informal")
+cells <- read.csv(file.path(input, "status_output", "cells_pooled.csv"))
+cells$status <- labels$en[match(cells$occupation, labels$code)]
+cells$formality <- factor(cells$formal, levels = c(1, 0), labels = groups)
+panel_counts <- aggregate(n ~ status + formality, data = cells, FUN = sum)
 stopifnot(all(table(factor(fits$occupation, levels = labels$code),
                     factor(fits$size, levels = sizes),
                     factor(fits$formality, levels = groups)) == 1))
@@ -24,7 +28,13 @@ fits$upper <- fits$log_gap + half_width
 stopifnot(isTRUE(all.equal(100 * expm1(fits$lower), fits$ci_low)),
           isTRUE(all.equal(100 * expm1(fits$upper), fits$ci_high)))
 colors <- c(Formal = "#0072B2", Informal = "#B5500B")
+pension_note <- c(Formal = "Workers in this figure report contributing to a pension.",
+                  Informal = "Workers in this figure report no current pension contributions.")
 for (group in groups) {
+  counts <- subset(panel_counts, formality == group)
+  stopifnot(setequal(counts$status, labels$en))
+  n_label <- format(counts$n, big.mark = ",", scientific = FALSE, trim = TRUE)
+  panel_titles <- setNames(sprintf("%s (N = %s)", counts$status, n_label), counts$status)
   estimates <- subset(fits, formality == group & is.finite(log_gap))
   anchor <- unique(estimates["status"])
   anchor$size <- factor("101+", levels = size_levels)
@@ -39,14 +49,16 @@ for (group in groups) {
     geom_point(aes(shape = check_solo, fill = small), size = 1.2, stroke = .4,
                colour = colors[[group]], na.rm = TRUE) +
     geom_point(data = anchor, shape = 23, size = 2.2, fill = "grey55", colour = "grey35") +
-    facet_wrap(~status, ncol = 2, scales = "free_y", axes = "all", drop = FALSE) +
+    facet_wrap(~status, ncol = 2, scales = "free_y", axes = "all", drop = FALSE,
+               labeller = labeller(status = as_labeller(panel_titles))) +
     scale_x_discrete(limits = size_levels) +
     scale_y_continuous(breaks = scales::breaks_pretty(n = 5)) +
     scale_shape_manual(values = c("FALSE" = 21, "TRUE" = 24), guide = "none") +
     scale_fill_manual(values = c("FALSE" = colors[[group]], "TRUE" = "white"), guide = "none") +
     labs(title = paste(group, "workers"), x = "Firm size (workers)",
          y = "Difference in log hourly labor income relative to 101+",
-         caption = paste("Vertical scales vary by employment category. Each category uses the same scale in both figures.",
+         caption = paste(paste("N is the unweighted count across all firm sizes, including 101+.", pension_note[[group]]),
+                         "Vertical scales vary by employment category. Each category uses the same scale in both figures.",
                          "Bars show 95% confidence intervals. Diamonds mark 101+. Triangles mark government employees and employers reporting solo work.",
                          "Open symbols mark comparisons with fewer than 30 observations or fewer than 10 clusters at either size.",
                          sep = "\n")) +
