@@ -36,7 +36,7 @@
   "comparison": "Independent WLS from annual individual records against R estimates",
   "checks": {
     "contrasts": {
-      "rows": 368,
+      "rows": 480,
       "maximum_absolute_error": {
         "log_gap": 1.6698448179752745e-14,
         "se": 1.1796119636642288e-14,
@@ -82,23 +82,23 @@
       }
     },
     "model_statistics": {
-      "rows": 3,
+      "rows": 4,
       "maximum_absolute_error": {
         "n": 0.0,
         "coefficients": 0.0,
-        "r2": 1.127986593019159e-13,
+        "r2": 1.1357581541915351e-13,
         "within_r2": 1.1102230246251565e-15,
         "weighted_rmse": 3.219646771412954e-15
       }
     },
     "coefficients": {
-      "rows": 244,
+      "rows": 315,
       "maximum_absolute_error": {
         "coefficient": 2.425837308805967e-13
       }
     },
     "covariances": {
-      "rows": 50128,
+      "rows": 60210,
       "maximum_absolute_error": {
         "covariance": 5.2500104957831084e-14
       }

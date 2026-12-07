@@ -26,9 +26,9 @@
   "population": "seven paid statuses",
   "scope": "direct",
   "checks": {
-    "Current M1/M2 publication support": 210,
-    "Current M1/M2 percentage gaps": 161,
-    "Current M1/M2 significance stars": 161,
+    "Current employment-status publication support": 280,
+    "Current employment-status percentage gaps": 217,
+    "Current employment-status significance stars": 217,
     "Current M2 joint endpoint results": 28,
     "Current M2 endpoint clustering p-values": 32,
     "Current reported estimation sample": 1,
@@ -36,8 +36,8 @@
     "Annual M2 same coefficients and predicted finite-sample SE adjustment": 1490
   },
   "max_absolute_errors": {
-    "Current M1/M2 publication support": 0.0,
-    "Current M1/M2 significance stars": 0.0,
+    "Current employment-status publication support": 0.0,
+    "Current employment-status significance stars": 0.0,
     "Current reported estimation sample": 0.0,
     "Current printed employment-cell counts": 0.0
   },

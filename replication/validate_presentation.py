@@ -106,17 +106,25 @@ def validate_wages(results):
     for r in contrasts:
         if r["model"] == "M0" and r["size"] == "Solo":
             assert f"{-float(r['premium']):.1f}\\%}} for {r['formality'].lower()} workers" in results
-    m2 = {(int(r["occupation"]), r["formality"], r["size"]): float(r["premium"])
-          for r in contrasts if r["model"] == "M2" and r["premium"] != "NA"}
+    gaps = {(int(r["occupation"]), r["model"], r["formality"], r["size"]): float(r["premium"])
+            for r in contrasts if r["premium"] != "NA"}
+    profile_columns = (("M1_no_formality", "Common within status"), ("M1", "Common within status"),
+                       ("M2", "Formal"), ("M2", "Informal"))
     solo_table = read(tables / "solo_by_status.tex")
     for code, label in ((1, "Private-sector employees"), (4, "Own-account workers")):
         row, = [line for line in solo_table.splitlines() if line.startswith(label + " &")]
-        for column, formality in zip(row.split("&")[2:], ("Formal", "Informal"), strict=True):
-            premium = m2[code, formality, "Solo"]
+        for column, (model, formality) in zip(row.split("&")[1:], profile_columns, strict=True):
+            premium = gaps[code, model, formality, "Solo"]
             assert f"{premium:.1f}*" in column
             assert f"{-premium:.1f}\\%" in results
-    for key in ((5, "Formal", "11-19"), (8, "Informal", "Solo")):
-        assert f"{-m2[key]:.1f}\\% less" in results
+    for key in ((5, "M2", "Formal", "11-19"), (8, "M2", "Informal", "Solo")):
+        assert f"{-gaps[key]:.1f}\\% less" in results
+    own_account = [r for r in csv_rows(outputs / "cells_pooled.csv") if r["occupation"] == "4"]
+    paper_results = read(ROOT / "Paper/sections/status_results.tex")
+    for size in ("Solo", "101+"):
+        weights = {r["formal"]: float(r["weight_sum"]) for r in own_account if r["size"] == size}
+        pct = 100 * weights["1"] / sum(weights.values())
+        assert f"{pct:.1f}\\%" in results and f"{pct:.1f} percent" in paper_results
 
     elasticities = read(tables / "preferred_elasticities.tex")
     for specification in ("Common-slope model", "Observable worker controls"):

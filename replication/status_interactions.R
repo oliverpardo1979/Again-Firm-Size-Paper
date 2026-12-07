@@ -91,10 +91,11 @@ stopifnot(length(edu) == 1L)
 controls <- paste0("mujer + edad + edad2 + i(educacion, ref = '", edu, "')")
 specs <- list(
   M0 = paste("i(tamano_empresa, ref = '101+') * formal + i(posicion_ocupacional_label) +", controls, "| sector_depto_year"),
+  M1_no_formality = paste("i(os, ref = 'o1_g09') +", controls, "| sector_depto_year"),
   M1 = paste("i(os, ref = 'o1_g09') + i(occ, formal) +", controls, "| sector_depto_year"),
   M2 = paste("i(osf, ref = 'o1_g09_f1') +", controls, "| sector_depto_year"))
 reference_id <- match("101+", sizes)
-normalization <- c(M0 = "101+", M1 = "o1_g09", M2 = "o1_g09_f1")
+normalization <- c(M0 = "101+", M1_no_formality = "o1_g09", M1 = "o1_g09", M2 = "o1_g09_f1")
 if (bounded_memory) {
   message("Computing weighted within-FE design and outcome moments from the individual observations")
   moments <- status_moments(d,edu)
@@ -157,11 +158,11 @@ profile <- function(name, o, g, f, m = models[[name]]) {
     }
     return(z)
   }
-  code <- if (name == "M1") sprintf("o%d_g%02d", o, g) else sprintf("o%d_g%02d_f%d", o, g, f)
-  lv <- if (name == "M1") m$os_levels else m$osf_levels
+  code <- if (name == "M2") sprintf("o%d_g%02d_f%d", o, g, f) else sprintf("o%d_g%02d", o, g)
+  lv <- if (name == "M2") m$osf_levels else m$os_levels
   if (!code %in% lv) return(NULL)
   if (code == m$reference) return(zero(m))
-  unit(m, paste0(if (name == "M1") "os::" else "osf::", code))
+  unit(m, paste0(if (name == "M2") "osf::" else "os::", code))
 }
 contrast <- function(m, z, clustering) {
   if (is.null(z)) return(data.frame(log_gap = NA_real_, se = NA_real_, df = NA_real_, p = NA_real_,
@@ -182,7 +183,7 @@ support <- function(o, g, f) {
 rows <- list()
 for (name in names(models)) for (o in if (name == "M0") 0L else analysis_status_codes) {
   ref <- reference_id
-  for (f in if (name == "M1") NA_integer_ else 0:1) for (g in setdiff(seq_along(sizes), ref)) {
+  for (f in if (name %in% c("M1_no_formality", "M1")) NA_integer_ else 0:1) for (g in setdiff(seq_along(sizes), ref)) {
     a <- profile(name, o, g, f); b <- profile(name, o, ref, f)
     z <- if (is.null(a) || is.null(b)) NULL else a-b
     s <- if (name == "M0") c(n = NA, clusters = NA, years = NA) else support(o, g, f)
@@ -241,7 +242,7 @@ stopifnot(max(abs(rebase$coefficient_error), abs(rebase$se_error)) < 1e-7)
 write_csv(rebase, "reference_invariance_check")
 rm(alt); invisible(gc())
 if (bounded_memory) {
-  message("Checking all three moment regressions against individual feols for 2025")
+  message("Checking pooled moment regressions against individual feols for 2025")
   sample_2025 <- droplevels(d[d$anio=="2025", ])
   rm(d,moments); invisible(gc())
   stopifnot(nrow(sample_2025)==341056L)
@@ -269,6 +270,7 @@ writeLines(c(paste("Run:", Sys.time()), paste("Input:", basename(input)), paste(
   sprintf("All models use the same %s observations in the seven paid employment categories from 2008-2019 and 2021-2025.",
           format(models$M2$n, big.mark=",", scientific=FALSE)),
   "M0: existing full-sample preferred model, size x formality plus status level indicators.",
+  "M1_no_formality: status x size cell intercepts and the same controls and fixed effects as M1, omitting pension contribution status.",
   "M1: unrestricted status x size cell intercepts and status-specific formal level differences.",
   "M1 imposes a common size profile across formality within each status. M0 and M1 are not nested.",
   "M2: unrestricted observed status x size x formality cell intercepts, including all lower-order terms.",
@@ -277,7 +279,7 @@ writeLines(c(paste("Run:", Sys.time()), paste("Input:", basename(input)), paste(
   "Cell-intercept parameterization is equivalent to the requested categorical interactions on observed cells.",
   "Empty cells are not estimated. Flags at N<30 or fewer than 10 clusters are descriptive warnings, not deletion rules or guarantees of precision.",
   "The fixed-effect singleton rule is applied to the seven-category sample before fitting each model.",
-  "This script estimates pooled M0, M1, and M2. Run status_extensions.R for M2 dynamics and income scenarios."), file.path(out, "provenance.txt"))
+  "This script estimates pooled M0, M1 without and with the formality control, and M2. Run status_extensions.R for M2 dynamics and income scenarios."), file.path(out, "provenance.txt"))
 print(bind_rows(stats))
 message("PASS: M2 reference invariance")
 if (!fit_only) {

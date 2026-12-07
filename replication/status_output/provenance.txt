@@ -1,4 +1,4 @@
-Run: 2026-12-03 19:14:02.080322
+Run: 2026-12-07 18:48:05.038752
 Input: GEIH_primary_income_2008_2025.dta
 Input MD5: b59c7b1efd227f2d6a4be6a8d7cb3e28
 R: R version 4.5.2 (2025-10-31)
@@ -6,6 +6,7 @@ fixest: 0.14.1
 Pooled estimator: weighted within-FE moments from individual observations
 All models use the same 5,426,172 observations in the seven paid employment categories from 2008-2019 and 2021-2025.
 M0: existing full-sample preferred model, size x formality plus status level indicators.
+M1_no_formality: status x size cell intercepts and the same controls and fixed effects as M1, omitting pension contribution status.
 M1: unrestricted status x size cell intercepts and status-specific formal level differences.
 M1 imposes a common size profile across formality within each status. M0 and M1 are not nested.
 M2: unrestricted observed status x size x formality cell intercepts, including all lower-order terms.
@@ -14,4 +15,4 @@ Published size gaps compare each size with 101+ within the indicated employment 
 Cell-intercept parameterization is equivalent to the requested categorical interactions on observed cells.
 Empty cells are not estimated. Flags at N<30 or fewer than 10 clusters are descriptive warnings, not deletion rules or guarantees of precision.
 The fixed-effect singleton rule is applied to the seven-category sample before fitting each model.
-This script estimates pooled M0, M1, and M2. Run status_extensions.R for M2 dynamics and income scenarios.
+This script estimates pooled M0, M1 without and with the formality control, and M2. Run status_extensions.R for M2 dynamics and income scenarios.

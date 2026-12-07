@@ -97,15 +97,16 @@ def design(model, count):
                 terms['posicion_ocupacional_label::' + OCCUPATIONS[o-1]] = occ == o
         for g in range(1, 9):
             terms['formal:tamano_empresa::' + SIZES[g-1]] = (size == g) & (formal == 1)
-    elif model == 'M1':
+    elif model in ('M1_no_formality', 'M1'):
         for o, g in itertools.product(PAID_STATUSES, range(1, 10)):
             mask = (occ == o) & (size == g)
             if (o, g) != (1, 9) and np.any(observed & mask):
                 terms[f'os::o{o}_g{g:02}'] = mask
-        for o in PAID_STATUSES:
-            mask = (occ == o) & (formal == 1)
-            if np.any(observed & mask):
-                terms[f'occ::{o}:formal'] = mask
+        if model == 'M1':
+            for o in PAID_STATUSES:
+                mask = (occ == o) & (formal == 1)
+                if np.any(observed & mask):
+                    terms[f'occ::{o}:formal'] = mask
     elif model == 'M2':
         for j in np.flatnonzero(observed):
             o, g, f = CELLS[j]
@@ -124,8 +125,7 @@ def fit(groups, model):
     names, x = design(model, counts.sum(axis=0))
     total = sum(v[0] for v in groups.values())
     n = counts.sum()
-    # Regrouping the saturated cell columns gives exactly M0 or M1 when those
-    # restrictions are required. All three models use the same observations.
+    # Regroup the saturated cells under each model's restrictions on the same sample.
     hessian = x.T @ total[:-1, :-1] @ x
     rhs = x.T @ total[:-1, -1]
     identified = np.diag(hessian) > 1e-9
@@ -180,12 +180,13 @@ def contrasted(beta, covariance, z, df):
 
 def contrast_rows(fit, model, covariance):
     n = fit['counts']
+    common_within_status = model in ('M1_no_formality', 'M1')
     for o in ([0] if model == 'M0' else PAID_STATUSES):
-        for f in ([0] if model == 'M1' else [0, 1]):
-            formality = 'Common within status' if model == 'M1' else ['Informal', 'Formal'][f]
+        for f in ([0] if common_within_status else [0, 1]):
+            formality = 'Common within status' if common_within_status else ['Informal', 'Formal'][f]
             for g in range(1, 9):
                 top, numerator = [cell_id(o or 1, s, f) for s in (9, g)]
-                if model == 'M1':
+                if common_within_status:
                     n0, n1 = n[:, top:top+2].sum(axis=1), n[:, numerator:numerator+2].sum(axis=1)
                 elif model == 'M2':
                     n0, n1 = n[:, top], n[:, numerator]
@@ -350,7 +351,7 @@ def main():
         changes = endpoint_changes(endpoints[2008], endpoints[2025])
         pd.DataFrame(changes).to_csv(args.out / 'endpoint_changes.csv', index=False)
     rows, stats, coefficients, covariances = [], [], [], []
-    for name in ['M0', 'M1', 'M2']:
+    for name in ['M0', 'M1_no_formality', 'M1', 'M2']:
         m = fit(groups, name)
         if m['stats']['n'] != sum(r['n'] for r in annual_stats):
             raise ValueError('Unexpected estimation sample')

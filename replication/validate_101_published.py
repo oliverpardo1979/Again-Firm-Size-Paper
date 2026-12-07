@@ -31,6 +31,7 @@ STATUS = {"Private-sector employees": "1", "Government employees": "2",
           "Unpaid family workers": "6", "Unpaid workers, other households": "7",
           "Day laborers": "8", "Other workers": "9"}
 MODELS = (("M1", "Common within status"), ("M2", "Formal"), ("M2", "Informal"))
+CURRENT_PROFILE_COLUMNS = (("M1_no_formality", "Common within status"), *MODELS)
 SD = "Sector-department"
 CLUSTERS = (SD, "Sector", "Department", "Sector and department")
 
@@ -659,10 +660,10 @@ def current_profiles(out, checks):
                     raise ValueError(f"Excluded status panel: {heading}")
                 continue
             if table == "status_profiles_101_table" and "Insufficient observations or clusters" in line:
-                for model, f in MODELS:
+                for model, f in CURRENT_PROFILE_COLUMNS:
                     for g in SIZES[:-1]:
                         key = (model, occ, f, TOP, g, SD)
-                        checks.exact("Current M1/M2 publication support", key, int(reportable(key)), 0, 0)
+                        checks.exact("Current employment-status publication support", key, int(reportable(key)), 0, 0)
                         seen.add(key)
                 continue
             if table == "status_premiums_table" and label in PAID_STATUS:
@@ -671,17 +672,17 @@ def current_profiles(out, checks):
                 size = label
             else:
                 continue
-            for (model, f), token in zip(MODELS, tokens, strict=True):
+            for (model, f), token in zip(CURRENT_PROFILE_COLUMNS, tokens, strict=True):
                 key = (model, occ, f, TOP, size, SD)
                 row = pooled.get(key)
                 show = reportable(key)
-                checks.exact("Current M1/M2 publication support", key, int(token != "--"), int(show), 0)
+                checks.exact("Current employment-status publication support", key, int(token != "--"), int(show), 0)
                 if show:
-                    checks.printed(key, row["premium"], token, "Current M1/M2 percentage gaps")
+                    checks.printed(key, row["premium"], token, "Current employment-status percentage gaps")
                     stars = sum(float(row["p"]) < level for level in (.1, .05, .01))
-                    checks.exact("Current M1/M2 significance stars", key, token.count("*"), stars, 0)
+                    checks.exact("Current employment-status significance stars", key, token.count("*"), stars, 0)
                 seen.add(key)
-        expected_n = len(PAID_STATUS)*len(MODELS)*(2 if table == "status_premiums_table" else len(SIZES)-1)
+        expected_n = len(PAID_STATUS)*len(CURRENT_PROFILE_COLUMNS)*(2 if table == "status_premiums_table" else len(SIZES)-1)
         if len(seen) != expected_n:
             raise ValueError(f"Current table omitted or repeated an employment category or size in {table}")
     endpoints = indexed(fit_csv(out/"endpoint_changes.csv"), "occupation", "formal", "reference", "size", "clustering")
@@ -758,11 +759,11 @@ def reconcile_universes(out, checks, direct_fit):
     eligible = original.loc[original.occupation.isin([int(i) for i in PAID_STATUS.values()])]
     eligible_n = eligible.groupby("anio").n.sum()
     sample = pd.read_csv(out/"model_statistics.csv")
-    assert set(sample.model) == {"M0", "M1", "M2"} and set(sample.n) == {int(eligible_n.sum())}
+    assert set(sample.model) == {"M0", "M1_no_formality", "M1", "M2"} and set(sample.n) == {int(eligible_n.sum())}
     note = re.search(r"All use ([\d,]+) observations", " ".join(tex("status_premiums_table")))
     if not note:
         raise ValueError("Missing estimation sample in the pooled status table")
-    checks.exact("Current reported estimation sample", "M0/M1/M2", int(note[1].replace(",", "")), int(eligible_n.sum()), 0)
+    checks.exact("Current reported estimation sample", "pooled models", int(note[1].replace(",", "")), int(eligible_n.sum()), 0)
     counts = eligible.groupby(["occupation", "size_id", "formal"]).n.sum()
     seen = set()
     for line in tex("status_cells_table"):
@@ -813,6 +814,9 @@ def reconcile_universes(out, checks, direct_fit):
                         ("endpoint_changes", ["occupation", "formal", "reference", "size", "clustering"])):
         left = pd.read_csv(out/(table+".csv")).dropna(subset=["log_gap"]).set_index(keys).sort_index()
         right = prior_101("status_output", table).dropna(subset=["log_gap"]).set_index(keys).sort_index()
+        if table == "contrasts":
+            # The nine-code paper did not estimate the specification without a formality control.
+            left = left.loc[left.index.get_level_values("model") != "M1_no_formality"]
         pd.testing.assert_index_equal(left.index, right.index)
         differences[table+"_maximum_change"] = (left[["log_gap","se","p","premium"]]-
                                                 right[["log_gap","se","p","premium"]]).abs().max().to_dict()

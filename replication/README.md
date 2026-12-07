@@ -21,7 +21,7 @@ categories, are excluded before the income screen. The redesigned survey
 records day laborers and other workers under raw codes 7 and 8, respectively,
 so eligibility is applied after harmonization. There are 5,426,314 complete
 records. Removing 142 fixed-effect singletons leaves 5,426,172 observations
-in each of M0, M1, and M2. The manuscript no longer
+in each pooled status model. The manuscript no longer
 includes a separate salaried-workers analysis. Its earlier scripts and outputs
 remain in the repository for historical comparison, not as current paper results.
 
@@ -45,11 +45,12 @@ matches. Status-in-employment codes are aligned across questionnaires.
 The Stata data label identifies already-aligned codes so that
 `harmonize_occupation.R` does not recode them a second time.
 
-## Status-Specific Models (November 2026)
+## Status-Specific Models
 
-The same complete sample is used in all three pooled models:
+The pooled specifications use the same complete sample.
 
 - M0: size-by-formality coefficients with status-in-employment level controls.
+- `M1_no_formality` estimates status-by-size intercepts and omits pension contribution status.
 - M1: status-by-size intercepts and status-specific formal level differences.
 - M2: intercepts for every observed status-by-size-by-formality cell.
 
@@ -108,8 +109,9 @@ M2 annual regressions allow all cell intercepts and worker slopes to change by
 year. Joint 2008/2025 estimation preserves cross-year cluster covariance and is
 checked against the two separate annual fits. Annual 2020 data are not used.
 Sparse or absent cells do not produce artificial zero contrasts. The main
-reported size contrasts use 101+ within the same employment status and formality
-group. Government and employer solo records contribute to estimation and are
+reported size contrasts compare each size with 101+ workers in the same
+employment category. M2 makes this comparison separately for formal and
+informal workers. Government and employer solo records contribute to estimation and are
 flagged in the reporting code. An occupied 101+ cell is required to estimate a
 within-group gap. The pooled tables require at least 30 observations
 and ten sector-department clusters at both sizes. The two appendix coefficient

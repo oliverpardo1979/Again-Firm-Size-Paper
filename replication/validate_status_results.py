@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "replication/status_output"
 SIZES = ["Solo", "2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+"]
 PAID_STATUS_CODES = {1, 2, 3, 4, 5, 8, 9}
+POOLED_MODELS = ("M0", "M1_no_formality", "M1", "M2")
 
 
 def read(name):
@@ -23,7 +24,7 @@ def read(name):
 coef = read("coefficients")
 cov = read("covariances")
 models = {}
-for name in ("M0", "M1", "M2"):
+for name in POOLED_MODELS:
     rows = [r for r in coef if r["model"] == name]
     terms = [r["term"] for r in rows]
     idx = {term: j for j, term in enumerate(terms)}
@@ -36,6 +37,10 @@ for name in ("M0", "M1", "M2"):
         assert np.max(np.abs(V-V.T)) < 1e-9
         Vs[cl] = V
     models[name] = (np.array([float(r["coefficient"]) for r in rows]), idx, Vs)
+
+pension_terms = {f"occ::{o}:formal" for o in PAID_STATUS_CODES}
+assert set(models["M1"][1]) == set(models["M1_no_formality"][1]) | pension_terms
+assert set(models["M1_no_formality"][1]).isdisjoint(pension_terms)
 
 
 def profile(name, occupation, size, formal):
@@ -51,9 +56,11 @@ def profile(name, occupation, size, formal):
                 z[idx[matches[0]]] = 1
     else:
         code = f"o{occupation}_g{SIZES.index(size)+1:02d}"
-        if name == "M2": code += f"_f{formal}"
-        ref = "o1_g09" if name == "M1" else "o1_g09_f1"
-        if code != ref: z[idx[("os::" if name == "M1" else "osf::")+code]] = 1
+        term, ref = "os::", "o1_g09"
+        if name == "M2":
+            code += f"_f{formal}"
+            term, ref = "osf::", "o1_g09_f1"
+        if code != ref: z[idx[term+code]] = 1
     return z
 
 
@@ -62,9 +69,15 @@ errors = []
 contrasts = read("contrasts")
 assert {r["reference"] for r in contrasts} == {"101+"}
 assert {r["size"] for r in contrasts} == set(SIZES[:-1])
-for model in ("M0", "M1", "M2"):
+assert {r["model"] for r in contrasts} == set(POOLED_MODELS)
+for model in POOLED_MODELS:
     group = [r for r in contrasts if r["model"] == model]
     assert {int(r["occupation"]) for r in group} == ({0} if model == "M0" else PAID_STATUS_CODES)
+    if model in ("M1_no_formality", "M1"):
+        expected = {(o, size, cl) for o in PAID_STATUS_CODES for size in SIZES[:-1]
+                    for cl in ("Sector-department", "Sector")}
+        assert {(int(r["occupation"]), r["size"], r["clustering"]) for r in group} == expected
+        assert len(group) == len(expected) and all(r["log_gap"] != "NA" for r in group)
 dfs = {}
 for cl in ("Sector-department", "Sector"):
     values = {int(float(r["df"])) for r in contrasts if r["model"] == "M2"

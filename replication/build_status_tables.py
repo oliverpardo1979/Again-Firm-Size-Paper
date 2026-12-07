@@ -52,7 +52,7 @@ assert {int(r["n"]) for r in read("model_statistics")} == {sample_n}
 
 def contrast(o, ref, size, model="M2", f="Formal", cl="Sector-department"):
     return one(C, model=model, occupation=o, reference=ref, size=size,
-               formality="Common within status" if model=="M1" else f, clustering=cl)
+               formality=f, clustering=cl)
 
 
 def reportable(r):
@@ -68,10 +68,24 @@ def entry(r):
     return num(r["premium"])+star
 
 
+profile_columns = (
+    ("No formality control", "M1_no_formality", "Common within status"),
+    ("M1", "M1", "Common within status"),
+    ("M2 formal", "M2", "Formal"),
+    ("M2 informal", "M2", "Informal"),
+)
+profile_headers = [heading for heading, _, _ in profile_columns]
+
+
+def profile_values(occupation, reference, size):
+    return [entry(contrast(occupation, reference, size, model, group)) for _, model, group in profile_columns]
+
+
 notes = (r"Percentage gaps in hourly labor income relative to 101+ within each employment category. "
-         r"M1, Equation~(\ref{eq:status-size}), estimates a common size profile across formality. "
-         r"M2, Equation~(\ref{eq:status-size-formality}), compares workers within the same formality group. "
-         f"All use {sample_n:,} observations. Standard errors are clustered by industry-region. "
+         r"The first two columns pool formal and informal workers. M1 adds a category-specific pension contribution control "
+         r"as in Equation~(\ref{eq:status-size}). M2 estimates separate gaps by formality in Equation~(\ref{eq:status-size-formality}). "
+         f"All use {sample_n:,} observations, GEIH expansion weights, worker controls, and industry-region-year fixed effects. "
+         r"Standard errors are clustered by industry-region. "
          r"Dashes suppress contrasts with fewer than 30 observations or 10 industry-region clusters at either endpoint, "
          r"and solo comparisons for government employees and employers. "
          r"* $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
@@ -79,12 +93,11 @@ rows = []
 ref = "101+"
 for size in ("Solo", "11-19"):
     if rows: rows.append(r"\midrule")
-    rows.append(r"\multicolumn{4}{l}{\textit{" + size.replace("-", "--") + r" relative to 101+}} \\")
+    rows.append(r"\multicolumn{5}{l}{\textit{" + size.replace("-", "--") + r" relative to 101+}} \\")
     for o in NAMES:
-        rows.append(line([NAMES[o],entry(contrast(o,ref,size,"M1")),
-                          entry(contrast(o,ref,size,f="Formal")),entry(contrast(o,ref,size,f="Informal"))]))
+        rows.append(line([NAMES[o], *profile_values(o, ref, size)]))
 table("status_premiums_table", "Hourly income relative to 101+ by status in employment (\\%)", "tab:status-premiums",
-      "lrrr", ["Status in employment", "M1", "M2 formal", "M2 informal"], rows, notes, placement="!ht")
+      "lrrrr", ["Status in employment", *profile_headers], rows, notes, placement="!ht")
 
 rows=[]
 for o in NAMES:
@@ -98,19 +111,19 @@ table("status_cells_table","Observations by status in employment and endpoint ce
       r"Solo observations for government employees and employers enter estimation. Their solo contrasts are omitted from the size profiles.")
 
 def write_profiles():
-    content=[r"\begingroup\small",r"\begin{longtable}{lrrr}",
-      r"\caption{Hourly income relative to 101+ in M1 and M2 (\%)}\label{tab:status-profiles-101}\\",
-      r"\toprule",line(["Firm size","M1","M2 formal","M2 informal"]),r"\midrule\endfirsthead",
-      r"\toprule",line(["Firm size","M1","M2 formal","M2 informal"]),r"\midrule\endhead",
+    content=[r"\begingroup\small",r"\begin{longtable}{lrrrr}",
+      r"\caption{Hourly income gaps relative to 101+ by firm size and status in employment (\%)}\label{tab:status-profiles-101}\\",
+      r"\toprule",line(["Firm size", *profile_headers]),r"\midrule\endfirsthead",
+      r"\toprule",line(["Firm size", *profile_headers]),r"\midrule\endhead",
       r"\bottomrule\endfoot"]
     for o in NAMES:
-        content.append(r"\multicolumn{4}{l}{\textit{"+NAMES[o]+r"}}\\*")
+        content.append(r"\multicolumn{5}{l}{\textit{"+NAMES[o]+r"}}\\*")
         group_rows = []
         for size in SIZES:
             if size==ref: continue
-            group_rows.append([size,entry(contrast(o,ref,size,"M1")),entry(contrast(o,ref,size,f="Formal")),entry(contrast(o,ref,size,f="Informal"))])
+            group_rows.append([size, *profile_values(o, ref, size)])
         if all(all(v=="--" for v in row[1:]) for row in group_rows):
-            content.append(r"\multicolumn{4}{l}{Insufficient observations or clusters in the 101+ group.}\\")
+            content.append(r"\multicolumn{5}{l}{Insufficient observations or clusters in the 101+ group.}\\")
         else:
             content.extend(line(row)+(r"*" if j<len(group_rows)-1 else "") for j,row in enumerate(group_rows))
         content.append(r"\addlinespace")

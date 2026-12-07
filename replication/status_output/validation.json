@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "pooled_contrasts_checked": 368,
+  "pooled_contrasts_checked": 480,
   "pooled_max_error": 2.4442670110147446e-12,
   "endpoint_max_error": 9.094947017729282e-13,
   "income_max_error": 3.91155481338501e-08,
