@@ -138,37 +138,39 @@
 
 \section{Data}
 
-\begin{frame}{\insertsectionhead}{What the Colombian household survey measures}
+\begin{frame}{\insertsectionhead}{}
   \begin{itemize}\setlength\itemsep{.4em}
-    \item \idea{Sample.} We pool 5,426,314 observations from Colombia's labor force survey (GEIH), 2008--2019 and 2021--2025, using DANE's expansion weights.
-    \item \idea{Income.} We require positive main-job earnings and valid hours. Hourly earnings include self-employment income and are expressed in 2025 Colombian pesos.
-    \item \idea{Firm size.} Solo, 2--3, 4--5, 6--10, 11--19, 20--30, 31--50, 51--100, or 101+ workers.
-    \item \idea{Formality.} Pension contributors are formal. In 2025, 8.3\% of solo workers and 98.0\% of workers in 101+ firms contributed (Table~\paperref{tab:descriptive-worker-characteristics-2025}).
-    \item \idea{Status in employment.} We use seven categories. In 2025, \idea{87.5\%} of workers were private-sector employees or own-account workers (Table~\paperref{tab:descriptive-status-2008-2025}).
+    \item \idea{Sample.} We pool 5,426,314 observations from Colombia's labor force survey (GEIH) from 2008--2019 and 2021--2025.
+    \item \idea{Income.} We require positive main-job earnings and valid working hours. 
+    \item Hourly earnings include self-employment income and are expressed in 2025 Colombian pesos.
+    %\item \idea{Firm size.} Solo, 2--3, 4--5, 6--10, 11--19, 20--30, 31--50, 51--100, or 101+ workers.
+    \item \idea{Formality.} Formal if contributing to pensions. We exclude workers already receiving a pension. %In 2025, 8.3\% of solo workers and 98.0\% of workers in 101+ firms contributed (Table~\paperref{tab:descriptive-worker-characteristics-2025}).
+    %\item \idea{Status in employment.} We use seven categories. %In 2025, \idea{87.5\%} of workers were private-sector employees or own-account workers (Table~\paperref{tab:descriptive-status-2008-2025}).
   \end{itemize}
-  \note{We omit 2020 because the pandemic disrupted data collection. We exclude workers already receiving a pension. The fixed-effect regressions drop 142 observations in single-observation economic activity--region--year cells.}
+  %\note{We omit 2020 because the pandemic disrupted data collection. We exclude workers already receiving a pension. The fixed-effect regressions drop 142 observations in single-observation economic activity--region--year cells.}
   \source{Paper Section~\paperref{sec:data}.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Employment and hourly income by firm size \hfill Table~\paperref{tab:descriptive-core-size-2008-2025}}
   \resulttable{descriptive_firm_size}
-  {\small In 2025, 34.6\% of workers worked alone and 25.2\% worked in 101+ firms. Solo workers earned \idea{38.6\%} of the 101+ mean per hour (COP 6,394 versus COP 16,549).\par}
-  \note{The paper reports survey-weighted arithmetic means in constant 2025 Colombian pesos for 2008 and 2025. Each year's wage ratios use that year's 101+ mean.}
+  %{\small In 2025, 34.6\% of workers worked alone and 25.2\% worked in 101+ firms. Solo workers earned \idea{38.6\%} of the 101+ mean per hour (COP 6,394 versus COP 16,549).\par}
+  %\note{The paper reports survey-weighted arithmetic means in constant 2025 Colombian pesos for 2008 and 2025. Each year's wage ratios use that year's 101+ mean.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{How does the raw earnings gap vary by formality? \hfill Figure~\paperref{fig:income-formality-comparison}}
-  {\centering\includegraphics[width=\textwidth,height=.66\paperheight,keepaspectratio]{fig69_en.png}\par}
-  \smallskip
-  {\small In 2025, informal workers earned COP 5,552 per hour working alone and COP 12,524 in 101+ firms. Formal workers earned more at both ends of the size distribution than in the middle.\par}
-  \note{The points are survey-weighted mean hourly earnings, in 2025 pesos. Bubble size shows the employment share within each formality group and year.}
-\end{frame}
-
-\begin{frame}{\insertsectionhead}{Who works at each firm size? \hfill Figure~\paperref{fig:firm-size-by-status-formality-2025}}
+\begin{frame}{\insertsectionhead}{Distribution across formality, status in employment and firm size \hfill Figure~\paperref{fig:firm-size-by-status-formality-2025}}
   {\centering\includegraphics[width=\textwidth,height=.69\paperheight,keepaspectratio]{firm_size_by_status_formality_2025_en.pdf}\par}
   \smallskip
-  {\small Each percentage is a share of its row. In 2025, \idea{83.0\%} of informal own-account workers worked alone. For contractors, reported size can refer to the client's workforce.\par}
-  \note{Each row adds to 100 percent across firm sizes. The last column is the number of workers represented by the 2025 expansion weights.}
+%  {\small Each percentage is a share of its row. In 2025, \idea{83.0\%} of informal own-account workers worked alone. For contractors, reported size can refer to the client's workforce.\par}
+%  \note{Each row adds to 100 percent across firm sizes. The last column is the number of workers represented by the 2025 expansion weights.}
 \end{frame}
+
+\begin{frame}{\insertsectionhead}{Raw earnings by firm size and formality \hfill Figure~\paperref{fig:income-formality-comparison}}
+  {\centering\includegraphics[width=\textwidth,height=.66\paperheight,keepaspectratio]{fig69_en.png}\par}
+  \smallskip
+%  {\small In 2025, informal workers earned COP 5,552 per hour working alone and COP 12,524 in 101+ firms. Formal workers earned more at both ends of the size distribution than in the middle.\par}
+%  \note{The points are survey-weighted mean hourly earnings, in 2025 pesos. Bubble size shows the employment share within each formality group and year.}
+\end{frame}
+
 
 \section{Methodology}
 
@@ -177,31 +179,33 @@
     \input{Slides/generated/equation_common}
   \]
   \begin{itemize}\setlength\itemsep{.45em}
-    \item Each \(\beta_g\) measures the gap in log hourly labor income between workers at size \(g\) and workers in the reference group, firms with \idea{101 or more workers}. This gap is common to all workers.
-    \item \(X_i\) includes sex, age, age squared, and education. \(F_i\) indicates pension contributions and \(\rho_o\) controls for status in employment.
+    \item Each \(\beta_g\) measures the gap in log hourly labor income between workers at size \(g\) and workers in the reference group (firms with \idea{101 or more workers}). 
+    \item \(X_i\) includes sex, age, age squared, and education. 
+    \item \(F_i\) indicates pension contributions 
+    \item \(\rho_o\) controls for status in employment.
     \item \(\lambda_{s\times d\times t}\) compares workers in the same economic activity, region, and year.
   \end{itemize}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Two firm-size gradients, by formality \hfill Equation~(\paperref{eq:main})}
+\begin{frame}{\insertsectionhead}{Two firm-size gradients: by formality \hfill Equation~(\paperref{eq:main})}
   \[
     \input{Slides/generated/equation_formality}
   \]
   \begin{itemize}\setlength\itemsep{.55em}
-    \item \idea{Informal workers} have \(F_i=0\). At size \(g\), their log earnings gap relative to informal workers in 101+ firms is \(\beta_g\).
-    \item \idea{Formal workers} have \(F_i=1\). Their gap relative to formal workers in 101+ firms is \(\beta_g+\theta_g\).
-    \item One regression (M0) estimates both gradients. Within each formality group, the size gaps are common across employment categories.
+    \item \idea{Informal workers:} Their log earnings gap relative to informal workers in 101+ firms is \(\beta_g\).
+    \item \idea{Formal workers:} Their gap relative to formal workers in 101+ firms is \(\beta_g+\theta_g\).
+    %\item One regression estimates both gradients. 
   \end{itemize}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Fourteen gradients by status in employment and formality \hfill Equation~(\paperref{eq:status-size-formality})}
+\begin{frame}{\insertsectionhead}{Fourteen gradients: by status in employment and formality \hfill Equation~(\paperref{eq:status-size-formality})}
   {\small
   \[
     \input{Slides/generated/equation_status_formality}
   \]}
   \begin{itemize}\setlength\itemsep{.3em}
-    \item \(O_{ik}\) identifies employment category \(k\). Here \(I_i=1-F_i\) indicates informal work. The omitted cell is formal private-sector employees in 101+ firms.
-    \item One regression (M2) estimates seven formal and seven informal gradients on 5,426,172 observations. Each size is compared with 101+ \idea{within the same employment category and formality status}.
+    \item \(O_{ik}\) identifies status in employment \(k\). 
+    %\item 
   \end{itemize}
   \note{The three equations use GEIH expansion weights. Inference clusters standard errors by economic activity and region.}
 \end{frame}
