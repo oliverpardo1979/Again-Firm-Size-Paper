@@ -92,14 +92,11 @@ def patch_rows(file, rows, stats=None, ordered_sizes=False):
 
 
 ref = "101+"
-for family in ("common", "geo_common"):
-    if family == "common":
-        filename = "regression_firm_size_table.tex"
-    else:
-        filename = "regression_local_geography_robustness_table.tex"
-    model_names = [f"{family}{j}" for j in range(1, 5)]
-    if family == "geo_common":
-        model_names = ["geo_raw", "geo_worker", *model_names]
+for filename, model_names in (
+    ("regression_firm_size_table.tex", [f"common{j}" for j in range(1, 5)]),
+    ("regression_local_geography_robustness_table.tex",
+     ["geo_raw", "geo_worker", "geo_worker_formality", "geo_common3", "geo_common4"]),
+):
     rows = {}
     for size in (s for s in SIZES if s != ref):
         values = [estimate(m, ref, size) for m in model_names]

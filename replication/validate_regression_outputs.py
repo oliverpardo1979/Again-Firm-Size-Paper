@@ -62,12 +62,13 @@ assert all("ref = '101+'" in models[m]["formula"] for m in ["common1", "simple",
 assert "ref2 = '101+'" in models["dynamic"]["formula"]
 assert all(r["reference"] == "101+" and r["size"] != "101+" for r in read("annual_profiles"))
 assert models["simple"]["sample_hash"] == models["geo_interacted1"]["sample_hash"]
-for name in ("geo_raw", "geo_worker"):
+for name in ("geo_raw", "geo_worker", "geo_worker_formality"):
     assert models[name]["sample_hash"] == models["common1"]["sample_hash"]
     assert models[name]["cluster"] == "~sector_depto" and int(models[name]["df"]) == 560
-    assert "|" not in models[name]["formula"] and "formal" not in models[name]["formula"]
+    assert "|" not in models[name]["formula"]
 assert models["geo_raw"]["formula"] == models["common1"]["formula"]
 assert models["geo_worker"]["formula"] == models["common3"]["formula"].split(" | ")[0]
+assert models["geo_worker_formality"]["formula"] == models["geo_worker"]["formula"] + " + formal"
 assert int(models["common1"]["n"]) == int(models["simple"]["n"]) == 5426314
 assert int(models["geo_interacted4"]["n"]) == 5426172
 assert int(models["simple"]["df"]) == 16

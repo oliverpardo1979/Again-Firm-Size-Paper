@@ -3,41 +3,40 @@
   \caption{Common firm-size wage gaps with and without controls}
   \label{tab:firm-size-local-geography-robustness}
   \small
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{lcccccc}
+  \begin{tabular}{lccccc}
     \toprule
-    & \multicolumn{6}{c}{Dependent variable: log real hourly labor income} \\
-    \cmidrule(lr){2-7}
-    & (1) & (2) & (3) & (4) & (5) & (6) \\
+    & \multicolumn{5}{c}{Dependent variable: log real hourly labor income} \\
+    \cmidrule(lr){2-6}
+    & (1) & (2) & (3) & (4) & (5) \\
     \midrule
-    Firm size: Solo & -1.028*** & -0.660*** & -0.372*** & -0.352*** & -0.337*** & -0.343*** \\
-     & (0.044) & (0.030) & (0.024) & (0.024) & (0.024) & (0.022) \\
-    Firm size: 2-3 & -0.838*** & -0.482*** & -0.179*** & -0.178*** & -0.165*** & -0.242*** \\
-     & (0.039) & (0.024) & (0.018) & (0.018) & (0.017) & (0.016) \\
-    Firm size: 4-5 & -0.656*** & -0.324*** & -0.056*** & -0.066*** & -0.056*** & -0.117*** \\
-     & (0.038) & (0.022) & (0.013) & (0.014) & (0.014) & (0.014) \\
-    Firm size: 6-10 & -0.522*** & -0.251*** & -0.049*** & -0.063*** & -0.053*** & -0.078*** \\
-     & (0.036) & (0.022) & (0.012) & (0.013) & (0.013) & (0.012) \\
-    Firm size: 11-19 & -0.394*** & -0.199*** & -0.062*** & -0.072*** & -0.064*** & -0.071*** \\
-     & (0.033) & (0.021) & (0.014) & (0.015) & (0.015) & (0.013) \\
-    Firm size: 20-30 & -0.330*** & -0.180*** & -0.090*** & -0.100*** & -0.091*** & -0.082*** \\
-     & (0.029) & (0.019) & (0.014) & (0.015) & (0.014) & (0.012) \\
-    Firm size: 31-50 & -0.258*** & -0.147*** & -0.090*** & -0.096*** & -0.088*** & -0.076*** \\
-     & (0.027) & (0.018) & (0.012) & (0.014) & (0.013) & (0.011) \\
-    Firm size: 51-100 & -0.199*** & -0.113*** & -0.072*** & -0.079*** & -0.070*** & -0.058*** \\
-     & (0.024) & (0.016) & (0.012) & (0.013) & (0.012) & (0.011) \\
+    Firm size: Solo & -1.028*** & -0.660*** & -0.394*** & -0.337*** & -0.343*** \\
+     & (0.044) & (0.030) & (0.032) & (0.024) & (0.022) \\
+    Firm size: 2-3 & -0.838*** & -0.482*** & -0.232*** & -0.165*** & -0.242*** \\
+     & (0.039) & (0.024) & (0.024) & (0.017) & (0.016) \\
+    Firm size: 4-5 & -0.656*** & -0.324*** & -0.108*** & -0.056*** & -0.117*** \\
+     & (0.038) & (0.022) & (0.020) & (0.014) & (0.014) \\
+    Firm size: 6-10 & -0.522*** & -0.251*** & -0.096*** & -0.053*** & -0.078*** \\
+     & (0.036) & (0.022) & (0.020) & (0.013) & (0.012) \\
+    Firm size: 11-19 & -0.394*** & -0.199*** & -0.101*** & -0.064*** & -0.071*** \\
+     & (0.033) & (0.021) & (0.020) & (0.015) & (0.013) \\
+    Firm size: 20-30 & -0.330*** & -0.180*** & -0.125*** & -0.091*** & -0.082*** \\
+     & (0.029) & (0.019) & (0.019) & (0.014) & (0.012) \\
+    Firm size: 31-50 & -0.258*** & -0.147*** & -0.120*** & -0.088*** & -0.076*** \\
+     & (0.027) & (0.018) & (0.018) & (0.013) & (0.011) \\
+    Firm size: 51-100 & -0.199*** & -0.113*** & -0.102*** & -0.070*** & -0.058*** \\
+     & (0.024) & (0.016) & (0.016) & (0.012) & (0.011) \\
     \midrule
-    Worker characteristics ($X_i$) & No & Yes & Yes & Yes & Yes & Yes \\
-    Formality control & No & No & Yes & Yes & Yes & Yes \\
-    Status in employment & No & No & No & No & No & Yes \\
-    Fixed effects & None & None & $s\times t$ & $s\times t$, $d\times t$ & $s\times d\times t$ & $s\times d\times t$ \\
-    Observations & 5,426,314 & 5,426,314 & 5,426,314 & 5,426,314 & 5,426,172 & 5,426,172 \\
-    $R^2$ & 0.218 & 0.356 & 0.391 & 0.410 & 0.420 & 0.435 \\
+    Worker characteristics ($X_i$) & No & Yes & Yes & Yes & Yes \\
+    Formality control & No & No & Yes & Yes & Yes \\
+    Status in employment & No & No & No & No & Yes \\
+    Fixed effects & None & None & None & $s\times d\times t$ & $s\times d\times t$ \\
+    Observations & 5,426,314 & 5,426,314 & 5,426,314 & 5,426,172 & 5,426,172 \\
+    $R^2$ & 0.218 & 0.356 & 0.369 & 0.420 & 0.435 \\
     \bottomrule
   \end{tabular}
   \vspace{0.3em}
   \begin{minipage}{0.95\textwidth}
   \footnotesize
-  Notes: All columns use GEIH expansion weights and firms with 101 or more workers as the reference. Column (1) includes only firm-size indicators and an intercept. Column (2) adds sex, age, age squared, and education indicators. Column (6) estimates Equation~(\ref{eq:common-premium-geography}). $s$, $d$, and $t$ denote industry, region, and year. Parentheses contain industry-region-clustered standard errors. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
+  Notes: All columns use GEIH expansion weights and firms with 101 or more workers as the reference. Column (1) includes only firm-size indicators and an intercept. Column (2) adds sex, age, age squared, and education indicators. Column (3) adds a pension contribution indicator. Fixed effects first enter in column (4). Column (5) estimates Equation~(\ref{eq:common-premium-geography}). $s$, $d$, and $t$ denote industry, region, and year. Parentheses contain industry-region-clustered standard errors. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
   \end{minipage}
 \end{table}

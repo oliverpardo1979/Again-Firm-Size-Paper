@@ -77,11 +77,15 @@ for family in ["common", "geo_common"]:
     text = lines(file)
     names = [f"{family}{j}" for j in range(1, 5)]
     if family == "geo_common":
-        names = ["geo_raw", "geo_worker", *names]
-        assert cells(text[row_at(text, "Worker characteristics ($X_i$)")])[1:3] == ["No", "Yes"]
-        assert cells(text[row_at(text, "Formality control")])[1:3] == ["No", "No"]
-        assert cells(text[row_at(text, "Status in employment")])[1:3] == ["No", "No"]
-        assert cells(text[row_at(text, "Fixed effects")])[1:3] == ["None", "None"]
+        names = ["geo_raw", "geo_worker", "geo_worker_formality", "geo_common3", "geo_common4"]
+        assert any(cells(line) == ["", "(1)", "(2)", "(3)", "(4)", "(5)"] for line in text)
+        for label, expected in (
+            ("Worker characteristics ($X_i$)", ["No", "Yes", "Yes", "Yes", "Yes"]),
+            ("Formality control", ["No", "No", "Yes", "Yes", "Yes"]),
+            ("Status in employment", ["No", "No", "No", "No", "Yes"]),
+            ("Fixed effects", ["None", "None", "None", r"$s\times d\times t$", r"$s\times d\times t$"]),
+        ):
+            assert cells(text[row_at(text, label)])[1:] == expected, label
     check_model_stats(text, names)
     for size in (s for s in SIZES if s != ref):
         index = row_at(text, f"Firm size: {size}")

@@ -96,9 +96,10 @@ def validate_wages(results):
     tables = ROOT / "Slides/generated"
     common = {r["model"]: r for r in csv_rows(ROOT / "replication/regression_output/contrasts.csv")
               if (r["reference"], r["size"], r["parameter"]) == ("101+", "Solo", "common")}
-    for model in ("geo_raw", "geo_worker", "geo_common4"):
-        assert f"{-float(common[model]['premium']):.1f}\\%" in results
-    assert f"{float(common['geo_common4']['estimate']):.3f}" in results
+    common_slide = results.split(r"\end{frame}", 1)[0]
+    for model in ("geo_raw", "geo_worker", "geo_worker_formality", "geo_common4"):
+        assert f"{-float(common[model]['premium']):.1f}\\%" in common_slide
+    assert f"{float(common['geo_common4']['estimate']):.3f}" in common_slide
 
     contrasts = [r for r in csv_rows(outputs / "contrasts.csv")
                  if r["reference"] == "101+" and r["clustering"] == "Sector-department"]

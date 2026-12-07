@@ -154,7 +154,8 @@ def benchmark(results, checks, historical=True):
                 parameters = ([("simple", k) for k in ("informal", "interaction", "formal")]
                               if family == "simple" else [(f"{family}{j}", "common") for j in range(1, 5)])
                 if family == "geo_common" and not historical:
-                    parameters = [("geo_raw", "common"), ("geo_worker", "common"), *parameters]
+                    names = ("geo_raw", "geo_worker", "geo_worker_formality", "geo_common3", "geo_common4")
+                    parameters = [(name, "common") for name in names]
                 ses = lines[i+1].lstrip("& ").split(" & ")
             for (model, parameter), printed, se in zip(parameters, cols, ses):
                 key = (model, TOP, g, parameter)
@@ -165,7 +166,7 @@ def benchmark(results, checks, historical=True):
                     checks.printed(key, fit["p.value"], cols[2], "Trend p-values from paper")
                     checks.printed(key, 100 * math.expm1(17 * float(fit["estimate"])), cols[3])
                 checked += 1
-        if checked != {"common": 32, "geo_common": 32 if historical else 48, "geo_interacted": 64,
+        if checked != {"common": 32, "geo_common": 32 if historical else 40, "geo_interacted": 64,
                        "simple": 24, "trend": 8}[family]:
             raise ValueError(f"Incomplete TeX coverage for {family}: {checked}")
     if not historical:

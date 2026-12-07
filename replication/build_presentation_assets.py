@@ -132,7 +132,7 @@ def table_parts(block):
                     chunks.append([])
                 chunks[-1].extend(panel)
         elif command(block, "label") == "tab:firm-size-local-geography-robustness":
-            chunks = [items]  # Keep the six specifications and their controls on the same slide.
+            chunks = [items]  # Keep the size coefficients and the controls on the same slide.
         elif "descriptive-wage-gaps-2025" in block:
             chunks = [items[:8], items[8:16], items[16:]]
             chunks[2][0] = "Activity " + chunks[2][0]
