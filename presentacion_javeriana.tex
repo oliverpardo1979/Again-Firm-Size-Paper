@@ -136,25 +136,41 @@
   \end{itemize}
 \end{frame}
 
-\section{Methodology}
+\section{Data}
 
 \begin{frame}{\insertsectionhead}{What the Colombian household survey measures}
   \begin{itemize}\setlength\itemsep{.4em}
-    \item \idea{Sample.} Colombia's national labor force survey (GEIH), 2008--2019 and 2021--2025. We require positive main-job income and valid hours and use survey expansion weights.
-    \item \idea{Outcome.} Real hourly labor income from the main job, including self-employment earnings.
+    \item \idea{Sample.} We pool 5,426,314 observations from Colombia's labor force survey (GEIH), 2008--2019 and 2021--2025, using DANE's expansion weights.
+    \item \idea{Income.} We require positive main-job earnings and valid hours. Hourly earnings include self-employment income and are expressed in 2025 Colombian pesos.
     \item \idea{Firm size.} Solo, 2--3, 4--5, 6--10, 11--19, 20--30, 31--50, 51--100, or 101+ workers.
-    \item \idea{Formality.} A worker is formal if they report contributing to a pension.
-    \item \idea{Status in employment.} Private-sector employees, government employees, domestic workers, own-account workers, employers, day laborers, and other workers.
+    \item \idea{Formality.} Pension contributors are formal. In 2025, 8.3\% of solo workers and 98.0\% of workers in 101+ firms contributed (Table~\paperref{tab:descriptive-worker-characteristics-2025}).
+    \item \idea{Status in employment.} We use seven categories. In 2025, \idea{87.5\%} of workers were private-sector employees or own-account workers (Table~\paperref{tab:descriptive-status-2008-2025}).
   \end{itemize}
+  \note{We omit 2020 because the pandemic disrupted data collection. We exclude workers already receiving a pension. The fixed-effect regressions drop 142 observations in single-observation economic activity--region--year cells.}
   \source{Paper Section~\paperref{sec:data}.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Employment and hourly income by firm size \hfill Table~\paperref{tab:descriptive-core-size-2008-2025}}
+  \resulttable{descriptive_firm_size}
+  {\small In 2025, 34.6\% of workers worked alone and 25.2\% worked in 101+ firms. Solo workers earned \idea{38.6\%} of the 101+ mean per hour (COP 6,394 versus COP 16,549).\par}
+  \note{The paper reports survey-weighted arithmetic means in constant 2025 Colombian pesos for 2008 and 2025. Each year's wage ratios use that year's 101+ mean.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{How does the raw earnings gap vary by formality? \hfill Figure~\paperref{fig:income-formality-comparison}}
+  {\centering\includegraphics[width=\textwidth,height=.66\paperheight,keepaspectratio]{fig69_en.png}\par}
+  \smallskip
+  {\small In 2025, informal workers earned COP 5,552 per hour working alone and COP 12,524 in 101+ firms. Formal workers earned more at both ends of the size distribution than in the middle.\par}
+  \note{The points are survey-weighted mean hourly earnings, in 2025 pesos. Bubble size shows the employment share within each formality group and year.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Who works at each firm size? \hfill Figure~\paperref{fig:firm-size-by-status-formality-2025}}
   {\centering\includegraphics[width=\textwidth,height=.69\paperheight,keepaspectratio]{firm_size_by_status_formality_2025_en.pdf}\par}
   \smallskip
-  {\small In 2025, \idea{83.0\%} of informal own-account workers worked alone. For contractors, reported size can include the client organization.\par}
+  {\small Each percentage is a share of its row. In 2025, \idea{83.0\%} of informal own-account workers worked alone. For contractors, reported size can refer to the client's workforce.\par}
   \note{Each row adds to 100 percent across firm sizes. The last column is the number of workers represented by the 2025 expansion weights.}
 \end{frame}
+
+\section{Methodology}
 
 \begin{frame}{\insertsectionhead}{One firm-size gradient \hfill Equation~(\paperref{eq:common-premium-geography})}
   \[

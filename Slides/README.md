@@ -1,6 +1,6 @@
 # Academic presentation
 
-The English presentation has 22 slides, including the title and contents. Open
+The English presentation has 24 slides, including the title and contents. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
 In Overleaf, compile the root file `presentacion_javeriana.tex`. The final slide
 contains the conclusions and can stay on screen for questions.
@@ -8,15 +8,15 @@ contains the conclusions and can stay on screen for questions.
 | Slides | Discussion | Suggested time |
 | --- | --- | --- |
 | 1–2 | Title and contents | ½ min |
-| 3–4 | Motivation and review of results | 2½ min |
-| 5–6 | GEIH sample, firm size, status in employment, and pension contributions | 2 min |
-| 7–9 | Three wage equations from the manuscript | 4 min |
-| 10–13 | Common and formality-specific gradients and literature comparisons | 4 min |
-| 14–18 | The solo earnings gap and the formal and informal coefficients for all seven employment categories | 5 min |
-| 19–21 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
-| 22 | Conclusions | 1 min |
+| 3–4 | Motivation and preview of results | 2½ min |
+| 5–8 | Data, the GEIH sample, employment shares, and observed hourly earnings | 3 min |
+| 9–11 | Three wage equations from the manuscript | 3½ min |
+| 12–15 | Common and formality-specific gradients and literature comparisons | 4 min |
+| 16–20 | The solo earnings gap and the formal and informal coefficients for all seven employment categories | 4½ min |
+| 21–23 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
+| 24 | Conclusions | 1 min |
 
-The contents slide links to the five main sections. Each substantive slide
+The contents slide links to the six main sections. Each substantive slide
 uses the section name as its title, with the specific question or finding
 underneath when needed. Text-only slides use bullet points.
 
@@ -27,8 +27,12 @@ size with pension contribution status. M2 interacts size, pension contributions,
 and status in employment in one regression. The common-gradient benchmark
 also includes the full controls.
 
-The main deck shows the 2025 employment heatmap, the common-gradient regression
-table, the formality figure, the elasticity table, and the solo panel of the
+Data uses the paper's table of employment shares and mean hourly earnings by
+firm size in 2008 and 2025, its figure of hourly earnings by size and formality,
+and its 2025 heatmap of firm size by employment category and formality.
+These estimates use GEIH expansion weights and express hourly income in 2025
+Colombian pesos. Results then shows the common-gradient regression table,
+the formality figure, the elasticity table, and the solo panel of the
 status-in-employment table. Each of the two seven-panel coefficient figures is
 shown across two slides at the original axis scales. The first slide shows
 private employees, government employees, domestic workers, and own-account

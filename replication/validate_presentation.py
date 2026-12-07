@@ -10,6 +10,8 @@ from pathlib import Path
 
 from build_presentation_assets import ROOT, TALK_EQUATIONS, expand, group
 
+TALK_SECTIONS = ["Motivation", "Preview of Results", "Data", "Methodology", "Results", "Conclusions"]
+
 
 def read(path):
     return path.read_text(encoding="utf-8-sig")
@@ -57,7 +59,7 @@ def backup_coverage(paper, manifest):
         assert numbers(body) <= numbers(generated), (entry["label"], numbers(body) - numbers(generated))
 
 
-def validate_primary_sources(methodology, results, paper, manifest):
+def validate_primary_sources(data, methodology, results, paper, manifest):
     output = ROOT / "Slides/generated"
     inputs = re.findall(r"\\input\{Slides/generated/(equation_\w+)\}", methodology)
     assert inputs == list(TALK_EQUATIONS.values()), inputs
@@ -67,18 +69,20 @@ def validate_primary_sources(methodology, results, paper, manifest):
 
     # The main deck uses the same table bodies as the numbered paper appendix.
     tables = {t["label"]: t for t in manifest["tables"]}
-    for alias, label in {
-        "common_geography": "tab:firm-size-local-geography-robustness",
-        "preferred_elasticities": "tab:preferred-elasticities",
-        "solo_by_status": "tab:status-premiums",
-        "reallocation_2025": "tab:income-counterfactuals-2025",
-    }.items():
-        assert re.search(r"\\resulttable(?:\[[^\]]*\])?\{" + alias + r"\}", results), alias
+    for section, alias, label in (
+        (data, "descriptive_firm_size", "tab:descriptive-core-size-2008-2025"),
+        (results, "common_geography", "tab:firm-size-local-geography-robustness"),
+        (results, "preferred_elasticities", "tab:preferred-elasticities"),
+        (results, "solo_by_status", "tab:status-premiums"),
+        (results, "reallocation_2025", "tab:income-counterfactuals-2025"),
+    ):
+        assert re.search(r"\\resulttable(?:\[[^\]]*\])?\{" + alias + r"\}", section), alias
         first_part = output / f"table_{tables[label]['number']:02d}_1.tex"
         assert read(output / f"{alias}.tex") == read(first_part).split("\n", 1)[1], alias
 
     figures = {f["label"]: f["file"] for f in manifest["figures"]}
-    assert "{" + figures["fig:firm-size-by-status-formality-2025"] + "}" in methodology
+    for label in ("fig:income-formality-comparison", "fig:firm-size-by-status-formality-2025"):
+        assert "{" + figures[label] + "}" in data, label
     evidence = ["{common_geography}", "{" + figures["fig:preferred-formality-premium"] + "}",
                 "{solo_by_status}", "{" + figures["fig:m2-coefficients-formal"] + "}",
                 "{" + figures["fig:m2-coefficients-informal"] + "}", "{reallocation_2025}",
@@ -177,7 +181,7 @@ def validate():
     talk = talk.replace(r"\input{Slides/main_results}", results)
     talk = re.sub(r"(?m)^\s*%.*$", "", talk)
     sections = re.split(r"\\section\{([^}]+)\}", talk)
-    assert sections[1::2] == ["Motivation", "Review of Results", "Methodology", "Results", "Conclusions"]
+    assert sections[1::2] == TALK_SECTIONS
     opening = sections[0]
     assert opening.count(r"\begin{frame}") == 2 and r"\begin{frame}{Contents}" in opening
     assert r"\tableofcontents" in opening.split(r"\begin{frame}{Contents}", 1)[1]
@@ -196,8 +200,8 @@ def validate():
         assert hashlib.sha256((ROOT / source).read_bytes()).hexdigest() == digest, source
     paper = expand(ROOT / "main.tex")
     backup_coverage(paper, manifest)
-    methodology = dict(zip(sections[1::2], sections[2::2]))["Methodology"]
-    validate_primary_sources(methodology, results, paper, manifest)
+    section_content = dict(zip(sections[1::2], sections[2::2]))
+    validate_primary_sources(section_content["Data"], section_content["Methodology"], results, paper, manifest)
     validate_wages(talk, results)
     validate_scenarios(results, read(ROOT / "Slides/generated/reallocation_2025.tex"))
     for path in (ROOT / "build/presentacion_javeriana.log", ROOT / "build/talk-backup/presentacion_con_anexo.log"):
@@ -205,7 +209,7 @@ def validate():
             defects = re.findall(r".*(?:Overfull|undefined references|Undefined control sequence|Missing character).*", read(path))
             assert not defects, "\n".join(defects)
     frame_count = talk.count(r"\begin{frame}")
-    print(f"PASS: {frame_count} talk slides, contents, five section titles, and bullets on text-only slides.")
+    print(f"PASS: {frame_count} talk slides, contents, {len(TALK_SECTIONS)} section titles, and bullets on text-only slides.")
     print(f"PASS: {len(manifest['figures'])} current paper figures and {len(manifest['tables'])} tables.")
     print("PASS: three manuscript equations, main tables and figures, GEIH estimates, literature benchmarks, and M2 reallocation arithmetic.")
 
@@ -246,12 +250,11 @@ def render():
     reader = PdfReader(pdf_path)
     text_pages = [page.extract_text() or "" for page in reader.pages]
     headings = [text.splitlines()[0].strip() for text in text_pages]
-    sections = ["Motivation", "Review of Results", "Methodology", "Results", "Conclusions"]
     links = [ref.get_object()["/A"]["/D"] for ref in reader.pages[1]["/Annots"]]
     destinations = [reader.get_destination_page_number(reader.named_destinations[link]) for link in links]
-    assert destinations == [headings.index(section) for section in sections]
+    assert destinations == [headings.index(section) for section in TALK_SECTIONS]
     assert headings[-1] == "Conclusions"
-    print("PASS: the five PDF contents links open the first slide of their section.")
+    print(f"PASS: all {len(TALK_SECTIONS)} PDF contents links open the first slide of their section.")
     validate_figure_crops()
     index = []
     for i, text in enumerate(text_pages, 1):

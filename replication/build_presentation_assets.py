@@ -201,6 +201,7 @@ def main():
             raise ValueError(f"Missing manuscript equation {label}")
         (OUT / f"{name}.tex").write_text(equation[1] + "\n", encoding="utf-8")
     aliases = {
+        "tab:descriptive-core-size-2008-2025": "descriptive_firm_size.tex",
         "tab:firm-size-wage-premium-regressions": "sequential_controls.tex",
         "tab:firm-size-local-geography-robustness": "common_geography.tex",
         "tab:preferred-elasticities": "preferred_elasticities.tex",
