@@ -24,6 +24,7 @@ primary_steps = [
     'plot_quadratic_preferred.R',
     'descriptive_statistics.R', 'minimum_wage_distributions.R',
     'update_descriptive_assets.py', 'check_descriptive_reference.R', 'plot_sector_income.R',
+    'plot_status_formality_income.R',
     'status_interactions.R', 'status_extensions.R',
     'build_status_tables.py', 'plot_status_results.R', 'plot_status_coefficients.R',
     'plot_employment_size_heatmap.R', 'validate_status_results.py',

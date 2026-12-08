@@ -280,106 +280,111 @@
     },
     {
       "number": 3,
+      "label": "fig:income-status-formality-comparison",
+      "file": "income_by_size_status_formality_en.pdf"
+    },
+    {
+      "number": 4,
       "label": "fig:minwage-distribution-formality-size",
       "file": "fig77_en.png"
     },
     {
-      "number": 4,
+      "number": 5,
       "label": "fig:minwage-distribution-formality-status",
       "file": "minimum_wage_by_status_2025_en.pdf"
     },
     {
-      "number": 5,
+      "number": 6,
       "label": "fig:income-sex-comparison",
       "file": "fig70_en.png"
     },
     {
-      "number": 6,
+      "number": 7,
       "label": "fig:income-education-comparison",
       "file": "fig72_en.png"
     },
     {
-      "number": 7,
+      "number": 8,
       "label": "fig:income-sector-comparison",
       "file": "fig71_en.pdf"
     },
     {
-      "number": 8,
+      "number": 9,
       "label": "fig:income-status-comparison",
       "file": "income_by_status_and_size_en.pdf"
     },
     {
-      "number": 9,
+      "number": 10,
       "label": "fig:preferred-formality-premium",
       "file": "status_M0_comparison_en.png"
     },
     {
-      "number": 10,
+      "number": 11,
       "label": "fig:status-size-no-formality",
       "file": "status_size_no_formality.pdf"
     },
     {
-      "number": 11,
+      "number": 12,
       "label": "fig:status-formality-premiums",
       "file": "status_formality_premiums_en.png"
     },
     {
-      "number": 12,
+      "number": 13,
       "label": "fig:common-time",
       "file": "common_gradient_by_year.pdf"
     },
     {
-      "number": 13,
+      "number": 14,
       "label": "fig:status-size-year-2025",
       "file": "status_size_2025.pdf"
     },
     {
-      "number": 14,
+      "number": 15,
       "label": "fig:four-way-2025",
       "file": "four_way_2025.pdf"
     },
     {
-      "number": 15,
+      "number": 16,
       "label": "fig:upper-tail-status-gap",
       "file": "upper_tail_101_200_vs_201_en.pdf"
     },
     {
-      "number": 16,
+      "number": 17,
       "label": "fig:m2-coefficients-formal",
       "file": "m2_coefficients_formal.pdf"
     },
     {
-      "number": 17,
+      "number": 18,
       "label": "fig:m2-coefficients-informal",
       "file": "m2_coefficients_informal.pdf"
     },
     {
-      "number": 18,
+      "number": 19,
       "label": "fig:firm-size-wage-premium",
       "file": "fig57_101_en.png"
     },
     {
-      "number": 19,
+      "number": 20,
       "label": "fig:firm-size-formality-premium",
       "file": "fig74_101_en.png"
     },
     {
-      "number": 20,
+      "number": 21,
       "label": "fig:firm-size-wage-premium-over-time",
       "file": "fig59_101_en.png"
     },
     {
-      "number": 21,
+      "number": 22,
       "label": "fig:adjusted-formality-endpoints",
       "file": "fig76_101_en.png"
     },
     {
-      "number": 22,
+      "number": 23,
       "label": "fig:large-firm-formality-premium-over-time",
       "file": "fig75_101_en.png"
     },
     {
-      "number": 23,
+      "number": 24,
       "label": "fig:polynomial-size-profile",
       "file": "preferred_quadratic_101_en.png"
     }

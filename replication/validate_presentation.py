@@ -81,7 +81,7 @@ def validate_primary_sources(data, talk, results, paper, manifest):
         assert read(output / f"{alias}.tex") == read(first_part).split("\n", 1)[1], alias
 
     figures = {f["label"]: f["file"] for f in manifest["figures"]}
-    for label in ("fig:income-formality-comparison", "fig:firm-size-by-status-formality-2025"):
+    for label in ("fig:income-status-formality-comparison", "fig:firm-size-by-status-formality-2025"):
         assert "{" + figures[label] + "}" in data, label
     frames = re.findall(r"\\begin\{frame\}.*?\\end\{frame\}", talk, re.S)
     # Each equation slide is followed by its table or figures in projection order.

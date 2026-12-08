@@ -562,8 +562,11 @@ outputs. They check reference invariance, sample counts, table values, equation
 references, and consistency of the two abstracts. The separate approved
 pre-adoption audit provides another comparison against the integrated pipeline.
 The descriptive-status check uses the individual annual records to verify
-the 17 annual populations, the table and figure by status in employment, and
-the hourly and monthly minimum-wage comparisons.
+the 17 annual populations, the earnings comparisons by status in employment
+and formality, and the hourly and monthly minimum-wage comparisons.
+To redraw the four-panel figure for private-sector employees and own-account
+workers from the published cell means and employment shares, run
+`Rscript replication/plot_status_formality_income.R`.
 
 Compile `main.tex` for the author version and
 `manuscript_no_author_details.tex` for the anonymous version. Both use the same

@@ -26,8 +26,10 @@ and status in employment in one regression. The common-gradient benchmark
 also includes the full controls.
 
 Data uses the paper's table of employment shares and mean hourly earnings by
-firm size in 2008 and 2025, its figure of hourly earnings by size and formality,
-and its 2025 heatmap of firm size by status in employment and formality.
+firm size in 2008 and 2025 and its 2025 heatmap of firm size by status in
+employment and formality. Slide 8 compares mean hourly earnings across firm
+sizes in 2008 and 2025 for formal and informal private-sector employees and
+own-account workers. The all-worker comparison is in the optional appendix.
 These estimates use GEIH expansion weights and express hourly income in 2025
 Colombian pesos. The common-gradient table and annual figure come first,
 followed by the formality figure. The next figure shows the size coefficients

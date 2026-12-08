@@ -656,15 +656,24 @@ status_sample <- geih_model %>%
   transmute(anio, tamano_empresa, status = status_labels$en[match(occupation_harmonized_code, status_labels$code)],
             fex, formal_worker, ingreso_hora_real)
 
-status_size <- status_sample %>%
-  group_by(anio, status, tamano_empresa) %>%
-  summarise(observations = n(), workers = sum(fex),
-            mean_income = if (n() >= 30L) weighted_mean(ingreso_hora_real, fex) else NA_real_,
-            .groups = "drop_last") %>%
-  tidyr::complete(tamano_empresa, fill = list(observations = 0L, workers = 0)) %>%
-  mutate(worker_share = workers / sum(workers)) %>%
-  ungroup()
+income_by_status_and_size <- function(sample, ...) {
+  sample %>%
+    group_by(anio, status, ..., tamano_empresa) %>%
+    summarise(observations = n(), workers = sum(fex),
+              mean_income = if (n() >= 30L) weighted_mean(ingreso_hora_real, fex) else NA_real_,
+              .groups = "drop_last") %>%
+    tidyr::complete(tamano_empresa, fill = list(observations = 0L, workers = 0)) %>%
+    mutate(worker_share = workers / sum(workers)) %>%
+    ungroup()
+}
+status_size <- income_by_status_and_size(status_sample)
 write.csv(status_size, "Paper/tables/descriptive_wage_by_status_year_size.csv", row.names = FALSE)
+
+status_formality_size <- status_sample %>%
+  filter(status %in% status_labels$en[status_labels$code %in% c(1L, 4L)]) %>%
+  income_by_status_and_size(formal_worker)
+write.csv(status_formality_size, "Paper/tables/descriptive_wage_by_status_formality_year_size.csv",
+          row.names = FALSE)
 
 status_by_year <- bind_rows(status_sample, mutate(status_sample, status = "All workers")) %>%
   mutate(status = factor(status, levels = c(status_labels$en, "All workers"))) %>%

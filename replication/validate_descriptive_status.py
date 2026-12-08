@@ -18,6 +18,17 @@ def quantiles(values, weights):
     return values[order][np.searchsorted(cdf, cdf[-1]*np.array([.25, .5, .75]))]
 
 
+def verify_size_profile(cells, people):
+    assert cells.index.is_unique and set(cells.index) == set(SIZES)
+    total_weight = people.weight.sum()
+    for index, size in enumerate(SIZES, 1):
+        group = people.loc[people['size'].eq(index)]
+        row = cells.loc[size]
+        mean = np.average(group.hourly, weights=group.weight) if len(group) >= 30 else np.nan
+        equal([row.observations, row.workers, row.worker_share, row.mean_income],
+              [len(group), group.weight.sum(), group.weight.sum()/total_weight, mean])
+
+
 def verify_status(cells, totals, people, labels):
     assert set(totals.index) == set(labels.values()) | {'All workers'}
     assert len(cells) == len(labels)*len(SIZES)
@@ -28,14 +39,8 @@ def verify_status(cells, totals, people, labels):
         equal([row.observations, row.workers, row.employment_share, row.formal_share, row.mean_income],
               [len(g), g.weight.sum(), g.weight.sum()/people.weight.sum(),
                np.average(g.formal, weights=g.weight), np.average(g.hourly, weights=g.weight)])
-        if code is None:
-            continue
-        for index, size in enumerate(SIZES, 1):
-            h = g.loc[g['size'].eq(index)]
-            row = cells.loc[(name, size)]
-            expected_income = np.average(h.hourly, weights=h.weight) if len(h) >= 30 else np.nan
-            equal([row.observations, row.workers, row.worker_share, row.mean_income],
-                  [len(h), h.weight.sum(), h.weight.sum()/g.weight.sum(), expected_income])
+        if code is not None:
+            verify_size_profile(cells.loc[name], g)
 
 
 def verify_minimum_wage(people, labels, tables):
@@ -74,6 +79,9 @@ def main():
     assert set(labels) == set(ANALYSIS_STATUS_CODES)
     totals = pd.read_csv(tables/'descriptive_status_2008_2025.csv').set_index(['anio', 'status'])
     cells = pd.read_csv(tables/'descriptive_wage_by_status_year_size.csv').set_index(['anio', 'status', 'tamano_empresa'])
+    by_formality = pd.read_csv(tables/'descriptive_wage_by_status_formality_year_size.csv').set_index(
+        ['anio', 'status', 'formal_worker', 'tamano_empresa'])
+    assert by_formality.index.is_unique and len(by_formality) == 2 * 2 * 2 * len(SIZES)
     annual = pd.read_csv(tables/'primary_income_descriptive_checks.csv').set_index('anio')
     assert annual.index.is_unique and set(annual.index) == set(YEARS)
     for year in YEARS:
@@ -87,9 +95,14 @@ def main():
                np.average(d.primary_monthly*d.price_factor, weights=d.weight)])
         if year in (2008, 2025):
             verify_status(cells.loc[year], totals.loc[year], d, labels)
+            for code in (1, 4):
+                for formal in (0, 1):
+                    group = d.loc[d.occupation.eq(code) & d.formal.eq(formal)]
+                    verify_size_profile(by_formality.loc[(year, labels[code], formal)], group)
         if year == 2025:
             verify_minimum_wage(d, labels, tables)
     print(f"Verified {len(YEARS)} annual populations, {len(totals)} status totals, {len(cells)} status–size cells, "
+          f"{len(by_formality)} status–formality–size cells, "
           "and all hourly and monthly minimum-wage panels against annual GEIH records.")
 
 
