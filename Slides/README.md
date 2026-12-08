@@ -1,6 +1,6 @@
 # Academic presentation
 
-The English presentation has 18 main slides and 10 backup slides in the same PDF. Open
+The English presentation has 17 main slides and 11 backup slides in the same PDF. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
 In Overleaf, compile the root file `presentacion_javeriana.tex`. The thank-you
 slide follows the conclusions and can stay on screen for questions.
@@ -10,10 +10,10 @@ slide follows the conclusions and can stay on screen for questions.
 | 1–2 | Title and contents | ½ min |
 | 3–4 | Motivation and preview of results | 2½ min |
 | 5–8 | Data, the GEIH sample, employment shares, and observed hourly earnings | 3 min |
-| 9–13 | Common gradient, gradients by formality, and results for private-sector employees and own-account workers | 9 min |
-| 14–16 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
-| 17–18 | Conclusions and thank you | 1 min |
-| Backup 1–10 | Equations and detailed results for the seven categories of status in employment | As needed |
+| 9–12 | Common gradient, gradients by formality, and results for private-sector employees and own-account workers | 9 min |
+| 13–15 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
+| 16–17 | Conclusions and thank you | 1 min |
+| Backup 1–11 | 2025 gradients for private-sector employees and own-account workers, then equations and results for the seven categories of status in employment | As needed |
 
 The contents slide links to the six main sections. Each substantive slide
 uses the section name as its title, with the specific question or finding
@@ -33,8 +33,8 @@ sizes in 2008 and 2025 for formal and informal private-sector employees and
 own-account workers. The all-worker comparison is in the optional appendix.
 These estimates use GEIH expansion weights and express hourly income in 2025
 Colombian pesos. The common-gradient table comes first, followed by the
-formality figure. Slides 12 and 13 show the paper's pooled M2 coefficients
-and the 2025 coefficients from the four-way regression. Both use the layout of
+formality figure. Slide 12 shows the paper's pooled M2 coefficients. The first
+backup slide shows the 2025 coefficients from the four-way regression. Both use the layout of
 slide 8. Rows identify private-sector employees and own-account workers, and
 columns distinguish formal and informal workers. Each panel's N counts survey
 responses across all firm sizes, including 101+. The coefficients and pointwise

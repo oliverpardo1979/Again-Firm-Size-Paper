@@ -111,9 +111,10 @@ def validate_primary_sources(data, talk, backup, results, paper, manifest):
             for offset, exhibit in enumerate(exhibits, start=1):
                 assert "{" + exhibit + "}" in frames[i + offset], (equation, exhibit)
     assert r"\coefficientpanels" not in talk and "{" + figures["fig:status-size-year-2025"] + "}" not in talk
-    frames = re.findall(r"\\begin\{frame\}.*?\\end\{frame\}", talk, re.S)
-    focused, = [i for i, frame in enumerate(frames) if "{Slides/generated/status_gradient_pooled.pdf}" in frame]
-    assert "{Slides/generated/status_gradient_2025.pdf}" in frames[focused + 1]
+    pooled_gradient = "{Slides/generated/status_gradient_pooled.pdf}"
+    annual_gradient = "{Slides/generated/status_gradient_2025.pdf}"
+    assert talk.count(pooled_gradient) == 1 and pooled_gradient not in backup
+    assert backup.count(annual_gradient) == 1 and annual_gradient not in talk
     reallocation = talk.index(r"\subsection{Reallocation and productivity}")
     assert reallocation < talk.index("{reallocation_2025}") < talk.index(r"\section{Conclusions}")
     time = ROOT / "replication/time_output"
