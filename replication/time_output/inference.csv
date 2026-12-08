@@ -2,4 +2,5 @@ model,n,slopes,clusters,df
 Common annual,5426172,152,559,558
 Common periods,5426172,32,559,558
 Four-way periods,5426172,263,559,558
+Year by status by size,5426172,1100,559,558
 Four-way annual,5426172,1919,559,558

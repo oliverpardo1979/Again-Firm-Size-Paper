@@ -1,4 +1,4 @@
-# Independent person-level checks on the annual common and two-period regressions.
+# Independent person-level checks on the time-interacted regressions.
 library(haven)
 library(fixest)
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value=TRUE))
@@ -90,4 +90,62 @@ stopifnot(max(abs(drop(Z %*% b)-rows$log_gap)) < 1e-6,
           max(abs(sqrt(diag(Z %*% V %*% t(Z)))-rows$se)) < 1e-6)
 z <- Z[1,]-Z[2,]
 check("Private informal minus formal","51-100 change",sum(z*b),matrix(drop(z %*% V %*% z)))
+rm(fit); invisible(gc())
+
+# In the three-way model the entire design is interacted with year, including X.
+# Refit its year blocks from the Stata microdata and reconstruct the joint CR1
+# correction from the ranks of those fits. The 2025 contrast has zero loadings
+# on every other year's coefficients.
+status <- read.csv(file.path(out,"status_size_2025.csv"))
+stopifnot(nrow(status)==56L, !anyDuplicated(status[c("occupation","size")]), all(status$year==2025))
+total_rank <- 0L
+total_n <- 0L
+for (year in sort(unique(d$anio))) {
+  dy <- d[d$anio==year,c("occ","size","mujer","age","age2","edu","fe","cl","fex","log_ingreso_hora_real")]
+  dy$os <- factor(paste(dy$occ,dy$size,sep="_"))
+  annual_status <- feols(log_ingreso_hora_real ~ i(os,ref="1_101+") + mujer + age + age2 + i(edu) | fe,
+                         data=dy,weights=~fex,vcov=~cl,fixef.rm="none",mem.clean=TRUE)
+  total_rank <- total_rank + length(coef(annual_status))
+  total_n <- total_n + nobs(annual_status)
+}
+stopifnot(year==2025)
+G <- length(unique(d$cl))
+stats <- subset(info,model=="Year by status by size")
+stopifnot(nrow(stats)==1L, stats$slopes==total_rank, stats$n==total_n, stats$clusters==G)
+
+n_cell <- table(dy$os)
+g_cell <- tapply(as.integer(dy$cl),dy$os,function(x) length(unique(x)))
+cell_counts <- function(counts,keys) {
+  values <- as.integer(counts[keys])
+  replace(values,is.na(values),0L)
+}
+origin <- paste(status$occupation,status$size,sep="_")
+ref <- paste(status$occupation,"101+",sep="_")
+stopifnot(all(cell_counts(n_cell,origin)==status$n_size), all(cell_counts(n_cell,ref)==status$n_ref),
+          all(cell_counts(g_cell,origin)==status$clusters_size), all(cell_counts(g_cell,ref)==status$clusters_ref))
+observed <- status$n_size>0 & status$n_ref>0
+supported <- pmin(status$n_size,status$n_ref)>=30 & pmin(status$clusters_size,status$clusters_ref)>=10 &
+  !(status$size=="Solo" & status$occupation %in% c(2,5))
+stopifnot(all(as.logical(status$reportable)==supported), all(is.finite(status$log_gap)==observed))
+b <- coef(annual_status)
+V <- vcov(annual_status,ssc=ssc(K.adj=FALSE,G.adj=FALSE)) * G/(G-1) * (total_n-1)/(total_n-total_rank-1)
+ci <- qt(.975,G-1)
+for (j in which(observed)) {
+  z <- setNames(numeric(length(b)),names(b))
+  term <- paste0("os::",origin[j])
+  stopifnot(term %in% names(b))
+  z[term] <- 1
+  if (ref[j]!="1_101+") {
+    term <- paste0("os::",ref[j])
+    stopifnot(term %in% names(b))
+    z[term] <- -1
+  }
+  gap <- sum(z*b)
+  se <- sqrt(drop(z %*% V %*% z))
+  bounds <- 100*expm1(gap+c(-1,1)*ci*se)
+  stopifnot(abs(gap-status$log_gap[j])<1e-7, abs(se-status$se[j])<1e-7,
+            max(abs(bounds-c(status$ci_low[j],status$ci_high[j])))<1e-5)
+}
 cat("PASS: independent fixest estimates, clustered standard errors and joint annual/period tests.\n")
+cat(sprintf("2025 year-by-status-by-size: %d estimable gaps, %d reported, %d clusters, %d joint slopes.\n",
+            sum(observed),sum(supported),G,total_rank))

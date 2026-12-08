@@ -130,7 +130,7 @@
       "number": 19,
       "label": "tab:four-way-2025",
       "source": "Paper/sections/four_way_2025_table.tex",
-      "sha256": "13fe4382b6f687808c0a31df1a349a3b0ef4d6096f77d1f01a89973c90158080",
+      "sha256": "d7e00130ae9645e4a5012dcb92bdf1bc50a876f3058a9546fa25a61eadfb66a0",
       "parts": 4
     },
     {
@@ -330,51 +330,56 @@
     },
     {
       "number": 13,
+      "label": "fig:status-size-year-2025",
+      "file": "status_size_2025.pdf"
+    },
+    {
+      "number": 14,
       "label": "fig:four-way-2025",
       "file": "four_way_2025.pdf"
     },
     {
-      "number": 14,
+      "number": 15,
       "label": "fig:upper-tail-status-gap",
       "file": "upper_tail_101_200_vs_201_en.pdf"
     },
     {
-      "number": 15,
+      "number": 16,
       "label": "fig:m2-coefficients-formal",
       "file": "m2_coefficients_formal.pdf"
     },
     {
-      "number": 16,
+      "number": 17,
       "label": "fig:m2-coefficients-informal",
       "file": "m2_coefficients_informal.pdf"
     },
     {
-      "number": 17,
+      "number": 18,
       "label": "fig:firm-size-wage-premium",
       "file": "fig57_101_en.png"
     },
     {
-      "number": 18,
+      "number": 19,
       "label": "fig:firm-size-formality-premium",
       "file": "fig74_101_en.png"
     },
     {
-      "number": 19,
+      "number": 20,
       "label": "fig:firm-size-wage-premium-over-time",
       "file": "fig59_101_en.png"
     },
     {
-      "number": 20,
+      "number": 21,
       "label": "fig:adjusted-formality-endpoints",
       "file": "fig76_101_en.png"
     },
     {
-      "number": 21,
+      "number": 22,
       "label": "fig:large-firm-formality-premium-over-time",
       "file": "fig75_101_en.png"
     },
     {
-      "number": 22,
+      "number": 23,
       "label": "fig:polynomial-size-profile",
       "file": "preferred_quadratic_101_en.png"
     }

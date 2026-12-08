@@ -91,10 +91,13 @@ It does not run the historical salaried-worker scripts.
 
 The time-by-size regression extends the fully controlled common-gradient
 model. Only the eight size coefficients vary by survey year or, in a second
-fit, by 2008–2019 versus 2021–2025. The four-way regression allows the
-employment-status, formality and size cell intercepts and the worker slopes
-to vary by year. Both use economic activity–region–year fixed effects, GEIH
-expansion weights, and 101+ as the within-period reference.
+fit, by 2008–2019 versus 2021–2025. The year-by-status-by-size regression
+interacts each observed employment status and firm-size combination with
+year and omits pension contribution status. The four-way regression also
+interacts those cells with formality. In both employment-specific models
+the worker slopes vary by year. All three regressions use economic
+activity–region–year fixed effects, GEIH expansion weights, and 101+ as the
+within-period reference.
 
 Run the following commands from the reconstructed person records.
 
@@ -106,8 +109,13 @@ Rscript replication/plot_time_interactions.R
 ~~~
 
 The aggregate files in `time_output/` contain annual common gaps, the 2025
-four-way contrasts, two-period estimates and tests, and sample and cluster
-counts. Cluster scores are summed across all years of each activity–region
+employment-specific contrasts, two-period estimates and tests, and sample and
+cluster counts. `status_size_2025.csv` covers all 56 comparisons pooling
+pension contributors and noncontributors. Each row includes unweighted counts
+and distinct activity–region counts for the size and its 101+ reference.
+Empty cells have blank estimates. The reporting flag implements the same
+minimum of 30 observations and 10 clusters at each size used for
+`four_way_2025.csv`. Cluster scores are summed across all years of each activity–region
 cell. The one-way sandwich uses $G/(G-1)$ times $(N-1)/(N-K-1)$, where
 all absorbed activity–region–year effects are nested within the clusters
 and $K$ counts the model slopes. The joint fits retain cross-period
@@ -124,7 +132,10 @@ fixed-effects parameterization independently verifies
 the private-employee 51–100 contrasts, their clustered standard errors, and
 the difference in changes by formality. The estimator also checks 2025
 contrasts and standard errors against the annual R outputs after accounting
-for the different finite-sample corrections.
+for the different finite-sample corrections. For the model without formality,
+the R check independently recovers all 2025 log gaps, cluster standard errors,
+confidence limits and support flags using the year blocks from the Stata
+microdata and their combined rank for the joint correction.
 
 ### Employment-status outputs
 

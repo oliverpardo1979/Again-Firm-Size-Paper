@@ -39,40 +39,41 @@ def common():
     return text
 
 
-def four_way():
-    d = pd.read_csv(DATA/'four_way_2025.csv').set_index(['occupation','size','formal'])
+def annual_employment():
+    pooled = pd.read_csv(DATA/'status_size_2025.csv').set_index(['occupation','size'])
+    split = pd.read_csv(DATA/'four_way_2025.csv').set_index(['occupation','size','formal'])
     labels = pd.read_csv(ROOT/'replication/employment_status_labels.csv').set_index('code').en
-    heading = line(['Firm size',r'Formal (\%)',r'95\% CI',r'Informal (\%)',r'95\% CI'])
-    text = [r'\begingroup\small',r'\begin{longtable}{lrrrr}',
-            r'\caption{Hourly earnings gaps relative to 101+ within employment groups in 2025}'
+    heading = line(['Firm size','Formal and informal','Formal','Informal'])
+    text = [r'\begingroup\small',r'\setlength{\LTcapwidth}{.94\textwidth}',
+            r'\setlength{\LTpre}{.3\baselineskip}\setlength{\LTpost}{.3\baselineskip}',
+            r'\begin{longtable}{lrrr}',
+            r'\caption{Hourly earnings gaps relative to 101+ within employment categories in 2025 (\%)}'
             r'\label{tab:four-way-2025}\\',
             r'\toprule',heading,r'\midrule\endfirsthead',r'\toprule',heading,r'\midrule\endhead',
             r'\bottomrule\endfoot']
     for code, label in labels.items():
-        group = d.loc[code]
-        if not group.reportable.any():
+        if not (pooled.loc[code].reportable.any() or split.loc[code].reportable.any()):
             continue
-        text.append(r'\multicolumn{5}{l}{\textit{' + label + r'}}\\*')
+        text.append(r'\multicolumn{4}{l}{\textit{' + label + r'}}\\*')
         for size in SIZES[:-1]:
-            pair = group.loc[size]
-            if not pair.reportable.any():
+            cells = [pooled.loc[(code,size),:], split.loc[(code,size,1),:], split.loc[(code,size,0),:]]
+            if not any(x.reportable for x in cells):
                 continue
             row = [size.replace('-','--')]
-            for formal in [1,0]:
-                x = pair.loc[formal]
-                row.extend([f'{x.premium:.1f}',bracket(x.ci_low,x.ci_high)] if x.reportable else ['--','--'])
+            for x in cells:
+                row.append(rf'\({x.premium:.1f}\;[{x.ci_low:.1f},\,{x.ci_high:.1f}]\)' if x.reportable else '--')
             text.append(line(row))
         text.append(r'\addlinespace')
     text.extend([r'\end{longtable}',
-                 r'\noindent\footnotesize Notes: Gaps compare each size with 101+ in the same employment category and formality group in 2025. '
-                 r'Gaps and pointwise 95 percent interval endpoints apply \(100[\exp(x)-1]\) to the log contrast and its \(t_{558}\) limits from the joint year-interacted fit. '
-                 r'The covariance clusters observations in the same economic activity and region across years. Each reported pair of sizes has at least 30 observations in at least 10 clusters at each size in 2025. '
-                 r'Solo comparisons for government employees and employers follow the exclusion used in Table~\ref{tab:status-premiums}. '
-                 r'No comparison meets the reporting criteria for domestic workers, employers or other workers. Dashes indicate insufficient support.',
+                 r'\noindent\footnotesize Notes: The first column of estimates pools pension contributors and noncontributors in Equation~(\ref{eq:status-size-year}). '
+                 r'The other columns hold contribution status fixed in Equation~(\ref{eq:preferred-dynamics}). '
+                 r'The reference is 101+ in the same employment category. Brackets give pointwise 95 percent intervals calculated by transforming the \(t_{558}\) limits of each log gap. '
+                 r'Standard errors are clustered by economic activity--region across years. Each size needs at least 30 observations in at least 10 clusters in 2025. '
+                 r'Dashes mark insufficient support. The 101+ sample has two domestic workers, twelve employers and three other workers.',
                  r'\endgroup'])
     return text
 
 
 if __name__ == '__main__':
-    for name, content in [('common_time_periods',common()),('four_way_2025',four_way())]:
+    for name, content in [('common_time_periods',common()),('four_way_2025',annual_employment())]:
         (SECTIONS/f'{name}_table.tex').write_text('\n'.join(content)+'\n', encoding='utf-8')

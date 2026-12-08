@@ -19,6 +19,7 @@ TALK_EQUATIONS = {
     "eq:status-size-no-formality": "equation_status_no_formality",
     "eq:status-size-formality": "equation_status_formality",
     "eq:common-time": "equation_common_time",
+    "eq:status-size-year": "equation_status_year",
     "eq:preferred-dynamics": "equation_four_way",
 }
 

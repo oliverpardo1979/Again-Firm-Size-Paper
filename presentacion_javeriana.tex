@@ -226,17 +226,26 @@
   \note{The regressions use GEIH expansion weights. Standard errors are clustered by economic activity--region cell.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{How can the firm-size gradient vary over time?}
+\begin{frame}{\insertsectionhead}{A common size gradient that varies by year \hfill Equation~(\paperref{eq:common-time})}
+  \[\input{Slides/generated/equation_common_time}\]
+  \begin{itemize}
+    \item Each size gap can vary by survey year. The comparison group is workers in 101+ firms in the same year.
+    \item The coefficients on worker characteristics, formality and status in employment are common across years.
+    \item We also compare the gradients in 2008--2019 and 2021--2025.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{How do size gaps vary by employment category and year?}
   {\small
   \begin{itemize}\setlength\itemsep{.25em}
-    \item \idea{Common gradient, Equation~(\paperref{eq:common-time}).} Each size gap can vary by year or period. The worker, formality and employment-status controls are common across periods.
+    \item \idea{Year, status and size, Equation~(\paperref{eq:status-size-year}).} Each year has its own size gaps within each employment category. Formal and informal workers enter together, without a formality control.
   \end{itemize}
-  \[\input{Slides/generated/equation_common_time}\]
+  \[\input{Slides/generated/equation_status_year}\]
   \begin{itemize}\setlength\itemsep{.25em}
-    \item \idea{Four-way interaction, Equation~(\paperref{eq:preferred-dynamics}).} Each year has its own size gaps within employment status and formality. We report 2025.
+    \item \idea{Adding formality, Equation~(\paperref{eq:preferred-dynamics}).} Each category now has separate size gaps for pension contributors and noncontributors.
   \end{itemize}
   \[\input{Slides/generated/equation_four_way}\]}
-  \note{Both regressions use GEIH expansion weights and economic activity--region--year fixed effects. The reference is 101+ in the same year or period. Inference clusters across years within each of the 559 economic activity--region cells.}
+  \note{Each equation is one joint regression over all 17 survey years, with year-specific worker slopes, GEIH expansion weights, and activity--region--year fixed effects. We report the 2025 contrasts against 101+ using the covariance clustered across years within 559 activity--region cells.}
 \end{frame}
 
 \input{Slides/main_results}

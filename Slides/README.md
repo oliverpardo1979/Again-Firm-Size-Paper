@@ -1,6 +1,6 @@
 # Academic presentation
 
-The English presentation has 30 slides, including the title and contents. Open
+The English presentation has 32 slides, including the title and contents. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
 In Overleaf, compile the root file `presentacion_javeriana.tex`. The final slide
 contains the conclusions and can stay on screen for questions.
@@ -10,12 +10,12 @@ contains the conclusions and can stay on screen for questions.
 | 1–2 | Title and contents | ½ min |
 | 3–4 | Motivation and preview of results | 2½ min |
 | 5–8 | Data, the GEIH sample, employment shares, and observed hourly earnings | 3 min |
-| 9–13 | Pooled size gradients and their extensions with survey year | 5 min |
-| 14–17 | Common and formality-specific gradients and literature comparisons | 4 min |
-| 18–24 | The solo earnings gap and size coefficients by employment category and formality | 5½ min |
-| 25–26 | Evolution of the common gradient and the 2025 four-way estimates | 2 min |
-| 27–29 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
-| 30 | Conclusions | 1 min |
+| 9–14 | Pooled size gradients and their extensions with survey year | 5½ min |
+| 15–18 | Common and formality-specific gradients and literature comparisons | 4 min |
+| 19–25 | The solo earnings gap and size coefficients by employment category and formality | 5½ min |
+| 26–28 | Evolution of the common gradient and 2025 size gaps by employment category, pooling and separating formal and informal workers | 3 min |
+| 29–31 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
+| 32 | Conclusions | 1 min |
 
 The contents slide links to the six main sections. Each substantive slide
 uses the section name as its title, with the specific question or finding
@@ -39,6 +39,11 @@ adjusting for pension contributions. The following two give the formal and
 informal estimates from M2. Each figure spans two slides. The first slide shows
 private employees, government employees, domestic workers, and own-account
 workers. The second shows employers, day laborers, and other workers.
+
+The 2025 employment-category figure pools pension contributors and
+noncontributors in one year-by-status-by-size regression. The adjacent
+four-way figure separates them. The appendix table places the two models'
+2025 estimates and pointwise 95% intervals side by side.
 
 The reallocation slide presents the paper's full 2025 scenario table. The
 19.7% size-only comparison below it combines the formal-to-formal 101+

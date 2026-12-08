@@ -24,14 +24,34 @@ p <- ggplot(annual,aes(year,premium,group=period)) +
   theme(panel.spacing.x=grid::unit(.24,"in"))
 ggsave(file.path(fig,"common_gradient_by_year.pdf"),p,width=9.2,height=4.6,device=cairo_pdf)
 
+counts <- read.csv(file.path(root,"replication/status_output/cells_by_year.csv"))
+counts <- aggregate(n ~ occupation + formal, subset(counts,anio==2025),sum)
+status <- read.csv(file.path(out,"status_size_2025.csv"))
+status <- subset(status,as.logical(reportable))
+dictionary <- read.csv(file.path(root,"replication/employment_status_labels.csv"))
+panels <- merge(aggregate(n ~ occupation,counts,sum),dictionary,by.x="occupation",by.y="code")
+panels <- panels[panels$occupation %in% status$occupation,]
+panels <- panels[order(-panels$n),]
+panel_labels <- sprintf("%s (N = %s)",panels$en,format(panels$n,big.mark=",",trim=TRUE))
+status$panel <- factor(status$occupation,levels=panels$occupation,labels=panel_labels)
+status$size <- size_factor(status$size)
+refs <- data.frame(panel=factor(panel_labels,levels=panel_labels),size=size_factor("101+"),premium=0)
+p <- ggplot(status,aes(size,premium)) +
+  geom_hline(yintercept=0,colour="grey50",linetype="dashed",linewidth=.35) +
+  geom_errorbar(aes(ymin=ci_low,ymax=ci_high),width=.22,linewidth=.5,colour="#25556A") +
+  geom_point(size=2,colour="#25556A") +
+  geom_point(data=refs,shape=23,fill="grey55",colour="grey35",size=2) +
+  facet_wrap(~panel,ncol=2,axes="all_x") + scale_x_discrete(drop=FALSE) +
+  labs(x="Firm size (workers)",y="Hourly earnings gap relative to 101+ (%)") +
+  base + theme(axis.text.x=element_text(angle=32,hjust=1),strip.text=element_text(size=10))
+ggsave(file.path(fig,"status_size_2025.pdf"),p,width=9.2,height=5.1,device=cairo_pdf)
+
 d <- read.csv(file.path(out,"four_way_2025.csv"))
 d <- subset(d, occupation %in% c(1,4) & as.logical(reportable))
 stopifnot(nrow(d)==32L)
 anchors <- unique(d[c("occupation","formal")])
 anchors$size <- "101+"
 anchors$premium <- 0
-counts <- read.csv(file.path(root,"replication/status_output/cells_by_year.csv"))
-counts <- aggregate(n ~ occupation + formal, subset(counts,anio==2025),sum)
 status_names <- c("1"="Private-sector employees","4"="Own-account workers")
 labels <- vapply(names(status_names),function(o) {
   n <- subset(counts, occupation==as.integer(o))

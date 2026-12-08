@@ -173,3 +173,33 @@ for size in SIZES+["All workers"]:
     cagr = 100*((float(r["mean_income_2025"])/float(r["mean_income_2008"]))**(1/17)-1)
     assert abs(float(cs[7].replace(r"\%", ""))-cagr) <= .050001
 print(f"PASS: {count} coefficient/SE/significance cells, the benchmark regression tables, and the descriptive endpoint table.")
+
+# Check the separate 2025 fits side by side, including every reported interval and dash.
+with (ROOT / "replication/employment_status_labels.csv").open() as f:
+    occupations = {r["en"]: r["code"] for r in csv.DictReader(f)}
+expected_2025 = {}
+for filename in ("status_size_2025.csv", "four_way_2025.csv"):
+    with (ROOT / "replication/time_output" / filename).open() as f:
+        for r in csv.DictReader(f):
+            if r["reportable"] == "True":
+                key = (r["occupation"], r["size"], r.get("formal", "both"))
+                expected_2025[key] = [float(r[col]) for col in ("premium", "ci_low", "ci_high")]
+seen_2025 = set()
+for line in lines("four_way_2025_table.tex"):
+    heading = re.search(r"\\textit\{([^}]+)\}", line)
+    if heading:
+        occupation = occupations[heading[1]]
+    entries = cells(line)
+    size = entries[0].replace("--", "-")
+    if size not in SIZES[:-1]:
+        continue
+    for group, entry in zip(("both", "1", "0"), entries[1:], strict=True):
+        key = (occupation, size, group)
+        if key in expected_2025:
+            numbers = [float(v) for v in re.findall(r"-?\d+\.\d+", entry)]
+            assert len(numbers) == 3 and all(abs(a-b) <= .050001 for a,b in zip(numbers, expected_2025[key])), key
+            seen_2025.add(key)
+        else:
+            assert entry == "--", key
+assert seen_2025 == expected_2025.keys()
+print(f"PASS: {len(seen_2025)} published 2025 employment-specific gaps and their confidence limits.")

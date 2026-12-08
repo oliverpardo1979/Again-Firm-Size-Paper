@@ -1,4 +1,4 @@
-"""Time-by-size and year-by-status-by-formality-by-size WLS on the individual GEIH records."""
+"""Time-varying WLS size gradients, common and by employment status with or without formality."""
 import argparse
 from pathlib import Path
 
@@ -75,6 +75,39 @@ def period_tests(early, late, model, group, a, b, covariance, df, tests):
     return rows
 
 
+def employment_gaps_2025(annual_fits, *, by_formality):
+    """Use the 2025 coefficients and their block of the all-year clustered covariance."""
+    joint = stack_time_blocks(annual_fits)
+    covariance, df = vcovs(joint)[CLUSTER]
+    last = annual_fits[-1]
+    k = len(last['beta'])
+    V = covariance[-k:, -k:]
+    rows = []
+    for o in PAID_STATUSES:
+        cells = slice(cell_id(o, 1, 0), cell_id(o, 9, 1) + 1)
+        counts = last['counts'][:, cells].reshape(-1, len(SIZES), 2)
+        for formal in ((0, 1) if by_formality else (None,)):
+            # Sum workers inside each cluster before counting distinct clusters.
+            group = counts.sum(axis=2) if formal is None else counts[:, :, formal]
+            ns = group.sum(axis=0)
+            clusters = np.count_nonzero(group, axis=0)
+            f = 0 if formal is None else formal  # Both design rows coincide when formality is omitted.
+            reference = last['cell_values'][cell_id(o, 9, f)]
+            for j, size in enumerate(SIZES[:-1]):
+                row = dict(year=2025, occupation=o)
+                if by_formality:
+                    row['formal'] = formal
+                row.update(size=size, n_size=ns[j], n_ref=ns[-1],
+                           clusters_size=clusters[j], clusters_ref=clusters[-1],
+                           reportable=(min(ns[j], ns[-1]) >= 30 and min(clusters[j], clusters[-1]) >= 10
+                                       and not (j == 0 and o in (2, 5))))
+                if min(ns[j], ns[-1]) > 0:
+                    z = last['cell_values'][cell_id(o, j+1, f)] - reference
+                    row.update(contrasted(last['beta'], V, z, df))
+                rows.append(row)
+    return joint, pd.DataFrame(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--records', type=Path, default=ROOT/'data/primary_records')
@@ -83,11 +116,12 @@ def main():
     args.out.mkdir(exist_ok=True, parents=True)
     _, common_basis = design('common', np.ones(N_CELLS))
     projection = block_diag(common_basis, 1.)
-    year_blocks, annual_fits, pooled = {}, [], [{}, {}]
+    year_blocks, annual_fits, annual_status, pooled = {}, [], [], [{}, {}]
     for year in YEARS:
         groups, _ = collect_year(args.records, year)
         year_blocks[year] = {key: projection.T @ val[0] @ projection for key, val in groups.items()}
         annual_fits.append(fit(groups, 'M2'))
+        annual_status.append(fit(groups, 'M1_no_formality'))
         pool(pooled[int(year >= 2021)], groups)
         print(f'{year}: {annual_fits[-1]["stats"]["n"]:,} observations', flush=True)
     period_fits = [fit(blocks, 'M2') for blocks in pooled]
@@ -136,43 +170,26 @@ def main():
     pd.DataFrame(changes).to_csv(args.out/'period_changes.csv', index=False)
     pd.DataFrame(tests).to_csv(args.out/'joint_tests.csv', index=False)
 
-    # Extract the 2025 slice of the all-year system and its pooled CR1 covariance.
-    full = stack_time_blocks(annual_fits)
+    status_joint, status_rows = employment_gaps_2025(annual_status, by_formality=False)
+    record('Year by status by size', status_joint)
+    status_rows.to_csv(args.out/'status_size_2025.csv', index=False)
+    full, four_way = employment_gaps_2025(annual_fits, by_formality=True)
     record('Four-way annual', full)
     pd.DataFrame(inference).to_csv(args.out/'inference.csv', index=False)
-    V, df = vcovs(full)[CLUSTER]
-    last = annual_fits[-1]
-    k = len(last['beta'])
-    V = V[-k:, -k:]
-    rows = []
-    for o in PAID_STATUSES:
-        for formal in (0, 1):
-            ref = cell_id(o, 9, formal)
-            for g, size in enumerate(SIZES[:-1], start=1):
-                cell = cell_id(o, g, formal)
-                counts = last['counts'][:, [cell, ref]]
-                ns, clusters = counts.sum(axis=0), (counts > 0).sum(axis=0)
-                row = dict(year=2025, occupation=o, formal=formal, size=size, n_size=ns[0],
-                           n_ref=ns[1], clusters_size=clusters[0], clusters_ref=clusters[1],
-                           reportable=(ns.min() >= 30 and clusters.min() >= 10
-                                       and not (g == 1 and o in (2, 5))))
-                if ns.min() > 0:
-                    z = last['cell_values'][cell] - last['cell_values'][ref]
-                    row.update(contrasted(last['beta'], V, z, df))
-                rows.append(row)
-    pd.DataFrame(rows).to_csv(args.out/'four_way_2025.csv', index=False)
+    four_way.to_csv(args.out/'four_way_2025.csv', index=False)
 
     # Verify the recent and annual blocks against independently estimated fixest models.
     annual_r = pd.read_csv(ROOT/'replication/status_output/annual_profiles.csv').query(
         "year==2025 and reference=='101+'")
-    joint_rows = pd.DataFrame(rows).dropna(subset=['log_gap'])
+    joint_rows = four_way.dropna(subset=['log_gap'])
     match = joint_rows.merge(annual_r, on=['occupation', 'formal', 'size'], validate='one_to_one')
     assert len(match) == len(joint_rows) == len(annual_r)
     annual_df = annual_r.df.unique().item()
+    last = annual_fits[-1]
     def correction(n, k, df):
         return (n-1)/(n-k-1) * (df+1)/df
-    ratio = np.sqrt(correction(n, len(full['beta']), df)
-                    / correction(last['stats']['n'], k, annual_df))
+    ratio = np.sqrt(correction(n, len(full['beta']), len(full['groups'])-1)
+                    / correction(last['stats']['n'], len(last['beta']), annual_df))
     np.testing.assert_allclose(match.log_gap_x, match.log_gap_y, atol=1e-8)
     np.testing.assert_allclose(match.se_x, match.se_y * ratio, atol=1e-8)
     recent = pd.read_csv(ROOT/'replication/upper_tail_output/pooled_contrasts.csv').query(
@@ -192,7 +209,8 @@ def main():
     np.testing.assert_allclose(ses, selected['std.error'], atol=1e-8)
     pd.DataFrame([dict(year=y, n=m['stats']['n'], clusters=len(m['groups']))
                   for y, m in zip(YEARS, annual_fits)]).to_csv(args.out/'sample.csv', index=False)
-    print(f'PASS: {n:,} observations, {df+1} joint clusters, {len(match)} 2025 contrasts.')
+    print(f"PASS: {n:,} observations, {len(full['groups'])} joint clusters, "
+          f"{status_rows.log_gap.count()} status and {len(match)} formality-specific 2025 contrasts.")
 
 
 if __name__ == '__main__':

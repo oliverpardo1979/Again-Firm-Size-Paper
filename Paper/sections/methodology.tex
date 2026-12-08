@@ -141,7 +141,7 @@ exponentiated conditional mean log incomes.
 
 We estimate the regressions by weighted least squares using GEIH expansion
 weights. For Equations~(\ref{eq:common-premium})--(\ref{eq:status-size-formality})
-and the two time-interacted models below, we cluster standard errors by
+and the three time-interacted models below, we cluster standard errors by
 economic activity and region. Each activity--region pair forms one cluster
 across all survey years, allowing workers' earnings residuals to be correlated
 within a local industry over time. All four columns of
@@ -186,12 +186,26 @@ We test changes in log gaps using their joint covariance across periods.
 For changes in percentage points, we apply the delta method to the
 difference between the two exponentiated log gaps.
 
-We next interact firm size, status in employment, and formality with survey
-year. Let \(\mathcal T\) denote the sample years and \(g(i)\) the
-firm-size category reported by worker \(i\). In this pooled regression,
-\(a_{o,g,f,\tau}\) is the intercept for the combination of employment category
-\(o\), size \(g\), formality \(f\), and year \(\tau\). The coefficients on
-worker characteristics also vary by year.
+We next let the size gaps by status in employment in
+Equation~(\ref{eq:status-size-no-formality}) vary by survey year. Let
+\(\mathcal T\) denote the sample years and \(g(i)\) worker \(i\)'s reported
+size category. In one regression, we estimate an intercept \(b_{o,g,\tau}\)
+for each observed combination of status, size, and year. Pension contributors
+and noncontributors enter together, without a formality control. All employment
+categories share the coefficients on worker characteristics within each year.
+\begin{equation}\label{eq:status-size-year}
+  \ln(w_i) =
+  \sum_{\tau\in\mathcal T}\mathbf{1}\{t(i)=\tau\}
+  \left[b_{o(i),g(i),\tau}+X_i'\gamma_\tau\right]
+  +\lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i.
+\end{equation}
+The 2025 log earnings gap for workers in category \(o\) at size \(g\) is
+\(b_{o,g,2025}-b_{o,g_0,2025}\), where \(g_0\) denotes 101+.
+We normalize the intercept for private-sector employees in 101+ firms to zero
+in each year.
+
+Finally, we split each status--size--year cell by formality. The intercept
+\(a_{o,g,f,\tau}\) now varies with pension contribution status \(f\) as well.
 \begin{equation}\label{eq:preferred-dynamics}
   \ln(w_i) =
   \sum_{\tau\in\mathcal T}\mathbf{1}\{t(i)=\tau\}
@@ -199,12 +213,14 @@ worker characteristics also vary by year.
   +\lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i.
 \end{equation}
 We report the 2025 contrasts \(a_{o,g,f,2025}-a_{o,g_0,f,2025}\).
-Both groups are observed in 2025 and share status in employment and formality.
-The covariance comes from the joint fit over all 17 survey years, with
-scores summed within 559 activity-region clusters. In 2025, 341,056
-observations contribute to 539 of those clusters. We report a contrast when
-both its size group and its 101+ reference contain at least 30 observations
-in at least 10 clusters in 2025.
+The comparison holds both employment category and formality fixed.
+For each of the two employment-specific models, the covariance comes from
+its joint fit over all 17 survey years, with scores summed within 559
+activity--region clusters. In 2025, 341,056 observations contribute to 539
+of those clusters. We report a 2025 gap when both the size group and its
+101+ reference have at least 30 observations in at least 10 clusters that
+year. We apply this rule within status in Equation~(\ref{eq:status-size-year})
+and within status and formality in Equation~(\ref{eq:preferred-dynamics}).
 
 \subsection{Approximate Firm-Size Elasticities}
 
