@@ -198,15 +198,17 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Seven firm-size gradients by status in employment \hfill Equation~(\paperref{eq:status-size-no-formality})}
+\begin{frame}{\insertsectionhead}{Seven firm-size gradients in one regression \hfill Equation~(\paperref{eq:status-size-no-formality})}
+  {\small
   \[
     \input{Slides/generated/equation_status_no_formality}
-  \]
-  \begin{itemize}\setlength\itemsep{.5em}
-    \item One regression pools formal and informal workers without adjusting for pension contributions.
-    \item Figure~\paperref{fig:status-size-no-formality} plots \(\beta_{go}\), the log hourly earnings gap between size \(g\) and \idea{101+} within employment category \(o\).
-    \item The first column of Table~\paperref{tab:status-premiums} uses this equation. The second (M1) adds \(\phi_o F_i\), allowing earnings levels to differ by formality within each category.
+  \]}
+  \begin{itemize}\setlength\itemsep{.35em}
+    \item \(O_{ik}\) identifies category \(k\). Private-sector employees are the reference (\(k_0\)). All seven categories share \(\gamma\) and the fixed effects.
+    \item The coefficient \(\beta_{gk}\) on \(O_{ik}D_{ig}\) compares size \(g\) with \idea{101+} within category \(k\). Figure~\paperref{fig:status-size-no-formality} plots these log hourly earnings gaps.
+    \item Column 1 of Table~\paperref{tab:status-premiums} pools formal and informal workers without a pension control. Column 2 (M1) adds \(O_{ik}F_i\) for each category.
   \end{itemize}
+  \note{The replication code fits one indicator per observed status-by-size cell, taking private-sector employees in 101+ firms as the reference. The 56 within-status size comparisons come from that pooled fit.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Fourteen gradients: by status in employment and formality \hfill Equation~(\paperref{eq:status-size-formality})}

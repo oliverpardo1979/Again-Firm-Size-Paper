@@ -60,37 +60,47 @@ log-wage gap within the 101+ category.
 %\end{align}
 
 M0 applies the same size coefficients to all employment categories within each
-formality group. We next estimate one firm-size gradient for each of the seven
-employment categories in a single regression. We pool formal and informal workers
-without adjusting for pension contributions. Within category \(o\), \(\alpha_o\) is
-the intercept for the 101+ group and \(\beta_{go}\) is the difference in log hourly
-labor income between workers at size \(g\) and that reference group
-(\(\beta_{g_0,o}=0\)).
+formality group. We next estimate a single regression on workers from all seven
+employment categories, pooling formal and informal workers without a pension
+contribution control. Let \(O_{ik}\) indicate that worker \(i\) belongs to
+employment category \(k\). We include six status indicators, taking private-sector
+employees (\(k_0\)) as the reference, and interact all seven status indicators
+with the eight firm-size indicators below 101+.
 \begin{equation}\label{eq:status-size-no-formality}
-  \ln(w_{iosdt}) = \alpha_o + \sum_{g\ne g_0}\beta_{go}D_{ig}
-  + X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
+  \begin{aligned}
+    \ln(w_i) ={}& \alpha + \sum_{k\ne k_0}\delta_k O_{ik}
+      + \sum_k\sum_{g\ne g_0}\beta_{gk} O_{ik}D_{ig} \\
+    &+ X_i'\gamma + \lambda_{s(i)\times d(i)\times t(i)} + \varepsilon_i.
+  \end{aligned}
 \end{equation}
 
-Model M1 adds \(\phi_o F_i\) to Equation~(\ref{eq:status-size-no-formality}).
-This allows pension contributors and noncontributors in the same employment
-category to have different earnings levels while sharing the same size gradient.
+In 101+ units, \(\delta_k\) is the log hourly earnings gap relative to private-sector
+employees. Within category \(k\), \(\beta_{gk}\) is the gap between size \(g\) and 101+.
+
+Model M1 adds the interactions \(O_{ik}F_i\), allowing a separate
+formal-informal earnings difference in each category while retaining a common
+size gradient for its formal and informal workers.
 \begin{equation}\label{eq:status-size}
-  \ln(w_{iosdt}) = \alpha_o + \sum_{g\ne g_0}\beta_{go}D_{ig}
-  + \phi_o F_i + X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
+  \begin{aligned}
+    \ln(w_i) ={}& \alpha + \sum_{k\ne k_0}\delta_k O_{ik}
+      + \sum_k\sum_{g\ne g_0}\beta_{gk} O_{ik}D_{ig} \\
+    &+ \sum_k\phi_k O_{ik}F_i + X_i'\gamma
+      + \lambda_{s(i)\times d(i)\times t(i)} + \varepsilon_i.
+  \end{aligned}
 \end{equation}
 M0 and M1 relax different restrictions and are not nested.
 
 Our most flexible specification, M2, interacts firm size, status in employment,
-and formality in a single regression. We sum over the seven employment categories,
-with \(O_{ik}=1\) if worker \(i\) belongs to category \(k\) and zero otherwise.
+and formality in a single regression. Writing \(\alpha_k\) for the intercept
+in employment category \(k\), we allow each size coefficient to vary by formality.
 As in Equation~(\ref{eq:main}), \(F_i=1\) for pension contributors and
 \(F_i=0\) for noncontributors.
 \begin{equation}\label{eq:status-size-formality}
   \begin{aligned}
-    \ln(w_{iosdt}) ={}& \sum_k O_{ik}\left[
+    \ln(w_i) ={}& \sum_k O_{ik}\left[
       \alpha_k + \phi_k F_i
       + \sum_{g\ne g_0}(\beta_{gk}+\theta_{gk}F_i)D_{ig}\right] \\
-    &+ X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
+    &+ X_i'\gamma + \lambda_{s(i)\times d(i)\times t(i)} + \varepsilon_i.
   \end{aligned}
 \end{equation}
 Within employment category \(k\), the log hourly income gap between size \(g\)
@@ -100,12 +110,16 @@ formal-minus-informal difference in size gaps for that category. We set
 \(\beta_{g_0k}=\theta_{g_0k}=0\), so \(\phi_k\) measures the formal-minus-informal
 gap in log hourly income in 101+ firms within category \(k\).
 
-M2 contains both M0 and M1 as restricted cases. All specifications use the
-same sample and retain common worker-control coefficients and
-industry-region-year effects. We estimate them jointly across employment
-categories using GEIH expansion weights. Dropping 142 singleton observations
+M2 contains both M0 and M1 as restricted cases. We fit each specification
+separately to the full sample using GEIH expansion weights. Within each
+regression, all seven employment categories share the coefficients on worker
+characteristics and the industry-region-year fixed effects. These fixed effects
+absorb the common intercept in estimation. Dropping 142 singleton observations
 from industry-region-year cells leaves 5,426,172 observations in each model.
 
+For Equations~(\ref{eq:status-size-no-formality}) and~(\ref{eq:status-size}),
+we code the status and size terms as indicators for status-by-size cells, with
+private-sector employees in 101+ units as the reference.
 We estimate Equation~(\ref{eq:status-size-formality}) using one indicator
 for each observed combination of employment category \(o\), size \(g\), and
 formality \(F_i=f\). The corresponding cell coefficient is
