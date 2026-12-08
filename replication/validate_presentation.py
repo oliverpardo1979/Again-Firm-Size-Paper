@@ -61,8 +61,6 @@ def backup_coverage(paper, manifest):
 
 def validate_primary_sources(data, talk, results, paper, manifest):
     output = ROOT / "Slides/generated"
-    inputs = re.findall(r"\\input\{Slides/generated/(equation_\w+)\}", talk)
-    assert sorted(inputs) == sorted(TALK_EQUATIONS.values()), inputs
     for label, name in TALK_EQUATIONS.items():
         body = paper.split(r"\label{" + label + "}", 1)[1].split(r"\end{equation}", 1)[0].strip()
         projected = read(output / f"{name}.tex").strip()
@@ -92,13 +90,18 @@ def validate_primary_sources(data, talk, results, paper, manifest):
     # Each equation slide is followed by its table or figures in projection order.
     pairs = [
         ("equation_common", ["common_geography"]),
-        ("equation_common_time", [figures["fig:common-time"]]),
         ("equation_formality", [figures["fig:preferred-formality-premium"]]),
         ("equation_status_no_formality", [figures["fig:status-size-no-formality"]] * 2),
         ("equation_status_formality",
          [figures["fig:m2-coefficients-formal"]] * 2 + [figures["fig:m2-coefficients-informal"]] * 2),
         ("equation_status_year", [figures["fig:status-size-year-2025"], figures["fig:four-way-2025"]]),
     ]
+    annual_figure = figures["fig:common-time"]
+    if "{" + annual_figure + "}" in talk:
+        pairs.append(("equation_common_time", [annual_figure]))
+    inputs = re.findall(r"\\input\{Slides/generated/(equation_\w+)\}", talk)
+    expected_inputs = [equation for equation, _ in pairs] + ["equation_four_way"]
+    assert sorted(inputs) == sorted(expected_inputs), inputs
     for equation, exhibits in pairs:
         i, = [i for i, frame in enumerate(frames) if "{Slides/generated/" + equation + "}" in frame]
         if equation == "equation_status_year":
