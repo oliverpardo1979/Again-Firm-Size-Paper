@@ -83,9 +83,50 @@ memory for the full indicator matrix. Annual and joint M2 endpoint fits use
 `feols`. The common size-by-year benchmark likewise computes its sparse
 year-specific columns in blocks and checks its full covariance against a
 two-year `feols` fit.
-The full `run_primary_revision.py` runner now executes these steps last so that
+The full `run_primary_revision.py` runner executes these steps after the older scenarios so that
 legacy M0 scenario generators cannot overwrite the published M2 tables.
 It does not run the historical salaried-worker scripts.
+
+### Time interactions
+
+The time-by-size regression extends the fully controlled common-gradient
+model. Only the eight size coefficients vary by survey year or, in a second
+fit, by 2008–2019 versus 2021–2025. The four-way regression allows the
+employment-status, formality and size cell intercepts and the worker slopes
+to vary by year. Both use economic activity–region–year fixed effects, GEIH
+expansion weights, and 101+ as the within-period reference.
+
+Run the following commands from the reconstructed person records.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python replication/time_interactions.py
+Rscript replication/validate_time_interactions.R
+python replication/build_time_tables.py
+Rscript replication/plot_time_interactions.R
+~~~
+
+The aggregate files in `time_output/` contain annual common gaps, the 2025
+four-way contrasts, two-period estimates and tests, and sample and cluster
+counts. Cluster scores are summed across all years of each activity–region
+cell. The one-way sandwich uses $G/(G-1)$ times $(N-1)/(N-K-1)$, where
+all absorbed activity–region–year effects are nested within the clusters
+and $K$ counts the model slopes. The joint fits retain cross-period
+covariances. The 2025 block uses the full year-interacted model's correction
+and 558 degrees of freedom. Percentage-gap limits transform log-scale
+limits. In `period_changes.csv`, `low_pp` and `high_pp` are delta-method
+limits for the difference in percentage points. `ci_low` and `ci_high`
+are limits for the percentage change in the earnings ratio.
+
+The R check recovers the two-period common regression and the endpoint
+coefficients of the annual common regression from the full Stata microdata,
+including their clustered standard errors and joint tests. A second
+fixed-effects parameterization independently verifies
+the private-employee 51–100 contrasts, their clustered standard errors, and
+the difference in changes by formality. The estimator also checks 2025
+contrasts and standard errors against the annual R outputs after accounting
+for the different finite-sample corrections.
+
+### Employment-status outputs
 
 The heatmap can also be rebuilt directly from `status_output/cells_by_year.csv`.
 Its 2025 row percentages divide each cell's expanded worker count by the total

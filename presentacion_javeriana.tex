@@ -226,6 +226,19 @@
   \note{The regressions use GEIH expansion weights. Standard errors are clustered by economic activity--region cell.}
 \end{frame}
 
+\begin{frame}{\insertsectionhead}{How can the firm-size gradient vary over time?}
+  {\small
+  \begin{itemize}\setlength\itemsep{.25em}
+    \item \idea{Common gradient, Equation~(\paperref{eq:common-time}).} Each size gap can vary by year or period. The worker, formality and employment-status controls are common across periods.
+  \end{itemize}
+  \[\input{Slides/generated/equation_common_time}\]
+  \begin{itemize}\setlength\itemsep{.25em}
+    \item \idea{Four-way interaction, Equation~(\paperref{eq:preferred-dynamics}).} Each year has its own size gaps within employment status and formality. We report 2025.
+  \end{itemize}
+  \[\input{Slides/generated/equation_four_way}\]}
+  \note{Both regressions use GEIH expansion weights and economic activity--region--year fixed effects. The reference is 101+ in the same year or period. Inference clusters across years within each of the 559 economic activity--region cells.}
+\end{frame}
+
 \input{Slides/main_results}
 
 % Remove the comment on the following line to append the current paper figures and tables for questions.

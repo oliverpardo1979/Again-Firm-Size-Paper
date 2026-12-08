@@ -91,7 +91,7 @@ size gradient for its formal and informal workers.
 \end{equation}
 M0 and M1 relax different restrictions and are not nested.
 
-Our most flexible specification, M2, interacts firm size, status in employment,
+Model M2 interacts firm size, status in employment,
 and formality in a single regression. Writing \(\alpha_k\) for the intercept
 in employment category \(k\), we allow each size coefficient to vary by formality.
 As in Equation~(\ref{eq:main}), \(F_i=1\) for pension contributors and
@@ -139,34 +139,73 @@ A value of \(-20\) means that conditional hourly earnings in size \(g\)
 are 20 percent below those in the group's 101+ category. These ratios use
 exponentiated conditional mean log incomes.
 
-We cluster standard errors by industry for Equation~(\ref{eq:common-premium})
-and by industry-region cell for Equations~(\ref{eq:common-premium-geography})--(\ref{eq:status-size-formality}).
-Table~\ref{tab:firm-size-local-geography-robustness} uses industry-region
-clustering in all five columns. Its first column reports the same unadjusted
-coefficients as column (1) of Table~\ref{tab:firm-size-wage-premium-regressions}.
-Reported \(p\)-values are unadjusted for multiple comparisons.
-The appendix details the alternative clustering procedures.
+The GEIH expansion weights enter the regressions by weighted least squares.
+For Equation~(\ref{eq:common-premium}), we cluster standard errors by economic
+activity (17 clusters). For Equations~(\ref{eq:common-premium-geography})--(\ref{eq:status-size-formality})
+and the two time-interacted models below, a cluster consists of all observations
+in the same economic activity and region across all survey years. This allows
+their errors to be correlated across workers and over time. The preferred
+sample contains 559 such clusters. The unadjusted first columns of
+Tables~\ref{tab:firm-size-wage-premium-regressions} and~\ref{tab:firm-size-local-geography-robustness}
+illustrate the distinction. They give identical size coefficients, while their
+standard errors use 17 economic activities and 561 activity--region groups,
+respectively.
+
+For a log-earnings contrast \(c'\widehat b\), its standard error is
+\(\sqrt{c'\widehat V c}\), where \(\widehat V\) is the finite-sample-adjusted
+cluster covariance matrix. Under one-way clustering, we use two-sided
+\(t_{G-1}\) tests and pointwise 95 percent intervals, where \(G\) is the number
+of clusters. Percentage-gap
+intervals transform both endpoints of the log interval using \(100[\exp(x)-1]\).
+Joint tests of \(q\) restrictions use \(F_{q,G-1}\). Individual \(p\)-values
+are unadjusted for multiple comparisons. The appendix also clusters by
+activity and region separately and uses the smaller cluster count for
+two-way clustering. The replication data contain the expansion weights but
+lack the survey design identifiers needed for design-based standard errors.
 
 \subsection{Changes over Time}
 
-We extend M2 by allowing its cell intercepts and worker-control coefficients
-to vary by year. Let \(\mathcal T\) denote the sample years and \(g(i)\) the
-firm-size category reported by worker \(i\).
+We first let the common size gradient in Equation~(\ref{eq:common-premium-geography})
+vary by survey year. Write \(p(i)\) for the time period of observation \(i\)
+and \(\mathcal P\) for the set of periods.
+The size coefficients vary by period but are common to formal and informal
+workers in all seven employment categories. The coefficients on worker
+characteristics, pension contributions, and status in employment are common
+across periods.
+\begin{equation}\label{eq:common-time}
+  \begin{aligned}
+    \ln(w_i) ={}& \sum_{p\in\mathcal P}\sum_{g\ne g_0}
+       \beta_{gp}\,\mathbf{1}\{p(i)=p\}D_{ig}\\
+    &+ X_i'\gamma+\phi F_i+\rho_{o(i)}
+       +\lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i .
+  \end{aligned}
+\end{equation}
+For the annual estimates, \(p(i)=t(i)\). We also estimate the model using
+two disjoint periods, 2008--2019 and 2021--2025. The reference is 101+
+within each period. The fixed effects absorb the period intercepts.
+We test changes in log gaps using their joint covariance across periods.
+For changes in percentage points, we apply the delta method to the
+difference between the two exponentiated log gaps.
+
+We next interact firm size, status in employment, and formality with survey
+year. Let \(\mathcal T\) denote the sample years and \(g(i)\) the
+firm-size category reported by worker \(i\). In this pooled regression,
+\(a_{o,g,f,\tau}\) is the intercept for the combination of employment category
+\(o\), size \(g\), formality \(f\), and year \(\tau\). The coefficients on
+worker characteristics also vary by year.
 \begin{equation}\label{eq:preferred-dynamics}
   \ln(w_i) =
   \sum_{\tau\in\mathcal T}\mathbf{1}\{t(i)=\tau\}
   \left[a_{o(i),g(i),F_i,\tau}+X_i'\gamma_\tau\right]
   +\lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i.
 \end{equation}
-Annual regressions describe the path of each size contrast within the same
-employment and formality group. To test the change between 2008 and 2025,
-we estimate the two years jointly, retaining cross-year covariance within
-clusters. For size \(g\), we test
-\[
-H_0:(a_{o,g,f,2025}-a_{o,g_0,f,2025})
-    -(a_{o,g,f,2008}-a_{o,g_0,f,2008})=0.
-\]
-We do not estimate a time comparison when either endpoint cell is absent.
+We report the 2025 contrasts \(a_{o,g,f,2025}-a_{o,g_0,f,2025}\).
+Both groups are observed in 2025 and share status in employment and formality.
+The covariance comes from the joint fit over all 17 survey years, with
+scores summed within 559 activity-region clusters. In 2025, 341,056
+observations contribute to 539 of those clusters. We report a contrast when
+both its size group and its 101+ reference contain at least 30 observations
+in at least 10 clusters in 2025.
 
 \subsection{Approximate Firm-Size Elasticities}
 

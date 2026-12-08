@@ -175,26 +175,24 @@ def profiles_table(recent):
                       *rows, r'\end{longtable}\endgroup', ''])
 
 
-def dynamic_table(annual, changes):
+def dynamic_table(annual):
     rows = []
     groups = [('1', '1'), ('1', '0'), ('4', '1'), ('4', '0')]
     panels = [
-        ('split', True, '101--200 relative to 201+ in both employment categories', range(2021, 2026)),
-        ('split', False, '11--19 (private employees) or solo (own-account workers) relative to 201+', range(2021, 2026)),
-        ('collapsed', False, 'The same 11--19 and solo comparisons relative to 101+', (2021, 2025)),
+        ('split', True, '101--200 relative to 201+ in both employment categories'),
+        ('split', False, '11--19 (private employees) or solo (own-account workers) relative to 201+'),
+        ('collapsed', False, 'The same 11--19 and solo comparisons relative to 101+'),
     ]
-    for specification, upper_only, title, years in panels:
+    for specification, upper_only, title in panels:
         rows.append(panel(title, 5))
         ref = '201+' if specification == 'split' else '101+'
         keys = [(specification, occ, formal, ref, '101-200' if upper_only else ('11-19' if occ == '1' else 'Solo'), CLUSTER)
                 for occ, formal in groups]
-        for year in years:
-            rows.append(line([str(year), *[contrast(annual.get((str(year), *key))) for key in keys]]))
-        rows.append(line(['2025/2021 change', *[contrast(changes.get(key)) for key in keys]]))
-    return table('dynamics', 'Annual M2 earnings gaps and the change from 2021 to 2025 (\\%)', 'lrrrr', [
+        rows.append(line(['2025', *[contrast(annual.get(('2025', *key))) for key in keys]]))
+    return table('dynamics', 'Hourly earnings gaps in 2025 with two definitions of large firms (\\%)', 'lrrrr', [
         line(['', r'\multicolumn{2}{c}{Private-sector employees}', r'\multicolumn{2}{c}{Own-account workers}']),
         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}', line(['', 'Formal', 'Informal', 'Formal', 'Informal'])], rows,
-        r'Each annual estimate compares earnings with the reference in the same year, employment category and formality group. The change row reports the percentage change in that earnings ratio, \(100[\exp(\widehat\delta_{2025}-\widehat\delta_{2021})-1]\), from a joint fit allowing coefficients to differ by year. Brackets give 95 percent industry-region-clustered intervals. Each size must have at least 30 observations in at least 10 clusters in the year shown and in both years for a change. A dash marks insufficient support. Replication files supply all five annual estimates in the last panel and endpoint tests under four clustering procedures.', placement='!ht')
+        r'All comparisons are within employment category and formality in 2025. Brackets give pointwise 95 percent intervals from the 2025 regression, clustered by economic activity--region (539 clusters, \(t_{538}\)). Each size must have at least 30 observations in at least 10 clusters. A dash marks insufficient support.', placement='!ht')
 
 
 def scenarios_table(data, small_firm_support):
@@ -231,8 +229,7 @@ def main():
                                  index(read(RECENT, 'pooled_formality_tests'), 'classification', 'model', 'occupation', 'size', 'reference', 'clustering'),
                                  read(RECENT, 'sample_size_cells')),
         'profiles': profiles_table(recent),
-        'dynamics': dynamic_table(index(read(RECENT, 'annual_profiles'), 'year', *dynamic_keys),
-                                  index(read(RECENT, 'dynamic_endpoint_changes'), *dynamic_keys)),
+        'dynamics': dynamic_table(index(read(RECENT, 'annual_profiles'), 'year', *dynamic_keys)),
         'scenarios': scenarios_table(index(read(RECENT, 'scenario_results'), 'classification', 'scenario', 'rule', 'method'),
                                      support[(SMALL_FIRM,)]['reported_support']),
     }

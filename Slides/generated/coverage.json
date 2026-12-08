@@ -39,56 +39,56 @@
       "number": 6,
       "label": "tab:firm-size-wage-premium-regressions",
       "source": "Paper/sections/regression_firm_size_table.tex",
-      "sha256": "0b9275016f00d8d8f2e00c607a80fc7022705e6fb1785e361be0efa775a1d5cf",
+      "sha256": "2da32bb198a7600f751d380df212c54ea249058db0a968d112ef0baa080bdf82",
       "parts": 1
     },
     {
       "number": 7,
       "label": "tab:firm-size-local-geography-robustness",
       "source": "Paper/sections/regression_local_geography_robustness_table.tex",
-      "sha256": "91752b6036ad0d3238f53fd876dfa03633d23b605f7b403134b76d59648b22f0",
+      "sha256": "49ca4910919c25659ffd5a4e7570a8f63ead77f3d201a4c29d1f8f0c55574237",
       "parts": 1
     },
     {
       "number": 8,
       "label": "tab:firm-size-local-geography-formality-robustness",
       "source": "Paper/sections/regression_local_geography_formality_robustness_table.tex",
-      "sha256": "a70c705b5f694b3ba6067b188b8be39ea41a549d9965e1c21faeeedee171421f",
+      "sha256": "062fd380262da71c3538c485925abeecdc9f150d7032030d7f36a6a6ae17c9d6",
       "parts": 2
     },
     {
       "number": 9,
       "label": "tab:preferred-formality-gap",
       "source": "Paper/sections/regression_preferred_formality_gap_table.tex",
-      "sha256": "e6be7051daa622681a20f605c9f633b288808990e7365a836ebc20ea46ab5aca",
+      "sha256": "ba22af0ea3e58bdc6ea345c0cab585b054bcf78e9f02dcfa1f2b80cde666c620",
       "parts": 1
     },
     {
       "number": 10,
       "label": "tab:status-premiums",
       "source": "Paper/sections/status_premiums_table.tex",
-      "sha256": "c2432a558350c91f0f0b2381628c8e5400624a537592441128e3b944cf554800",
+      "sha256": "c0915d68d720d170948b9bc3044f195d896602958f854bfa98f0d67095f33733",
       "parts": 2
     },
     {
       "number": 11,
-      "label": "tab:status-endpoints",
-      "source": "Paper/sections/status_endpoint_table.tex",
-      "sha256": "e5f033ff20a3315684eceb97b9a6054218e470b3ebc9aee24c659a99ef1129db",
+      "label": "tab:common-time-periods",
+      "source": "Paper/sections/common_time_periods_table.tex",
+      "sha256": "3069275f7997448e3e5204c6eb03ba3df7d06cffb6b5ae600a9da1f89da68fae",
       "parts": 1
     },
     {
       "number": 12,
       "label": "tab:preferred-elasticities",
       "source": "Paper/sections/regression_preferred_elasticity_table.tex",
-      "sha256": "5927eecb88c872a3354ea2e3f6775064cc9451f2bcb823e5d36461445203384c",
+      "sha256": "4fa5638829b69675abd7cfe97ac65ecf675087c012024863f2d018201f1fe517",
       "parts": 1
     },
     {
       "number": 13,
       "label": "tab:income-counterfactuals-2025",
       "source": "Paper/sections/income_counterfactuals_2025_table.tex",
-      "sha256": "11b9fff3bed895065fcab1b03db7b420455f7bd956b7531d252a5aeec0ef3409",
+      "sha256": "f08dac4828e88ab3f4cd4ab70c5c08b329b84278ec1f7ae769697d9a46245089",
       "parts": 1
     },
     {
@@ -116,7 +116,7 @@
       "number": 17,
       "label": "tab:status-profiles-101",
       "source": "Paper/sections/status_profiles_101_table.tex",
-      "sha256": "e0dd3499202ca8b1c7b689356eb96973a15541fb45ebb91c258d41e16964baa6",
+      "sha256": "8ad1045bea0e85d5308a55207da3317fb95c4912bb152e41c82afdbaf68b5eef",
       "parts": 7
     },
     {
@@ -128,10 +128,10 @@
     },
     {
       "number": 19,
-      "label": "tab:status-endpoint-clustering",
-      "source": "Paper/sections/status_endpoint_clustering_table.tex",
-      "sha256": "6624a9f4dfd1e5098dfa7f9494b2661f7b8cba628a1c8c5f98db045a42229880",
-      "parts": 2
+      "label": "tab:four-way-2025",
+      "source": "Paper/sections/four_way_2025_table.tex",
+      "sha256": "13fe4382b6f687808c0a31df1a349a3b0ef4d6096f77d1f01a89973c90158080",
+      "parts": 4
     },
     {
       "number": 20,
@@ -151,7 +151,7 @@
       "number": 22,
       "label": "tab:formality-interaction-coefficients",
       "source": "Paper/sections/regression_formality_interaction_coefficients_table.tex",
-      "sha256": "3995fecd3141442bdd1db29b982f8581639b1a06ce1388357267d0de49d059f4",
+      "sha256": "f222d15b59ebc23f756a4e394617b5224a514ce64e9197916be567fb4f10429b",
       "parts": 1
     },
     {
@@ -165,28 +165,28 @@
       "number": 24,
       "label": "tab:formal-wage-gap-by-size",
       "source": "Paper/sections/regression_formality_gap_by_size_table.tex",
-      "sha256": "9b34516cff55490d5c44141466bfd40cb5cd6b654d494e2aa21a5e4b1bd50413",
+      "sha256": "2f87b91076a6bf69106b19e2a51cb80b3cc6cb76a6d114ce634149cbe966ab46",
       "parts": 1
     },
     {
       "number": 25,
       "label": "tab:firm-size-premium-trend-test",
       "source": "Paper/sections/regression_firm_size_trend_test.tex",
-      "sha256": "5f6fa127b230bbeda215291965f14dab7f7e15b38fd9b7b1cc01bd513ab67a7c",
+      "sha256": "1484146934a9165aab421faaf2a69c4bd7d2fea7c93a46bbfe008404abb31c64",
       "parts": 1
     },
     {
       "number": 26,
       "label": "tab:firm-size-elasticity-benchmark",
       "source": "Paper/sections/regression_elasticity_benchmark_table.tex",
-      "sha256": "39527913ebd66ac054a5a8bf1dba68a3ebc0ec0608df2d407eda949ef95184f8",
+      "sha256": "66dd2c7bb96b941e6a24d0de1a48def50369d08c74f80a06ceb6bf1f369db5c1",
       "parts": 1
     },
     {
       "number": 27,
       "label": "tab:polynomial-size-profile",
       "source": "Paper/sections/regression_preferred_quadratic_table.tex",
-      "sha256": "ae381abe620061ff090ef1c501c666c0f0718e30d6feb51b3a816b8f3ffea4ee",
+      "sha256": "71f1b0323407c61d047010e990c6c25c3f856d2297dc24c1460571a05b1b7ccb",
       "parts": 1
     },
     {
@@ -249,15 +249,15 @@
       "number": 36,
       "label": "tab:upper-tail-benchmarks",
       "source": "Paper/sections/upper_tail_benchmarks_table.tex",
-      "sha256": "80784836c18f2276692657df1245c41bee5bff9438fe6a9f9d0b852da0b8deab",
+      "sha256": "ac52398aedf48fee24f660bb50329f2f17c4e870c0e8bab0a4b3ed2d90334cdd",
       "parts": 2
     },
     {
       "number": 37,
       "label": "tab:upper-tail-dynamics",
       "source": "Paper/sections/upper_tail_dynamics_table.tex",
-      "sha256": "c67a3a0725fd8a21f47b69f01be1f4d8d1b96c6f8f153e47dcd5cf937d6588aa",
-      "parts": 2
+      "sha256": "fa57c09b8f004116d9ea03cfb42e5d683d36a54574d68f0a3339b1b8efc16be1",
+      "parts": 1
     },
     {
       "number": 38,
@@ -325,13 +325,13 @@
     },
     {
       "number": 12,
-      "label": "fig:status-endpoints",
-      "file": "status_endpoints_en.png"
+      "label": "fig:common-time",
+      "file": "common_gradient_by_year.pdf"
     },
     {
       "number": 13,
-      "label": "fig:status-dynamics",
-      "file": "status_dynamics_en.png"
+      "label": "fig:four-way-2025",
+      "file": "four_way_2025.pdf"
     },
     {
       "number": 14,

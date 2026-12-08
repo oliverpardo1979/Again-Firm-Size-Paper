@@ -49,7 +49,7 @@ table("regression_preferred_formality_gap_table.tex", "Formal-informal wage gaps
       "tab:preferred-formality-gap", "lccc", ["Firm size", "Log-wage gap", "Premium", "$p$-value"],
       [line([r["size"], f'{float(r["estimate"]):.3f}{stars(r)}', f'{float(r["premium"]):.1f}\\%', pvalue(r)]) for r in gaps],
       r"Formal-minus-informal contrasts from Equation~(\ref{eq:main}) at each firm size. Percentage premiums use informal "
-      r"workers as the denominator. Two-sided tests use industry-region-clustered standard errors. * "
+      r"workers as the denominator. Two-sided tests of the log contrasts use standard errors clustered by economic activity--region (559 clusters, 558 degrees of freedom). * "
       r"$p<0.10$, ** $p<0.05$, *** $p<0.01$.")
 
 changes = read("endpoint_changes")
@@ -78,7 +78,7 @@ table("regression_preferred_elasticity_table.tex", "Approximate firm-size elasti
       "tab:preferred-elasticities", "p{0.29\\textwidth}p{0.37\\textwidth}cc", ["Source", "Specification", "Elasticity", "S.E."], rows,
       r"Literature means are from Table 1 of \citet{DiegmannMullerSchoefer2026}. All Colombian estimates use the common estimation sample. "
       r"Formal and informal slopes come from one regression, Equation~(\ref{eq:preferred-elasticity}). The common-slope row imposes "
-      r"$\kappa=0$. Standard errors are clustered by industry-region. "
+      r"$\kappa=0$. Colombian standard errors use economic activity--region clusters (559 clusters). The formal slope uses the covariance of both slope coefficients. "
       r"* $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
 
 sensitivity = read("clustering_sensitivity")

@@ -85,7 +85,7 @@ notes = (r"Percentage gaps in hourly labor income relative to 101+ within each e
          r"The first column pools formal and informal workers in Equation~(\ref{eq:status-size-no-formality}). M1 adds a category-specific pension contribution control "
          r"as in Equation~(\ref{eq:status-size}). M2 estimates separate gaps by formality in Equation~(\ref{eq:status-size-formality}). "
          f"All use {sample_n:,} observations, GEIH expansion weights, worker controls, and industry-region-year fixed effects. "
-         r"Standard errors are clustered by industry-region. "
+         r"Stars use two-sided tests of log gaps with standard errors clustered by economic activity--region (559 clusters, 558 degrees of freedom). "
          r"Dashes suppress contrasts with fewer than 30 observations or 10 industry-region clusters at either endpoint, "
          r"and solo comparisons for government employees and employers. "
          r"* $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
@@ -186,12 +186,19 @@ for sc, label, rule in reported_rows:
                                  num(m0_movers["gain_pct"]), num(m0_all["gain_pct"])]))
         sensitivity_rows.append(line([benchmark, num(m0_all["gain_pct"]), num(m0_observed["gain_pct"])]))
 
+occupation_intervals = []
+for rule in ("unrestricted", "both_present_2025"):
+    row = one(read("informal_own_to_formal_private_2_3"), support=rule, group="workforce")
+    occupation_intervals.append(f'[{num(row["ci_low"], 2)}, {num(row["ci_high"], 2)}]')
 table("income_counterfactuals_2025_table","Illustrative changes in weekly labor income, 2025","tab:income-counterfactuals-2025",
       "p{0.38\\textwidth}rrr",["Assignment",r"\shortstack{Reassigned\\workers\\(millions)}",r"\shortstack{Reassigned workers\\Mean income\\change (\%)}",r"\shortstack{All workers\\Mean income\\change (\%)}"],income_rows,
       f'The 2025 sample represents {float(P["workers"])/1e6:.2f} million workers. '
       r"Equation~(\ref{eq:income-counterfactual}) uses pooled M2 estimates except in the row labeled M0. "
       r"The two joint rows preserve each worker's status in employment. Hours and survey weights are fixed throughout. "
-      r"The last row reassigns informal own-account workers only where the 2025 GEIH records a formal private employee in a firm of 2--3 in the same industry and region.")
+      r"The last row requires a formal private employee in a firm of 2--3 in the same activity and region in 2025. "
+      "For the last two all-worker gains, 95 percent delta-method intervals are "
+      + " and ".join(occupation_intervals)
+      + " percent. They use the M2 covariance clustered by activity--region, conditional on baseline earnings, hours, weights and assignments.")
 table("income_counterfactual_sensitivity_table","Changes in weekly labor income under alternative baselines","tab:income-counterfactual-sensitivity",
       r"p{0.46\textwidth}rr",["Assignment","Predicted baseline", "Observed baseline"],sensitivity_rows,
       r"Percentage changes in mean weekly labor income across all workers. Both columns apply the same model's destination-to-origin earnings ratios. "

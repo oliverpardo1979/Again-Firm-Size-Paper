@@ -86,10 +86,22 @@ def validate_primary_sources(data, methodology, results, paper, manifest):
     evidence = ["{common_geography}", "{" + figures["fig:preferred-formality-premium"] + "}",
                 "{solo_by_status}", "{" + figures["fig:status-size-no-formality"] + "}",
                 "{" + figures["fig:m2-coefficients-formal"] + "}",
-                "{" + figures["fig:m2-coefficients-informal"] + "}", "{reallocation_2025}",
+                "{" + figures["fig:m2-coefficients-informal"] + "}",
+                "{" + figures["fig:common-time"] + "}", "{" + figures["fig:four-way-2025"] + "}",
+                "{reallocation_2025}",
                 r"\section{Conclusions}"]
     positions = [results.index(marker) for marker in evidence]
     assert positions == sorted(positions), "Results must follow the methodology equations before reallocation."
+    time = ROOT / "replication/time_output"
+    periods = csv_rows(time / "period_changes.csv")
+    solo, = [r for r in periods if r["group"] == "Common" and r["size"] == "Solo"]
+    for key in ("early", "late"):
+        assert f"{-float(solo[key]):.1f}\\%" in results
+    private = [r for r in csv_rows(time / "four_way_2025.csv")
+               if r["occupation"] == "1" and r["formal"] == "0" and r["size"] in ("2-3", "51-100")]
+    assert len(private) == 2
+    for row in private:
+        assert row["year"] == "2025" and f"{float(row['premium']):.1f}\\%" in results
 
 
 def validate_wages(results):

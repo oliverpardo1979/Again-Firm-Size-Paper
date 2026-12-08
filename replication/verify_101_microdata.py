@@ -88,15 +88,16 @@ def design(model, count):
     occ, size, formal = CELLS.T
     observed = count > 0
     terms = {}
-    if model == 'M0':
+    if model in ('common', 'M0'):
         for g in range(1, 9):
             terms['tamano_empresa::' + SIZES[g-1]] = size == g
         terms['formal'] = formal
         for o in [8, 1, 2, 9, 5, 4]:  # Omit domestic employees, as in the R formula.
             if np.any(observed & (occ == o)):
                 terms['posicion_ocupacional_label::' + OCCUPATIONS[o-1]] = occ == o
-        for g in range(1, 9):
-            terms['formal:tamano_empresa::' + SIZES[g-1]] = (size == g) & (formal == 1)
+        if model == 'M0':
+            for g in range(1, 9):
+                terms['formal:tamano_empresa::' + SIZES[g-1]] = (size == g) & (formal == 1)
     elif model in ('M1_no_formality', 'M1'):
         for o, g in itertools.product(PAID_STATUSES, range(1, 10)):
             mask = (occ == o) & (size == g)
@@ -205,18 +206,27 @@ def contrast_rows(fit, model, covariance):
                     yield {**row, **contrasted(fit['beta'], v, z, df)}
 
 
-def endpoint_changes(early, late):
-    """Fit the joint block-diagonal equations, retaining shared cluster scores."""
-    k0, k1 = len(early['beta']), len(late['beta'])
-    beta = np.r_[early['beta'], late['beta']]
-    keys = np.unique(np.vstack([early['groups'], late['groups']]), axis=0)
+def stack_time_blocks(models):
+    """Combine disjoint time blocks of a fully interacted model, aligning cluster scores."""
+    beta = np.concatenate([m['beta'] for m in models])
+    keys = np.unique(np.vstack([m['groups'] for m in models]), axis=0)
     order = {tuple(key): i for i, key in enumerate(keys)}
-    influences = np.zeros((len(keys), k0+k1))
-    for model, cols in [(early, slice(0, k0)), (late, slice(k0, None))]:
+    influences = np.zeros((len(keys), len(beta)))
+    offset = 0
+    for model in models:
+        cols = slice(offset, offset + len(model['beta']))
         rows = [order[tuple(key)] for key in model['groups']]
         influences[rows, cols] = model['influence']
-    joint = dict(groups=keys, beta=beta, influence=influences,
-                 stats={'n': early['stats']['n'] + late['stats']['n']})
+        offset = cols.stop
+    return dict(groups=keys, beta=beta, influence=influences,
+                stats={'n': sum(m['stats']['n'] for m in models)})
+
+
+def endpoint_changes(early, late):
+    """Fit the joint endpoint equations, retaining shared cluster scores."""
+    k0, k1 = len(early['beta']), len(late['beta'])
+    joint = stack_time_blocks([early, late])
+    beta = joint['beta']
     covariance = vcovs(joint)
     # fixest uses the minimum cluster count for the three multiway sandwich terms.
     df = min(covariance['Sector'][1], covariance['Department'][1])

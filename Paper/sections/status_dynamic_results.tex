@@ -1,65 +1,56 @@
-\subsection{Dynamic Results}
+\subsection{The Firm-Size Gradient over Time}
 \label{subsec:dynamic-results}
 
-The dynamic exercise asks whether size-related wage gaps widened or narrowed
-within the same employment and formality group. Figure~\ref{fig:status-endpoints}
-reports Equation~(\ref{eq:preferred-dynamics}) for 2008 and 2025, allowing
-both M2's cell intercepts and the worker-control coefficients to vary by year.
-It focuses on private-sector employees and own-account workers, the two
-largest employment categories in the sample. Each point is the estimated wage
-gap relative to 101+ workers of the same status in employment, formality,
-and year. In 2008 only eight formal private employees reported solo work,
-so we emphasize the 11--19 category for private employees. For own-account
-workers, solo work has substantial coverage in both years.
+Figure~\ref{fig:common-time} shows the annual earnings gaps from the
+common-gradient model in Equation~(\ref{eq:common-time}). Workers who reported
+working alone earned 25.9 percent less per hour than comparable workers in
+101+ firms in 2008 and 31.2 percent less in 2025. For workers in firms of
+two or three, the gap was about 21 percent in both years.
 
-\begin{figure}[!ht]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{status_endpoints_en.png}
-  \caption{M2 wage gaps relative to 101+ by employment status and formality, 2008 and 2025}
-  \label{fig:status-endpoints}
-  \begin{minipage}{0.97\textwidth}\footnotesize
-  Notes: The reference is 101+ within status in employment, formality, and year. Each reported comparison requires at least 30 observations and 10 industry-region clusters at each size in that year. Bars are 95 percent confidence intervals using
-  industry-region clustering.
+  \includegraphics[width=.98\textwidth]{common_gradient_by_year.pdf}
+  \caption{Annual hourly earnings gaps relative to 101+ under the common-gradient model}
+  \label{fig:common-time}
+  \begin{minipage}{.97\textwidth}\footnotesize
+  Each panel compares one size with 101+ in the same survey year. Shading
+  gives pointwise 95 percent confidence intervals clustered by economic
+  activity--region (559 clusters across years). The sample excludes 2020.
   \end{minipage}
 \end{figure}
 
-Table~\ref{tab:status-endpoints} reports the gaps for solo work and 11--19
-workers and tests their change using joint estimation of the two years.
-Relative to 101+ workers, formal private employees in 11--19 firms earned
-11.2 percent less in 2008 and 10.5 percent less
-in 2025. Among informal private employees, the corresponding shortfalls
-were 2.2 and 4.4 percent.
-Over the same period, the solo shortfall among informal private employees
-narrowed from 27.6 to 23.8 percent. Among
-own-account workers, the solo shortfall widened from 28.6
-to 32.0 percent for formal workers and from
-26.4 to 33.1 percent for informal workers.
-None of these changes is significant at 5 percent with industry-region
-clustering.
+Comparing two disjoint periods uses all the available years and reduces the
+influence of any single survey. In Table~\ref{tab:common-time-periods}, the
+solo shortfall widens from 27.8 percent in 2008--2019 to 31.6 percent in
+2021--2025 (\(p=0.021\)). The shortfall for firms of two or three changes
+by just 0.4 percentage points (\(p=0.789\)). The joint test rejects equality
+of the eight size gaps across the two periods (\(p<0.001\)). The break spans
+the pandemic and the change in the GEIH sampling frame.
 
-\input{Paper/sections/status_endpoint_table}
+\input{Paper/sections/common_time_periods_table}
 
-Appendix Table~\ref{tab:status-endpoint-clustering} reports the tests under
-industry, region, and two-way clustering, together with comparisons for
-other employment categories. None of the reported private-employee or own-account
-endpoint changes becomes significant at 5 percent under these alternatives.
-The point estimates show a widening of the informal solo shortfall among own-account workers and a narrowing among private employees. The uncertainty in both estimates limits conclusions about changes over time.
+Figure~\ref{fig:four-way-2025} shows the 2025 estimates from the four-way
+interaction in Equation~(\ref{eq:preferred-dynamics}) for the two largest
+employment categories. Among informal private-sector employees, those in
+firms with two or three workers earned 23.9 percent less per hour than their
+101+ counterparts. For 51--100 workers the estimated gap was only
+\(-1.1\) percent, with a 95 percent interval from \(-10.8\) to \(9.7\) percent.
+Among formal private-sector employees the gap at 51--100 was \(-5.2\) percent
+(\(-7.5\) to \(-2.9\)). Among own-account workers, the solo shortfall was
+32.0 percent for contributors and 33.1 percent for noncontributors.
+Appendix Table~\ref{tab:four-way-2025} gives the 2025 estimates for every
+employment group with sufficient observations at both sizes.
 
-Figure~\ref{fig:status-dynamics} shows the annual paths from
-Equation~(\ref{eq:preferred-dynamics}). The variation between adjacent years
-also cautions against interpreting either endpoint difference as a steady
-trend. The comparison retains employment categories, not the same workers,
-so changes in unobserved composition within these categories can still matter.
-
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{status_dynamics_en.png}
-  \caption{Annual M2 earnings gaps relative to 101+ within employment and formality groups}
-  \label{fig:status-dynamics}
-  \begin{minipage}{0.97\textwidth}\footnotesize
-  Notes: The numerator is 11--19 workers for private-sector employees and solo work for own-account workers. The denominator is 101+ within formality and year. Each reported comparison requires 30 observations and 10 industry-region clusters at both sizes. Shaded areas are 95 percent
-  confidence intervals using industry-region clustering. No estimate is
-  reported for 2020.
+  \includegraphics[width=.98\textwidth]{four_way_2025.pdf}
+  \caption{Hourly earnings gaps in 2025 by firm size, status in employment, and formality}
+  \label{fig:four-way-2025}
+  \begin{minipage}{.97\textwidth}\footnotesize
+  The reference is 101+ within each panel and formality group in 2025.
+  Bars give pointwise 95 percent confidence intervals from the joint fit,
+  clustered by economic activity--region. \(N\) counts 2025 observations
+  across all sizes. Formal workers report contributing to a pension.
   \end{minipage}
 \end{figure}
 
@@ -69,8 +60,7 @@ decline with national income and over time across developing economies.
 Reed and Tran compare large firms with all firms below their threshold,
 not only solo workers. \citet{ColonnelliTagWebbWolter2018} find no common
 trajectory across Brazil, Germany, Sweden, and the United Kingdom.
-Our M2 estimates do not establish either a common decline or a common
-increase across employment and formality groups in Colombia.
+The Colombian common-gradient estimates in Table~\ref{tab:common-time-periods} show a widening of the solo shortfall across the two periods.
 
 The appendix retains simpler dynamic benchmarks for comparison.
 Figure~\ref{fig:firm-size-wage-premium-over-time} reports the common-formality

@@ -110,7 +110,7 @@ def main():
     text.extend([r'\bottomrule', r'\end{tabular}', r'\par\vspace{0.3em}', r'\begin{minipage}{0.97\textwidth}\footnotesize',
         'Notes: All specifications use the same ' + f"{checks['same_estimation_sample_n']:,}" + ' observations and GEIH weights. '
         'The denominator for each percentage gap is hourly income in the size group after the slash. '
-        'Full controls include worker characteristics, formality, status in employment, '
+        'In the upper panel, the first three rows cluster by economic activity (17 clusters) and the full-control rows cluster by activity--region (556 clusters). All lower-panel models use the latter clustering. Full controls include worker characteristics, formality, status in employment, '
         'and industry-region-year fixed effects. M0 interacts size with formality. In the lower panel, the '
         'closed 101--200 category is assigned its midpoint of 150.5 workers. The last column reports estimates '
         'in the order of its two assignments. The Wald test compares the formal and informal M0 profiles jointly '

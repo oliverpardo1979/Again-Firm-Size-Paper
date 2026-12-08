@@ -12,7 +12,7 @@ parser.add_argument('--rscript', default=shutil.which('Rscript') or r'C:\Program
 parser.add_argument('--suite', choices=('primary', 'upper-tail', 'worker-profiles'), default='primary')
 parser.add_argument('--start', help='Resume at this script within the selected suite')
 parser.add_argument('--records', type=Path, default=ROOT / 'data/primary_records',
-                    help='Complete annual person records for the upper tail and the detailed 2025 activity profiles')
+                    help='Complete annual person records for the time interactions, upper tail and 2025 activity profiles')
 args = parser.parse_args()
 primary_steps = [
     'reconcile_regressions.R', 'update_regression_tables.py',
@@ -27,6 +27,8 @@ primary_steps = [
     'status_interactions.R', 'status_extensions.R',
     'build_status_tables.py', 'plot_status_results.R', 'plot_status_coefficients.R',
     'plot_employment_size_heatmap.R', 'validate_status_results.py',
+    'time_interactions.py', 'validate_time_interactions.R', 'build_time_tables.py',
+    'plot_time_interactions.R',
 ]
 upper_tail_steps = [
     'prepare_upper_tail.py', 'upper_tail_pooled.R', 'upper_tail_dynamics.R',
@@ -50,7 +52,7 @@ logs.mkdir(parents=True, exist_ok=True)
 for step in steps:
     command = ([args.rscript, '--vanilla'] if step.endswith('.R') else [sys.executable])
     command.append(str(ROOT / 'replication' / step))
-    if step == 'prepare_upper_tail.py':
+    if step in ('prepare_upper_tail.py', 'time_interactions.py'):
         command.extend(['--records', str(args.records.resolve())])
     if step == 'primary_worker_profiles.py':
         command.append(str(args.records.resolve()))
