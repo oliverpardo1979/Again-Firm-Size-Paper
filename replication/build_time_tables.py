@@ -47,7 +47,7 @@ def annual_employment():
     text = [r'\begingroup\small',r'\setlength{\LTcapwidth}{.94\textwidth}',
             r'\setlength{\LTpre}{.3\baselineskip}\setlength{\LTpost}{.3\baselineskip}',
             r'\begin{longtable}{lrrr}',
-            r'\caption{Hourly earnings gaps relative to 101+ within employment categories in 2025 (\%)}'
+            r'\caption{Hourly earnings gaps relative to 101+ by status in employment in 2025 (\%)}'
             r'\label{tab:four-way-2025}\\',
             r'\toprule',heading,r'\midrule\endfirsthead',r'\toprule',heading,r'\midrule\endhead',
             r'\bottomrule\endfoot']
@@ -67,7 +67,7 @@ def annual_employment():
     text.extend([r'\end{longtable}',
                  r'\noindent\footnotesize Notes: The first column of estimates pools pension contributors and noncontributors in Equation~(\ref{eq:status-size-year}). '
                  r'The other columns hold contribution status fixed in Equation~(\ref{eq:preferred-dynamics}). '
-                 r'The reference is 101+ in the same employment category. Brackets give pointwise 95 percent intervals calculated by transforming the \(t_{558}\) limits of each log gap. '
+                 r'The reference group consists of workers in 101+ firms with the same status in employment. Brackets give pointwise 95 percent intervals calculated by transforming the \(t_{558}\) limits of each log gap. '
                  r'Standard errors are clustered by economic activity--region across years. Each size needs at least 30 observations in at least 10 clusters in 2025. '
                  r'Dashes mark insufficient support. The 101+ sample has two domestic workers, twelve employers and three other workers.',
                  r'\endgroup'])

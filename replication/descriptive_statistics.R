@@ -709,7 +709,7 @@ write_latex_table(
     "  \\end{tabular}",
     "  \\par\\vspace{0.3em}",
     "  \\begin{minipage}{0.95\\textwidth}\\footnotesize",
-    "  Employment shares use the seven employment categories in the analysis sample in each year. The formal share is the percentage of workers in each category who contribute to a pension. Hourly income from the main job is in 2025 Colombian pesos. All estimates use GEIH expansion weights.",
+    "  Each year's employment shares use total employment in the seven included categories as the denominator. The formal share is the percentage of workers in each category who contribute to a pension. Hourly income from the main job is in 2025 Colombian pesos. All estimates use GEIH expansion weights.",
     "  \\end{minipage}",
     "\\end{table}"
   ),

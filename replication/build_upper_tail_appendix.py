@@ -44,7 +44,7 @@ def reported(row):
         return False
     if 'reportable' in row:
         return row['reportable'].lower() in ('true', '1')
-    # Historical M0 aggregates all employment categories within each formality group.
+    # Historical M0 aggregates all categories of status in employment within each formality group.
     if row['model'] == 'M0':
         return True
     return (min(int(row['n_origin']), int(row['n_destination'])) >= 30
@@ -90,7 +90,7 @@ def table(label, caption, spec, header, rows, notes, placement='!htbp'):
 def period_table(old, recent, stats):
     rows = []
     for title, occ, groups in (
-        ('All employment categories', 0, [('M0', f) for f in FORMALITIES]),
+        ('All categories of status in employment', 0, [('M0', f) for f in FORMALITIES]),
         (STATUS[1], 1, [('M1', 'Common within status'), ('M2', 'Formal'), ('M2', 'Informal')]),
         (STATUS[4], 4, [('M1', 'Common within status'), ('M2', 'Formal'), ('M2', 'Informal')]),
     ):
@@ -109,7 +109,7 @@ def period_table(old, recent, stats):
         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
         line(['Model and group', '2008--25', '2021--25', '2008--25', '2021--25'])], rows,
         f'The two periods use the same nine firm-size categories, the same 101+ reference, and {n_full:,} and {n_recent:,} observations, respectively. The longer sample omits 2020. '
-        r'Entries are percentage differences in real hourly labor income, with 95 percent industry-region-clustered confidence intervals in brackets. The formal and informal rows compare workers within the same formality group. M1 imposes a common size profile within each employment category. The two estimation periods overlap.')
+        r'Entries are percentage differences in real hourly labor income, with 95 percent industry-region-clustered confidence intervals in brackets. The formal and informal rows compare workers within the same formality group. In M1, formal and informal workers with the same status in employment share one size profile. The two estimation periods overlap.')
 
 
 def support_table(cells, tests, size_sample):
@@ -139,12 +139,12 @@ def support_table(cells, tests, size_sample):
         line(['', r'\multicolumn{2}{c}{101--200 workers}', r'\multicolumn{2}{c}{201+ workers}', '', '']),
         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
         line(['Status in employment', 'Formal', 'Informal', 'Formal', 'Informal', r'\(p_{F-I}\)', r'\shortstack{201+ share\\in 2025 (\%)}'])], rows,
-        r'Counts are observations/distinct industry-region clusters. The \(p\)-value tests equality of formal and informal M2 log-wage gaps using industry-region clustering and the support conditions of Table~\ref{tab:upper-tail-profiles}. The share is the GEIH-weighted percentage of 101+ workers in 201+ in 2025 within each employment category. Dashes mark unavailable estimates.'
+        r'Counts are observations/distinct industry-region clusters. The \(p\)-value tests equality of formal and informal M2 log-wage gaps using industry-region clustering and the support conditions of Table~\ref{tab:upper-tail-profiles}. The share is the GEIH-weighted percentage of 101+ workers in 201+ in 2025 for each category of status in employment. Dashes mark unavailable estimates.'
         + (' Rows with no observations in either size are omitted (' + ' and '.join(empty) + ').' if empty else ''))
 
 
 def profiles_table(recent):
-    rows = [panel('Common profile across employment categories (M0)', 4)]
+    rows = [panel('Common profile across categories of status in employment (M0)', 4)]
     for size in SIZES:
         result = [contrast(recent.get(('detailed', 'M0', '0', f, '201+', size, CLUSTER))) for f in FORMALITIES]
         rows.append(line([size.replace('-', '--'), '--', *result]))
@@ -179,7 +179,7 @@ def dynamic_table(annual):
     rows = []
     groups = [('1', '1'), ('1', '0'), ('4', '1'), ('4', '0')]
     panels = [
-        ('split', True, '101--200 relative to 201+ in both employment categories'),
+        ('split', True, '101--200 relative to 201+'),
         ('split', False, '11--19 (private employees) or solo (own-account workers) relative to 201+'),
         ('collapsed', False, 'The same 11--19 and solo comparisons relative to 101+'),
     ]
@@ -192,7 +192,7 @@ def dynamic_table(annual):
     return table('dynamics', 'Hourly earnings gaps in 2025 with two definitions of large firms (\\%)', 'lrrrr', [
         line(['', r'\multicolumn{2}{c}{Private-sector employees}', r'\multicolumn{2}{c}{Own-account workers}']),
         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}', line(['', 'Formal', 'Informal', 'Formal', 'Informal'])], rows,
-        r'All comparisons are within employment category and formality in 2025. Brackets give pointwise 95 percent intervals from the 2025 regression, clustered by economic activity--region (539 clusters, \(t_{538}\)). Each size must have at least 30 observations in at least 10 clusters. A dash marks insufficient support.', placement='!ht')
+        r'All comparisons hold status in employment and formality fixed in 2025. Brackets give pointwise 95 percent intervals from the 2025 regression, clustered by economic activity--region (539 clusters, \(t_{538}\)). Each size must have at least 30 observations in at least 10 clusters. A dash marks insufficient support.', placement='!ht')
 
 
 def scenarios_table(data, small_firm_support):

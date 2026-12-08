@@ -44,8 +44,8 @@ for (group in c(pooled, groups)) {
   # Use the pooled fit's limits for its plot and common limits across the two M2 plots.
   limits <- fits[fits$model %in% unique(estimates$model), ]
   title <- if (group == pooled) "All workers, without a pension contribution control" else paste(group, "workers")
-  scale_note <- "Vertical scales vary by employment category."
-  if (group != pooled) scale_note <- paste(scale_note, "Each category uses the same scale in both figures.")
+  scale_note <- "Vertical scales vary by status in employment."
+  if (group != pooled) scale_note <- paste(scale_note, "For each panel, the scale is the same in both figures.")
   anchor <- unique(estimates["status"])
   anchor$size <- factor("101+", levels = size_levels)
   anchor$log_gap <- 0

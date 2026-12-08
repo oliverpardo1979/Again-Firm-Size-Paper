@@ -104,7 +104,7 @@
     \item Within category \(k\), the log earnings gap between size \(g\) and 101+ is
       \(\beta_{gk}\) for informal workers (\(F_i=0\)) and
       \(\beta_{gk}+\theta_{gk}\) for formal workers (\(F_i=1\)).
-    \item Setting \(\theta_{gk}=0\) for every size and employment category gives M1, Equation~(\paperref{eq:status-size}).
+    \item Setting \(\theta_{gk}=0\) for every combination of firm size and status in employment gives M1, Equation~(\paperref{eq:status-size}).
   \end{itemize}
   \note{The regressions use GEIH expansion weights. Standard errors are clustered by economic activity--region cell.}
 \end{frame}
@@ -120,7 +120,7 @@
 \begin{frame}{\insertsectionhead}{Firm-size coefficients for formal workers (2/2) \hfill Figure~\paperref{fig:m2-coefficients-formal}}
   \coefficientpanels{17bp 65bp 4bp 317bp}{m2_coefficients_formal.pdf}
 %  {\footnotesize In 11--19 units, formal employers earn \idea{36.5\% less} than in 101+ units.\par}
-%  \note{Diamonds mark 101+. Triangles flag government employees and employers who report working alone. The vertical scale varies by employment category but is the same for each category in both figures.}
+%  \note{Diamonds mark 101+. Triangles flag government employees and employers who report working alone. Vertical scales vary by status in employment. Each panel has the same scale in both figures.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Firm-size coefficients for informal workers (1/2) \hfill Figure~\paperref{fig:m2-coefficients-informal}}
@@ -137,10 +137,10 @@
 
 \section*{Methodology}
 
-\begin{frame}{\insertsectionhead}{How do size gaps vary by employment category and year?}
+\begin{frame}{\insertsectionhead}{How do size gaps vary by status in employment and year?}
   {\small
   \begin{itemize}\setlength\itemsep{.25em}
-    \item \idea{Year, status and size, Equation~(\paperref{eq:status-size-year}).} Each year has its own size gaps within each employment category. Formal and informal workers enter together, without a formality control.
+    \item \idea{Year, status in employment and firm size, Equation~(\paperref{eq:status-size-year}).} For each year and category, we estimate a size gradient that pools formal and informal workers without a formality control.
   \end{itemize}
   \[\input{Slides/generated/equation_status_year}\]
   \begin{itemize}\setlength\itemsep{.25em}
@@ -161,14 +161,14 @@
 \begin{frame}{\insertsectionhead}{Private employees and own-account workers in 2025 \hfill Figure~\paperref{fig:four-way-2025}}
   {\centering\includegraphics[width=1.1\textwidth,height=.7\paperheight,keepaspectratio]{four_way_2025.pdf}\par}
   %{\footnotesize Among informal private employees, the gap relative to 101+ was \idea{\(-23.9\%\)} at 2--3 workers and \idea{\(-1.1\%\)} at 51--100 (95\% interval, \(-10.8\%\) to \(9.7\%\)). Bars use economic activity--region clustering.\par}
-  %\note{All comparisons are within employment category and formality in 2025. N counts 2025 observations across all sizes. Paper Table~\paperref{tab:four-way-2025} reports the remaining comparisons with adequate observations at both sizes.}
+  %\note{All comparisons hold status in employment and formality fixed in 2025. N counts 2025 observations across all sizes. Paper Table~\paperref{tab:four-way-2025} reports the remaining comparisons with adequate observations at both sizes.}
 \end{frame}
 
 \subsection{Reallocation and productivity}
 
 \begin{frame}{\insertsectionhead}{What if everyone worked in a unit with at least 101 workers?}
   \begin{itemize}\setlength\itemsep{.55em}
-    \item We apply M2's pooled size, status and formality estimates to the \idea{22.56 million workers} represented by the 2025 survey.
+    \item We apply M2's pooled estimates by firm size, status in employment and formality to the \idea{22.56 million workers} represented by the 2025 survey.
     \item \idea{Size alone.} Give each worker the predicted hourly earnings of someone in a 101+ unit with the same status in employment and formality.
     \item \idea{Size and formality.} Everyone works formally in a 101+ unit and keeps their status in employment.
     \item We hold hours, worker characteristics, economic activity, and region fixed. Both assignments assume the destination jobs are available at the estimated pay.
@@ -196,7 +196,7 @@
 \begin{frame}{\insertsectionhead}
   \begin{itemize}\setlength\itemsep{.5em}
     \item \idea{Larger firms pay more in Colombia.} The adjusted size premium also appears in earlier Colombian studies. Our estimated wage elasticity of 0.060 exceeds the international literature mean of 0.036 with worker controls.
-    \item \idea{The employment relationship matters.} Among private employees, solo work pays about 14\% less per hour in both formal and informal jobs. Among own-account workers the shortfall exceeds 30\% in both groups.
+    \item \idea{The solo earnings gap varies by status in employment.} Among private employees, solo work pays about 14\% less per hour in both formal and informal jobs. Among own-account workers the shortfall exceeds 30\% in both groups.
     \item Moving workers to larger firms could raise their earnings substantially and still close only a small fraction of the productivity gap with the United States. Even the most favorable assignment leaves about seven-eighths of the gap in output per hour. Unobserved worker and firm differences limit the causal interpretation of the wage estimates.
     \item We agree with Eslava and Meléndez (2026) that it matters both which firms people work in and what those firms are capable of producing.
   \end{itemize}

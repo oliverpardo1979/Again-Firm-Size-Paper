@@ -103,7 +103,7 @@ for (lang in c("en", "es")) {
   # Keep all nine sizes in each panel so lines break at missing or sparse cells.
   status_plot_data <- status_data %>% filter(status %in% shown$en) %>%
     mutate(group_label = factor(status, levels = shown$en, labels = shown[[lang]]))
-  share_title <- if (es) "% del empleo en cada posición y año" else "% within employment status and year"
+  share_title <- if (es) "% del empleo en cada posición y año" else "% within status in employment and year"
   p_status <- income_plot(status_plot_data, share_title, lang)
   ggsave(file.path(paper, "Paper/figures", paste0("income_by_status_and_size_", lang, ".pdf")), p_status,
          device = grDevices::cairo_pdf, width = 6.5, height = 4.75, bg = "white")

@@ -11,7 +11,7 @@
       "number": 2,
       "label": "tab:descriptive-status-2008-2025",
       "source": "Paper/sections/descriptive_status_2008_2025_table.tex",
-      "sha256": "605233fd74d60292d971efaf89b4b8b2a9218270548c7a91f6a312cf4f9b69df",
+      "sha256": "b1fa81211e85e399f6c94ce6832dc740b23e6747191aff01ef605bfdb242924e",
       "parts": 1
     },
     {
@@ -32,7 +32,7 @@
       "number": 5,
       "label": "tab:formal-worker-profile-2025",
       "source": "Paper/sections/descriptive_formal_worker_profile_2025_table.tex",
-      "sha256": "f683d799b4cd56271395cf1db6a9411c7ce0268c9e7f8c131ba33e5c1c4044e8",
+      "sha256": "29a85a0ca9aa99de19987c144ee6014e4e31f7e8b0387fb454252d43e0e6cb6c",
       "parts": 1
     },
     {
@@ -53,7 +53,7 @@
       "number": 8,
       "label": "tab:firm-size-local-geography-formality-robustness",
       "source": "Paper/sections/regression_local_geography_formality_robustness_table.tex",
-      "sha256": "062fd380262da71c3538c485925abeecdc9f150d7032030d7f36a6a6ae17c9d6",
+      "sha256": "8355c6683f1208f6e2c8a1074cad0bd8eebd6b484dda259f566896e4b10ff94e",
       "parts": 2
     },
     {
@@ -67,7 +67,7 @@
       "number": 10,
       "label": "tab:status-premiums",
       "source": "Paper/sections/status_premiums_table.tex",
-      "sha256": "c0915d68d720d170948b9bc3044f195d896602958f854bfa98f0d67095f33733",
+      "sha256": "1c5e0ac10042cf4e6232af13ff5aa4788ad1d883053abccbb39fe99ef2aa093a",
       "parts": 2
     },
     {
@@ -116,7 +116,7 @@
       "number": 17,
       "label": "tab:status-profiles-101",
       "source": "Paper/sections/status_profiles_101_table.tex",
-      "sha256": "8ad1045bea0e85d5308a55207da3317fb95c4912bb152e41c82afdbaf68b5eef",
+      "sha256": "a53f7961878f73a4432728f29f10e31237a0d910bf6f1b6462d831d51aff8742",
       "parts": 7
     },
     {
@@ -130,7 +130,7 @@
       "number": 19,
       "label": "tab:four-way-2025",
       "source": "Paper/sections/four_way_2025_table.tex",
-      "sha256": "d7e00130ae9645e4a5012dcb92bdf1bc50a876f3058a9546fa25a61eadfb66a0",
+      "sha256": "23bdaf7765b092edb45b9178341e9eb4b7c2126db7858200bbffbf900a30ca5f",
       "parts": 4
     },
     {
@@ -207,14 +207,14 @@
       "number": 30,
       "label": "tab:status-income-contributions",
       "source": "Paper/sections/status_income_contributions_table.tex",
-      "sha256": "a51c6d541ef2c96f0b524a708a35aa8dc02e01aac35aae05a34f5a85bb3be5f4",
+      "sha256": "fe0cc2dd79bd5fc41b541298018b2232a46fe3461dd40832e71b7ab4b1d60dcd",
       "parts": 1
     },
     {
       "number": 31,
       "label": "tab:income-counterfactual-support",
       "source": "Paper/sections/income_counterfactual_support_table.tex",
-      "sha256": "910395349359cd80b0985378c0539dddef3c3984af425e9a639bc8fc6ca71efc",
+      "sha256": "afeab56e6697939aa9c22f1f7d95c4c0bc32e4d94a767f6b74085e059764aaa7",
       "parts": 1
     },
     {
@@ -228,21 +228,21 @@
       "number": 33,
       "label": "tab:upper-tail-period",
       "source": "Paper/sections/upper_tail_period_table.tex",
-      "sha256": "ca7a1d6c9c7ef89b3d0c95c20ee124cd751270aae201f162523e63e0095fd0a6",
+      "sha256": "d3cba3f6d9027da5db5842edc490103bed74e4bfb9f691b92137992279e41212",
       "parts": 1
     },
     {
       "number": 34,
       "label": "tab:upper-tail-support",
       "source": "Paper/sections/upper_tail_support_table.tex",
-      "sha256": "539f3968aec7ac6429ac603697c276cb3d163214a190c3174ce90b06cb160740",
+      "sha256": "1b7649a379a8aca12ad8a625f64ff0011a53d0bbe71d1f6438747759a30a841e",
       "parts": 1
     },
     {
       "number": 35,
       "label": "tab:upper-tail-profiles",
       "source": "Paper/sections/upper_tail_profiles_table.tex",
-      "sha256": "fd762f5423943d5f695a3370a835ba0f4fd88a10bd155d37e4b62b7abd30bed0",
+      "sha256": "8e558122853c7a7ffbbfab5b018146ba9f5415deb29ab2375e9ab603d78493e9",
       "parts": 7
     },
     {
@@ -256,7 +256,7 @@
       "number": 37,
       "label": "tab:upper-tail-dynamics",
       "source": "Paper/sections/upper_tail_dynamics_table.tex",
-      "sha256": "fa57c09b8f004116d9ea03cfb42e5d683d36a54574d68f0a3339b1b8efc16be1",
+      "sha256": "5b6c273763a7930028a98d8bca34763b8ca688e1e9230762eac1644143a1a3c6",
       "parts": 1
     },
     {

@@ -1,4 +1,4 @@
-"""Typeset employment-status results and the M0 benchmark from versioned aggregates."""
+"""Typeset results by status in employment and the M0 benchmark from versioned aggregates."""
 import csv
 import math
 from pathlib import Path
@@ -81,7 +81,7 @@ def profile_values(occupation, reference, size):
     return [entry(contrast(occupation, reference, size, model, group)) for _, model, group in profile_columns]
 
 
-notes = (r"Percentage gaps in hourly labor income relative to 101+ within each employment category. "
+notes = (r"Percentage gaps compare workers with the same status in employment across firm sizes, using 101+ as the reference. "
          r"The first column pools formal and informal workers in Equation~(\ref{eq:status-size-no-formality}). M1 adds a category-specific pension contribution control "
          r"as in Equation~(\ref{eq:status-size}). M2 estimates separate gaps by formality in Equation~(\ref{eq:status-size-formality}). "
          f"All use {sample_n:,} observations, GEIH expansion weights, worker controls, and industry-region-year fixed effects. "
@@ -217,7 +217,7 @@ table("income_counterfactual_support_table","Destination-cell support for size a
       r"Destination cells combine industry, region, status in employment, firm size, and formality. "
       r"The first column is the percentage of the target group with no observed destination in 2025, before any restriction. "
       r"The remaining columns are changes in total predicted weekly income across all workers. "
-      r"Workers stay at origin if the local count falls below the minimum. Table~\ref{tab:income-counterfactuals-2025} reports the local check for the occupational assignment.")
+      r"Workers stay at origin if the local count falls below the minimum. Table~\ref{tab:income-counterfactuals-2025} reports the local check for the move from own-account work to private employment.")
 
 pairs = read("own_account_private_cells")
 rows = []
@@ -240,7 +240,7 @@ rows=[]
 for r in read("income_by_status"):
     if r["scenario"]=="combined_formal_101":
         rows.append(line([NAMES[int(r["occupation"] )],f'{float(r["workers"])/1e6:.2f}',num(r["gain_pct"]),num(r["contribution_pp"])]))
-table("status_income_contributions_table","Employment categories in the joint M2 assignment","tab:status-income-contributions",
+table("status_income_contributions_table","Contributions to the joint M2 income gain by status in employment","tab:status-income-contributions",
       "lrrr",["Status in employment", "Workers (millions)",r"\shortstack{Group income\\change (\%)}",r"\shortstack{Contribution to\\total change (pp)}"],rows,
       r"All workers are assigned to formal 101+ within their original status in employment. Group changes include workers not reassigned. "
       r"Contributions use each group's baseline predicted income share and sum to the change across all workers.")
@@ -278,7 +278,7 @@ if (OUT/"endpoint_changes.csv").exists():
                     values=[num(r["premium_2008"]),num(r["premium_2025"]),
                             *[pv(one(matches,clustering=cl)) for cl in ("Sector-department","Sector","Department","Sector and department")]]
             rows.append(line([NAMES[o],size,"F" if f else "I",*values]))
-    table("status_endpoint_clustering_table","M2 endpoint tests by employment category and clustering","tab:status-endpoint-clustering",
+    table("status_endpoint_clustering_table","M2 endpoint tests by status in employment and clustering","tab:status-endpoint-clustering",
           ">{\\raggedright\\arraybackslash}p{0.24\\textwidth}llrrrrrr",["Status","Size","F/I", "2008", "2025", "$p$ IR", "$p$ Ind.", "$p$ Reg.", "$p$ I+R"],rows,
           r"Hourly income gaps compare the indicated size with 101+ within each status and formality group. F denotes formal and I informal. "
           r"All $p$-values test equality of endpoint log-wage contrasts. IR, Ind., Reg., and I+R denote industry-region, industry, region, "
@@ -287,4 +287,4 @@ if (OUT/"endpoint_changes.csv").exists():
           r"In 2025, 101+ includes only 9 formal and 3 informal employers, "
           r"7 informal government employees, and 15 informal day laborers. Formal day laborers have only 16 solo observations in 2008 and 17 in 2025. "
           r"All estimates and cell counts remain available in the replication files.")
-print("Employment-status tables generated from aggregate CSV files.")
+print("Tables by status in employment generated from aggregate CSV files.")

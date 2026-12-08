@@ -3,7 +3,7 @@
 ## Current Data and Results
 
 The manuscript uses the main-job income definition adopted on October 21, 2026
-and restricts the analysis to seven harmonized employment categories. Earlier replication notes are retained in
+and restricts the analysis to seven harmonized categories of status in employment. Earlier replication notes are retained in
 [HISTORICAL_REPLICATION.md](HISTORICAL_REPLICATION.md). Their numerical results
 refer to earlier data definitions and must not be read as current estimates.
 
@@ -41,7 +41,7 @@ frame. Monthly weights divided by 12 give annual-average worker counts.
 Original person keys are used to join income, characteristics, and weights.
 Cabecera and resto modules are mutually exclusive. Area modules are not added
 again to cabecera. All merges require unique person-month keys and complete
-matches. Status-in-employment codes are aligned across questionnaires.
+matches. Codes for status in employment are aligned across questionnaires.
 The Stata data label identifies already-aligned codes so that
 `harmonize_occupation.R` does not recode them a second time.
 
@@ -49,7 +49,7 @@ The Stata data label identifies already-aligned codes so that
 
 The pooled specifications use the same complete sample.
 
-- M0: size-by-formality coefficients with status-in-employment level controls.
+- M0: size-by-formality coefficients with level controls for status in employment.
 - `M1_no_formality` estimates status-by-size intercepts and omits pension contribution status.
 - M1: status-by-size intercepts and status-specific formal level differences.
 - M2: intercepts for every observed status-by-size-by-formality cell.
@@ -92,9 +92,9 @@ It does not run the historical salaried-worker scripts.
 The time-by-size regression extends the fully controlled common-gradient
 model. Only the eight size coefficients vary by survey year or, in a second
 fit, by 2008–2019 versus 2021–2025. The year-by-status-by-size regression
-interacts each observed employment status and firm-size combination with
+interacts each observed combination of status in employment and firm size with
 year and omits pension contribution status. The four-way regression also
-interacts those cells with formality. In both employment-specific models
+interacts those cells with formality. In both models with gradients by status in employment,
 the worker slopes vary by year. All three regressions use economic
 activity–region–year fixed effects, GEIH expansion weights, and 101+ as the
 within-period reference.
@@ -109,7 +109,7 @@ Rscript replication/plot_time_interactions.R
 ~~~
 
 The aggregate files in `time_output/` contain annual common gaps, the 2025
-employment-specific contrasts, two-period estimates and tests, and sample and
+contrasts by status in employment, two-period estimates and tests, and sample and
 cluster counts. `status_size_2025.csv` covers all 56 comparisons pooling
 pension contributors and noncontributors. Each row includes unweighted counts
 and distinct activity–region counts for the size and its 101+ reference.
@@ -137,11 +137,11 @@ the R check independently recovers all 2025 log gaps, cluster standard errors,
 confidence limits and support flags using the year blocks from the Stata
 microdata and their combined rank for the joint correction.
 
-### Employment-status outputs
+### Results by status in employment
 
 The heatmap can also be rebuilt directly from `status_output/cells_by_year.csv`.
 Its 2025 row percentages divide each cell's expanded worker count by the total
-for its employment category and formality. Rows with zero total weight are omitted.
+for its status in employment and formality. Rows with zero total weight are omitted.
 
 Current pooled coefficients, covariance matrices, contrasts, cell counts, M2
 annual and joint-endpoint estimates, income aggregates, and validation results
@@ -161,17 +161,17 @@ M2 annual regressions allow all cell intercepts and worker slopes to change by
 year. Joint 2008/2025 estimation preserves cross-year cluster covariance and is
 checked against the two separate annual fits. Annual 2020 data are not used.
 Sparse or absent cells do not produce artificial zero contrasts. The main
-reported size contrasts compare each size with 101+ workers in the same
-employment category. M2 makes this comparison separately for formal and
+reported size contrasts compare workers with the same status in employment
+across firm sizes, using 101+ as the reference. M2 makes this comparison separately for formal and
 informal workers. Government and employer solo records contribute to estimation and are
 flagged in the reporting code. An occupied 101+ cell is required to estimate a
 within-group gap. The pooled tables require at least 30 observations
 and ten sector-department clusters at both sizes. The main-text coefficient figure
-plots the eight size contrasts from `M1_no_formality` for each employment category.
+plots the eight size contrasts from `M1_no_formality` for each category of status in employment.
 The two appendix figures show the M2 estimates for formal and informal workers.
-All three flag small cells and solo government employees or employers. Each
-employment category has its own vertical scale in log points. Its two M2
-panels share a scale. The 101+ reference is fixed at zero in each panel.
+All three flag small cells and solo government employees or employers.
+Vertical scales vary by status in employment. The two M2 panels for the
+same category share a scale. The 101+ reference is fixed at zero in each panel.
 Each panel title reports the unweighted number of observations across all nine
 firm sizes for the workers included in that panel. The figures
 use `status_output/contrasts.csv` for estimates and `status_output/cells_pooled.csv`
@@ -213,7 +213,7 @@ original job in the local check. The `mover_gain_pct` column uses only reassigne
 income. [Income scenarios](status_output/income_scenarios.csv)
 
 The support diagnostics record the rule for each assignment in `reported_support`.
-The breakdown by employment category follows that rule. The replication
+The breakdown by status in employment follows that rule. The replication
 files retain the alternative counts for sensitivity checks.
 Two-sided rules count both the original occupation-size-formality cell and
 the assigned destination cell in the same sector and department. Confidence
@@ -232,7 +232,7 @@ match the original pooled M2 fit. It independently checks individual and
 origin-destination aggregation. The Python validator reconstructs 368 estimable pooled
 contrasts, endpoint tests and unrestricted assignments from the exported
 coefficients, covariances, and national income aggregates. It checks the
-published assignments against the totals by employment category. These checks
+published assignments against the totals by status in employment. These checks
 use the exported estimates. The earlier local Stata input had MD5
 `9c8532a90e3ec255de1ff3b9b292ed0d`. The 101+ revision rebuilt the input
 from DANE. Its hash and the validation against published monthly counts and
@@ -322,8 +322,7 @@ python replication/run_primary_revision.py --rscript /path/to/Rscript
 python replication/run_primary_revision.py --suite worker-profiles --rscript /path/to/Rscript
 ```
 
-The runner refreshes common-premium specifications, geographic and employment-status
-controls, size-by-formality interactions, historical contrasts for validation,
+The runner refreshes common-premium specifications, controls for geography and status in employment, size-by-formality interactions, historical contrasts for validation,
 annual and joint-endpoint models, M1 and M2, elasticities, quadratics,
 income scenarios, conventional clustering comparisons, and manuscript figures
 and tables. Benchmark plots that the historical slide deck also uses have
@@ -378,7 +377,7 @@ full-period regressions continue to pool the two responses. The extension
 first estimates M0, M1 and M2 for 2021–2025 using that pooled category as the
 reference. The second set of models uses ten categories and 201+ as the
 reference on the same 1,679,365 observations. M2 compares workers within
-employment status and formality. The source questionnaire and field
+status in employment and formality. The source questionnaire and field
 instructions are available from DANE. [Questionnaire](https://microdatos.dane.gov.co/index.php/catalog/853/download/24257#page=58)
 and [2025 field manual, p. 115](https://microdatos.dane.gov.co/index.php/catalog/886/download/24400#page=116).
 
@@ -563,7 +562,7 @@ outputs. They check reference invariance, sample counts, table values, equation
 references, and consistency of the two abstracts. The separate approved
 pre-adoption audit provides another comparison against the integrated pipeline.
 The descriptive-status check uses the individual annual records to verify
-the 17 annual populations, the employment-status table and figure, and
+the 17 annual populations, the table and figure by status in employment, and
 the hourly and monthly minimum-wage comparisons.
 
 Compile `main.tex` for the author version and
