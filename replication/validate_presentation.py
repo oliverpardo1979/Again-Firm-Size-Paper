@@ -86,11 +86,12 @@ def validate_primary_sources(data, talk, backup, results, paper, manifest):
     figures = {f["label"]: f["file"] for f in manifest["figures"]}
     for label in ("fig:income-status-formality-comparison", "fig:firm-size-by-status-formality-2025"):
         assert "{" + figures[label] + "}" in data, label
-    # Keep the two common specifications in the talk and the full status models in the backup.
-    main_pairs = [
-        ("equation_common", ["common_geography"]),
-        ("equation_formality", [figures["fig:preferred-formality-premium"]]),
-    ]
+    # The formality results stay in the talk even when their equation is hidden.
+    main_pairs = [("equation_common", ["common_geography"])]
+    formality_figure = figures["fig:preferred-formality-premium"]
+    assert talk.count("{" + formality_figure + "}") == 1
+    if "{Slides/generated/equation_formality}" in talk:
+        main_pairs.append(("equation_formality", [formality_figure]))
     annual_figure = figures["fig:common-time"]
     if "{" + annual_figure + "}" in talk:
         main_pairs.append(("equation_common_time", [annual_figure]))
