@@ -73,8 +73,8 @@ latexmk -pdf -usepretex -pretex='\def\showpaperappendix{1}' -jobname=presentacio
 ```
 
 The exporter reads the current manuscript, its compiled labels and the saved
-income results. For the displayed equations, it copies the mathematical
-expressions directly from the manuscript. The validator checks the projected
+income results. It copies the manuscript equations, using the annual case of
+the period model on slide 11 with `τ` as the survey-year index. The validator checks the projected
 figure crops, their survey counts and the PDF contents links when run with
 `--render`. All TeX inputs needed by Overleaf are committed. The older
 manual backup files are retained as sources for earlier versions of the talk.

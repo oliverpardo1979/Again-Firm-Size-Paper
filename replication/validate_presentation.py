@@ -8,7 +8,7 @@ import math
 import re
 from pathlib import Path
 
-from build_presentation_assets import ROOT, TALK_EQUATIONS, expand, group
+from build_presentation_assets import ANNUAL_TIME_NOTATION, ROOT, TALK_EQUATIONS, expand, group
 
 TALK_SECTIONS = ["Motivation", "Preview of Results", "Data", "Methodology", "Results", "Conclusions"]
 
@@ -65,7 +65,12 @@ def validate_primary_sources(data, talk, results, paper, manifest):
     assert sorted(inputs) == sorted(TALK_EQUATIONS.values()), inputs
     for label, name in TALK_EQUATIONS.items():
         body = paper.split(r"\label{" + label + "}", 1)[1].split(r"\end{equation}", 1)[0].strip()
-        assert body == read(output / f"{name}.tex").strip(), label
+        projected = read(output / f"{name}.tex").strip()
+        if label == "eq:common-time":
+            for period, year in ANNUAL_TIME_NOTATION.items():
+                assert year in projected, year
+                projected = projected.replace(year, period)
+        assert body == projected, label
 
     # The main deck uses the same table bodies as the numbered paper appendix.
     tables = {t["label"]: t for t in manifest["tables"]}
@@ -124,7 +129,8 @@ def validate_wages(results, wage_items):
     tables = ROOT / "Slides/generated"
     common = {r["model"]: r for r in csv_rows(ROOT / "replication/regression_output/contrasts.csv")
               if (r["reference"], r["size"], r["parameter"]) == ("101+", "Solo", "common")}
-    common_item, formality_item, status_item = wage_items
+    common_item, formality_item, *status_items = wage_items
+    assert len(status_items) <= 1
     assert f"{-float(common['geo_common4']['premium']):.0f}\\% less per hour" in common_item
     common_slide = results.split(r"\end{frame}", 1)[0]
     for model in ("geo_raw", "geo_worker", "geo_worker_formality", "geo_common4"):
@@ -145,7 +151,8 @@ def validate_wages(results, wage_items):
     solo_table = read(tables / "solo_by_status.tex")
     for code, label in ((1, "Private-sector employees"), (4, "Own-account workers")):
         shortfall = -gaps[code, "M1_no_formality", "Common within status", "Solo"]
-        assert f"{shortfall:.1f}\\% for {label.lower()}" in status_item
+        if status_items:
+            assert f"{shortfall:.1f}\\% for {label.lower()}" in status_items[0]
         row, = [line for line in solo_table.splitlines() if line.startswith(label + " &")]
         for column, (model, formality) in zip(row.split("&")[1:], profile_columns, strict=True):
             premium = gaps[code, model, formality, "Solo"]

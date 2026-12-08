@@ -23,6 +23,13 @@ TALK_EQUATIONS = {
     "eq:preferred-dynamics": "equation_four_way",
 }
 
+# For the annual version of the paper's period model, p(i) is the survey year t(i).
+ANNUAL_TIME_NOTATION = {
+    r"p\in\mathcal P": r"\tau\in\mathcal T",
+    r"\beta_{gp}": r"\beta_{g\tau}",
+    r"p(i)=p": r"t(i)=\tau",
+}
+
 
 def group(text, start):
     """Read a balanced TeX brace group, including nested column specifications."""
@@ -205,7 +212,13 @@ def main():
         )
         if equation is None or label not in refs:
             raise ValueError(f"Missing manuscript equation {label}")
-        (OUT / f"{name}.tex").write_text(equation[1] + "\n", encoding="utf-8")
+        body = equation[1]
+        if label == "eq:common-time":
+            for period, year in ANNUAL_TIME_NOTATION.items():
+                if period not in body:
+                    raise ValueError(f"Missing period notation {period} in {label}")
+                body = body.replace(period, year)
+        (OUT / f"{name}.tex").write_text(body + "\n", encoding="utf-8")
     aliases = {
         "tab:descriptive-core-size-2008-2025": "descriptive_firm_size.tex",
         "tab:firm-size-wage-premium-regressions": "sequential_controls.tex",
