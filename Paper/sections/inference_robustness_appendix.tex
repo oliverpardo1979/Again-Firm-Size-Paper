@@ -33,11 +33,12 @@ The formal-informal elasticity difference is significant under every procedure
 The endpoint rows in this comparison extend M0, not M2, by interacting all
 its coefficients with year:
 \begin{equation}\label{eq:benchmark-dynamics}
- \ln(w_{iosdt}) =
- \sum_{\tau\in\mathcal T}\mathbf{1}\{t=\tau\}
- \left[\phi_\tau F_i+\sum_{g\ne g_0}(\beta_{g\tau}+\theta_{g\tau}F_i)D_{ig}
-       +X_i'\gamma_\tau+\rho_{o\tau}\right]
- +\lambda_{s\times d\times t}+\varepsilon_{iosdt}.
+  \begin{aligned}
+    \ln(w_i) ={}& \sum_{\tau\in\mathcal T}\mathbf{1}\{t(i)=\tau\}
+      \left[\phi_\tau F_i+\sum_{g\ne g_0}(\beta_{g\tau}+\theta_{g\tau}F_i)D_{ig}
+        +X_i'\gamma_\tau+\rho_{o(i),\tau}\right] \\
+    &+ \lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i.
+  \end{aligned}
 \end{equation}
 They retain common size profiles across employment categories within
 formality. M2 endpoint inference is reported separately in

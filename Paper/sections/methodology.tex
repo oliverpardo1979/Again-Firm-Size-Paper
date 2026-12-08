@@ -4,33 +4,34 @@
 \subsection{Estimating the Firm-Size Wage Premium}
 \label{subsec:preferred-specification}
 
-Let \(i\), \(s\), and \(t\) index workers, industries, and survey years.
-The variable \(w_{ist}\) denotes real hourly income.
+For each survey observation \(i\), let \(w_i\) denote the worker's real hourly labor
+income in the main job. The indices \(s(i)\), \(d(i)\), and \(t(i)\) identify the
+worker's economic activity, region, and survey year, respectively.
+
 Write \(D_{ig}\) for the indicator of size category \(g\), and \(g_0\) for
 firms with 101 or more workers. The vector \(X_i\) contains a female-worker indicator, age,
 age squared, and education indicators. The formality indicator \(F_i\) equals one for pension
 contributors and zero for noncontributors. With industry-year fixed effects
-\(\lambda_{s\times t}\), we estimate
+\(\lambda_{s(i)\times t(i)}\), we estimate
 \begin{equation}\label{eq:common-premium}
-  \ln(w_{ist}) = \alpha
+  \ln(w_i) = \alpha
   + \sum_{g\neq g_0} \beta_g D_{ig}
   + X_i'\gamma + \phi F_i
-  + \lambda_{s\times t}+\varepsilon_{ist}.
+  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
 \end{equation}
 %All stages in this sequence use the same 5,426,314 complete observations and GEIH expansion weights. This sequence describes how the size coefficients change after accounting for observed differences between workers and industries. Even after adding \(F\), the model constrains each size coefficient \(\beta_g\) to be the same for formal and informal workers.
 
 %We next retain this common-premium restriction while adding geographic controls and status in employment. First, we add region-year fixed effects to Equation~(\ref{eq:common-premium}). We then replace the separate
 %industry-year and region-year effects with industry-region-year fixed effects, before adding status-in-employment fixed effects.
-Next, we add status-in-employment fixed effects \(\rho_o\) and replace
-the industry-year effects with industry-region-year fixed effects
-\(\lambda_{s\times d\times t}\). The indices \(o\) and \(d\) denote
-status-in-employment categories and regions.
+Let \(o(i)\) denote worker \(i\)'s status in employment. We add a fixed effect
+\(\rho_{o(i)}\) for that status and replace the industry-year effects with
+industry-region-year fixed effects \(\lambda_{s(i)\times d(i)\times t(i)}\).
 \begin{equation}\label{eq:common-premium-geography}
-  \ln(w_{iosdt}) = \alpha
+  \ln(w_i) = \alpha
   + \sum_{g\neq g_0} \beta_g D_{ig}
   + X_i'\gamma + \phi F_i
-  + \rho_o + \lambda_{s\times d\times t}
-  + \varepsilon_{iosdt}.
+  + \rho_{o(i)} + \lambda_{s(i)\times d(i)\times t(i)}
+  + \varepsilon_i.
 \end{equation}
 
 The formality-interacted benchmark, M0, allows each size coefficient to differ
@@ -41,10 +42,10 @@ same formality status is \(\beta_g\) for informal workers and
 \(\beta_{g_0}=\theta_{g_0}=0\), making \(\phi\) the formal-informal
 log-wage gap within the 101+ category.
 \begin{equation}\label{eq:main}
-  \ln(w_{iosdt}) = \alpha + \phi F_i
+  \ln(w_i) = \alpha + \phi F_i
   + \sum_{g\neq g_0}(\beta_g+\theta_g F_i)D_{ig}
-  + X_i'\gamma + \rho_o + \lambda_{s\times d\times t}
-  + \varepsilon_{iosdt}.
+  + X_i'\gamma + \rho_{o(i)} + \lambda_{s(i)\times d(i)\times t(i)}
+  + \varepsilon_i.
 \end{equation}
 %The size coefficients compare firm-size categories within industry-region-year cells, separately by formality and conditional on the included worker controls and status-in-employment fixed effects. Controlling for status in employment is relevant because solo work and employment in larger firms differ substantially in the prevalence of own-account and wage employment. %These controls describe conditional comparisons, rather than identifying the total effect of moving from own-account work to a salaried job.
 
@@ -62,8 +63,8 @@ log-wage gap within the 101+ category.
 M0 applies the same size coefficients to all employment categories within each
 formality group. We next estimate a single regression on workers from all seven
 employment categories, pooling formal and informal workers without a pension
-contribution control. Let \(O_{ik}\) indicate that worker \(i\) belongs to
-employment category \(k\). We include six status indicators, taking private-sector
+contribution control. The indicator \(O_{ik}=\mathbf{1}\{o(i)=k\}\) identifies
+workers in employment category \(k\). We include six status indicators, taking private-sector
 employees (\(k_0\)) as the reference, and interact all seven status indicators
 with the eight firm-size indicators below 101+.
 \begin{equation}\label{eq:status-size-no-formality}
@@ -152,10 +153,10 @@ We extend M2 by allowing its cell intercepts and worker-control coefficients
 to vary by year. Let \(\mathcal T\) denote the sample years and \(g(i)\) the
 firm-size category reported by worker \(i\).
 \begin{equation}\label{eq:preferred-dynamics}
-  \ln(w_{iosdt}) =
-  \sum_{\tau\in\mathcal T}\mathbf{1}\{t=\tau\}
-  \left[a_{o,g(i),F_i,\tau}+X_i'\gamma_\tau\right]
-  +\lambda_{s\times d\times t}+\varepsilon_{iosdt}.
+  \ln(w_i) =
+  \sum_{\tau\in\mathcal T}\mathbf{1}\{t(i)=\tau\}
+  \left[a_{o(i),g(i),F_i,\tau}+X_i'\gamma_\tau\right]
+  +\lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i.
 \end{equation}
 Annual regressions describe the path of each size contrast within the same
 employment and formality group. To test the change between 2008 and 2025,
@@ -172,16 +173,16 @@ We do not estimate a time comparison when either endpoint cell is absent.
 GEIH reports size categories rather than exact worker
 counts. To obtain an approximate elasticity, we assign sizes of 1, 2.5,
 4.5, 8, 15, 25, 40.5, 75.5, and 150 to the nine firm-size categories in
-their stated order. Let \(\widetilde{Size}_{iosdt}\) denote this assigned size.
+their stated order. Let \(\widetilde{Size}_i\) denote this assigned size.
 For comparison with the literature, we retain M0's restriction of common
 size coefficients across employment categories and replace the size
 indicators with its logarithm and an interaction with formality. Write \(\eta\) for the informal elasticity and \(\kappa\) for
 the formal-minus-informal elasticity difference. The model is
 \begin{equation}\label{eq:preferred-elasticity}
-  \ln(w_{iosdt})=\alpha+\phi F_i
-  +(\eta+\kappa F_i)\ln(\widetilde{Size}_{iosdt})
-  +X_i'\gamma+\rho_o+\lambda_{s\times d\times t}
-  +\varepsilon_{iosdt}.
+  \ln(w_i)=\alpha+\phi F_i
+  +(\eta+\kappa F_i)\ln(\widetilde{Size}_i)
+  +X_i'\gamma+\rho_{o(i)}+\lambda_{s(i)\times d(i)\times t(i)}
+  +\varepsilon_i.
 \end{equation}
 The formal elasticity is \(\eta+\kappa\). Both elasticities come from a single interacted regression
 with the same sample and controls as M0. We test
@@ -253,12 +254,12 @@ already at the destination retain their observed assignments.
 
 Let \(\widehat{\ell}_i\) be worker \(i\)'s fitted log hourly income, including the
 fixed effects, at the observed employment category, size, and formality. Under assignment \(c\),
-worker \(i\) has employment category \(o_i^c\), firm size \(g^c(i)\), and
+worker \(i\) has employment category \(o^c(i)\), firm size \(g^c(i)\), and
 formality \(F_i^c\). Under M2, counterfactual fitted log hourly income is
 \begin{equation}\label{eq:income-counterfactual-prediction}
   \widehat{\ell}_i^c =
-    \widehat a_{o_i^c,g^c(i),F_i^c}
-    +X_i'\widehat\gamma+\widehat\lambda_{s\times d\times t}.
+    \widehat a_{o^c(i),g^c(i),F_i^c}
+    +X_i'\widehat\gamma+\widehat\lambda_{s(i)\times d(i)\times t(i)}.
 \end{equation}
 
 Let \(\mathcal I_{2025}\) denote the 2025 sample. With expansion weight

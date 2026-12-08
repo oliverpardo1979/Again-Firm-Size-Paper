@@ -27,10 +27,10 @@ size coefficients as \(\widetilde\beta_g\), and its formal-minus-informal
 size differences as \(\widetilde\theta_g\). Tildes distinguish these
 coefficients from M0's coefficients. The regression is
 \begin{equation}\label{eq:formality-interaction}
-  \ln(w_{ist}) = \alpha + \widetilde{\phi}F_i
+  \ln(w_i) = \alpha + \widetilde{\phi}F_i
   + \sum_{g\neq g_0}(\widetilde{\beta}_g+
        \widetilde{\theta}_g F_i)D_{ig}
-  + X_i'\gamma+\lambda_{s\times t}+\varepsilon_{ist}.
+  + X_i'\gamma+\lambda_{s(i)\times t(i)}+\varepsilon_i.
 \end{equation}
 Inference clusters by industry. Solo earnings fall 28.9
 percent below 101+ earnings in informal employment and
@@ -58,19 +58,19 @@ premium to be common across formality groups. Let \(\tau\) index survey
 years. The coefficient \(\beta_{g\tau}\) is the
 log-wage gap relative to 101+ for category \(g\) in that year. The model is
 \begin{equation}\label{eq:dynamic-benchmark}
-  \ln(w_{ist}) = \alpha
-  + \sum_{\tau}\sum_{g\neq g_0} \beta_{g\tau}D_{ig}\mathbf{1}\{t=\tau\}
+  \ln(w_i) = \alpha
+  + \sum_{\tau}\sum_{g\neq g_0} \beta_{g\tau}D_{ig}\mathbf{1}\{t(i)=\tau\}
   + X_i'\gamma+\phi F_i
-  + \lambda_{s\times t}+\varepsilon_{ist}.
+  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
 \end{equation}
-For the linear-trend version, define \(Trend_t=t-2008\) and let \(\delta_g\)
+For the linear-trend version, define \(\mathrm{Trend}_i=t(i)-2008\) and let \(\delta_g\)
 be the annual change in category \(g\)'s log-wage gap relative to 101+.
 This gives
 \begin{equation}\label{eq:trend-benchmark}
-  \ln(w_{ist}) = \alpha
-  + \sum_{g\neq g_0}(\beta_g+\delta_g Trend_t)D_{ig}
+  \ln(w_i) = \alpha
+  + \sum_{g\neq g_0}(\beta_g+\delta_g \mathrm{Trend}_i)D_{ig}
   + X_i'\gamma+\phi F_i
-  + \lambda_{s\times t}+\varepsilon_{ist}.
+  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
 \end{equation}
 Table~\ref{tab:firm-size-premium-trend-test} tests \(H_0:\delta_g=0\) for
 each of the eight categories below 101+. The 20--30-to-101+ wage ratio
@@ -111,9 +111,9 @@ The log-log comparison uses the same assigned sizes as the M0-based
 elasticity exercise but retains the simpler controls. Its coefficient
 \(\eta\) is a common elasticity across formality groups:
 \begin{equation}\label{eq:elasticity}
-  \ln(w_{ist}) = \alpha+\eta\ln(\widetilde{Size}_{ist})
+  \ln(w_i) = \alpha+\eta\ln(\widetilde{Size}_i)
   + X_i'\gamma+\phi F_i
-  + \lambda_{s\times t}+\varepsilon_{ist}.
+  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
 \end{equation}
 The raw model includes assigned log size only. The controlled model includes
 worker characteristics, formality, and industry-year effects. Formal and
