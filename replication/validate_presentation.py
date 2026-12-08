@@ -119,13 +119,12 @@ def validate_primary_sources(data, talk, results, paper, manifest):
         assert row["year"] == "2025" and f"{float(row['premium']):.1f}\\%" in results
 
 
-def validate_wages(results, preview):
+def validate_wages(results, wage_items):
     outputs = ROOT / "replication/status_output"
     tables = ROOT / "Slides/generated"
     common = {r["model"]: r for r in csv_rows(ROOT / "replication/regression_output/contrasts.csv")
               if (r["reference"], r["size"], r["parameter"]) == ("101+", "Solo", "common")}
-    common_item, formality_item, status_item = re.findall(
-        r"\\item\s+(.*?)(?=\\item\s|\\end\{itemize\})", preview, re.S)
+    common_item, formality_item, status_item = wage_items
     assert f"{-float(common['geo_common4']['premium']):.0f}\\% less per hour" in common_item
     common_slide = results.split(r"\end{frame}", 1)[0]
     for model in ("geo_raw", "geo_worker", "geo_worker_formality", "geo_common4"):
@@ -180,7 +179,7 @@ def validate_wages(results, preview):
         assert f"{prior:.1f}\\% less per hour" in results
 
 
-def validate_scenarios(results, income_table):
+def validate_scenarios(results, income_table, reallocation_item):
     """Rebuild each assignment from the M2 cell intercepts and baseline income."""
     outputs = ROOT / "replication/status_output"
     coefficients = {r["term"][5:]: float(r["coefficient"]) for r in csv_rows(outputs / "coefficients.csv")
@@ -218,6 +217,8 @@ def validate_scenarios(results, income_table):
                               f"{gain:.1f}"], assignment
         if move_size and formalize:
             assert f"{100*(100-level)/(100-productivity):.0f}\\% of the productivity gap" in results
+            assert f"{gain:.1f}\\%" in reallocation_item
+            assert f"{level:.1f}\\% of the US level" in reallocation_item
 
 
 def validate():
@@ -251,8 +252,10 @@ def validate():
     backup_coverage(paper, manifest)
     section_content = dict(zip(sections[1::2], sections[2::2]))
     validate_primary_sources(section_content["Data"], talk, results, paper, manifest)
-    validate_wages(results, section_content["Preview of Results"])
-    validate_scenarios(results, read(ROOT / "Slides/generated/reallocation_2025.tex"))
+    *wage_items, reallocation_item = re.findall(
+        r"\\item\s+(.*?)(?=\\item\s|\\end\{itemize\})", section_content["Preview of Results"], re.S)
+    validate_wages(results, wage_items)
+    validate_scenarios(results, read(ROOT / "Slides/generated/reallocation_2025.tex"), reallocation_item)
     for path in (ROOT / "build/presentacion_javeriana.log", ROOT / "build/talk-backup/presentacion_con_anexo.log"):
         if path.exists():
             defects = re.findall(r".*(?:Overfull|undefined references|Undefined control sequence|Missing character).*", read(path))
