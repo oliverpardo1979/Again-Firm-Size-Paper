@@ -1,93 +1,86 @@
 \section{Results}
 
-\begin{frame}{\insertsectionhead}{Single gradient \hfill Table~\paperref{tab:firm-size-local-geography-robustness}}
+\begin{frame}{\insertsectionhead}{Firm-size coefficients \hfill Table~\paperref{tab:firm-size-local-geography-robustness}}
   \resulttable[\footnotesize]{common_geography}
   {\footnotesize As in Table~\paperref{tab:firm-size-wage-premium-regressions}, standard errors are clustered by economic activity--region across years. The first column is identical in both tables. Here, columns 1--3 use 561 clusters and columns 4--5 use 559.\par}
   %\small Before controls, solo workers earn 64.2\% less per hour than workers in 101+ firms. The gap is 48.3\% with worker characteristics alone, \idea{32.6\%} after adding formality, and \idea{29.1\%} with full controls.
   %\note{Industry-region-year fixed effects enter in column (4). Column (5) adds status in employment, as in Equation~(\paperref{eq:common-premium-geography}). The solo coefficient is \(-0.343\) and the percentage shortfall is \(100(1-\exp(\widehat\beta_{\rm solo}))\). Parentheses in the table contain clustered standard errors.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Earlier Colombian surveys also found a size premium}
-  \begin{itemize}\setlength\itemsep{.65em}
-    \item \idea{13 metropolitan areas, 2006.} Ortiz, Uribe and Badillo (2009) found that their one-person segment earned \textbf{33.7\% less per hour} than their large formal segment, which began at \textbf{11 workers}.
-    \item \idea{National GEIH, 2008--2025.} With full controls and a common gradient, workers who report working alone earn \textbf{29.1\% less per hour} than workers in firms with \textbf{101 or more workers}.
-    \item The earlier one-person segment consisted mainly of nonprofessional own-account and domestic workers. The studies differ in size thresholds, employment groups, and geographic coverage.
-  \end{itemize}
-  \source{Ortiz, Uribe and Badillo (2009), Table 2, $100(1-\exp(-0.4103))$. Paper Table~\paperref{tab:firm-size-local-geography-robustness}.}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients across years \hfill Figure~\paperref{fig:common-time}}
+  {\centering\includegraphics[width=.96\textwidth,height=.62\paperheight,keepaspectratio]{common_gradient_by_year.pdf}\par}
+  {\footnotesize The solo shortfall widened from \idea{27.8\%} in 2008--2019 to \idea{31.6\%} in 2021--2025 (\(p=0.021\)). %The 2--3 shortfall was about 21\% in both periods. Shading gives pointwise 95\% activity--region-clustered intervals.\par
+  }
+  %\note{Each panel compares the indicated size with 101+ in that year. The two-period estimates come from the joint time-by-size regression in paper Table~\paperref{tab:common-time-periods}. All eight period changes are jointly significant at \(p<0.001\).}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Gradient relative to formality \hfill Figure~\paperref{fig:preferred-formality-premium}}
+\begin{frame}{\insertsectionhead}{Firm-size coefficients conditional on formality \hfill Figure~\paperref{fig:preferred-formality-premium}}
   {\centering\includegraphics[width=\textwidth,height=.65\paperheight,keepaspectratio]{status_M0_comparison_en.png}\par}
   \smallskip
 %  \small Equation~(\paperref{eq:main}) compares solo workers with 101+ workers of the same formality. The solo shortfall is \idea{14.7\%} for formal workers and \idea{27.0\%} for informal workers. Bars show 95\% confidence intervals.
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{How does Colombia compare with the international literature? \hfill Table~\paperref{tab:preferred-elasticities}}
-  \resulttable{preferred_elasticities}
-  \small With controls, a 1\% increase in firm size is associated with \idea{0.060\%} higher hourly earnings in Colombia. The average estimate across studies with worker controls is \idea{0.036\%}.
-  \note{We assign a worker count to each survey size category, including 150 for 101+. Formal and informal elasticities come from a single regression. Samples and controls vary across studies.}
-\end{frame}
+%\begin{frame}{\insertsectionhead}{How does Colombia compare with the international literature? \hfill Table~\paperref{tab:preferred-elasticities}}
+%  \resulttable{preferred_elasticities}
+%  \small With controls, a 1\% increase in firm size is associated with \idea{0.060\%} higher hourly earnings in Colombia. The average estimate across studies with worker controls is \idea{0.036\%}.
+%  \note{We assign a worker count to each survey size category, including 150 for 101+. Formal and informal elasticities come from a single regression. Samples and controls vary across studies.}
+%\end{frame}
 
-\begin{frame}{\insertsectionhead}{How does the solo earnings gap vary by status in employment? \hfill Table~\paperref{tab:status-premiums}}
-  \resulttable{solo_by_status}
-  {\small Adjusting for pension contributions narrows the solo shortfall from 26.6\% to 20.6\% for private employees and from \idea{52.9\% to 35.1\%} for own-account workers.\par}
-  \smallskip
-  {\footnotesize In the coefficient plots, \(N\) counts survey responses across all sizes. Diamonds mark 101+. Open symbols flag fewer than 30 observations or fewer than 10 clusters at either size. Triangles flag government employees and employers reporting solo work.\par}
-  \note{In the pooled sample, 5.7\% of solo own-account workers contribute to a pension, compared with 82.0\% of those in 101+ workplaces. M2 estimates separate size gaps by formality. Dashes mark solo comparisons for government employees and employers or a comparison with too few observations or clusters.}
-\end{frame}
+%\begin{frame}{\insertsectionhead}{How does the solo earnings gap vary by status in employment? \hfill Table~\paperref{tab:status-premiums}}
+%  \resulttable{solo_by_status}
+%  {\small Adjusting for pension contributions narrows the solo shortfall from 26.6\% to 20.6\% for private employees and from \idea{52.9\% to 35.1\%} for own-account workers.\par}
+%  \smallskip
+%  {\footnotesize In the coefficient plots, \(N\) counts survey responses across all sizes. Diamonds mark 101+. Open symbols flag fewer than 30 observations or fewer than 10 clusters at either size. Triangles flag government employees and employers reporting solo work.\par}
+%  \note{In the pooled sample, 5.7\% of solo own-account workers contribute to a pension, compared with 82.0\% of those in 101+ workplaces. M2 estimates separate size gaps by formality. Dashes mark solo comparisons for government employees and employers or a comparison with too few observations or clusters.}
+%\end{frame}
 
-\begin{frame}{\insertsectionhead}{Firm-size coefficients without a formality control (1/2) \hfill Figure~\paperref{fig:status-size-no-formality}}
+\begin{frame}{\insertsectionhead}{Firm-size coefficients conditional on status in employment (1/2) \hfill Figure~\paperref{fig:status-size-no-formality}}
   \coefficientpanels{17bp 357bp 4bp 22bp}{status_size_no_formality.pdf}
-  {\footnotesize For private employees, the gap falls from \idea{29.0\%} at 2--3 workers to \idea{5.5\%} at 51--100 workers.\par}
-  \note{Equation~(\paperref{eq:status-size-no-formality}) gives the estimates in the first column of Table~\paperref{tab:status-premiums}. The 101+ reference for domestic workers contains 27 observations.}
+%  {\footnotesize For private employees, the gap falls from \idea{29.0\%} at 2--3 workers to \idea{5.5\%} at 51--100 workers.\par}
+%  \note{Equation~(\paperref{eq:status-size-no-formality}) gives the estimates in the first column of Table~\paperref{tab:status-premiums}. The 101+ reference for domestic workers contains 27 observations.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Firm-size coefficients without a formality control (2/2) \hfill Figure~\paperref{fig:status-size-no-formality}}
+\begin{frame}{\insertsectionhead}{Firm-size coefficients conditional on status in employment (2/2) \hfill Figure~\paperref{fig:status-size-no-formality}}
   \coefficientpanels{17bp 65bp 4bp 317bp}{status_size_no_formality.pdf}
-  {\footnotesize In units with 51--100 workers, day laborers earn an estimated \idea{1.4\% less}. The interval includes zero.\par}
-  \note{Triangles mark employers who report working alone. Each panel has its own vertical scale.}
+%  {\footnotesize In units with 51--100 workers, day laborers earn an estimated \idea{1.4\% less}. The interval includes zero.\par}
+%  \note{Triangles mark employers who report working alone. Each panel has its own vertical scale.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Firm-size coefficients for formal workers (1/2) \hfill Figure~\paperref{fig:m2-coefficients-formal}}
   \coefficientpanels{17bp 357bp 4bp 22bp}{m2_coefficients_formal.pdf}
-  {\footnotesize Solo shortfalls are \idea{14.0\%} for private employees and \idea{35.0\%} for own-account workers.\par}
-  \note{Equation~(\paperref{eq:status-size-formality}). Each panel reports the unweighted number of observations across all firm sizes. Open symbols mark comparisons with fewer than 30 observations or fewer than 10 clusters at either size. The 101+ reference contains only 18 formal domestic workers.}
+%  {\footnotesize Solo shortfalls are \idea{14.0\%} for private employees and \idea{35.0\%} for own-account workers.\par}
+%  \note{Equation~(\paperref{eq:status-size-formality}). Each panel reports the unweighted number of observations across all firm sizes. Open symbols mark comparisons with fewer than 30 observations or fewer than 10 clusters at either size. The 101+ reference contains only 18 formal domestic workers.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Firm-size coefficients for formal workers (2/2) \hfill Figure~\paperref{fig:m2-coefficients-formal}}
   \coefficientpanels{17bp 65bp 4bp 317bp}{m2_coefficients_formal.pdf}
-  {\footnotesize In 11--19 units, formal employers earn \idea{36.5\% less} than in 101+ units.\par}
-  \note{Diamonds mark 101+. Triangles flag government employees and employers who report working alone. The vertical scale varies by employment category but is the same for each category in both figures.}
+%  {\footnotesize In 11--19 units, formal employers earn \idea{36.5\% less} than in 101+ units.\par}
+%  \note{Diamonds mark 101+. Triangles flag government employees and employers who report working alone. The vertical scale varies by employment category but is the same for each category in both figures.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Firm-size coefficients for informal workers (1/2) \hfill Figure~\paperref{fig:m2-coefficients-informal}}
   \coefficientpanels{17bp 357bp 4bp 22bp}{m2_coefficients_informal.pdf}
-  {\footnotesize Solo shortfalls are \idea{14.1\%} for private employees and \idea{31.6\%} for own-account workers.\par}
-  \note{Equation~(\paperref{eq:status-size-formality}). Informal government employees report no current pension contribution. The 101+ reference contains only nine informal domestic workers.}
+%  {\footnotesize Solo shortfalls are \idea{14.1\%} for private employees and \idea{31.6\%} for own-account workers.\par}
+%  \note{Equation~(\paperref{eq:status-size-formality}). Informal government employees report no current pension contribution. The 101+ reference contains only nine informal domestic workers.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Firm-size coefficients for informal workers (2/2) \hfill Figure~\paperref{fig:m2-coefficients-informal}}
   \coefficientpanels{17bp 65bp 4bp 317bp}{m2_coefficients_informal.pdf}
-  {\footnotesize Informal day laborers earn \idea{16.7\% less} when working alone than in 101+ units.\par}
-  \note{N counts observations across all sizes in the panel. Open symbols flag sparse comparisons. Triangles mark solo observations for employers and government employees.}
+%  {\footnotesize Informal day laborers earn \idea{16.7\% less} when working alone than in 101+ units.\par}
+%  \note{N counts observations across all sizes in the panel. Open symbols flag sparse comparisons. Triangles mark solo observations for employers and government employees.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{How has the common size gradient changed? \hfill Figure~\paperref{fig:common-time}}
-  {\centering\includegraphics[width=.96\textwidth,height=.62\paperheight,keepaspectratio]{common_gradient_by_year.pdf}\par}
-  {\footnotesize The solo shortfall widened from \idea{27.8\%} in 2008--2019 to \idea{31.6\%} in 2021--2025 (\(p=0.021\)). The 2--3 shortfall was about 21\% in both periods. Shading gives pointwise 95\% activity--region-clustered intervals.\par}
-  \note{Each panel compares the indicated size with 101+ in that year. The two-period estimates come from the joint time-by-size regression in paper Table~\paperref{tab:common-time-periods}. All eight period changes are jointly significant at \(p<0.001\).}
-\end{frame}
-
-\begin{frame}{\insertsectionhead}{Size gaps by employment category in 2025 \hfill Figure~\paperref{fig:status-size-year-2025}}
-  {\centering\includegraphics[width=.97\textwidth,height=.67\paperheight,keepaspectratio]{status_size_2025.pdf}\par}
-  {\footnotesize Pooling formal and informal workers, the solo shortfall relative to 101+ was \idea{28.1\%} for private employees and \idea{56.3\%} for own-account workers. Both sizes must have at least 30 observations in at least 10 activity--region clusters.\par}
-  \note{Equation~(\paperref{eq:status-size-year}) omits formality. The 2025 sample has 341,056 respondents. Each reported size and its 101+ reference have at least 30 observations in at least 10 activity--region clusters. The 101+ sample has only two domestic workers, twelve employers and three other workers. Table~\paperref{tab:four-way-2025} compares these 2025 estimates with the results by formality.}
+\begin{frame}{\insertsectionhead}{Firm size coefficients by status in employment in 2025 \hfill Figure~\paperref{fig:status-size-year-2025}}
+  {\centering\includegraphics[width=1.1\textwidth,height=.7\paperheight,keepaspectratio]{status_size_2025.pdf}\par}
+%  {\footnotesize Pooling formal and informal workers, the solo shortfall relative to 101+ was \idea{28.1\%} for private employees and \idea{56.3\%} for own-account workers. Both sizes must have at least 30 observations in at least 10 activity--region clusters.\par}
+%  \note{Equation~(\paperref{eq:status-size-year}) omits formality. The 2025 sample has 341,056 respondents. Each reported size and its 101+ reference have at least 30 observations in at least 10 activity--region clusters. The 101+ sample has only two domestic workers, twelve employers and three other workers. Table~\paperref{tab:four-way-2025} compares these 2025 estimates with the results by formality.}
 \end{frame}
 
 \begin{frame}{\insertsectionhead}{Private employees and own-account workers in 2025 \hfill Figure~\paperref{fig:four-way-2025}}
-  {\centering\includegraphics[width=.97\textwidth,height=.62\paperheight,keepaspectratio]{four_way_2025.pdf}\par}
-  {\footnotesize Among informal private employees, the gap relative to 101+ was \idea{\(-23.9\%\)} at 2--3 workers and \idea{\(-1.1\%\)} at 51--100 (95\% interval, \(-10.8\%\) to \(9.7\%\)). Bars use economic activity--region clustering.\par}
-  \note{All comparisons are within employment category and formality in 2025. N counts 2025 observations across all sizes. Paper Table~\paperref{tab:four-way-2025} reports the remaining comparisons with adequate observations at both sizes.}
+  {\centering\includegraphics[width=1.1\textwidth,height=.7\paperheight,keepaspectratio]{four_way_2025.pdf}\par}
+  %{\footnotesize Among informal private employees, the gap relative to 101+ was \idea{\(-23.9\%\)} at 2--3 workers and \idea{\(-1.1\%\)} at 51--100 (95\% interval, \(-10.8\%\) to \(9.7\%\)). Bars use economic activity--region clustering.\par}
+  %\note{All comparisons are within employment category and formality in 2025. N counts 2025 observations across all sizes. Paper Table~\paperref{tab:four-way-2025} reports the remaining comparisons with adequate observations at both sizes.}
 \end{frame}
 
 \subsection{Reallocation and productivity}
