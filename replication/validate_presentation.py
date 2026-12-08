@@ -133,10 +133,11 @@ def validate_wages(results, wage_items):
 
     contrasts = [r for r in csv_rows(outputs / "contrasts.csv")
                  if r["reference"] == "101+" and r["clustering"] == "Sector-department"]
+    preview_gaps = dict(re.findall(r"\b(Informal|Formal) solo workers earn\s+\\idea\{(\d+)\\% less\}", formality_item))
     for r in contrasts:
         if r["model"] == "M0" and r["size"] == "Solo":
             assert f"{-float(r['premium']):.1f}\\%}} for {r['formality'].lower()} workers" in results
-            assert f"{-float(r['premium']):.0f}\\% less if {r['formality'].lower()}" in formality_item
+            assert preview_gaps[r["formality"]] == f"{-float(r['premium']):.0f}"
     gaps = {(int(r["occupation"]), r["model"], r["formality"], r["size"]): float(r["premium"])
             for r in contrasts if r["premium"] != "NA"}
     profile_columns = (("M1_no_formality", "Common within status"), ("M1", "Common within status"),
@@ -217,8 +218,8 @@ def validate_scenarios(results, income_table, reallocation_item):
                               f"{gain:.1f}"], assignment
         if move_size and formalize:
             assert f"{100*(100-level)/(100-productivity):.0f}\\% of the productivity gap" in results
-            assert f"{gain:.1f}\\%" in reallocation_item
-            assert f"{level:.1f}\\% of the US level" in reallocation_item
+            assert f"{{{gain:.0f}\\%}}" in reallocation_item
+            assert f"{{{level:.0f}\\% of the US level}}" in reallocation_item
 
 
 def validate():
