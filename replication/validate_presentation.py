@@ -59,10 +59,10 @@ def backup_coverage(paper, manifest):
         assert numbers(body) <= numbers(generated), (entry["label"], numbers(body) - numbers(generated))
 
 
-def validate_primary_sources(data, methodology, results, paper, manifest):
+def validate_primary_sources(data, talk, results, paper, manifest):
     output = ROOT / "Slides/generated"
-    inputs = re.findall(r"\\input\{Slides/generated/(equation_\w+)\}", methodology)
-    assert inputs == list(TALK_EQUATIONS.values()), inputs
+    inputs = re.findall(r"\\input\{Slides/generated/(equation_\w+)\}", talk)
+    assert sorted(inputs) == sorted(TALK_EQUATIONS.values()), inputs
     for label, name in TALK_EQUATIONS.items():
         body = paper.split(r"\label{" + label + "}", 1)[1].split(r"\end{equation}", 1)[0].strip()
         assert body == read(output / f"{name}.tex").strip(), label
@@ -83,16 +83,25 @@ def validate_primary_sources(data, methodology, results, paper, manifest):
     figures = {f["label"]: f["file"] for f in manifest["figures"]}
     for label in ("fig:income-formality-comparison", "fig:firm-size-by-status-formality-2025"):
         assert "{" + figures[label] + "}" in data, label
-    evidence = ["{common_geography}", "{" + figures["fig:preferred-formality-premium"] + "}",
-                "{solo_by_status}", "{" + figures["fig:status-size-no-formality"] + "}",
-                "{" + figures["fig:m2-coefficients-formal"] + "}",
-                "{" + figures["fig:m2-coefficients-informal"] + "}",
-                "{" + figures["fig:common-time"] + "}", "{" + figures["fig:status-size-year-2025"] + "}",
-                "{" + figures["fig:four-way-2025"] + "}",
-                "{reallocation_2025}",
-                r"\section{Conclusions}"]
-    positions = [results.index(marker) for marker in evidence]
-    assert positions == sorted(positions), "Results must follow the methodology equations before reallocation."
+    frames = re.findall(r"\\begin\{frame\}.*?\\end\{frame\}", talk, re.S)
+    # Each equation slide is followed by its table or figures in projection order.
+    pairs = [
+        ("equation_common", ["common_geography"]),
+        ("equation_common_time", [figures["fig:common-time"]]),
+        ("equation_formality", [figures["fig:preferred-formality-premium"]]),
+        ("equation_status_no_formality", [figures["fig:status-size-no-formality"]] * 2),
+        ("equation_status_formality",
+         [figures["fig:m2-coefficients-formal"]] * 2 + [figures["fig:m2-coefficients-informal"]] * 2),
+        ("equation_status_year", [figures["fig:status-size-year-2025"], figures["fig:four-way-2025"]]),
+    ]
+    for equation, exhibits in pairs:
+        i, = [i for i, frame in enumerate(frames) if "{Slides/generated/" + equation + "}" in frame]
+        if equation == "equation_status_year":
+            assert "{Slides/generated/equation_four_way}" in frames[i]
+        for offset, exhibit in enumerate(exhibits, start=1):
+            assert "{" + exhibit + "}" in frames[i + offset], (equation, exhibit)
+    reallocation = talk.index(r"\subsection{Reallocation and productivity}")
+    assert reallocation < talk.index("{reallocation_2025}") < talk.index(r"\section{Conclusions}")
     time = ROOT / "replication/time_output"
     periods = csv_rows(time / "period_changes.csv")
     solo, = [r for r in periods if r["group"] == "Common" and r["size"] == "Solo"]
@@ -110,11 +119,14 @@ def validate_primary_sources(data, methodology, results, paper, manifest):
         assert row["year"] == "2025" and f"{float(row['premium']):.1f}\\%" in results
 
 
-def validate_wages(results):
+def validate_wages(results, preview):
     outputs = ROOT / "replication/status_output"
     tables = ROOT / "Slides/generated"
     common = {r["model"]: r for r in csv_rows(ROOT / "replication/regression_output/contrasts.csv")
               if (r["reference"], r["size"], r["parameter"]) == ("101+", "Solo", "common")}
+    common_item, formality_item, status_item = re.findall(
+        r"\\item\s+(.*?)(?=\\item\s|\\end\{itemize\})", preview, re.S)
+    assert f"{-float(common['geo_common4']['premium']):.0f}\\% less per hour" in common_item
     common_slide = results.split(r"\end{frame}", 1)[0]
     for model in ("geo_raw", "geo_worker", "geo_worker_formality", "geo_common4"):
         assert f"{-float(common[model]['premium']):.1f}\\%" in common_slide
@@ -125,12 +137,15 @@ def validate_wages(results):
     for r in contrasts:
         if r["model"] == "M0" and r["size"] == "Solo":
             assert f"{-float(r['premium']):.1f}\\%}} for {r['formality'].lower()} workers" in results
+            assert f"{-float(r['premium']):.0f}\\% less if {r['formality'].lower()}" in formality_item
     gaps = {(int(r["occupation"]), r["model"], r["formality"], r["size"]): float(r["premium"])
             for r in contrasts if r["premium"] != "NA"}
     profile_columns = (("M1_no_formality", "Common within status"), ("M1", "Common within status"),
                        ("M2", "Formal"), ("M2", "Informal"))
     solo_table = read(tables / "solo_by_status.tex")
     for code, label in ((1, "Private-sector employees"), (4, "Own-account workers")):
+        shortfall = -gaps[code, "M1_no_formality", "Common within status", "Solo"]
+        assert f"{shortfall:.1f}\\% for {label.lower()}" in status_item
         row, = [line for line in solo_table.splitlines() if line.startswith(label + " &")]
         for column, (model, formality) in zip(row.split("&")[1:], profile_columns, strict=True):
             premium = gaps[code, model, formality, "Solo"]
@@ -160,8 +175,9 @@ def validate_wages(results):
     for specification in ("Common-slope model", "Observable worker controls"):
         estimate = re.search(specification + r" & (0\.\d+)", elasticities)[1]
         assert estimate + r"\%" in results
-    prior = 100 * (1 - math.exp(-0.4103))
-    assert f"{prior:.1f}\\% less per hour" in results
+    if "Ortiz, Uribe and Badillo" in results:
+        prior = 100 * (1 - math.exp(-0.4103))
+        assert f"{prior:.1f}\\% less per hour" in results
 
 
 def validate_scenarios(results, income_table):
@@ -211,8 +227,8 @@ def validate():
     talk = main.split(r"\begin{document}", 1)[1].split(r"\ifdefined\showpaperappendix", 1)[0]
     talk = talk.replace(r"\input{Slides/main_results}", results)
     talk = re.sub(r"(?m)^\s*%.*$", "", talk)
-    sections = re.split(r"\\section\{([^}]+)\}", talk)
-    assert sections[1::2] == TALK_SECTIONS
+    assert re.findall(r"\\section\{([^}]+)\}", talk) == TALK_SECTIONS
+    sections = re.split(r"\\section\*?\{([^}]+)\}", talk)
     opening = sections[0]
     assert opening.count(r"\begin{frame}") == 2 and r"\begin{frame}{Contents}" in opening
     assert r"\tableofcontents" in opening.split(r"\begin{frame}{Contents}", 1)[1]
@@ -221,6 +237,8 @@ def validate():
         assert frames, name
         for frame in frames:
             assert frame.startswith(r"{\insertsectionhead}"), name
+            if "{Slides/generated/equation_" in frame:
+                assert name == "Methodology"
             evidence = any(marker in frame for marker in (
                 r"\includegraphics", r"\begin{tabular}", r"\resulttable", r"\coefficientpanels"))
             assert evidence or (r"\begin{itemize}" in frame and r"\item " in frame), name
@@ -232,8 +250,8 @@ def validate():
     paper = expand(ROOT / "main.tex")
     backup_coverage(paper, manifest)
     section_content = dict(zip(sections[1::2], sections[2::2]))
-    validate_primary_sources(section_content["Data"], section_content["Methodology"], results, paper, manifest)
-    validate_wages(results)
+    validate_primary_sources(section_content["Data"], talk, results, paper, manifest)
+    validate_wages(results, section_content["Preview of Results"])
     validate_scenarios(results, read(ROOT / "Slides/generated/reallocation_2025.tex"))
     for path in (ROOT / "build/presentacion_javeriana.log", ROOT / "build/talk-backup/presentacion_con_anexo.log"):
         if path.exists():

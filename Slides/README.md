@@ -1,6 +1,6 @@
 # Academic presentation
 
-The English presentation has 32 slides, including the title and contents. Open
+The English presentation has 29 slides, including the title and contents. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
 In Overleaf, compile the root file `presentacion_javeriana.tex`. The final slide
 contains the conclusions and can stay on screen for questions.
@@ -10,12 +10,9 @@ contains the conclusions and can stay on screen for questions.
 | 1–2 | Title and contents | ½ min |
 | 3–4 | Motivation and preview of results | 2½ min |
 | 5–8 | Data, the GEIH sample, employment shares, and observed hourly earnings | 3 min |
-| 9–14 | Pooled size gradients and their extensions with survey year | 5½ min |
-| 15–18 | Common and formality-specific gradients and literature comparisons | 4 min |
-| 19–25 | The solo earnings gap and size coefficients by employment category and formality | 5½ min |
-| 26–28 | Evolution of the common gradient and 2025 size gaps by employment category, pooling and separating formal and informal workers | 3 min |
-| 29–31 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
-| 32 | Conclusions | 1 min |
+| 9–25 | Common, annual, formality-specific and employment-specific gradients, with each equation slide followed by its estimates | 18 min |
+| 26–28 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
+| 29 | Conclusions | 1 min |
 
 The contents slide links to the six main sections. Each substantive slide
 uses the section name as its title, with the specific question or finding
@@ -32,11 +29,10 @@ Data uses the paper's table of employment shares and mean hourly earnings by
 firm size in 2008 and 2025, its figure of hourly earnings by size and formality,
 and its 2025 heatmap of firm size by employment category and formality.
 These estimates use GEIH expansion weights and express hourly income in 2025
-Colombian pesos. Results then shows the common-gradient regression table,
-the formality figure, the elasticity table, and the solo panel of the
-status-in-employment table. The next figure shows the size coefficients before
-adjusting for pension contributions. The following two give the formal and
-informal estimates from M2. Each figure spans two slides. The first slide shows
+Colombian pesos. The common-gradient table and annual figure come first,
+followed by the formality figure. The next figure shows the size coefficients
+by employment category before adjusting for pension contributions. The following
+two give the formal and informal estimates from M2. Each figure spans two slides. The first slide shows
 private employees, government employees, domestic workers, and own-account
 workers. The second shows employers, day laborers, and other workers.
 

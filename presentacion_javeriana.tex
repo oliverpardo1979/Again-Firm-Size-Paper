@@ -127,12 +127,9 @@
 
 \begin{frame}{\insertsectionhead}{}
   \begin{itemize}\setlength\itemsep{.65em}
-    \item Workers who report working alone earn \idea{29\% less per hour} than comparable workers in firms with more than 100 workers.
-    \item Allowing the gap to vary by formality gives 27\% for informal workers and 15\% for formal workers. 
-    \item Among private-sector employees, it is about \idea{14\%} for both formal and informal.
-    \item Suppose everyone worked formally in a 101+ unit while keeping their status in employment.
-    \item If output per hour rose in proportion to predicted labor income, Colombia would reach about
-      \idea{one-third of the US level}.
+    \item With a single firm-size gradient, workers who report working alone earn \idea{29\% less per hour} than comparable workers in firms with more than 100 workers.
+    \item With separate gradients by formality, solo workers earn \idea{27\% less if informal} and \idea{15\% less if formal} than workers of the same formality status in 101+ workplaces.
+    \item With separate gradients by status in employment and no formality control, the solo earnings shortfall relative to peers reporting a 101+ workplace is \idea{26.6\% for private-sector employees} and \idea{52.9\% for own-account workers}.
   \end{itemize}
 \end{frame}
 
@@ -185,67 +182,6 @@
     \item \(\rho_{o(i)}\) is the fixed effect for worker \(i\)'s status in employment.
     \item Workers in the same economic activity \(s(i)\), region \(d(i)\), and survey year \(t(i)\) share a fixed effect.
   \end{itemize}
-\end{frame}
-
-\begin{frame}{\insertsectionhead}{Two firm-size gradients: by formality \hfill Equation~(\paperref{eq:main})}
-  \[
-    \input{Slides/generated/equation_formality}
-  \]
-  \begin{itemize}\setlength\itemsep{.55em}
-    \item \idea{Informal workers:} Their log earnings gap relative to informal workers in 101+ firms is \(\beta_g\).
-    \item \idea{Formal workers:} Their gap relative to formal workers in 101+ firms is \(\beta_g+\theta_g\).
-    %\item One regression estimates both gradients. 
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{\insertsectionhead}{Seven firm-size gradients in one regression \hfill Equation~(\paperref{eq:status-size-no-formality})}
-  {\small
-  \[
-    \input{Slides/generated/equation_status_no_formality}
-  \]}
-  \begin{itemize}\setlength\itemsep{.35em}
-    \item \(O_{ik}\) identifies category \(k\). Private-sector employees are the reference (\(k_0\)). All seven categories share \(\gamma\) and the fixed effects.
-    \item The coefficient \(\beta_{gk}\) on \(O_{ik}D_{ig}\) compares size \(g\) with \idea{101+} within category \(k\). Figure~\paperref{fig:status-size-no-formality} plots these log hourly earnings gaps.
-    \item Column 1 of Table~\paperref{tab:status-premiums} pools formal and informal workers without a pension control. Column 2 (M1) adds \(O_{ik}F_i\) for each category.
-  \end{itemize}
-  \note{The replication code fits one indicator per observed status-by-size cell, taking private-sector employees in 101+ firms as the reference. The 56 within-status size comparisons come from that pooled fit.}
-\end{frame}
-
-\begin{frame}{\insertsectionhead}{Fourteen gradients: by status in employment and formality \hfill Equation~(\paperref{eq:status-size-formality})}
-  {\small
-  \[
-    \input{Slides/generated/equation_status_formality}
-  \]}
-  \begin{itemize}\setlength\itemsep{.3em}
-    \item \(O_{ik}\) identifies status in employment \(k\).
-    \item Within category \(k\), the log earnings gap between size \(g\) and 101+ is
-      \(\beta_{gk}\) for informal workers (\(F_i=0\)) and
-      \(\beta_{gk}+\theta_{gk}\) for formal workers (\(F_i=1\)).
-    \item Setting \(\theta_{gk}=0\) for every size and employment category gives M1, Equation~(\paperref{eq:status-size}).
-  \end{itemize}
-  \note{The regressions use GEIH expansion weights. Standard errors are clustered by economic activity--region cell.}
-\end{frame}
-
-\begin{frame}{\insertsectionhead}{A common size gradient that varies by year \hfill Equation~(\paperref{eq:common-time})}
-  \[\input{Slides/generated/equation_common_time}\]
-  \begin{itemize}
-    \item Each size gap can vary by survey year. The comparison group is workers in 101+ firms in the same year.
-    \item The coefficients on worker characteristics, formality and status in employment are common across years.
-    \item We also compare the gradients in 2008--2019 and 2021--2025.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{\insertsectionhead}{How do size gaps vary by employment category and year?}
-  {\small
-  \begin{itemize}\setlength\itemsep{.25em}
-    \item \idea{Year, status and size, Equation~(\paperref{eq:status-size-year}).} Each year has its own size gaps within each employment category. Formal and informal workers enter together, without a formality control.
-  \end{itemize}
-  \[\input{Slides/generated/equation_status_year}\]
-  \begin{itemize}\setlength\itemsep{.25em}
-    \item \idea{Adding formality, Equation~(\paperref{eq:preferred-dynamics}).} Each category now has separate size gaps for pension contributors and noncontributors.
-  \end{itemize}
-  \[\input{Slides/generated/equation_four_way}\]}
-  \note{Each equation is one joint regression over all 17 survey years, with year-specific worker slopes, GEIH expansion weights, and activity--region--year fixed effects. We report the 2025 contrasts against 101+ using the covariance clustered across years within 559 activity--region cells.}
 \end{frame}
 
 \input{Slides/main_results}
