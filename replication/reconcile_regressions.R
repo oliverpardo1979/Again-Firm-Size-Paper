@@ -108,7 +108,9 @@ contrast <- function(m, z) {
 }
 common_rhs <- c(size_rhs, paste(size_rhs, "| sector_year"),
   paste(size_rhs, "+", controls, "| sector_year"), paste(size_rhs, "+", controls, "+ formal | sector_year"))
-for (j in 1:4) fit_model(paste0("common", j), common_rhs[j])
+for (j in seq_along(common_rhs)) {
+  fit_model(paste0("common", j), common_rhs[j], cluster = ~sector_depto)
+}
 fit_model("simple", paste(interacted_rhs, "| sector_year"))
 fit_model("geo_raw", size_rhs, cluster = ~sector_depto)
 fit_model("geo_worker", paste(size_rhs, "+", controls), cluster = ~sector_depto)
@@ -120,10 +122,13 @@ for (j in 1:4) {
   fit_model(paste0("geo_interacted", j), paste(interacted_rhs, occ, "|", geo_fe[j]), cluster = ~sector_depto)
 }
 stopifnot(max(abs(models$common1$b - models$geo_raw$b)) < 1e-10,
+  max(abs(models$common1$V - models$geo_raw$V)) < 1e-10,
+  identical(models$common1$sample_hash, models$geo_raw$sample_hash),
   identical(models$geo_raw$sample_hash, models$geo_worker$sample_hash),
   identical(models$geo_worker$sample_hash, models$geo_worker_formality$sample_hash),
   max(abs(models$simple$b - models$geo_interacted1$b)) < 1e-10,
-  max(abs(models$common4$b - models$geo_common1$b)) < 1e-10)
+  max(abs(models$common4$b - models$geo_common1$b)) < 1e-10,
+  max(abs(models$common4$V - models$geo_common1$V)) < 1e-10)
 fit_model("trend", paste(size_rhs, "+ i(tamano_empresa, year_trend, ref = '101+') +", controls, "+ formal | sector_year"))
 dynamic_rhs <- paste("i(anio, tamano_empresa, ref2 = '101+') +", controls, "+ formal | sector_year")
 fit_model("dynamic", dynamic_rhs)

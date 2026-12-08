@@ -31,14 +31,20 @@ for (lang in c("en", "es")) {
   ylab <- if (es) "Brecha frente a 101+ (%)" else "Wage gap relative to 101+ (%)"
   ci_note <- if (es) "Intervalos de confianza del 95%, inferencia t por conglomerados" else "95% confidence intervals, cluster-based t inference"
   pdat <- contrasts %>% filter(model == "common4", reference == "101+")
+  clusters <- unique(pdat$df) + 1L
+  common_ci <- if (es) {
+    sprintf("IC del 95 %% agrupados por actividad econ\u00f3mica y regi\u00f3n (%d grupos)", clusters)
+  } else {
+    sprintf("95%% confidence intervals clustered by economic activity\u2013region (%d clusters)", clusters)
+  }
   p <- ggplot(pdat, aes(size, premium, group = 1)) +
     geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
     geom_errorbar(aes(ymin = ci_low, ymax = ci_high), width = .14, color = "gray35") +
     geom_point(aes(shape = significant), color = "darkblue", size = 3.2) +
-    geom_label(aes(label = sprintf("%.1f%%", premium)), fill = "black", color = "white", size = 3.4, vjust = -1) +
+    geom_label(aes(y = ci_high, label = sprintf("%.1f%%", premium)), fill = "black", color = "white", size = 3.4, vjust = -.35) +
     scale_y_continuous(labels = label_percent(scale = 1), expand = expansion(mult = c(.05, .18))) + shape_scale(es) +
     labs(title = if (es) "Brechas salariales por tama\u00f1o de empresa" else "Common firm-size wage gap",
-      subtitle = ci_note, x = xlab, y = ylab) + theme_paper
+      subtitle = common_ci, x = xlab, y = ylab) + theme_paper
   save_plot(p, "fig57", lang, 10, 6)
   pdat <- contrasts %>% filter(model == "simple", reference == "101+", parameter %in% c("formal", "informal")) %>%
     mutate(group = group_factor(ifelse(parameter == "formal", "Formal", "Informal"), es))

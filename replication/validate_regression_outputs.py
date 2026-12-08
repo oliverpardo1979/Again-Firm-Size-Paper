@@ -45,9 +45,13 @@ for size in ["2-3", "4-5", "6-10", "11-19", "20-30", "31-50", "51-100", "101+"]:
         a = lookup["simple", "Solo", size, param]
         b = lookup["geo_interacted1", "Solo", size, param]
         assert abs(float(a["estimate"])-float(b["estimate"])) < 1e-10
-    a = lookup["common4", "Solo", size, "common"]
-    b = lookup["geo_common1", "Solo", size, "common"]
-    assert abs(float(a["estimate"])-float(b["estimate"])) < 1e-10
+
+equivalent_models = {"common1": "geo_raw", "common4": "geo_common1"}
+for row in contrasts:
+    if row["model"] in equivalent_models:
+        other = lookup[equivalent_models[row["model"]], row["reference"], row["size"], "common"]
+        for field in ("estimate", "std.error", "p.value", "conf.low", "conf.high"):
+            assert abs(float(row[field]) - float(other[field])) < 1e-10, (row["model"], row["size"], field)
 
 for row in read("reference_invariance_check"):
     assert max(abs(float(row[k])) for k in ["coef_error", "se_error"]) < 1e-7
@@ -62,9 +66,10 @@ assert all("ref = '101+'" in models[m]["formula"] for m in ["common1", "simple",
 assert "ref2 = '101+'" in models["dynamic"]["formula"]
 assert all(r["reference"] == "101+" and r["size"] != "101+" for r in read("annual_profiles"))
 assert models["simple"]["sample_hash"] == models["geo_interacted1"]["sample_hash"]
-for name in ("geo_raw", "geo_worker", "geo_worker_formality"):
+for name in ("common1", "common2", "common3", "common4", "geo_raw", "geo_worker", "geo_worker_formality"):
     assert models[name]["sample_hash"] == models["common1"]["sample_hash"]
     assert models[name]["cluster"] == "~sector_depto" and int(models[name]["df"]) == 560
+for name in ("geo_raw", "geo_worker", "geo_worker_formality"):
     assert "|" not in models[name]["formula"]
 assert models["geo_raw"]["formula"] == models["common1"]["formula"]
 assert models["geo_worker"]["formula"] == models["common3"]["formula"].split(" | ")[0]

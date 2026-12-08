@@ -139,17 +139,16 @@ A value of \(-20\) means that conditional hourly earnings in size \(g\)
 are 20 percent below those in the group's 101+ category. These ratios use
 exponentiated conditional mean log incomes.
 
-The GEIH expansion weights enter the regressions by weighted least squares.
-For Equation~(\ref{eq:common-premium}), we cluster standard errors by economic
-activity (17 clusters). For Equations~(\ref{eq:common-premium-geography})--(\ref{eq:status-size-formality})
-and the two time-interacted models below, a cluster consists of all observations
-in the same economic activity and region across all survey years. This allows
-their errors to be correlated across workers and over time. The preferred
-sample contains 559 such clusters. The unadjusted first columns of
-Tables~\ref{tab:firm-size-wage-premium-regressions} and~\ref{tab:firm-size-local-geography-robustness}
-illustrate the distinction. They give identical size coefficients, while their
-standard errors use 17 economic activities and 561 activity--region groups,
-respectively.
+We estimate the regressions by weighted least squares using GEIH expansion
+weights. For Equations~(\ref{eq:common-premium})--(\ref{eq:status-size-formality})
+and the two time-interacted models below, we cluster standard errors by
+economic activity and region. Each activity--region pair forms one cluster
+across all survey years, allowing workers' earnings residuals to be correlated
+within a local industry over time. All four columns of
+Table~\ref{tab:firm-size-wage-premium-regressions} and the first three columns
+of Table~\ref{tab:firm-size-local-geography-robustness} use 561 clusters.
+In the last two columns of Table~\ref{tab:firm-size-local-geography-robustness},
+dropping singleton activity--region--year cells leaves 559 clusters.
 
 For a log-earnings contrast \(c'\widehat b\), its standard error is
 \(\sqrt{c'\widehat V c}\), where \(\widehat V\) is the finite-sample-adjusted

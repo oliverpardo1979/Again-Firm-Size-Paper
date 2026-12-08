@@ -337,6 +337,11 @@ use the descriptive sample before removal of fixed-effect singletons. The
 individual activity crosswalk stays in the Git-excluded `data/activity_audit/`
 directory.
 
+The sequential common-gradient regressions and the common-gradient regressions
+with geographic controls use the same activity–region clustering across years.
+Their unadjusted columns use the same 561 clusters and give identical
+coefficients, standard errors and confidence intervals. Absorbing
+activity–region–year effects leaves 559 clusters after singleton removal.
 All contrasts use the full coefficient covariance matrix and two-sided tests.
 Annual models allow all slopes to vary by year. Endpoint tests use joint
 fully interacted 2008/2025 fits. Coefficients and samples stay fixed across
