@@ -5,6 +5,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{graphicx}
+\usepackage{qrcode}
 \usepackage{tikz}
 \usepackage{xcolor}
 \usepackage{adjustbox}
@@ -186,9 +187,28 @@
 
 \input{Slides/main_results}
 
+\newcommand{\contactsite}[2]{%
+  \centering
+  {\small\bfseries #1\par}
+  \qrcode[height=2.65cm,level=M,padding]{https://#2}\par
+  {\footnotesize\href{https://#2}{\textcolor{cjcblue}{#2}}\par}%
+}
+
 \begin{frame}[plain,c]
   \centering
   {\LARGE\bfseries\color{cjcblue}Thank you\par}
+  \medskip
+  {\large Oliver Pardo\par}
+  \href{mailto:pardoo@javeriana.edu.co}{\textcolor{cjcblue}{pardoo@javeriana.edu.co}}\par
+  \vspace{.55cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      \contactsite{Centro Javeriano de Competitividad}{www.javeriana.edu.co/centro-competitividad}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      \contactsite{Personal website}{oliverpardoeconomia.com}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 \appendix

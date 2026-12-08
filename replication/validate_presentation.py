@@ -92,6 +92,7 @@ def validate_primary_sources(data, talk, backup, results, paper, manifest):
     if "{Slides/generated/equation_formality}" in talk:
         main_pairs.append(("equation_formality", [formality_figure]))
     annual_figure = figures["fig:common-time"]
+    assert backup.count("{" + annual_figure + "}") == 1, annual_figure
     if "{" + annual_figure + "}" in talk:
         main_pairs.append(("equation_common_time", [annual_figure]))
     backup_pairs = [
@@ -206,9 +207,9 @@ def validate_scenarios(results, income_table, reallocation_item):
     origins = csv_rows(outputs / "income_origin_aggregates.csv")
     baseline = sum(float(r["predicted_income"]) for r in origins)
     population = sum(float(r["workers"]) for r in origins)
-    assert f"{population / 1e6:.2f} million workers" in results
+    assert f"{population / 1e6:.2f} million workers" in read(ROOT / "Slides/generated/all_paper_tables.tex")
     productivity = 22.2  # OECD 2024 GDP per hour, US = 100.
-    # The fifth calculation is the size-only comparison in the text below the table.
+    # The fifth calculation supplies the size-only productivity comparison.
     assignments = (
         ("Informal to formal, same size", None, False, True),
         ("Formal to formal 101+", 1, True, False),
@@ -384,6 +385,10 @@ def render():
     thanks, = [i for i, title in enumerate(headings) if title == "Thank you"]
     assert headings[thanks - 1:thanks + 2] == ["Conclusions", "Thank you", "Backup"]
     assert all(title == "Backup" or title.startswith("Appendix") for title in headings[thanks + 1:])
+    contact_links = [ref.get_object()["/A"].get("/URI") for ref in reader.pages[thanks].get("/Annots", [])]
+    assert "mailto:pardoo@javeriana.edu.co" in contact_links
+    for site in ("https://www.javeriana.edu.co/centro-competitividad", "https://oliverpardoeconomia.com"):
+        assert contact_links.count(site) == 2, site  # Printed address and QR code.
     print(f"PASS: all {len(TALK_SECTIONS)} PDF contents links open the first slide of their section.")
     validate_figure_crops()
     index = []

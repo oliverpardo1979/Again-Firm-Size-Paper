@@ -1,9 +1,10 @@
 # Academic presentation
 
-The English presentation has 17 main slides and 11 backup slides in the same PDF. Open
+The English presentation has 16 main slides and 12 backup slides in the same PDF. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
 In Overleaf, compile the root file `presentacion_javeriana.tex`. The thank-you
-slide follows the conclusions and can stay on screen for questions.
+slide follows the conclusions and includes Oliver Pardo's email and QR codes for
+the Centro Javeriano de Competitividad and his personal website.
 
 | Slides | Discussion | Suggested time |
 | --- | --- | --- |
@@ -11,9 +12,9 @@ slide follows the conclusions and can stay on screen for questions.
 | 3–4 | Motivation and preview of results | 2½ min |
 | 5–8 | Data, the GEIH sample, employment shares, and observed hourly earnings | 3 min |
 | 9–12 | Common gradient, gradients by formality, and results for private-sector employees and own-account workers | 9 min |
-| 13–15 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
-| 16–17 | Conclusions and thank you | 1 min |
-| Backup 1–11 | 2025 gradients for private-sector employees and own-account workers, then equations and results for the seven categories of status in employment | As needed |
+| 13–14 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
+| 15–16 | Conclusions and thank you | 1 min |
+| Backup 1–12 | 2025 gradients, the annual common gradient, then equations and results for the seven categories of status in employment | As needed |
 
 The contents slide links to the six main sections. Each substantive slide
 uses the section name as its title, with the specific question or finding
@@ -42,7 +43,9 @@ responses across all firm sizes, including 101+. The coefficients and pointwise
 status in employment across both slides.
 
 The backup in `Slides/status_backup.tex` follows the thank-you slide in every
-build. It contains the full equations, pooled gradients for the seven categories
+build. Its second slide shows the common hourly earnings gap between each
+firm-size category and 101+ in each survey year. The remaining slides cover
+the full equations, pooled gradients for the seven categories
 with and without a formality interaction, and the 2025 figure for categories
 with sufficient observations. The optional paper appendix also tabulates the
 2025 estimates and their pointwise 95% intervals.
@@ -51,7 +54,7 @@ The reallocation slide presents four pooled M2 assignments for 2025. Informal
 workers take formal jobs at their current firm size, formal workers move to
 formal 101+ jobs, informal workers move to informal 101+ jobs, or everyone
 works formally in a 101+ firm. Each assignment preserves status in employment.
-The 19.7% size-only comparison below the table combines the unrounded gains
+The 19.7% size-only comparison combines the unrounded gains
 in rows two and three, which share the same all-worker income baseline. The
 optional paper appendix contains the full scenario table. The OECD comparison
 uses GDP per hour at purchasing power parity in 2024 and assumes that output
@@ -81,7 +84,7 @@ latexmk -pdf -usepretex -pretex='\def\showpaperappendix{1}' -jobname=presentacio
 
 The exporter reads the current manuscript, its compiled labels and the saved
 income results. It copies the manuscript equations, using `τ` as the survey-year
-index in the annual common-gradient equation. To show that equation and its figure,
+index in the annual common-gradient equation. To show that equation and its figure in the main talk,
 uncomment the marked block in `Slides/main_results.tex`. The validator checks the projected
 figures, their panel counts and the PDF contents links when run with
 `--render`. All TeX inputs needed by Overleaf are committed. The older
