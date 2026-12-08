@@ -1,8 +1,8 @@
 \section{Results}
 
-\begin{frame}{\insertsectionhead}{Firm-size coefficients \hfill Table~\paperref{tab:firm-size-local-geography-robustness}}
+\begin{frame}{\insertsectionhead}{Firm-size coefficients}
   \resulttable[\footnotesize]{common_geography}
-  {\footnotesize As in Table~\paperref{tab:firm-size-wage-premium-regressions}, standard errors are clustered by economic activity--region across years. The first column is identical in both tables. Here, columns 1--3 use 561 clusters and columns 4--5 use 559.\par}
+  {\footnotesize Standard errors are clustered within economic activity--region cells across years. Columns 1--3 use 561 clusters and columns 4--5 use 559.\par}
   %\small Before controls, solo workers earn 64.2\% less per hour than workers in 101+ firms. The gap is 48.3\% with worker characteristics alone, \idea{32.6\%} after adding formality, and \idea{29.1\%} with full controls.
   %\note{Industry-region-year fixed effects enter in column (4). Column (5) adds status in employment, as in Equation~(\paperref{eq:common-premium-geography}). The solo coefficient is \(-0.343\) and the percentage shortfall is \(100(1-\exp(\widehat\beta_{\rm solo}))\). Parentheses in the table contain clustered standard errors.}
 \end{frame}
@@ -11,7 +11,7 @@
 % Annual common gradient. Uncomment the block below to show both slides.
 %\section*{Methodology}
 
-%\begin{frame}{\insertsectionhead}{A common size gradient that varies by year \hfill Equation~(\paperref{eq:common-time})}
+%\begin{frame}{\insertsectionhead}{A common size gradient that varies by year}
 %  \[\input{Slides/generated/equation_common_time}\]
 %  \begin{itemize}
 %    \item \(\tau\) indexes the survey years in \(\mathcal T\). Worker \(i\) is observed in year \(t(i)\).
@@ -23,16 +23,15 @@
 
 %\section*{Results}
 
-%\begin{frame}{\insertsectionhead}{Firm-size coefficients across years \hfill Figure~\paperref{fig:common-time}}
+%\begin{frame}{\insertsectionhead}{Firm-size coefficients across years}
 %  {\centering\includegraphics[width=.96\textwidth,height=.62\paperheight,keepaspectratio]{common_gradient_by_year.pdf}\par}
-%  {\footnotesize The solo shortfall widened from \idea{27.8\%} in 2008--2019 to \idea{31.6\%} in 2021--2025 (\(p=0.021\)). %The 2--3 shortfall was about 21\% in both periods. Shading gives pointwise 95\% activity--region-clustered intervals.\par
-%  }
+%  \note{The solo shortfall widened from \idea{27.8\%} in 2008--2019 to \idea{31.6\%} in 2021--2025 (\(p=0.021\)). The 2--3 shortfall was about 21\% in both periods. Shading gives pointwise 95\% activity--region-clustered intervals.}
 %  %\note{Each panel compares the indicated size with 101+ in that year. The two-period estimates come from the joint time-by-size regression in paper Table~\paperref{tab:common-time-periods}. All eight period changes are jointly significant at \(p<0.001\).}
 %\end{frame}
 
 \section*{Methodology}
 
-\begin{frame}{\insertsectionhead}{Two firm-size gradients: by formality \hfill Equation~(\paperref{eq:main})}
+\begin{frame}{\insertsectionhead}{Two firm-size gradients: by formality}
   \[
     \input{Slides/generated/equation_formality}
   \]
@@ -45,36 +44,25 @@
 
 \section*{Results}
 
-\begin{frame}{\insertsectionhead}{Firm-size coefficients conditional on formality \hfill Figure~\paperref{fig:preferred-formality-premium}}
+\begin{frame}{\insertsectionhead}{Firm-size coefficients conditional on formality}
   {\centering\includegraphics[width=\textwidth,height=.65\paperheight,keepaspectratio]{status_M0_comparison_en.png}\par}
   \smallskip
 %  \small Equation~(\paperref{eq:main}) compares solo workers with 101+ workers of the same formality. The solo shortfall is \idea{14.7\%} for formal workers and \idea{27.0\%} for informal workers. Bars show 95\% confidence intervals.
 \end{frame}
 
-%\begin{frame}{\insertsectionhead}{How does Colombia compare with the international literature? \hfill Table~\paperref{tab:preferred-elasticities}}
+%\begin{frame}{\insertsectionhead}{How does Colombia compare with the international literature?}
 %  \resulttable{preferred_elasticities}
 %  \small With controls, a 1\% increase in firm size is associated with \idea{0.060\%} higher hourly earnings in Colombia. The average estimate across studies with worker controls is \idea{0.036\%}.
 %  \note{We assign a worker count to each survey size category, including 150 for 101+. Formal and informal elasticities come from a single regression. Samples and controls vary across studies.}
 %\end{frame}
 
-\begin{frame}{\insertsectionhead}{Firm-size gradients by status in employment and formality \hfill Figures~\paperref{fig:m2-coefficients-formal}--\paperref{fig:m2-coefficients-informal}}
-  \centering
-  % These viewports select the same two panels from each of the paper's M2 figures.
-  \setkeys{Gin}{width=.46\textwidth}
-  \begin{tabular}{@{}c@{\hspace{.025\textwidth}}c@{}}
-    \textbf{Formal} & \textbf{Informal} \\
-    \includegraphics[viewport=15bp 506bp 313bp 644bp,clip]{m2_coefficients_formal.pdf} &
-    \includegraphics[viewport=15bp 506bp 313bp 644bp,clip]{m2_coefficients_informal.pdf} \\
-    \includegraphics[viewport=321bp 358bp 619bp 495bp,clip]{m2_coefficients_formal.pdf} &
-    \includegraphics[viewport=321bp 358bp 619bp 495bp,clip]{m2_coefficients_informal.pdf}
-  \end{tabular}\par
-  {\scriptsize Gap in log hourly earnings relative to 101+ within each panel, 2008--2019 and 2021--2025.
-   Bars show 95\% confidence intervals.\par}
+\begin{frame}{\insertsectionhead}{Firm-size gradients by status in employment and formality, 2008--2025}
+  {\centering\includegraphics[width=\textwidth,height=.78\paperheight,keepaspectratio]{Slides/generated/status_gradient_pooled.pdf}\par}
   \note{Firm size is measured in workers. Estimates come from the same pooled M2 regression with standard errors clustered by economic activity--region cell. For solo private-sector employees, the shortfall is 14.0 percent in formal jobs and 14.1 percent in informal jobs. The corresponding figures for own-account workers are 35.0 and 31.6 percent.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Private employees and own-account workers in 2025 \hfill Figure~\paperref{fig:four-way-2025}}
-  {\centering\includegraphics[width=1.1\textwidth,height=.7\paperheight,keepaspectratio]{four_way_2025.pdf}\par}
+\begin{frame}{\insertsectionhead}{Firm-size gradients by status in employment and formality, 2025}
+  {\centering\includegraphics[width=\textwidth,height=.78\paperheight,keepaspectratio]{Slides/generated/status_gradient_2025.pdf}\par}
   %{\footnotesize Among informal private employees, the gap relative to 101+ was \idea{\(-23.9\%\)} at 2--3 workers and \idea{\(-1.1\%\)} at 51--100 (95\% interval, \(-10.8\%\) to \(9.7\%\)). Bars use economic activity--region clustering.\par}
   %\note{All comparisons hold status in employment and formality fixed in 2025. N counts 2025 observations across all sizes. Paper Table~\paperref{tab:four-way-2025} reports the remaining comparisons with adequate observations at both sizes.}
 \end{frame}
@@ -91,7 +79,7 @@
   \source{Paper Section~\paperref{subsec:income-counterfactual-method}. The calculation weights each worker's predicted weekly earnings by their survey expansion factor.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{How much would mean weekly labor income rise in 2025? \hfill Table~\paperref{tab:income-counterfactuals-2025}}
+\begin{frame}{\insertsectionhead}{How much would mean weekly labor income rise in 2025?}
   \resulttable{reallocation_2025}
   \small Under M2, a change in size alone raises mean weekly income by \idea{19.7\%} across all workers. Assigning everyone to formal 101+ jobs raises it by \idea{44.9\%}.
   \note{The size-only result adds the two disjoint moves to 101+ at unchanged formality, using unrounded values and a common all-worker baseline. In the joint scenario 17.00 million workers move and their mean weekly income rises by 76.6 percent.}

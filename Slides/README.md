@@ -33,10 +33,13 @@ sizes in 2008 and 2025 for formal and informal private-sector employees and
 own-account workers. The all-worker comparison is in the optional appendix.
 These estimates use GEIH expansion weights and express hourly income in 2025
 Colombian pesos. The common-gradient table comes first, followed by the
-formality figure. Slide 13 uses four panels from the paper's pooled M2 coefficient
-figures. As on slide 8, the rows show private-sector employees and own-account
-workers, and the columns show formal and informal workers. Slide 14 shows the
-2025 estimates for the same two categories from the four-way regression.
+formality figure. Slides 13 and 14 show the paper's pooled M2 coefficients
+and the 2025 coefficients from the four-way regression. Both use the layout of
+slide 8. Rows identify private-sector employees and own-account workers, and
+columns distinguish formal and informal workers. Each panel's N counts survey
+responses across all firm sizes, including 101+. The coefficients and pointwise
+95% intervals are in log points relative to 101+, on the same scale for each
+status in employment across both slides.
 
 The backup in `Slides/status_backup.tex` follows the thank-you slide in every
 build. It contains the full equations, pooled gradients for the seven categories
@@ -59,6 +62,7 @@ From the repository root:
 ```sh
 latexmk -pdf -outdir=build main.tex
 python replication/build_presentation_assets.py
+Rscript replication/plot_presentation_gradients.R
 latexmk -pdf -outdir=build presentacion_javeriana.tex
 python replication/validate_presentation.py --render
 cp build/presentacion_javeriana.pdf Slides/presentacion_javeriana.pdf
@@ -77,6 +81,6 @@ The exporter reads the current manuscript, its compiled labels and the saved
 income results. It copies the manuscript equations, using `τ` as the survey-year
 index in the annual common-gradient equation. To show that equation and its figure,
 uncomment the marked block in `Slides/main_results.tex`. The validator checks the projected
-figure crops, their survey counts and the PDF contents links when run with
+figures, their panel counts and the PDF contents links when run with
 `--render`. All TeX inputs needed by Overleaf are committed. The older
 manual backup files are retained as sources for earlier versions of the talk.

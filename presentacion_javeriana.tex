@@ -80,8 +80,7 @@
 
 % Keep both halves of each portrait figure at the same scale on the projector.
 \newcommand{\coefficientpanels}[2]{%
-  {\centering\includegraphics[trim=#1,clip,width=\textwidth,height=.70\paperheight,keepaspectratio]{#2}\par}
-  {\scriptsize Log hourly income gap to 101+ by firm size (workers). Bars show 95\% confidence intervals.\par}
+  {\centering\includegraphics[trim=#1,clip,width=\textwidth,height=.78\paperheight,keepaspectratio]{#2}\par}
 }
 
 \title{Beyond Formality: The Firm-Size Wage Premium in Colombia}
@@ -150,28 +149,28 @@
   \source{Paper Section~\paperref{sec:data}.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Employment and hourly income by firm size \hfill Table~\paperref{tab:descriptive-core-size-2008-2025}}
+\begin{frame}{\insertsectionhead}{Employment and hourly income by firm size}
   \resulttable{descriptive_firm_size}
   %{\small In 2025, 34.6\% of workers worked alone and 25.2\% worked in 101+ firms. Solo workers earned \idea{38.6\%} of the 101+ mean per hour (COP 6,394 versus COP 16,549).\par}
   %\note{The paper reports survey-weighted arithmetic means in constant 2025 Colombian pesos for 2008 and 2025. Each year's wage ratios use that year's 101+ mean.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Distribution across formality, status in employment and firm size (2025) \hfill Figure~\paperref{fig:firm-size-by-status-formality-2025}}
+\begin{frame}{\insertsectionhead}{Distribution across formality, status in employment and firm size (2025)}
   {\centering\includegraphics[width=\textwidth,height=.69\paperheight,keepaspectratio]{firm_size_by_status_formality_2025_en.pdf}\par}
   \smallskip
 %  {\small Each percentage is a share of its row. In 2025, \idea{83.0\%} of informal own-account workers worked alone. For contractors, reported size can refer to the client's workforce.\par}
 %  \note{Each row adds to 100 percent across firm sizes. The last column is the number of workers represented by the 2025 expansion weights.}
 \end{frame}
 
-\begin{frame}{\insertsectionhead}{Hourly earnings by size, status in employment and formality \hfill Figure~\paperref{fig:income-status-formality-comparison}}
-  {\centering\includegraphics[width=\textwidth,height=.78\paperheight,keepaspectratio]{income_by_size_status_formality_en.pdf}\par}
+\begin{frame}{\insertsectionhead}{Hourly earnings by size, status in employment and formality}
+  {\centering\includegraphics[trim=0bp 32bp 0bp 0bp,clip,width=\textwidth,height=.78\paperheight,keepaspectratio]{income_by_size_status_formality_en.pdf}\par}
   \note{In 2025, formal own-account workers averaged 17,166 pesos per hour working alone and 12,033 in units of two or three. The corresponding means for formal private-sector employees were 9,283 and 8,823 pesos. Circle area gives each size group's share of employment within its panel and year.}
 \end{frame}
 
 
 \section{Methodology}
 
-\begin{frame}{\insertsectionhead}{One firm-size gradient \hfill Equation~(\paperref{eq:common-premium-geography})}
+\begin{frame}{\insertsectionhead}{One firm-size gradient}
   \[
     \input{Slides/generated/equation_common}
   \]

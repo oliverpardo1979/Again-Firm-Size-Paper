@@ -112,8 +112,8 @@ def validate_primary_sources(data, talk, backup, results, paper, manifest):
                 assert "{" + exhibit + "}" in frames[i + offset], (equation, exhibit)
     assert r"\coefficientpanels" not in talk and "{" + figures["fig:status-size-year-2025"] + "}" not in talk
     frames = re.findall(r"\\begin\{frame\}.*?\\end\{frame\}", talk, re.S)
-    focused, = [i for i, frame in enumerate(frames) if "{" + figures["fig:m2-coefficients-formal"] + "}" in frame]
-    assert "{" + figures["fig:four-way-2025"] + "}" in frames[focused + 1]
+    focused, = [i for i, frame in enumerate(frames) if "{Slides/generated/status_gradient_pooled.pdf}" in frame]
+    assert "{Slides/generated/status_gradient_2025.pdf}" in frames[focused + 1]
     reallocation = talk.index(r"\subsection{Reallocation and productivity}")
     assert reallocation < talk.index("{reallocation_2025}") < talk.index(r"\section{Conclusions}")
     time = ROOT / "replication/time_output"
@@ -249,6 +249,7 @@ def validate():
     talk, includes = talk.split(r"\appendix", 1)
     assert includes.count(r"\input{Slides/status_backup}") == 1
     backup = re.sub(r"(?m)^\s*%.*$", "", backup_source)
+    assert not re.search(r"\\hfill\s+(?:Figures?|Tables?|Equations?)\b", talk + backup)
     assert re.findall(r"\\section\{([^}]+)\}", talk) == TALK_SECTIONS
     assert re.findall(r"\\section\{([^}]+)\}", backup) == ["Backup"]
     sections = re.split(r"\\section\*?\{([^}]+)\}", talk + backup)
@@ -297,15 +298,14 @@ def validate_figure_crops():
     import pypdfium2 as pdfium
     from pypdf import PdfReader
 
-    slides = read(ROOT / "Slides/main_results.tex")
     backup = read(ROOT / "Slides/status_backup.tex")
     outputs = ROOT / "replication/status_output"
     cells = csv_rows(outputs / "cells_pooled.csv")
     model_n, = [int(r["n"]) for r in csv_rows(outputs / "model_statistics.csv") if r["model"] == "M2"]
     assert sum(int(r["n"]) for r in cells) == model_n
     # Read the employment share from the chart itself, independently of its slide caption.
-    own_account = [r for r in csv_rows(outputs / "cells_by_year.csv")
-                   if (r["anio"], r["occupation"], r["formal"]) == ("2025", "4", "0")]
+    cells_2025 = [r for r in csv_rows(outputs / "cells_by_year.csv") if r["anio"] == "2025"]
+    own_account = [r for r in cells_2025 if (r["occupation"], r["formal"]) == ("4", "0")]
     solo_workers = sum(float(r["workers"]) for r in own_account if r["size_id"] == "1")
     solo_percent = 100 * solo_workers / sum(float(r["workers"]) for r in own_account)
     chart = PdfReader(ROOT / "Paper/figures/firm_size_by_status_formality_2025_en.pdf")
@@ -315,33 +315,45 @@ def validate_figure_crops():
     labels = csv_rows(ROOT / "replication/employment_status_labels.csv")
     charts = (("status_size_no_formality.pdf", None), ("m2_coefficients_formal.pdf", "1"),
               ("m2_coefficients_informal.pdf", "0"))
-    focused = re.findall(r"\\includegraphics\[viewport=([^,]+),clip\]\{(m2_coefficients_\w+\.pdf)\}", slides)
-    assert [filename for _, filename in focused] == [charts[1][0], charts[2][0]] * 2
-    assert r"\textbf{Formal} & \textbf{Informal}" in slides
-    selected = [label for label in labels if label["code"] in ("1", "4")]
+    for period, sample in (("pooled", cells), ("2025", cells_2025)):
+        with pdfium.PdfDocument(ROOT / f"Slides/generated/status_gradient_{period}.pdf") as document:
+            page = document[0]
+            words = page.get_textpage()
+
+            def label_position(label):
+                match = words.search(label, match_case=True)
+                start, _ = match.get_next()
+                assert match.get_next() is None, label
+                left, bottom, _, _ = words.get_charbox(start)
+                return left, bottom
+
+            mid_x = (label_position("Formal")[0] + label_position("Informal")[0]) / 2
+            mid_y = (label_position("Private-sector")[1] + label_position("Own-account")[1]) / 2
+            for code, bottom, top in (("1", mid_y, page.get_height()), ("4", 0, mid_y)):
+                for formal, left, right in (("1", 0, mid_x), ("0", mid_x, page.get_width())):
+                    n = sum(int(r["n"]) for r in sample if (r["occupation"], r["formal"]) == (code, formal))
+                    panel = words.get_text_bounded(left, bottom, right, top)
+                    assert re.findall(r"N = [\d,]+", panel) == [f"N = {n:,}"], (period, code, formal)
+            text = words.get_text_bounded()
+            assert "Hourly earnings gap (log points, 101+ = 0)" in text and "Firm size (workers)" in text
+            for tick in ("Solo", "2–3", "4–5", "6–10", "11–19", "20–30", "31–50", "51–100"):
+                assert text.count(tick) == 2, (period, tick)
     for filename, formal in charts:
         crops = re.findall(r"\\coefficientpanels\{([^}]+)\}\{" + re.escape(filename) + r"\}", backup)
         assert len(crops) == 2, filename
         with pdfium.PdfDocument(ROOT / "Paper/figures" / filename) as document:
             page = document[0]
             words = page.get_textpage()
-            regions = []
             for crop, group_labels in zip(crops, (labels[:4], labels[4:]), strict=True):
                 left, bottom, right, top = [float(v.removesuffix("bp")) for v in crop.split()]
-                regions.append(((left, bottom, page.get_width() - right, page.get_height() - top), group_labels))
-            if formal is not None:
-                viewports = [bounds for bounds, file in focused if file == filename]
-                for bounds, label in zip(viewports, selected, strict=True):
-                    regions.append((tuple(float(v.removesuffix("bp")) for v in bounds.split()), [label]))
-            for bounds, group_labels in regions:
-                text = words.get_text_bounded(*bounds)
+                text = words.get_text_bounded(left, bottom, page.get_width() - right, page.get_height() - top)
                 for tick in ("Solo", "2–3", "4–5", "6–10", "11–19", "20–30", "31–50", "51–100", "101+", "(N ="):
                     assert text.count(tick) == len(group_labels), (filename, tick)
                 for label in group_labels:
                     n = sum(int(r["n"]) for r in cells if r["occupation"] == label["code"]
                             and (formal is None or r["formal"] == formal))
                     assert f"{label['en']} (N = {n:,})" in text, (filename, label)
-    print(f"PASS: the four main panels and all {len(charts) * len(labels)} backup panels contain their counts and size labels.")
+    print(f"PASS: both four-panel matrices and all {len(charts) * len(labels)} backup panels contain their counts and size labels.")
 
 
 def render():
