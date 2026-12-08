@@ -22,7 +22,7 @@ contributors and zero for noncontributors. With industry-year fixed effects
 %All stages in this sequence use the same 5,426,314 complete observations and GEIH expansion weights. This sequence describes how the size coefficients change after accounting for observed differences between workers and industries. Even after adding \(F\), the model constrains each size coefficient \(\beta_g\) to be the same for formal and informal workers.
 
 %We next retain this common-premium restriction while adding geographic controls and status in employment. First, we add region-year fixed effects to Equation~(\ref{eq:common-premium}). We then replace the separate
-%industry-year and region-year effects with industry-region-year fixed effects, before adding status-in-employment fixed effects.
+%industry-year and region-year effects with industry-region-year fixed effects, before adding fixed effects for status in employment.
 Let \(o(i)\) denote worker \(i\)'s status in employment. We add a fixed effect
 \(\rho_{o(i)}\) for that status and replace the industry-year effects with
 industry-region-year fixed effects \(\lambda_{s(i)\times d(i)\times t(i)}\).
@@ -47,7 +47,7 @@ log-wage gap within the 101+ category.
   + X_i'\gamma + \rho_{o(i)} + \lambda_{s(i)\times d(i)\times t(i)}
   + \varepsilon_i.
 \end{equation}
-%The size coefficients compare firm-size categories within industry-region-year cells, separately by formality and conditional on the included worker controls and status-in-employment fixed effects. Controlling for status in employment is relevant because solo work and employment in larger firms differ substantially in the prevalence of own-account and wage employment. %These controls describe conditional comparisons, rather than identifying the total effect of moving from own-account work to a salaried job.
+%The size coefficients compare firm-size categories within industry-region-year cells, separately by formality and conditional on the included worker controls and fixed effects for status in employment. Controlling for status in employment is relevant because solo work and employment in larger firms differ substantially in the prevalence of own-account and wage employment. %These controls describe conditional comparisons, rather than identifying the total effect of moving from own-account work to a salaried job.
 
 
 %For an origin size \(g\) and a destination size \(h\), let
@@ -60,11 +60,9 @@ log-wage gap within the 101+ category.
 %  \Delta^{I\to F}_{g} &= \phi+\theta_g. \nonumber
 %\end{align}
 
-M0 applies the same size coefficients to all employment categories within each
-formality group. We next estimate a single regression on workers from all seven
-employment categories, pooling formal and informal workers without a pension
-contribution control. The indicator \(O_{ik}=\mathbf{1}\{o(i)=k\}\) identifies
-workers in employment category \(k\). We include six status indicators, taking private-sector
+In M0, size coefficients vary by formality and are common across categories of status in employment. We next estimate a single regression for all seven categories,
+pooling formal and informal workers without a pension
+contribution control. The indicator \(O_{ik}=\mathbf{1}\{o(i)=k\}\) equals one when worker \(i\)'s status in employment is \(k\). We include six status indicators, taking private-sector
 employees (\(k_0\)) as the reference, and interact all seven status indicators
 with the eight firm-size indicators below 101+.
 \begin{equation}\label{eq:status-size-no-formality}
@@ -93,7 +91,7 @@ M0 and M1 relax different restrictions and are not nested.
 
 Model M2 interacts firm size, status in employment,
 and formality in a single regression. Writing \(\alpha_k\) for the intercept
-in employment category \(k\), we allow each size coefficient to vary by formality.
+for category \(k\), we allow each size coefficient to vary by formality.
 As in Equation~(\ref{eq:main}), \(F_i=1\) for pension contributors and
 \(F_i=0\) for noncontributors.
 \begin{equation}\label{eq:status-size-formality}
@@ -104,7 +102,7 @@ As in Equation~(\ref{eq:main}), \(F_i=1\) for pension contributors and
     &+ X_i'\gamma + \lambda_{s(i)\times d(i)\times t(i)} + \varepsilon_i.
   \end{aligned}
 \end{equation}
-Within employment category \(k\), the log hourly income gap between size \(g\)
+For workers with status in employment \(k\), the log hourly income gap between size \(g\)
 and 101+ is \(\beta_{gk}\) for informal workers and
 \(\beta_{gk}+\theta_{gk}\) for formal workers. Thus \(\theta_{gk}\) is the
 formal-minus-informal difference in size gaps for that category. We set
@@ -113,7 +111,7 @@ gap in log hourly income in 101+ firms within category \(k\).
 
 M2 contains both M0 and M1 as restricted cases. We fit each specification
 separately to the full sample using GEIH expansion weights. Within each
-regression, all seven employment categories share the coefficients on worker
+regression, the seven categories share the coefficients on worker
 characteristics and the industry-region-year fixed effects. These fixed effects
 absorb the common intercept in estimation. Dropping 142 singleton observations
 from industry-region-year cells leaves 5,426,172 observations in each model.
@@ -122,7 +120,7 @@ For Equations~(\ref{eq:status-size-no-formality}) and~(\ref{eq:status-size}),
 we code the status and size terms as indicators for status-by-size cells, with
 private-sector employees in 101+ units as the reference.
 We estimate Equation~(\ref{eq:status-size-formality}) using one indicator
-for each observed combination of employment category \(o\), size \(g\), and
+for each observed combination of status in employment \(o\), size \(g\), and
 formality \(F_i=f\). The corresponding cell coefficient is
 \(a_{o,g,f}=\alpha_o+\phi_o f+\beta_{go}+\theta_{go}f\). We normalize the
 coefficient for formal private-sector employees in 101+ firms to zero.
@@ -168,7 +166,7 @@ We first let the common size gradient in Equation~(\ref{eq:common-premium-geogra
 vary by survey year. Write \(p(i)\) for the time period of observation \(i\)
 and \(\mathcal P\) for the set of periods.
 The size coefficients vary by period but are common to formal and informal
-workers in all seven employment categories. The coefficients on worker
+workers in all seven categories of status in employment. The coefficients on worker
 characteristics, pension contributions, and status in employment are common
 across periods.
 \begin{equation}\label{eq:common-time}
@@ -191,8 +189,8 @@ Equation~(\ref{eq:status-size-no-formality}) vary by survey year. Let
 \(\mathcal T\) denote the sample years and \(g(i)\) worker \(i\)'s reported
 size category. In one regression, we estimate an intercept \(b_{o,g,\tau}\)
 for each observed combination of status, size, and year. Pension contributors
-and noncontributors enter together, without a formality control. All employment
-categories share the coefficients on worker characteristics within each year.
+and noncontributors enter together, without a formality control. The coefficients on worker characteristics are common across
+categories of status in employment within each year.
 \begin{equation}\label{eq:status-size-year}
   \ln(w_i) =
   \sum_{\tau\in\mathcal T}\mathbf{1}\{t(i)=\tau\}
@@ -213,8 +211,8 @@ Finally, we split each status--size--year cell by formality. The intercept
   +\lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i.
 \end{equation}
 We report the 2025 contrasts \(a_{o,g,f,2025}-a_{o,g_0,f,2025}\).
-The comparison holds both employment category and formality fixed.
-For each of the two employment-specific models, the covariance comes from
+The comparison holds status in employment and formality fixed.
+For each model, the covariance comes from
 its joint fit over all 17 survey years, with scores summed within 559
 activity--region clusters. In 2025, 341,056 observations contribute to 539
 of those clusters. We report a 2025 gap when both the size group and its
@@ -229,7 +227,7 @@ counts. To obtain an approximate elasticity, we assign sizes of 1, 2.5,
 4.5, 8, 15, 25, 40.5, 75.5, and 150 to the nine firm-size categories in
 their stated order. Let \(\widetilde{Size}_i\) denote this assigned size.
 For comparison with the literature, we retain M0's restriction of common
-size coefficients across employment categories and replace the size
+size coefficients across categories of status in employment and replace the size
 indicators with its logarithm and an interaction with formality. Write \(\eta\) for the informal elasticity and \(\kappa\) for
 the formal-minus-informal elasticity difference. The model is
 \begin{equation}\label{eq:preferred-elasticity}
@@ -307,8 +305,8 @@ workers, with \(D_{ig}^c=D_{ig}\). Reallocation to 101+ employment sets
 already at the destination retain their observed assignments.
 
 Let \(\widehat{\ell}_i\) be worker \(i\)'s fitted log hourly income, including the
-fixed effects, at the observed employment category, size, and formality. Under assignment \(c\),
-worker \(i\) has employment category \(o^c(i)\), firm size \(g^c(i)\), and
+fixed effects, given the worker's observed status in employment, firm size, and formality. Under assignment \(c\),
+worker \(i\) has status in employment \(o^c(i)\), firm size \(g^c(i)\), and
 formality \(F_i^c\). Under M2, counterfactual fitted log hourly income is
 \begin{equation}\label{eq:income-counterfactual-prediction}
   \widehat{\ell}_i^c =
@@ -328,7 +326,7 @@ cancels from the income ratio.}
        {\sum_{i\in\mathcal I_{2025}}a_i h_i
         \exp(\widehat{\ell}_i)}-1\right].
 \end{equation}
-For the occupational reassignment, the interval for \(G_c\) uses the delta
+For the move from own-account work to private employment, the interval for \(G_c\) uses the delta
 method and the full industry-region clustered covariance of the M2 cell
 intercepts, conditional on baseline earnings, hours, weights, and assignments.
 %This percentage change weights each individual's percentage change by that individual's share of baseline income, including survey weights and hours. It is not the average percentage wage change across workers. The target-group calculation restricts both sums to workers initially in the relevant formality group, including those already at the destination. Restricting both sums to workers whose size or formality changes gives the result for reassigned workers. Because the workers and their weights remain the same before and after reassignment, this is also the percentage change in their mean predicted weekly income.

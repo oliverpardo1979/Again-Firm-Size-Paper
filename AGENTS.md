@@ -10,3 +10,10 @@ visible section titles. Put the individual slide's question or finding in its
 subtitle. Use bullet points on text-only slides. Compile the PDF and check
 the contents links and section titles before delivering it.
 See [Slides/README.md](Slides/README.md) for the build and timing.
+
+# Terminology
+
+In the English manuscript and slides, call the GEIH variable *status in
+employment* (*posición ocupacional*). Write *categories of status in employment*
+when referring to its seven values. Use *formality* for the separate distinction
+based on pension contributions.

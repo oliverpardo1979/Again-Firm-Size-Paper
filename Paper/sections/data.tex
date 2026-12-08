@@ -3,14 +3,14 @@
 
 The empirical analysis uses microdata from the Gran Encuesta Integrada de Hogares (GEIH), Colombia's nationally representative labor force survey produced by the National Administrative Department of Statistics (DANE). Our sample covers 2008--2019 and 2021--2025. We exclude 2020 because of pandemic-related data limitations \citep{DANE2020GEIH}. The data combine separate annual samples rather than following the same workers over time.
 
-The sample covers employed workers aged 15--120 in seven employment categories. We require positive observed income from the main job, valid weekly hours in that job, and complete information on the regression variables.\footnote{Before the other sample restrictions, the unweighted share of employed respondents aged 15--120 in these seven categories with missing or nonpositive main-job income is 13.2 percent in 2017, 5.8 percent in 2019, and 1.5 percent in 2025. Among those respondents, all four main-job income components are missing for 88.0, 68.7, and 45.5 percent, respectively.} It contains 5,426,314 observations and covers all twelve months of each included year.
+The GEIH records each worker's status in employment (\emph{posición ocupacional}) in the main job. We retain seven categories, including private-sector employees and own-account workers (Appendix Table~\ref{tab:status-cells}). We exclude unpaid family workers and unpaid workers in businesses of other households, even when they report positive main-job income.
+
+Within these categories, we include workers aged 15--120 with positive observed income from the main job, valid weekly hours in that job, and complete information on the regression variables.\footnote{Before the other sample restrictions, the unweighted share of employed respondents aged 15--120 in these seven categories with missing or nonpositive main-job income is 13.2 percent in 2017, 5.8 percent in 2019, and 1.5 percent in 2025. Among those respondents, all four main-job income components are missing for 88.0, 68.7, and 45.5 percent, respectively.} The sample contains 5,426,314 observations and covers all twelve months of each included year.
 
 We map each year's economic activity codes to a common set of 17 categories.
 Throughout the paper, a \emph{region} is one of Colombia's 32 departments or
 Bogot\'a, the Capital District. Departments are the level of government between
 the national government and municipalities.
-
-We exclude unpaid family workers and unpaid workers in businesses of other households, even when they report positive income from the main job. Appendix Table~\ref{tab:status-cells} lists the seven employment categories in the analysis.
 
 We construct monthly labor income from reported main-job cash earnings, food and housing payments in kind, and earnings from self-employment or business ownership. Income from a second job is excluded. We multiply monthly income by \(12/52\), divide by weekly hours in the main job, and use the year-end consumer price index to express hourly labor income in 2025 Colombian pesos.
 
@@ -28,5 +28,5 @@ This change in instructions may affect the composition of the 101+ reference gro
 
 We exclude workers who report already receiving a pension. Among the remaining workers, we classify pension contributors as formal and noncontributors as informal. This worker-level measure follows the social-protection approach used in Latin America \citep{WorldBankLACInformality2026}.
 
-%We recode status in employment so that each code denotes the same employment relationship across survey questionnaires \citep{DANE2025GEIHQuestionnaire}.
+%We recode status in employment so that the categories match across survey questionnaires \citep{DANE2025GEIHQuestionnaire}.
 

@@ -10,7 +10,7 @@ contains the conclusions and can stay on screen for questions.
 | 1–2 | Title and contents | ½ min |
 | 3–4 | Motivation and preview of results | 2½ min |
 | 5–8 | Data, the GEIH sample, employment shares, and observed hourly earnings | 3 min |
-| 9–25 | Common, annual, formality-specific and employment-specific gradients, with each equation slide followed by its estimates | 18 min |
+| 9–25 | Common and annual gradients, and gradients by formality and status in employment, with each equation slide followed by its estimates | 18 min |
 | 26–28 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
 | 29 | Conclusions | 1 min |
 
@@ -27,16 +27,16 @@ also includes the full controls.
 
 Data uses the paper's table of employment shares and mean hourly earnings by
 firm size in 2008 and 2025, its figure of hourly earnings by size and formality,
-and its 2025 heatmap of firm size by employment category and formality.
+and its 2025 heatmap of firm size by status in employment and formality.
 These estimates use GEIH expansion weights and express hourly income in 2025
 Colombian pesos. The common-gradient table and annual figure come first,
 followed by the formality figure. The next figure shows the size coefficients
-by employment category before adjusting for pension contributions. The following
+by status in employment before adjusting for pension contributions. The following
 two give the formal and informal estimates from M2. Each figure spans two slides. The first slide shows
 private employees, government employees, domestic workers, and own-account
 workers. The second shows employers, day laborers, and other workers.
 
-The 2025 employment-category figure pools pension contributors and
+The 2025 figure by status in employment pools pension contributors and
 noncontributors in one year-by-status-by-size regression. The adjacent
 four-way figure separates them. The appendix table places the two models'
 2025 estimates and pointwise 95% intervals side by side.
@@ -62,8 +62,7 @@ cp build/presentacion_javeriana.pdf Slides/presentacion_javeriana.pdf
 ```
 
 The optional appendix includes all figures and tables from the current paper,
-including the formal and informal coefficients for all seven employment
-categories. To append it in Overleaf, uncomment the definition of
+including the formal and informal coefficients for all seven categories of status in employment. To append it in Overleaf, uncomment the definition of
 `\showpaperappendix` near the end of `presentacion_javeriana.tex`. From the
 command line, compile a separate copy with:
 
