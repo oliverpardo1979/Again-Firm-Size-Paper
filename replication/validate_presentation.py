@@ -70,14 +70,13 @@ def validate_primary_sources(data, talk, backup, results, paper, manifest):
                 projected = projected.replace(year, period)
         assert body == projected, label
 
-    # The main deck uses the same table bodies as the numbered paper appendix.
+    # These tables use the same bodies as the numbered paper appendix.
     tables = {t["label"]: t for t in manifest["tables"]}
     for section, alias, label in (
         (data, "descriptive_firm_size", "tab:descriptive-core-size-2008-2025"),
         (results, "common_geography", "tab:firm-size-local-geography-robustness"),
         (results, "preferred_elasticities", "tab:preferred-elasticities"),
         (results, "solo_by_status", "tab:status-premiums"),
-        (results, "reallocation_2025", "tab:income-counterfactuals-2025"),
     ):
         assert re.search(r"\\resulttable(?:\[[^\]]*\])?\{" + alias + r"\}", section), alias
         first_part = output / f"table_{tables[label]['number']:02d}_1.tex"
@@ -208,35 +207,44 @@ def validate_scenarios(results, income_table, reallocation_item):
     population = sum(float(r["workers"]) for r in origins)
     assert f"{population / 1e6:.2f} million workers" in results
     productivity = 22.2  # OECD 2024 GDP per hour, US = 100.
-    for move_size, formalize in ((True, False), (False, True), (True, True)):
-        new_income = moved_workers = moved_baseline = moved_income = 0.0
+    # The fifth calculation is the size-only comparison in the text below the table.
+    assignments = (
+        ("Informal to formal, same size", None, False, True),
+        ("Formal to formal 101+", 1, True, False),
+        ("Informal to informal 101+", 0, True, False),
+        ("All workers to formal 101+", None, True, True),
+        (None, None, True, False),
+    )
+    expected_rows = []
+    for assignment, eligible_formality, move_size, formalize in assignments:
+        income_change = moved_workers = moved_baseline = 0.0
         for r in origins:
+            current_formality = int(r["formal"])
+            if eligible_formality is not None and current_formality != eligible_formality:
+                continue
             size = 9 if move_size else int(r["size_id"])
-            formal = 1 if formalize else int(r["formal"])
+            formal = 1 if formalize else current_formality
             dest = f"o{r['occupation']}_g{size:02d}_f{formal}"
+            if dest == r["origin"]:
+                continue
             old = float(r["predicted_income"])
-            new = old * math.exp(coefficients[dest] - coefficients[r["origin"]])
-            new_income += new
-            if dest != r["origin"]:
-                moved_workers += float(r["workers"])
-                moved_baseline += old
-                moved_income += new
-        ratio = new_income / baseline
-        gain = 100 * (ratio - 1)
-        if move_size:
+            income_change += old * math.expm1(coefficients[dest] - coefficients[r["origin"]])
+            moved_workers += float(r["workers"])
+            moved_baseline += old
+        gain = 100 * income_change / baseline
+        if assignment is not None:
+            expected_rows.append((assignment, f"{moved_workers / 1e6:.2f}",
+                                  f"{100 * income_change / moved_baseline:.1f}", f"{gain:.1f}"))
+        if move_size and eligible_formality is None:
             assert f"{gain:.1f}\\%" in results
-            level = productivity * ratio
+            level = productivity * (1 + income_change / baseline)
             assert f"{level:.1f}\\% of the US level" in results
-        if formalize:
-            assignment = "All workers to formal 101+ (M2)" if move_size else "Informal to formal, same size"
-            row, = [line for line in income_table.splitlines() if line.startswith(assignment + " &")]
-            values = re.findall(r"&\s*([\d.]+)", row)
-            assert values == [f"{moved_workers / 1e6:.2f}", f"{100 * (moved_income / moved_baseline - 1):.1f}",
-                              f"{gain:.1f}"], assignment
         if move_size and formalize:
             assert f"{100*(100-level)/(100-productivity):.0f}\\% of the productivity gap" in results
             assert f"{{{gain:.0f}\\%}}" in reallocation_item
             assert f"{{{level:.0f}\\% of the US level}}" in reallocation_item
+    rows = re.findall(r"^([^&\n]+) & ([\d.]+) & ([\d.]+) & ([\d.]+) \\\\$", income_table, re.M)
+    assert rows == expected_rows, (rows, expected_rows)
 
 
 def validate():

@@ -187,11 +187,34 @@ def longtable_parts(block):
 
 
 def export_income_table():
-    """The two size-only moves have disjoint origins and the same income denominator."""
+    """Project the four pooled-M2 assignments and the size-only comparison."""
     path = ROOT / "replication/status_output/income_scenarios.csv"
     with path.open(encoding="utf-8", newline="") as stream:
-        gains = {r["scenario"]: float(r["gain_pct"]) for r in csv.DictReader(stream)
-                 if r["support"] == "unrestricted" and r["method"] == "predicted"}
+        scenarios = {r["scenario"]: r for r in csv.DictReader(stream)
+                     if r["support"] == "unrestricted" and r["method"] == "predicted"}
+    assignments = (
+        ("formalize_same_size", "Informal to formal, same size"),
+        ("formal_to_101", "Formal to formal 101+"),
+        ("informal_to_101", "Informal to informal 101+"),
+        ("combined_formal_101", "All workers to formal 101+"),
+    )
+    lines = [
+        r"\begin{tabular}{@{}lrrr@{}}", r"\toprule",
+        r" & & \multicolumn{2}{c}{Mean weekly income gain (\%)} \\",
+        r"\cmidrule(l){3-4}",
+        r"Assignment & \shortstack[r]{Workers reassigned\\(millions)} & Reassigned workers & All workers \\",
+        r"\midrule",
+    ]
+    for key, label in assignments:
+        row = scenarios[key]
+        if key == "combined_formal_101":
+            lines.append(r"\midrule")
+        lines.append(f"{label} & {float(row['moved_workers']) / 1e6:.2f} & "
+                     f"{float(row['mover_gain_pct']):.1f} & {float(row['gain_pct']):.1f}" + r" \\")
+    lines.extend([r"\bottomrule", r"\end{tabular}"])
+    (OUT / "reallocation_2025.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    gains = {key: float(row["gain_pct"]) for key, row in scenarios.items()}
     size_only = gains["formal_to_101"] + gains["informal_to_101"]
     lines = [r"\begin{tabular}{@{}lr@{}}", r"\toprule", r"Assignment & Change \\",
              r"\midrule",
@@ -232,7 +255,6 @@ def main():
         "tab:firm-size-wage-premium-regressions": "sequential_controls.tex",
         "tab:firm-size-local-geography-robustness": "common_geography.tex",
         "tab:preferred-elasticities": "preferred_elasticities.tex",
-        "tab:income-counterfactuals-2025": "reallocation_2025.tex",
     }
     expected_files = set()
 

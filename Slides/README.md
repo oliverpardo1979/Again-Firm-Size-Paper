@@ -47,11 +47,13 @@ with and without a formality interaction, and the 2025 figure for categories
 with sufficient observations. The optional paper appendix also tabulates the
 2025 estimates and their pointwise 95% intervals.
 
-The reallocation slide presents the paper's full 2025 scenario table. The
-19.7% size-only comparison below it combines the formal-to-formal 101+
-and informal-to-informal 101+ assignments. These groups are disjoint and both
-gains use the same baseline income for all workers. The joint assignment to
-formal 101+ jobs comes directly from its own scenario. The OECD comparison
+The reallocation slide presents four pooled M2 assignments for 2025. Informal
+workers take formal jobs at their current firm size, formal workers move to
+formal 101+ jobs, informal workers move to informal 101+ jobs, or everyone
+works formally in a 101+ firm. Each assignment preserves status in employment.
+The 19.7% size-only comparison below the table combines the unrounded gains
+in rows two and three, which share the same all-worker income baseline. The
+optional paper appendix contains the full scenario table. The OECD comparison
 uses GDP per hour at purchasing power parity in 2024 and assumes that output
 per hour would rise in proportion to predicted labor income.
 
