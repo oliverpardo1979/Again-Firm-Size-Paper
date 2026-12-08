@@ -59,20 +59,26 @@ log-wage gap within the 101+ category.
 %  \Delta^{I\to F}_{g} &= \phi+\theta_g. \nonumber
 %\end{align}
 
-M0 permits different size profiles by formality but constrains each profile
-to be common across status-in-employment categories. We relax this restriction
-in two steps. Let \(g(i)\) denote worker \(i\)'s size category.
-Model M1 includes a separate size profile for each status in employment
-and a status-specific formal-informal level difference:
-\begin{equation}\label{eq:status-size}
-  \ln(w_{iosdt}) = a_{o,g(i)}+\phi_o F_i+X_i'\gamma
-  +\lambda_{s\times d\times t}+\varepsilon_{iosdt}.
+M0 applies the same size coefficients to all employment categories within each
+formality group. We next estimate one firm-size gradient for each of the seven
+employment categories in a single regression. We pool formal and informal workers
+without adjusting for pension contributions. Within category \(o\), \(\alpha_o\) is
+the intercept for the 101+ group and \(\beta_{go}\) is the difference in log hourly
+labor income between workers at size \(g\) and that reference group
+(\(\beta_{g_0,o}=0\)).
+\begin{equation}\label{eq:status-size-no-formality}
+  \ln(w_{iosdt}) = \alpha_o + \sum_{g\ne g_0}\beta_{go}D_{ig}
+  + X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
 \end{equation}
-Thus, M1 compares sizes within the same employment relationship but imposes
-the same size contrasts for its formal and informal workers. For the comparison
-without a formality control, we estimate Equation~(\ref{eq:status-size}) with
-\(\phi_o=0\) for every employment category. M0 and M1
-relax different restrictions and are not nested.
+
+Model M1 adds \(\phi_o F_i\) to Equation~(\ref{eq:status-size-no-formality}).
+This allows pension contributors and noncontributors in the same employment
+category to have different earnings levels while sharing the same size gradient.
+\begin{equation}\label{eq:status-size}
+  \ln(w_{iosdt}) = \alpha_o + \sum_{g\ne g_0}\beta_{go}D_{ig}
+  + \phi_o F_i + X_i'\gamma + \lambda_{s\times d\times t} + \varepsilon_{iosdt}.
+\end{equation}
+M0 and M1 relax different restrictions and are not nested.
 
 Our most flexible specification, M2, interacts firm size, status in employment,
 and formality in a single regression. We sum over the seven employment categories,
@@ -118,9 +124,8 @@ A value of \(-20\) means that conditional hourly earnings in size \(g\)
 are 20 percent below those in the group's 101+ category. These ratios use
 exponentiated conditional mean log incomes.
 
-Standard errors are clustered by industry for Equation~(\ref{eq:common-premium})
-and by industry-region for Equations~(\ref{eq:common-premium-geography})
-and models M0--M2.
+We cluster standard errors by industry for Equation~(\ref{eq:common-premium})
+and by industry-region cell for Equations~(\ref{eq:common-premium-geography})--(\ref{eq:status-size-formality}).
 Table~\ref{tab:firm-size-local-geography-robustness} uses industry-region
 clustering in all five columns. Its first column reports the same unadjusted
 coefficients as column (1) of Table~\ref{tab:firm-size-wage-premium-regressions}.
@@ -130,7 +135,8 @@ The appendix details the alternative clustering procedures.
 \subsection{Changes over Time}
 
 We extend M2 by allowing its cell intercepts and worker-control coefficients
-to vary by year. Let \(\mathcal T\) denote the sample years.
+to vary by year. Let \(\mathcal T\) denote the sample years and \(g(i)\) the
+firm-size category reported by worker \(i\).
 \begin{equation}\label{eq:preferred-dynamics}
   \ln(w_{iosdt}) =
   \sum_{\tau\in\mathcal T}\mathbf{1}\{t=\tau\}

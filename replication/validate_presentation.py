@@ -89,7 +89,7 @@ def validate_primary_sources(data, methodology, results, paper, manifest):
                 "{" + figures["fig:m2-coefficients-informal"] + "}", "{reallocation_2025}",
                 r"\section{Conclusions}"]
     positions = [results.index(marker) for marker in evidence]
-    assert positions == sorted(positions), "Results must follow the three equations before reallocation."
+    assert positions == sorted(positions), "Results must follow the methodology equations before reallocation."
 
 
 def validate_wages(results):
@@ -224,7 +224,7 @@ def validate():
     frame_count = talk.count(r"\begin{frame}")
     print(f"PASS: {frame_count} talk slides, contents, {len(TALK_SECTIONS)} section titles, and bullets on text-only slides.")
     print(f"PASS: {len(manifest['figures'])} current paper figures and {len(manifest['tables'])} tables.")
-    print("PASS: three manuscript equations, main tables and figures, GEIH estimates, literature benchmarks, and M2 reallocation arithmetic.")
+    print(f"PASS: {len(TALK_EQUATIONS)} manuscript equations, main tables and figures, GEIH estimates, literature benchmarks, and M2 reallocation arithmetic.")
 
 
 def validate_figure_crops():

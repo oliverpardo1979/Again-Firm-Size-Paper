@@ -16,6 +16,7 @@ SOURCES = {}
 TALK_EQUATIONS = {
     "eq:common-premium-geography": "equation_common",
     "eq:main": "equation_formality",
+    "eq:status-size-no-formality": "equation_status_no_formality",
     "eq:status-size-formality": "equation_status_formality",
 }
 

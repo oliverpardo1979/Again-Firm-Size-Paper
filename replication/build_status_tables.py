@@ -82,7 +82,7 @@ def profile_values(occupation, reference, size):
 
 
 notes = (r"Percentage gaps in hourly labor income relative to 101+ within each employment category. "
-         r"The first two columns pool formal and informal workers. M1 adds a category-specific pension contribution control "
+         r"The first column pools formal and informal workers in Equation~(\ref{eq:status-size-no-formality}). M1 adds a category-specific pension contribution control "
          r"as in Equation~(\ref{eq:status-size}). M2 estimates separate gaps by formality in Equation~(\ref{eq:status-size-formality}). "
          f"All use {sample_n:,} observations, GEIH expansion weights, worker controls, and industry-region-year fixed effects. "
          r"Standard errors are clustered by industry-region. "

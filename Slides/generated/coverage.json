@@ -67,7 +67,7 @@
       "number": 10,
       "label": "tab:status-premiums",
       "source": "Paper/sections/status_premiums_table.tex",
-      "sha256": "53e3518480cc75e22c3ab24f8df48c0ce1a01a9254b0b80a437180a966301bb5",
+      "sha256": "c2432a558350c91f0f0b2381628c8e5400624a537592441128e3b944cf554800",
       "parts": 2
     },
     {
@@ -116,7 +116,7 @@
       "number": 17,
       "label": "tab:status-profiles-101",
       "source": "Paper/sections/status_profiles_101_table.tex",
-      "sha256": "be5f085a333c9d864d44854b84e3ee3e91ad4e3938e833a92d6cc31b08bcc05b",
+      "sha256": "e0dd3499202ca8b1c7b689356eb96973a15541fb45ebb91c258d41e16964baa6",
       "parts": 7
     },
     {

@@ -1,6 +1,6 @@
 # Academic presentation
 
-The English presentation has 26 slides, including the title and contents. Open
+The English presentation has 27 slides, including the title and contents. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
 In Overleaf, compile the root file `presentacion_javeriana.tex`. The final slide
 contains the conclusions and can stay on screen for questions.
@@ -10,11 +10,11 @@ contains the conclusions and can stay on screen for questions.
 | 1–2 | Title and contents | ½ min |
 | 3–4 | Motivation and preview of results | 2½ min |
 | 5–8 | Data, the GEIH sample, employment shares, and observed hourly earnings | 3 min |
-| 9–11 | Three wage equations from the manuscript | 3½ min |
-| 12–15 | Common and formality-specific gradients and literature comparisons | 4 min |
-| 16–22 | The solo earnings gap and the size coefficients for all seven employment categories, first pooling formal and informal workers and then separating them | 5½ min |
-| 23–25 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
-| 26 | Conclusions | 1 min |
+| 9–12 | Four wage equations with one, two, seven, and fourteen firm-size gradients | 4 min |
+| 13–16 | Common and formality-specific gradients and literature comparisons | 4 min |
+| 17–23 | The solo earnings gap and the size coefficients for all seven employment categories, first pooling formal and informal workers and then separating them | 5½ min |
+| 24–26 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
+| 27 | Conclusions | 1 min |
 
 The contents slide links to the six main sections. Each substantive slide
 uses the section name as its title, with the specific question or finding
@@ -70,7 +70,7 @@ latexmk -pdf -usepretex -pretex='\def\showpaperappendix{1}' -jobname=presentacio
 ```
 
 The exporter reads the current manuscript, its compiled labels and the saved
-income results. For the three displayed equations, it copies the mathematical
+income results. For the displayed equations, it copies the mathematical
 expressions directly from the manuscript. The validator checks the projected
 figure crops, their survey counts and the PDF contents links when run with
 `--render`. All TeX inputs needed by Overleaf are committed. The older

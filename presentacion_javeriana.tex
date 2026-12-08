@@ -198,6 +198,17 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{\insertsectionhead}{Seven firm-size gradients by status in employment \hfill Equation~(\paperref{eq:status-size-no-formality})}
+  \[
+    \input{Slides/generated/equation_status_no_formality}
+  \]
+  \begin{itemize}\setlength\itemsep{.5em}
+    \item One regression pools formal and informal workers without adjusting for pension contributions.
+    \item Figure~\paperref{fig:status-size-no-formality} plots \(\beta_{go}\), the log hourly earnings gap between size \(g\) and \idea{101+} within employment category \(o\).
+    \item The first column of Table~\paperref{tab:status-premiums} uses this equation. The second (M1) adds \(\phi_o F_i\), allowing earnings levels to differ by formality within each category.
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{\insertsectionhead}{Fourteen gradients: by status in employment and formality \hfill Equation~(\paperref{eq:status-size-formality})}
   {\small
   \[
@@ -208,10 +219,9 @@
     \item Within category \(k\), the log earnings gap between size \(g\) and 101+ is
       \(\beta_{gk}\) for informal workers (\(F_i=0\)) and
       \(\beta_{gk}+\theta_{gk}\) for formal workers (\(F_i=1\)).
-    \item Setting \(\theta_{gk}=0\) gives one gradient per employment category (M1).
-      The first column of Table~\paperref{tab:status-premiums} also sets \(\phi_k=0\).
+    \item Setting \(\theta_{gk}=0\) for every size and employment category gives M1, Equation~(\paperref{eq:status-size}).
   \end{itemize}
-  \note{The three equations use GEIH expansion weights. Inference clusters standard errors by economic activity and region.}
+  \note{The regressions use GEIH expansion weights. Standard errors are clustered by economic activity--region cell.}
 \end{frame}
 
 \input{Slides/main_results}
