@@ -84,7 +84,8 @@ def validate_primary_sources(data, methodology, results, paper, manifest):
     for label in ("fig:income-formality-comparison", "fig:firm-size-by-status-formality-2025"):
         assert "{" + figures[label] + "}" in data, label
     evidence = ["{common_geography}", "{" + figures["fig:preferred-formality-premium"] + "}",
-                "{solo_by_status}", "{" + figures["fig:m2-coefficients-formal"] + "}",
+                "{solo_by_status}", "{" + figures["fig:status-size-no-formality"] + "}",
+                "{" + figures["fig:m2-coefficients-formal"] + "}",
                 "{" + figures["fig:m2-coefficients-informal"] + "}", "{reallocation_2025}",
                 r"\section{Conclusions}"]
     positions = [results.index(marker) for marker in evidence]
@@ -121,6 +122,17 @@ def validate_wages(results):
         assert f"{-gaps[key]:.1f}\\% less" in results
     own_account = [r for r in csv_rows(outputs / "cells_pooled.csv") if r["occupation"] == "4"]
     paper_results = read(ROOT / "Paper/sections/status_results.tex")
+    pooled = {(r["occupation"], r["size"]): r for r in contrasts if r["model"] == "M1_no_formality"}
+    frames = re.findall(r"\\begin\{frame\}.*?\\end\{frame\}", results, re.S)
+    pooled_frames = "\n".join(frame for frame in frames if "{status_size_no_formality.pdf}" in frame)
+    for source, unit, keys in (
+        (paper_results, " percent", (("1", "2-3"), ("1", "51-100"), ("4", "Solo"), ("4", "51-100"))),
+        (pooled_frames, r"\%", (("1", "2-3"), ("1", "51-100"), ("8", "51-100"))),
+    ):
+        for key in keys:
+            assert f"{-float(pooled[key]['premium']):.1f}{unit}" in source
+    day_laborers = pooled["8", "51-100"]
+    assert float(day_laborers["ci_low"]) < 0 < float(day_laborers["ci_high"]) and "interval includes zero" in pooled_frames
     for size in ("Solo", "101+"):
         weights = {r["formal"]: float(r["weight_sum"]) for r in own_account if r["size"] == size}
         pct = 100 * weights["1"] / sum(weights.values())
@@ -235,8 +247,9 @@ def validate_figure_crops():
     row_prefix = r"Own-account[^\n]*\n\s*workers\s+Informal\s+"
     assert re.search(row_prefix + re.escape(f"{solo_percent:.1f}") + r"\b", heatmap)
     labels = csv_rows(ROOT / "replication/employment_status_labels.csv")
-    for group, formal in (("formal", "1"), ("informal", "0")):
-        filename = f"m2_coefficients_{group}.pdf"
+    charts = (("status_size_no_formality.pdf", None), ("m2_coefficients_formal.pdf", "1"),
+              ("m2_coefficients_informal.pdf", "0"))
+    for filename, formal in charts:
         crops = re.findall(r"\\coefficientpanels\{([^}]+)\}\{" + re.escape(filename) + r"\}", slides)
         assert len(crops) == 2, filename
         with pdfium.PdfDocument(ROOT / "Paper/figures" / filename) as document:
@@ -245,11 +258,13 @@ def validate_figure_crops():
             for crop, group_labels in zip(crops, (labels[:4], labels[4:]), strict=True):
                 left, bottom, right, top = [float(v.removesuffix("bp")) for v in crop.split()]
                 text = words.get_text_bounded(left, bottom, page.get_width() - right, page.get_height() - top)
-                assert text.count("Solo") == text.count("101+") == text.count("(N =") == len(group_labels)
+                for tick in ("Solo", "2–3", "4–5", "6–10", "11–19", "20–30", "31–50", "51–100", "101+", "(N ="):
+                    assert text.count(tick) == len(group_labels), (filename, tick)
                 for label in group_labels:
-                    n = sum(int(r["n"]) for r in cells if r["occupation"] == label["code"] and r["formal"] == formal)
+                    n = sum(int(r["n"]) for r in cells if r["occupation"] == label["code"]
+                            and (formal is None or r["formal"] == formal))
                     assert f"{label['en']} (N = {n:,})" in text, (filename, label)
-    print("PASS: all 14 plotted groups, sample counts and endpoint labels are inside the projected crops.")
+    print(f"PASS: all {len(charts) * len(labels)} plotted groups, sample counts and firm-size labels are inside the projected crops.")
 
 
 def render():

@@ -315,61 +315,66 @@
     },
     {
       "number": 10,
+      "label": "fig:status-size-no-formality",
+      "file": "status_size_no_formality.pdf"
+    },
+    {
+      "number": 11,
       "label": "fig:status-formality-premiums",
       "file": "status_formality_premiums_en.png"
     },
     {
-      "number": 11,
+      "number": 12,
       "label": "fig:status-endpoints",
       "file": "status_endpoints_en.png"
     },
     {
-      "number": 12,
+      "number": 13,
       "label": "fig:status-dynamics",
       "file": "status_dynamics_en.png"
     },
     {
-      "number": 13,
+      "number": 14,
       "label": "fig:upper-tail-status-gap",
       "file": "upper_tail_101_200_vs_201_en.pdf"
     },
     {
-      "number": 14,
+      "number": 15,
       "label": "fig:m2-coefficients-formal",
       "file": "m2_coefficients_formal.pdf"
     },
     {
-      "number": 15,
+      "number": 16,
       "label": "fig:m2-coefficients-informal",
       "file": "m2_coefficients_informal.pdf"
     },
     {
-      "number": 16,
+      "number": 17,
       "label": "fig:firm-size-wage-premium",
       "file": "fig57_101_en.png"
     },
     {
-      "number": 17,
+      "number": 18,
       "label": "fig:firm-size-formality-premium",
       "file": "fig74_101_en.png"
     },
     {
-      "number": 18,
+      "number": 19,
       "label": "fig:firm-size-wage-premium-over-time",
       "file": "fig59_101_en.png"
     },
     {
-      "number": 19,
+      "number": 20,
       "label": "fig:adjusted-formality-endpoints",
       "file": "fig76_101_en.png"
     },
     {
-      "number": 20,
+      "number": 21,
       "label": "fig:large-firm-formality-premium-over-time",
       "file": "fig75_101_en.png"
     },
     {
-      "number": 21,
+      "number": 22,
       "label": "fig:polynomial-size-profile",
       "file": "preferred_quadratic_101_en.png"
     }

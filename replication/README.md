@@ -114,13 +114,14 @@ employment category. M2 makes this comparison separately for formal and
 informal workers. Government and employer solo records contribute to estimation and are
 flagged in the reporting code. An occupied 101+ cell is required to estimate a
 within-group gap. The pooled tables require at least 30 observations
-and ten sector-department clusters at both sizes. The two appendix coefficient
-figures show every estimable M2 contrast, with one panel per employment category.
-They flag small cells and solo government employees or employers. Each employment
-category has its own vertical scale in log points, shared by its formal and
-informal panels. The 101+ reference is fixed at zero in each panel.
-Each panel title reports the unweighted number of M2 observations across all
-nine firm sizes for that employment category and formality group. The figures
+and ten sector-department clusters at both sizes. The main-text coefficient figure
+plots the eight size contrasts from `M1_no_formality` for each employment category.
+The two appendix figures show the M2 estimates for formal and informal workers.
+All three flag small cells and solo government employees or employers. Each
+employment category has its own vertical scale in log points. Its two M2
+panels share a scale. The 101+ reference is fixed at zero in each panel.
+Each panel title reports the unweighted number of observations across all nine
+firm sizes for the workers included in that panel. The figures
 use `status_output/contrasts.csv` for estimates and `status_output/cells_pooled.csv`
 for counts.
 Dynamic figures compare

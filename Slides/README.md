@@ -1,6 +1,6 @@
 # Academic presentation
 
-The English presentation has 24 slides, including the title and contents. Open
+The English presentation has 26 slides, including the title and contents. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
 In Overleaf, compile the root file `presentacion_javeriana.tex`. The final slide
 contains the conclusions and can stay on screen for questions.
@@ -12,9 +12,9 @@ contains the conclusions and can stay on screen for questions.
 | 5–8 | Data, the GEIH sample, employment shares, and observed hourly earnings | 3 min |
 | 9–11 | Three wage equations from the manuscript | 3½ min |
 | 12–15 | Common and formality-specific gradients and literature comparisons | 4 min |
-| 16–20 | The solo earnings gap and the formal and informal coefficients for all seven employment categories | 4½ min |
-| 21–23 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
-| 24 | Conclusions | 1 min |
+| 16–22 | The solo earnings gap and the size coefficients for all seven employment categories, first pooling formal and informal workers and then separating them | 5½ min |
+| 23–25 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
+| 26 | Conclusions | 1 min |
 
 The contents slide links to the six main sections. Each substantive slide
 uses the section name as its title, with the specific question or finding
@@ -33,8 +33,9 @@ and its 2025 heatmap of firm size by employment category and formality.
 These estimates use GEIH expansion weights and express hourly income in 2025
 Colombian pesos. Results then shows the common-gradient regression table,
 the formality figure, the elasticity table, and the solo panel of the
-status-in-employment table. Each of the two seven-panel coefficient figures is
-shown across two slides at the original axis scales. The first slide shows
+status-in-employment table. The next figure shows the size coefficients before
+adjusting for pension contributions. The following two give the formal and
+informal estimates from M2. Each figure spans two slides. The first slide shows
 private employees, government employees, domestic workers, and own-account
 workers. The second shows employers, day laborers, and other workers.
 
