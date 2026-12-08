@@ -59,7 +59,7 @@ def backup_coverage(paper, manifest):
         assert numbers(body) <= numbers(generated), (entry["label"], numbers(body) - numbers(generated))
 
 
-def validate_primary_sources(data, talk, results, paper, manifest):
+def validate_primary_sources(data, talk, backup, results, paper, manifest):
     output = ROOT / "Slides/generated"
     for label, name in TALK_EQUATIONS.items():
         body = paper.split(r"\label{" + label + "}", 1)[1].split(r"\end{equation}", 1)[0].strip()
@@ -86,28 +86,34 @@ def validate_primary_sources(data, talk, results, paper, manifest):
     figures = {f["label"]: f["file"] for f in manifest["figures"]}
     for label in ("fig:income-status-formality-comparison", "fig:firm-size-by-status-formality-2025"):
         assert "{" + figures[label] + "}" in data, label
-    frames = re.findall(r"\\begin\{frame\}.*?\\end\{frame\}", talk, re.S)
-    # Each equation slide is followed by its table or figures in projection order.
-    pairs = [
+    # Keep the two common specifications in the talk and the full status models in the backup.
+    main_pairs = [
         ("equation_common", ["common_geography"]),
         ("equation_formality", [figures["fig:preferred-formality-premium"]]),
-        ("equation_status_no_formality", [figures["fig:status-size-no-formality"]] * 2),
-        ("equation_status_formality",
-         [figures["fig:m2-coefficients-formal"]] * 2 + [figures["fig:m2-coefficients-informal"]] * 2),
-        ("equation_status_year", [figures["fig:status-size-year-2025"], figures["fig:four-way-2025"]]),
     ]
     annual_figure = figures["fig:common-time"]
     if "{" + annual_figure + "}" in talk:
-        pairs.append(("equation_common_time", [annual_figure]))
-    inputs = re.findall(r"\\input\{Slides/generated/(equation_\w+)\}", talk)
-    expected_inputs = [equation for equation, _ in pairs] + ["equation_four_way"]
-    assert sorted(inputs) == sorted(expected_inputs), inputs
-    for equation, exhibits in pairs:
-        i, = [i for i, frame in enumerate(frames) if "{Slides/generated/" + equation + "}" in frame]
-        if equation == "equation_status_year":
-            assert "{Slides/generated/equation_four_way}" in frames[i]
-        for offset, exhibit in enumerate(exhibits, start=1):
-            assert "{" + exhibit + "}" in frames[i + offset], (equation, exhibit)
+        main_pairs.append(("equation_common_time", [annual_figure]))
+    backup_pairs = [
+        ("equation_status_no_formality", [figures["fig:status-size-no-formality"]] * 2),
+        ("equation_status_formality",
+         [figures["fig:m2-coefficients-formal"]] * 2 + [figures["fig:m2-coefficients-informal"]] * 2),
+        ("equation_status_year", [figures["fig:status-size-year-2025"]]),
+    ]
+    for source, pairs, extra in ((talk, main_pairs, []), (backup, backup_pairs, ["equation_four_way"])):
+        inputs = re.findall(r"\\input\{Slides/generated/(equation_\w+)\}", source)
+        assert sorted(inputs) == sorted([equation for equation, _ in pairs] + extra), inputs
+        frames = re.findall(r"\\begin\{frame\}.*?\\end\{frame\}", source, re.S)
+        for equation, exhibits in pairs:
+            i, = [i for i, frame in enumerate(frames) if "{Slides/generated/" + equation + "}" in frame]
+            if equation == "equation_status_year":
+                assert "{Slides/generated/equation_four_way}" in frames[i]
+            for offset, exhibit in enumerate(exhibits, start=1):
+                assert "{" + exhibit + "}" in frames[i + offset], (equation, exhibit)
+    assert r"\coefficientpanels" not in talk and "{" + figures["fig:status-size-year-2025"] + "}" not in talk
+    frames = re.findall(r"\\begin\{frame\}.*?\\end\{frame\}", talk, re.S)
+    focused, = [i for i, frame in enumerate(frames) if "{" + figures["fig:m2-coefficients-formal"] + "}" in frame]
+    assert "{" + figures["fig:four-way-2025"] + "}" in frames[focused + 1]
     reallocation = talk.index(r"\subsection{Reallocation and productivity}")
     assert reallocation < talk.index("{reallocation_2025}") < talk.index(r"\section{Conclusions}")
     time = ROOT / "replication/time_output"
@@ -236,11 +242,16 @@ def validate():
     manifest = json.loads(read(ROOT / "Slides/generated/coverage.json"))
     main = read(ROOT / "presentacion_javeriana.tex")
     results = read(ROOT / "Slides/main_results.tex")
+    backup_source = read(ROOT / "Slides/status_backup.tex")
     talk = main.split(r"\begin{document}", 1)[1].split(r"\ifdefined\showpaperappendix", 1)[0]
     talk = talk.replace(r"\input{Slides/main_results}", results)
     talk = re.sub(r"(?m)^\s*%.*$", "", talk)
+    talk, includes = talk.split(r"\appendix", 1)
+    assert includes.count(r"\input{Slides/status_backup}") == 1
+    backup = re.sub(r"(?m)^\s*%.*$", "", backup_source)
     assert re.findall(r"\\section\{([^}]+)\}", talk) == TALK_SECTIONS
-    sections = re.split(r"\\section\*?\{([^}]+)\}", talk)
+    assert re.findall(r"\\section\{([^}]+)\}", backup) == ["Backup"]
+    sections = re.split(r"\\section\*?\{([^}]+)\}", talk + backup)
     opening = sections[0]
     assert opening.count(r"\begin{frame}") == 2 and r"\begin{frame}{Contents}" in opening
     assert r"\tableofcontents" in opening.split(r"\begin{frame}{Contents}", 1)[1]
@@ -248,31 +259,35 @@ def validate():
         frames = re.findall(r"\\begin\{frame\}(.*?)\\end\{frame\}", content, re.S)
         assert frames, name
         for frame in frames:
+            if name == "Conclusions" and frame.startswith("[plain") and "Thank you" in frame:
+                continue
             assert frame.startswith(r"{\insertsectionhead}"), name
             if "{Slides/generated/equation_" in frame:
-                assert name == "Methodology"
+                assert name in ("Methodology", "Backup")
             evidence = any(marker in frame for marker in (
                 r"\includegraphics", r"\begin{tabular}", r"\resulttable", r"\coefficientpanels"))
             assert evidence or (r"\begin{itemize}" in frame and r"\item " in frame), name
     refs = read(ROOT / "Slides/generated/paper_references.tex")
-    for label in re.findall(r"\\paperref\{([^}]+)\}", talk):
+    for label in re.findall(r"\\paperref\{([^}]+)\}", talk + backup):
         assert f"paperref@{label}\\endcsname" in refs, label
     for source, digest in manifest["summary_sources"].items():
         assert hashlib.sha256((ROOT / source).read_bytes()).hexdigest() == digest, source
     paper = expand(ROOT / "main.tex")
     backup_coverage(paper, manifest)
     section_content = dict(zip(sections[1::2], sections[2::2]))
-    validate_primary_sources(section_content["Data"], talk, results, paper, manifest)
+    sources = results + "\n" + backup_source
+    validate_primary_sources(section_content["Data"], talk, backup, sources, paper, manifest)
     *wage_items, reallocation_item = re.findall(
         r"\\item\s+(.*?)(?=\\item\s|\\end\{itemize\})", section_content["Preview of Results"], re.S)
-    validate_wages(results, wage_items)
+    validate_wages(sources, wage_items)
     validate_scenarios(results, read(ROOT / "Slides/generated/reallocation_2025.tex"), reallocation_item)
     for path in (ROOT / "build/presentacion_javeriana.log", ROOT / "build/talk-backup/presentacion_con_anexo.log"):
         if path.exists():
             defects = re.findall(r".*(?:Overfull|undefined references|Undefined control sequence|Missing character).*", read(path))
             assert not defects, "\n".join(defects)
     frame_count = talk.count(r"\begin{frame}")
-    print(f"PASS: {frame_count} talk slides, contents, {len(TALK_SECTIONS)} section titles, and bullets on text-only slides.")
+    backup_count = backup.count(r"\begin{frame}")
+    print(f"PASS: {frame_count} main slides and {backup_count} backup slides, contents, section titles, and bullets.")
     print(f"PASS: {len(manifest['figures'])} current paper figures and {len(manifest['tables'])} tables.")
     print(f"PASS: {len(TALK_EQUATIONS)} manuscript equations, main tables and figures, GEIH estimates, literature benchmarks, and M2 reallocation arithmetic.")
 
@@ -283,6 +298,7 @@ def validate_figure_crops():
     from pypdf import PdfReader
 
     slides = read(ROOT / "Slides/main_results.tex")
+    backup = read(ROOT / "Slides/status_backup.tex")
     outputs = ROOT / "replication/status_output"
     cells = csv_rows(outputs / "cells_pooled.csv")
     model_n, = [int(r["n"]) for r in csv_rows(outputs / "model_statistics.csv") if r["model"] == "M2"]
@@ -299,22 +315,33 @@ def validate_figure_crops():
     labels = csv_rows(ROOT / "replication/employment_status_labels.csv")
     charts = (("status_size_no_formality.pdf", None), ("m2_coefficients_formal.pdf", "1"),
               ("m2_coefficients_informal.pdf", "0"))
+    focused = re.findall(r"\\includegraphics\[viewport=([^,]+),clip\]\{(m2_coefficients_\w+\.pdf)\}", slides)
+    assert [filename for _, filename in focused] == [charts[1][0], charts[2][0]] * 2
+    assert r"\textbf{Formal} & \textbf{Informal}" in slides
+    selected = [label for label in labels if label["code"] in ("1", "4")]
     for filename, formal in charts:
-        crops = re.findall(r"\\coefficientpanels\{([^}]+)\}\{" + re.escape(filename) + r"\}", slides)
+        crops = re.findall(r"\\coefficientpanels\{([^}]+)\}\{" + re.escape(filename) + r"\}", backup)
         assert len(crops) == 2, filename
         with pdfium.PdfDocument(ROOT / "Paper/figures" / filename) as document:
             page = document[0]
             words = page.get_textpage()
+            regions = []
             for crop, group_labels in zip(crops, (labels[:4], labels[4:]), strict=True):
                 left, bottom, right, top = [float(v.removesuffix("bp")) for v in crop.split()]
-                text = words.get_text_bounded(left, bottom, page.get_width() - right, page.get_height() - top)
+                regions.append(((left, bottom, page.get_width() - right, page.get_height() - top), group_labels))
+            if formal is not None:
+                viewports = [bounds for bounds, file in focused if file == filename]
+                for bounds, label in zip(viewports, selected, strict=True):
+                    regions.append((tuple(float(v.removesuffix("bp")) for v in bounds.split()), [label]))
+            for bounds, group_labels in regions:
+                text = words.get_text_bounded(*bounds)
                 for tick in ("Solo", "2–3", "4–5", "6–10", "11–19", "20–30", "31–50", "51–100", "101+", "(N ="):
                     assert text.count(tick) == len(group_labels), (filename, tick)
                 for label in group_labels:
                     n = sum(int(r["n"]) for r in cells if r["occupation"] == label["code"]
                             and (formal is None or r["formal"] == formal))
                     assert f"{label['en']} (N = {n:,})" in text, (filename, label)
-    print(f"PASS: all {len(charts) * len(labels)} plotted groups, sample counts and firm-size labels are inside the projected crops.")
+    print(f"PASS: the four main panels and all {len(charts) * len(labels)} backup panels contain their counts and size labels.")
 
 
 def render():
@@ -332,7 +359,9 @@ def render():
     links = [ref.get_object()["/A"]["/D"] for ref in reader.pages[1]["/Annots"]]
     destinations = [reader.get_destination_page_number(reader.named_destinations[link]) for link in links]
     assert destinations == [headings.index(section) for section in TALK_SECTIONS]
-    assert headings[-1] == "Conclusions"
+    thanks, = [i for i, title in enumerate(headings) if title == "Thank you"]
+    assert headings[thanks - 1:thanks + 2] == ["Conclusions", "Thank you", "Backup"]
+    assert all(title == "Backup" or title.startswith("Appendix") for title in headings[thanks + 1:])
     print(f"PASS: all {len(TALK_SECTIONS)} PDF contents links open the first slide of their section.")
     validate_figure_crops()
     index = []

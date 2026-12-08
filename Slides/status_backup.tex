@@ -1,0 +1,92 @@
+\section{Backup}
+
+%\begin{frame}{\insertsectionhead}{How does the solo earnings gap vary by status in employment? \hfill Table~\paperref{tab:status-premiums}}
+%  \resulttable{solo_by_status}
+%  {\small Adjusting for pension contributions narrows the solo shortfall from 26.6\% to 20.6\% for private employees and from \idea{52.9\% to 35.1\%} for own-account workers.\par}
+%  \smallskip
+%  {\footnotesize In the coefficient plots, \(N\) counts survey responses across all sizes. Diamonds mark 101+. Open symbols flag fewer than 30 observations or fewer than 10 clusters at either size. Triangles flag government employees and employers reporting solo work.\par}
+%  \note{In the pooled sample, 5.7\% of solo own-account workers contribute to a pension, compared with 82.0\% of those in 101+ workplaces. M2 estimates separate size gaps by formality. Dashes mark solo comparisons for government employees and employers or a comparison with too few observations or clusters.}
+%\end{frame}
+
+\begin{frame}{\insertsectionhead}{Seven firm-size gradients in one regression \hfill Equation~(\paperref{eq:status-size-no-formality})}
+  {\small
+  \[
+    \input{Slides/generated/equation_status_no_formality}
+  \]}
+  \begin{itemize}\setlength\itemsep{.35em}
+    \item \(O_{ik}\) identifies category \(k\). Private-sector employees are the reference (\(k_0\)). All seven categories share \(\gamma\) and the fixed effects.
+    \item The coefficient \(\beta_{gk}\) on \(O_{ik}D_{ig}\) compares size \(g\) with \idea{101+} within category \(k\). Figure~\paperref{fig:status-size-no-formality} plots these log hourly earnings gaps.
+    \item Column 1 of Table~\paperref{tab:status-premiums} pools formal and informal workers without a pension control. Column 2 (M1) adds \(O_{ik}F_i\) for each category.
+  \end{itemize}
+  \note{The replication code fits one indicator per observed status-by-size cell, taking private-sector employees in 101+ firms as the reference. The 56 within-status size comparisons come from that pooled fit.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients conditional on status in employment (1/2) \hfill Figure~\paperref{fig:status-size-no-formality}}
+  \coefficientpanels{17bp 357bp 4bp 22bp}{status_size_no_formality.pdf}
+%  {\footnotesize For private employees, the gap falls from \idea{29.0\%} at 2--3 workers to \idea{5.5\%} at 51--100 workers.\par}
+%  \note{Equation~(\paperref{eq:status-size-no-formality}) gives the estimates in the first column of Table~\paperref{tab:status-premiums}. The 101+ reference for domestic workers contains 27 observations.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients conditional on status in employment (2/2) \hfill Figure~\paperref{fig:status-size-no-formality}}
+  \coefficientpanels{17bp 65bp 4bp 317bp}{status_size_no_formality.pdf}
+%  {\footnotesize In units with 51--100 workers, day laborers earn an estimated \idea{1.4\% less}. The interval includes zero.\par}
+%  \note{Triangles mark employers who report working alone. Each panel has its own vertical scale.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Fourteen gradients: by status in employment and formality \hfill Equation~(\paperref{eq:status-size-formality})}
+  {\small
+  \[
+    \input{Slides/generated/equation_status_formality}
+  \]}
+  \begin{itemize}\setlength\itemsep{.3em}
+    \item \(O_{ik}\) identifies status in employment \(k\).
+    \item Within category \(k\), the log earnings gap between size \(g\) and 101+ is
+      \(\beta_{gk}\) for informal workers (\(F_i=0\)) and
+      \(\beta_{gk}+\theta_{gk}\) for formal workers (\(F_i=1\)).
+    \item Setting \(\theta_{gk}=0\) for every combination of firm size and status in employment gives M1, Equation~(\paperref{eq:status-size}).
+  \end{itemize}
+  \note{The regressions use GEIH expansion weights. Standard errors are clustered by economic activity--region cell.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients for formal workers (1/2) \hfill Figure~\paperref{fig:m2-coefficients-formal}}
+  \coefficientpanels{17bp 357bp 4bp 22bp}{m2_coefficients_formal.pdf}
+%  {\footnotesize Solo shortfalls are \idea{14.0\%} for private employees and \idea{35.0\%} for own-account workers.\par}
+%  \note{Equation~(\paperref{eq:status-size-formality}). Each panel reports the unweighted number of observations across all firm sizes. Open symbols mark comparisons with fewer than 30 observations or fewer than 10 clusters at either size. The 101+ reference contains only 18 formal domestic workers.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients for formal workers (2/2) \hfill Figure~\paperref{fig:m2-coefficients-formal}}
+  \coefficientpanels{17bp 65bp 4bp 317bp}{m2_coefficients_formal.pdf}
+%  {\footnotesize In 11--19 units, formal employers earn \idea{36.5\% less} than in 101+ units.\par}
+%  \note{Diamonds mark 101+. Triangles flag government employees and employers who report working alone. Vertical scales vary by status in employment. Each panel has the same scale in both figures.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients for informal workers (1/2) \hfill Figure~\paperref{fig:m2-coefficients-informal}}
+  \coefficientpanels{17bp 357bp 4bp 22bp}{m2_coefficients_informal.pdf}
+%  {\footnotesize Solo shortfalls are \idea{14.1\%} for private employees and \idea{31.6\%} for own-account workers.\par}
+%  \note{Equation~(\paperref{eq:status-size-formality}). Informal government employees report no current pension contribution. The 101+ reference contains only nine informal domestic workers.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm-size coefficients for informal workers (2/2) \hfill Figure~\paperref{fig:m2-coefficients-informal}}
+  \coefficientpanels{17bp 65bp 4bp 317bp}{m2_coefficients_informal.pdf}
+%  {\footnotesize Informal day laborers earn \idea{16.7\% less} when working alone than in 101+ units.\par}
+%  \note{N counts observations across all sizes in the panel. Open symbols flag sparse comparisons. Triangles mark solo observations for employers and government employees.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{How do size gaps vary by status in employment and year?}
+  {\small
+  \begin{itemize}\setlength\itemsep{.25em}
+    \item \idea{Year, status in employment and firm size, Equation~(\paperref{eq:status-size-year}).} For each year and category, we estimate a size gradient that pools formal and informal workers without a formality control.
+  \end{itemize}
+  \[\input{Slides/generated/equation_status_year}\]
+  \begin{itemize}\setlength\itemsep{.25em}
+    \item \idea{Adding formality, Equation~(\paperref{eq:preferred-dynamics}).} Each category now has separate size gaps for pension contributors and noncontributors.
+  \end{itemize}
+  \[\input{Slides/generated/equation_four_way}\]}
+  \note{Each equation is one joint regression over all 17 survey years, with year-specific worker slopes, GEIH expansion weights, and activity--region--year fixed effects. We report the 2025 contrasts against 101+ using the covariance clustered across years within 559 activity--region cells.}
+\end{frame}
+
+\begin{frame}{\insertsectionhead}{Firm size coefficients by status in employment in 2025 \hfill Figure~\paperref{fig:status-size-year-2025}}
+  {\centering\includegraphics[width=1.1\textwidth,height=.7\paperheight,keepaspectratio]{status_size_2025.pdf}\par}
+%  {\footnotesize Pooling formal and informal workers, the solo shortfall relative to 101+ was \idea{28.1\%} for private employees and \idea{56.3\%} for own-account workers. Both sizes must have at least 30 observations in at least 10 activity--region clusters.\par}
+%  \note{Equation~(\paperref{eq:status-size-year}) omits formality. The 2025 sample has 341,056 respondents. Each reported size and its 101+ reference have at least 30 observations in at least 10 activity--region clusters. The 101+ sample has only two domestic workers, twelve employers and three other workers. Table~\paperref{tab:four-way-2025} compares these 2025 estimates with the results by formality.}
+\end{frame}

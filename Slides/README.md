@@ -1,18 +1,19 @@
 # Academic presentation
 
-The English presentation has 27 slides, including the title and contents. Open
+The English presentation has 19 main slides and 10 backup slides in the same PDF. Open
 [presentacion_javeriana.pdf](presentacion_javeriana.pdf) for the version to project.
-In Overleaf, compile the root file `presentacion_javeriana.tex`. The final slide
-contains the conclusions and can stay on screen for questions.
+In Overleaf, compile the root file `presentacion_javeriana.tex`. The thank-you
+slide follows the conclusions and can stay on screen for questions.
 
 | Slides | Discussion | Suggested time |
 | --- | --- | --- |
 | 1–2 | Title and contents | ½ min |
 | 3–4 | Motivation and preview of results | 2½ min |
 | 5–8 | Data, the GEIH sample, employment shares, and observed hourly earnings | 3 min |
-| 9–23 | Common gradient, gradients by formality and status in employment, and 2025 estimates | 16 min |
-| 24–26 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
-| 27 | Conclusions | 1 min |
+| 9–14 | Common gradient, gradients by formality, and results for private-sector employees and own-account workers | 9 min |
+| 15–17 | Illustrative reallocation and the Colombia–US productivity comparison | 3 min |
+| 18–19 | Conclusions and thank you | 1 min |
+| Backup 1–10 | Equations and detailed results for the seven categories of status in employment | As needed |
 
 The contents slide links to the six main sections. Each substantive slide
 uses the section name as its title, with the specific question or finding
@@ -32,16 +33,16 @@ sizes in 2008 and 2025 for formal and informal private-sector employees and
 own-account workers. The all-worker comparison is in the optional appendix.
 These estimates use GEIH expansion weights and express hourly income in 2025
 Colombian pesos. The common-gradient table comes first, followed by the
-formality figure. The next figure shows the size coefficients
-by status in employment before adjusting for pension contributions. The following
-two give the formal and informal estimates from M2. Each figure spans two slides. The first slide shows
-private employees, government employees, domestic workers, and own-account
-workers. The second shows employers, day laborers, and other workers.
+formality figure. Slide 13 uses four panels from the paper's pooled M2 coefficient
+figures. As on slide 8, the rows show private-sector employees and own-account
+workers, and the columns show formal and informal workers. Slide 14 shows the
+2025 estimates for the same two categories from the four-way regression.
 
-The 2025 figure by status in employment pools pension contributors and
-noncontributors in one year-by-status-by-size regression. The adjacent
-four-way figure separates them. The appendix table places the two models'
-2025 estimates and pointwise 95% intervals side by side.
+The backup in `Slides/status_backup.tex` follows the thank-you slide in every
+build. It contains the full equations, pooled gradients for the seven categories
+with and without a formality interaction, and the 2025 figure for categories
+with sufficient observations. The optional paper appendix also tabulates the
+2025 estimates and their pointwise 95% intervals.
 
 The reallocation slide presents the paper's full 2025 scenario table. The
 19.7% size-only comparison below it combines the formal-to-formal 101+
