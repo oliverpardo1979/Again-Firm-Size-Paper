@@ -181,7 +181,9 @@ Dynamic figures compare
 The percentages are `100 * expm1(log_income_at_size - log_income_at_101_plus)`.
 Confidence intervals use the covariance of the two estimated log incomes.
 
-Income scenarios apply pooled M2 coefficients to the 2025 sample. The main
+Income scenarios apply pooled M2 coefficients to the 2025 sample. In
+`all_to_101_same_formality`, every worker is assigned to the 101+ category
+with their original formality and status in employment. The main
 scenario table and the appendix baseline comparison also report the identical
 joint assignment to formal 101+ employment under M0. The table builder reads
 the weekly `combined_formal_101`, `unrestricted` results from

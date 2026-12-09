@@ -83,7 +83,7 @@ def main():
             line('Specification', 'Solo/101+', 'Solo/201+', '101--200/201+'), r'\midrule']
     for label, model, group in (
             ('Size indicators only', 'raw', 'Common'),
-            ('Worker controls, industry-year effects', 'worker', 'Common'),
+            ('Worker controls, activity--year effects', 'worker', 'Common'),
             ('Add formality', 'formality', 'Common'),
             ('Full controls, common size profile', 'geo_common_4', 'Common'),
             ('M0, formal', 'M0', 'Formal'), ('M0, informal', 'M0', 'Informal')):
@@ -111,10 +111,10 @@ def main():
         'Notes: All specifications use the same ' + f"{checks['same_estimation_sample_n']:,}" + ' observations and GEIH weights. '
         'The denominator for each percentage gap is hourly income in the size group after the slash. '
         'In the upper panel, the first three rows cluster by economic activity (17 clusters) and the full-control rows cluster by activity--region (556 clusters). All lower-panel models use the latter clustering. Full controls include worker characteristics, formality, status in employment, '
-        'and industry-region-year fixed effects. M0 interacts size with formality. In the lower panel, the '
+        'and activity--region--year fixed effects. M0 interacts size with formality. In the lower panel, the '
         'closed 101--200 category is assigned its midpoint of 150.5 workers. The last column reports estimates '
         'in the order of its two assignments. The Wald test compares the formal and informal M0 profiles jointly '
-        'with quadratic functions of log assigned size, using industry-region clustering.',
+        'with quadratic functions of log assigned size, using activity--region clustering.',
         r'\end{minipage}', r'\end{table}', ''])
     (SEC / 'upper_tail_benchmarks_table.tex').write_text('\n'.join(text), encoding='utf-8')
     (OUT / 'benchmark_validation.json').write_text(json.dumps(checks, indent=2) + '\n', encoding='utf-8')

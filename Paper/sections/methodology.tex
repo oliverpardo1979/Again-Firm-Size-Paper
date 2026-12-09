@@ -11,7 +11,7 @@ worker's economic activity, region, and survey year, respectively.
 Write \(D_{ig}\) for the indicator of size category \(g\), and \(g_0\) for
 firms with 101 or more workers. The vector \(X_i\) contains a female-worker indicator, age,
 age squared, and education indicators. The formality indicator \(F_i\) equals one for pension
-contributors and zero for noncontributors. With industry-year fixed effects
+contributors and zero for noncontributors. With activity--year fixed effects
 \(\lambda_{s(i)\times t(i)}\), we estimate
 \begin{equation}\label{eq:common-premium}
   \ln(w_i) = \alpha
@@ -24,8 +24,8 @@ contributors and zero for noncontributors. With industry-year fixed effects
 %We next retain this common-premium restriction while adding geographic controls and status in employment. First, we add region-year fixed effects to Equation~(\ref{eq:common-premium}). We then replace the separate
 %industry-year and region-year effects with industry-region-year fixed effects, before adding fixed effects for status in employment.
 Let \(o(i)\) denote worker \(i\)'s status in employment. We add a fixed effect
-\(\rho_{o(i)}\) for that status and replace the industry-year effects with
-industry-region-year fixed effects \(\lambda_{s(i)\times d(i)\times t(i)}\).
+\(\rho_{o(i)}\) for that status and replace the activity--year effects with
+activity--region--year fixed effects \(\lambda_{s(i)\times d(i)\times t(i)}\).
 \begin{equation}\label{eq:common-premium-geography}
   \ln(w_i) = \alpha
   + \sum_{g\neq g_0} \beta_g D_{ig}
@@ -112,9 +112,9 @@ gap in log hourly income in 101+ firms within category \(k\).
 M2 contains both M0 and M1 as restricted cases. We fit each specification
 separately to the full sample using GEIH expansion weights. Within each
 regression, the seven categories share the coefficients on worker
-characteristics and the industry-region-year fixed effects. These fixed effects
+characteristics and the activity--region--year fixed effects. These fixed effects
 absorb the common intercept in estimation. Dropping 142 singleton observations
-from industry-region-year cells leaves 5,426,172 observations in each model.
+from activity--region--year cells leaves 5,426,172 observations in each model.
 
 For Equations~(\ref{eq:status-size-no-formality}) and~(\ref{eq:status-size}),
 we code the status and size terms as indicators for status-by-size cells, with
@@ -142,7 +142,7 @@ weights. For Equations~(\ref{eq:common-premium})--(\ref{eq:status-size-formality
 and the three time-interacted models below, we cluster standard errors by
 economic activity and region. Each activity--region pair forms one cluster
 across all survey years, allowing workers' earnings residuals to be correlated
-within a local industry over time. All four columns of
+within the same economic activity and region over time. All four columns of
 Table~\ref{tab:firm-size-wage-premium-regressions} and the first three columns
 of Table~\ref{tab:firm-size-local-geography-robustness} use 561 clusters.
 In the last two columns of Table~\ref{tab:firm-size-local-geography-robustness},
@@ -264,17 +264,17 @@ firm size, status in employment, or formality. We combine the estimated
 hourly earnings differences with workers' initial earnings and hours to
 calculate changes for reassigned workers and for the workforce as a whole.
 
-Using the full-period estimates, we consider five scenarios for the 22.6 million
-workers represented by the 2025 sample. First, informal workers become formal without changing
-firm size. Second, formal workers move to firms with 101 or more workers
-while remaining formal. Third, informal workers move to that size category
-while remaining informal. Fourth, all workers are assigned to formal
-employment in firms with 101 or more workers. These four assignments leave
-status in employment unchanged. The fifth moves every informal own-account
+Using the full-period estimates, we consider six assignments for the 22.6 million
+workers represented by the 2025 sample. In the first, informal workers become
+formal at their current firm size. We then move workers to firms with 101 or
+more workers while holding formality fixed. We do this for formal workers alone,
+informal workers alone, and both groups together. The fifth assignment places
+everyone in formal work in firms of that size. In all five, each worker keeps
+the same status in employment. The sixth moves every informal own-account
 worker, at any original firm size, to a formal private salaried job in a
 firm with 2--3 workers. As a check, we repeat the assignment only where the
 2025 survey records at least one formal private employee in a firm of that
-size in the worker's own industry and region. We use the same earnings
+size in the worker's own economic activity and region. We use the same earnings
 coefficients in both calculations and expansion weights for all population
 and income totals.
 For a reassigned worker whose original size category is \(g\), the change in fitted
@@ -284,17 +284,16 @@ This assignment changes position and pension-contribution status together.
 It also changes firm size for those who initially reported a different size.
 Appendix Table~\ref{tab:own-account-private} reports the hourly earnings
 differences between these two positions within each size and formality group.
-Section~\ref{sec:upper-tail} also moves formal and informal workers together while preserving each
-worker's formality, using the 2021--2025 estimates to compare assignments
-to firms with 101 or more workers and to firms with 201 or more.
+Section~\ref{sec:upper-tail} repeats the size-only assignment with the
+2021--2025 estimates, comparing destinations of 101 or more and 201 or more workers.
 
 Our preferred specification for the income scenarios is the pooled M2 model
 in Equation~(\ref{eq:status-size-formality}). We also evaluate the joint
 assignment to formal 101+ employment under M0, Equation~(\ref{eq:main}).
 Both models use the same estimation sample, worker controls and
-industry-region-year effects. Each model supplies its own fitted earnings at
+activity--region--year effects. Each model supplies its own fitted earnings at
 origin and destination. Within each assignment we hold worker characteristics,
-industry, region, weekly hours, survey weights and estimated coefficients fixed.
+economic activity, region, weekly hours, survey weights and estimated coefficients fixed.
 
 Write \(F_i^c\) and \(D_{ig}^c\) for worker \(i\)'s assignments in scenario
 \(c\). Formalization at the same firm size sets \(F_i^c=1\) for informal
@@ -327,6 +326,6 @@ cancels from the income ratio.}
         \exp(\widehat{\ell}_i)}-1\right].
 \end{equation}
 For the move from own-account work to private employment, the interval for \(G_c\) uses the delta
-method and the full industry-region clustered covariance of the M2 cell
-intercepts, conditional on baseline earnings, hours, weights, and assignments.
+method and the full covariance matrix of the M2 cell intercepts, clustered by
+activity--region and conditional on baseline earnings, hours, weights, and assignments.
 %This percentage change weights each individual's percentage change by that individual's share of baseline income, including survey weights and hours. It is not the average percentage wage change across workers. The target-group calculation restricts both sums to workers initially in the relevant formality group, including those already at the destination. Restricting both sums to workers whose size or formality changes gives the result for reassigned workers. Because the workers and their weights remain the same before and after reassignment, this is also the percentage change in their mean predicted weekly income.

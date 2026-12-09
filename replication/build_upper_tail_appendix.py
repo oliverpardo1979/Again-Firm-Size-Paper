@@ -109,7 +109,7 @@ def period_table(old, recent, stats):
         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
         line(['Model and group', '2008--25', '2021--25', '2008--25', '2021--25'])], rows,
         f'The two periods use the same nine firm-size categories, the same 101+ reference, and {n_full:,} and {n_recent:,} observations, respectively. The longer sample omits 2020. '
-        r'Entries are percentage differences in real hourly labor income, with 95 percent industry-region-clustered confidence intervals in brackets. The formal and informal rows compare workers within the same formality group. In M1, formal and informal workers with the same status in employment share one size profile. The two estimation periods overlap.')
+        r'Entries are percentage differences in real hourly labor income, with 95 percent confidence intervals clustered by activity--region in brackets. The formal and informal rows compare workers within the same formality group. In M1, formal and informal workers with the same status in employment share one size profile. The two estimation periods overlap.')
 
 
 def support_table(cells, tests, size_sample):
@@ -139,7 +139,7 @@ def support_table(cells, tests, size_sample):
         line(['', r'\multicolumn{2}{c}{101--200 workers}', r'\multicolumn{2}{c}{201+ workers}', '', '']),
         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
         line(['Status in employment', 'Formal', 'Informal', 'Formal', 'Informal', r'\(p_{F-I}\)', r'\shortstack{201+ share\\in 2025 (\%)}'])], rows,
-        r'Counts are observations/distinct industry-region clusters. The \(p\)-value tests equality of formal and informal M2 log-wage gaps using industry-region clustering and the support conditions of Table~\ref{tab:upper-tail-profiles}. The share is the GEIH-weighted percentage of 101+ workers in 201+ in 2025 for each category of status in employment. Dashes mark unavailable estimates.'
+        r'Counts are observations/distinct activity--region clusters. The \(p\)-value tests equality of formal and informal M2 log-wage gaps using activity--region clustering and the support conditions of Table~\ref{tab:upper-tail-profiles}. The share is the GEIH-weighted percentage of 101+ workers in 201+ in 2025 for each category of status in employment. Dashes mark unavailable estimates.'
         + (' Rows with no observations in either size are omitted (' + ' and '.join(empty) + ').' if empty else ''))
 
 
@@ -165,7 +165,7 @@ def profiles_table(recent):
         absent = ' No size comparison meets the reporting conditions for ' + absent + '.'
     caption = r'\caption{Pooled earnings profiles relative to 201+, 2021--2025 (\%)}\label{tab:upper-tail-profiles}\\'
     head = line(['Firm size', 'M1', 'Formal', 'Informal'])
-    notes = (r'The last two columns report M0 in the first panel and M2 in employment panels. Brackets are 95 percent industry-region-clustered intervals. '
+    notes = (r'The last two columns report M0 in the first panel and M2 in employment panels. Brackets are 95 percent intervals clustered by activity--region. '
              r'Each endpoint requires 30 observations and 10 clusters, counting both formality groups together in M1. As in Table~\ref{tab:status-premiums}, solo comparisons for government employees and employers are omitted. Rows with no reportable comparison are omitted.' + absent)
     return '\n'.join([r'\begingroup\footnotesize\setlength{\tabcolsep}{4pt}', r'\begin{longtable}{lrrr}', caption,
                       r'\toprule', head, r'\midrule\endfirsthead',
@@ -214,7 +214,7 @@ def scenarios_table(data, small_firm_support):
         line(['', '', r'\multicolumn{3}{c}{Predicted baseline income}', r'\shortstack{Observed}']),
         r'\cmidrule(lr){3-5}',
         line(['Assignment', 'Movers', 'All', r'\shortstack{Pooled\\\(n\geq30\)}', r'\shortstack{2025\\\(n\geq30\)}','baseline'])], rows,
-        r'Both panels use the same 2025 workers, hours, and expansion weights. Movers gives the share of workers reassigned and All gives the change in total predicted weekly income. The last column uses observed baseline earnings. For size and formalization assignments, the two count columns require 30 observations of the destination job in the same industry and region over the indicated period. The small-firm assignment includes all informal own-account workers. Its indented row requires at least one destination employee in the same industry and region in 2025. Brackets give 95 percent delta-method intervals clustered by industry-region, conditional on baseline earnings, hours, weights, and assignments.')
+        r'Both panels use the same 2025 workers, hours, and expansion weights. Movers gives the share of workers reassigned and All gives the change in total predicted weekly income. The last column uses observed baseline earnings. For size and formalization assignments, the two count columns require 30 observations of the destination job in the same economic activity and region over the indicated period. The small-firm assignment includes all informal own-account workers. Its indented row requires at least one destination employee in the same economic activity and region in 2025. Brackets give 95 percent delta-method intervals clustered by activity--region, conditional on baseline earnings, hours, weights, and assignments.')
 
 
 def main():

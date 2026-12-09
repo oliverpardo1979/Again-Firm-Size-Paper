@@ -59,7 +59,7 @@ table("regression_preferred_quadratic_table.tex", "Quadratic size profiles with 
       r"Parentheses give standard errors clustered by economic activity--region (559 clusters, 558 degrees of freedom). * $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
 
 rows = []
-for clustering, label in (("Sector-department", "Industry-region"), ("Sector", "Industry")):
+for clustering, label in (("Sector-department", "Activity--region"), ("Sector", "Economic activity")):
     if rows:
         rows.append(r"    \midrule")
     rows.append(r"    \multicolumn{6}{l}{\textit{" + label + r" clustering}} \\")
@@ -74,6 +74,6 @@ table("regression_preferred_quadratic_sensitivity_table.tex", "Top-bin sensitivi
       r"each assigned top-bin size. All other size assignments, observations, controls, and weights remain fixed. The "
       r"$p$-values test whether the unrestricted categorical profiles from Equation~(\ref{eq:main}) lie on the specified "
       r"quadratic. Wald tests use an $F_{q,G-1}$ reference distribution, with $q=6$ within each formality group and "
-      r"$q=12$ jointly. There are 559 industry-region clusters or 17 industry clusters. "
+      r"$q=12$ jointly. There are 559 activity--region clusters or 17 economic activity clusters. "
       r"The value 150 is the baseline assignment, not an observed mean for 101+.")
 print("Generated two preferred quadratic tables.")

@@ -126,6 +126,7 @@ small_destinations_2025 <- t %>%
 scenario_defs <- list(formalize_same_size = list(g = t$size_id, f = rep(1L,nrow(t))),
   formal_to_101 = list(g = ifelse(t$formal == 1, 9L, t$size_id), f = t$formal),
   informal_to_101 = list(g = ifelse(t$formal == 0, 9L, t$size_id), f = t$formal),
+  all_to_101_same_formality = list(g = rep(reference_id, nrow(t)), f = t$formal),
   combined_formal_101 = list(g = rep(9L,nrow(t)), f = rep(1L,nrow(t))),
   own_account_to_private = list(o = ifelse(own_account, 1L, t$occupation), g = t$size_id, f = t$formal),
   informal_own_to_formal_private_2_3 = list(o = ifelse(informal_own, 1L, t$occupation),

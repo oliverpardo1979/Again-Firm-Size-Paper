@@ -12,7 +12,7 @@
     "collapsed": 7.904787935331115e-13,
     "detailed": 1.1368683772161603e-13
   },
-  "long_panel_benchmark_rows": 26,
+  "long_panel_benchmark_rows": 30,
   "max_long_panel_gain_difference_pp": 5.044853423896711e-13,
   "long_panel_check": "Current seven-status 2008–25 M2 slopes and 2025 microdata reproduce the published gains and movers for both baselines under the nationally estimable and 2025 minimum-30 rules, as well as the observed-local-destination check for small firms.",
   "population": "The same 2025 people and FEX_C18/12 weights as in the long-panel M2. Hours stay fixed.",

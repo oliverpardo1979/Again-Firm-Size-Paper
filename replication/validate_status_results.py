@@ -154,12 +154,13 @@ scenarios=read("income_scenarios")
 b,_,_=models["M2"]
 income_errors=[]
 small_firm = "informal_own_to_formal_private_2_3"
-for sc in ("formalize_same_size","formal_to_101","informal_to_101","combined_formal_101","own_account_to_private",small_firm):
+for sc in ("formalize_same_size","formal_to_101","informal_to_101","all_to_101_same_formality",
+           "combined_formal_101","own_account_to_private",small_firm):
     for method in ("predicted","observed"):
         denominator=0;change=0;mover_base=0;moved_workers=0;workers=0
         for r in origin:
             o=int(r["occupation"]);g=int(r["size_id"]);f=int(r["formal"])
-            destg=9 if sc=="combined_formal_101" or (sc=="formal_to_101" and f==1) or (sc=="informal_to_101" and f==0) else g
+            destg=9 if sc in ("all_to_101_same_formality","combined_formal_101") or (sc=="formal_to_101" and f==1) or (sc=="informal_to_101" and f==0) else g
             destf=1 if sc in ("combined_formal_101","formalize_same_size") else f
             desto=1 if sc=="own_account_to_private" and o==4 else o
             if sc == small_firm and (o, f) == (4, 0):

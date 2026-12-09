@@ -86,7 +86,7 @@ for (lang in c("en", "es")) {
   es <- lang == "es"
   plot_data <- dat %>% mutate(group_label = factor(sector_code, levels = sector_order,
     labels = if (es) labels_es else labels_en))
-  p <- income_plot(plot_data, if (es) "% dentro de sector-a\u00f1o" else "% within industry-year", lang)
+  p <- income_plot(plot_data, if (es) "% dentro de sector-a\u00f1o" else "% within economic activity and year", lang)
   rendered <- ggplot_build(p)
   stopifnot(nrow(rendered$layout$layout) == 16L, max(rendered$layout$layout$COL) == 2L,
     nrow(rendered$data[[2]]) == nrow(dat), all(is.finite(rendered$data[[2]]$y)),

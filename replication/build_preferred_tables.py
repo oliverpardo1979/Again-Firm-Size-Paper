@@ -66,7 +66,7 @@ table("regression_preferred_endpoint_changes_table.tex", "Changes in within-form
       "tab:preferred-endpoint-changes", "lrrrr", ["Firm size", "2008 (\\%)", "2025 (\\%)", "Change (pp)", "$p$-value"], rows,
       r"Estimates from Equation~(\ref{eq:benchmark-dynamics}), relative to workers in 101+ firms within each formality-year group. "
       r"Changes are in percentage points and calculated before rounding. Two-sided $p$-values test equality of the endpoint "
-      r"log-wage contrasts using joint estimation and industry-region clustering. Tests are pointwise, not adjusted for multiple comparisons.")
+      r"log-wage contrasts using joint estimation and activity--region clustering. Tests are pointwise, not adjusted for multiple comparisons.")
 
 elasticities = read("elasticities")
 rows = [line(["Diegmann et al. (2026)", "No worker controls", "0.062", "n.a."]),
@@ -88,17 +88,17 @@ for group in ("Formal", "Informal"):
     if rows:
         rows.append(r"    \midrule")
     rows.append(r"    \multicolumn{6}{l}{\textit{" + group + r" workers}} \\")
-    for model, label in [("sector_year", "Industry-year FE"), ("sector_dept_year", "Industry-region-year FE"), ("preferred", "+ Status in employment")]:
+    for model, label in [("sector_year", "Activity--year FE"), ("sector_dept_year", "Activity--region--year FE"), ("preferred", "+ Status in employment")]:
         sd = select(sensitivity, model=model, group=group, clustering="Sector-department")
         s = select(sensitivity, model=model, group=group, clustering="Sector")
         assert abs(float(sd["estimate"])-float(s["estimate"])) < 1e-12
         rows.append(line([label, f'{float(sd["premium"]):.1f}', f'{float(sd["std.error"]):.3f}', pvalue(sd), f'{float(s["std.error"]):.3f}', pvalue(s)]))
 table("regression_preferred_clustering_table.tex", "Solo work relative to 101+ firms under alternative controls and clustering",
       "tab:preferred-clustering-sensitivity", "lrrrrr",
-      ["Controls", "Gap (\\%)", "S.E. (IR)", "$p$ (IR)", "S.E. (Ind.)", "$p$ (Ind.)"], rows,
+      ["Controls", "Gap (\\%)", "S.E. (AR)", "$p$ (AR)", "S.E. (Act.)", "$p$ (Act.)"], rows,
       r"Specifications from columns (1), (3), and (4) of Table~\ref{tab:firm-size-local-geography-formality-robustness}, "
-      f"estimated on the same {preferred_n:,} observations. The reference is workers in 101+ firms within each formality group. IR denotes "
-      r"industry-region clustering and Ind. denotes industry clustering. Standard errors are in log points. Two-sided tests "
+      f"estimated on the same {preferred_n:,} observations. The reference is workers in 101+ firms within each formality group. AR denotes "
+      r"activity--region clustering and Act. denotes clustering by economic activity. Standard errors are in log points. Two-sided tests "
       r"use 558 and 16 degrees of freedom, respectively.", size="scriptsize")
 rows = []
 extension_sensitivity = read("extension_clustering_sensitivity")
@@ -113,10 +113,10 @@ for exercise, title in [("Endpoint change, solo/101+", "Change in the solo/101+ 
         rows.append(line([group, f'{float(sd["estimate"]):.3f}', f'{float(sd["std.error"]):.3f}', pvalue(sd), f'{float(s["std.error"]):.3f}', pvalue(s)]))
 table("regression_preferred_extension_clustering_table.tex", "Clustering sensitivity of changes over time and elasticities",
       "tab:preferred-extension-clustering", "lrrrrr",
-      ["Workers", "Estimate", "S.E. (IR)", "$p$ (IR)", "S.E. (Ind.)", "$p$ (Ind.)"], rows,
-      r"IR denotes industry-region clustering and Ind. denotes industry clustering. The first panel reports the 2025 minus "
+      ["Workers", "Estimate", "S.E. (AR)", "$p$ (AR)", "S.E. (Act.)", "$p$ (Act.)"], rows,
+      r"AR denotes activity--region clustering and Act. denotes clustering by economic activity. The first panel reports the 2025 minus "
       r"2008 change in the log-wage contrast from Equation~(\ref{eq:benchmark-dynamics}) estimated jointly for both years, "
       r"not a percentage-point change. The second "
-      r"panel reports slopes from Equation~(\ref{eq:preferred-elasticity}). Two-sided tests use 539 IR degrees of "
-      r"freedom for the endpoint model, 558 for elasticities, and 16 for industry clustering in both models.")
+      r"panel reports slopes from Equation~(\ref{eq:preferred-elasticity}). Two-sided tests use 539 AR degrees of "
+      r"freedom for the endpoint model, 558 for elasticities, and 16 for economic activity clustering in both models.")
 print("Generated five preferred-model tables.")

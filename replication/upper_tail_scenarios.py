@@ -306,7 +306,7 @@ def check_long_panel(people, cells, output_names):
     rebuilt = pd.DataFrame(checked["results"])
     rebuilt["scenario"] = rebuilt.scenario.str.replace("_top", "_101", regex=False)
     compare = rebuilt.merge(published, on=["scenario", "rule", "method"], how="outer", indicator=True, validate="one_to_one")
-    expected_scenarios = set(SCENARIOS) - {"all_to_top_same_formality"}
+    expected_scenarios = set(SCENARIOS)
     expected_rows = 2 * (len(expected_scenarios) * len(common_rules) + 1)
     if set(published_scenarios) != expected_scenarios or len(compare) != expected_rows or not compare._merge.eq("both").all():
         raise ValueError("Incomplete historical M2 scenario comparison")

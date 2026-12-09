@@ -400,7 +400,9 @@ def check_support(pooled, checks):
 
 def printed_scenarios(out, checks):
     labels = {"Informal to formal, same size": "formalize_same_size", "Formal to formal 101+": "formal_to_101",
-              "Informal to informal 101+": "informal_to_101", "All workers to formal 101+": "combined_formal_101"}
+              "Informal to informal 101+": "informal_to_101", "All workers to formal 101+": "combined_formal_101",
+              "All workers to 101+, same formality": "all_to_101_same_formality",
+              "All workers to formal 101+ (M2)": "combined_formal_101"}
     scenarios = indexed(fit_csv(out/"income_scenarios.csv"), "scenario", "support", "method")
     for line in tex("income_counterfactuals_2025_table"):
         label, *cols = line.split(" & ")
