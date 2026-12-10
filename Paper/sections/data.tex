@@ -1,32 +1,25 @@
-\section{Data}
+\section{Data and Descriptive Statistics}
 \label{sec:data}
+\label{sec:descriptive-statistics}
 
 The empirical analysis uses microdata from the Gran Encuesta Integrada de Hogares (GEIH), Colombia's nationally representative labor force survey produced by the National Administrative Department of Statistics (DANE). Our sample covers 2008--2019 and 2021--2025. We exclude 2020 because of pandemic-related data limitations \citep{DANE2020GEIH}. The data combine separate annual samples rather than following the same workers over time.
 
 The GEIH records each worker's status in employment (\emph{posición ocupacional}) in the main job. We retain seven categories, including private-sector employees and own-account workers (Appendix Table~\ref{tab:status-cells}). We exclude unpaid family workers and unpaid workers in businesses of other households, even when they report positive main-job income.
 
-Within these categories, we include workers aged 15--120 with positive observed income from the main job, valid weekly hours in that job, and complete information on the regression variables.\footnote{Before the other sample restrictions, the unweighted share of employed respondents aged 15--120 in these seven categories with missing or nonpositive main-job income is 13.2 percent in 2017, 5.8 percent in 2019, and 1.5 percent in 2025. Among those respondents, all four main-job income components are missing for 88.0, 68.7, and 45.5 percent, respectively.} The sample contains 5,426,314 observations and covers all twelve months of each included year.
+We exclude respondents who already receive a pension. Within the seven categories retained, we include workers aged 15--120 with positive observed income from the main job, valid weekly hours in that job, and complete information on the regression variables.\footnote{Before the other sample restrictions, the unweighted share of employed respondents aged 15--120 in these seven categories with missing or nonpositive main-job income is 13.2 percent in 2017, 5.8 percent in 2019, and 1.5 percent in 2025. Among those respondents, all four main-job income components are missing for 88.0, 68.7, and 45.5 percent, respectively.} The sample contains 5,426,314 observations and covers all twelve months of each included year.
+
+We construct monthly labor income from reported main-job cash earnings, food and housing payments in kind, and earnings from self-employment or business ownership. Income from a second job is excluded. We multiply monthly income by \(12/52\), divide by weekly hours in the main job, and use the year-end consumer price index to express hourly labor income in 2025 Colombian pesos.
+
+We use DANE expansion weights based on population projections from the 2018 census. For 2010--2019, these also incorporate DANE's adjustment linking the old and new survey frames \citep{DANE2022GEIHEmpalme}. For 2008--2009, we use the retrospective population-calibrated weights, and for 2021--2025 the new-frame weights. Annual employment counts are averages of the monthly estimates.
 
 We map each year's economic activity codes to a common set of 17 categories.
 Throughout the paper, a \emph{region} is one of Colombia's 32 departments or
 Bogot\'a, the Capital District. Departments are the level of government between
 the national government and municipalities.
 
-We construct monthly labor income from reported main-job cash earnings, food and housing payments in kind, and earnings from self-employment or business ownership. Income from a second job is excluded. We multiply monthly income by \(12/52\), divide by weekly hours in the main job, and use the year-end consumer price index to express hourly labor income in 2025 Colombian pesos.
-
-We use DANE expansion weights based on population projections from the 2018 census. For 2010--2019, these also incorporate DANE's adjustment linking the old and new survey frames \citep{DANE2022GEIHEmpalme}. For 2008--2009, we use the retrospective population-calibrated weights, and for 2021--2025 the new-frame weights. Annual employment counts are averages of the monthly estimates.
-
-Workers report firm size for their main job. We use nine categories across survey years (Table~\ref{tab:descriptive-core-size-2008-2025}). The solo category includes anyone who reports working alone, such as a household's sole domestic employee. The 2021--2025 surveys distinguish firms with 101--200 workers from those with 201 or more \citep{DANE2025GEIHQuestionnaire}. We pool these categories for the full period and compare them in Section~\ref{sec:upper-tail}. The survey does not identify employers, so we cannot link respondents who work for the same firm.
-
-DANE classifies independent service contractors as own-account workers whether their client is a public agency or a private firm. It assigns government contractors to the 101+ category \citep[pp.~89--90, 115]{DANE2025GEIHManual}.
-The April--June 2010 field manual allowed own-account workers to report a firm size greater than one only if they worked with partners or unpaid family helpers or held a government contract \citep[p.~94]{DANE2010GEIHManualQ2}.
-The July--September 2010 manual added private contractors to that list \citep[p.~107]{DANE2010GEIHManualQ3}.
-For these contractors, firm size can describe the client's workforce. An accountant with a one-person practice can thus appear in the 101+ category when working under contract for a private clinic with 150 workers.
-This change in instructions may affect the composition of the 101+ reference group when we compare own-account workers in 2008 and 2025.
+The following comparisons use survey-weighted mean hourly earnings. The regressions in Section~\ref{sec:methodology} compare log hourly earnings after adjusting for worker characteristics.
 
 %The education variable distinguishes no education, preschool, primary, lower secondary, upper secondary, and higher education, as well as a separate ``does not know/not reported'' response. The descriptive education comparisons combine no education and preschool into ``preschool or less,'' and the two secondary categories into ``secondary.'' Only these descriptive education comparisons omit the ``does not know/not reported'' group.
-
-We exclude workers who report already receiving a pension. Among the remaining workers, we classify pension contributors as formal and noncontributors as informal. This worker-level measure follows the social-protection approach used in Latin America \citep{WorldBankLACInformality2026}.
-
 %We recode status in employment so that the categories match across survey questionnaires \citep{DANE2025GEIHQuestionnaire}.
 
+\input{Paper/sections/descriptive_statistics}

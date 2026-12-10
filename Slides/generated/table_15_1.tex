@@ -1,16 +1,23 @@
-% Generated from Paper/sections/minimum_wage_monthly_bunching_2025_table.tex
-\begin{tabular}{lrrrrrrr}
+% Generated from Paper/sections/regression_local_geography_formality_robustness_table.tex
+\begin{tabular}{lcccc}
 \toprule
-    Firm size & Employment share & $<0.9$ & $0.9$--$1.1$ & $>1.1$ & P25 & Median & P75 \\
+    & \multicolumn{4}{c}{Dependent variable: log real hourly labor income} \\
+    \cmidrule(lr){2-5}
+    & (1) & (2) & (3) & \textbf{(4)} \\
     \midrule
-\multicolumn{8}{l}{\textit{Formal workers}} \\
-Solo & 6.4\% & 20.1\% & 17.9\% & 62.0\% & 0.98 & 1.33 & 2.11 \\
-2--3 & 4.0\% & 9.6\% & 35.4\% & 55.0\% & 1.00 & 1.14 & 1.69 \\
-4--5 & 3.8\% & 3.4\% & 45.1\% & 51.5\% & 1.00 & 1.12 & 1.40 \\
-6--10 & 6.0\% & 2.7\% & 47.1\% & 50.2\% & 1.00 & 1.11 & 1.40 \\
-11--19 & 5.6\% & 1.8\% & 43.6\% & 54.5\% & 1.00 & 1.12 & 1.55 \\
-20--30 & 5.9\% & 1.4\% & 43.9\% & 54.7\% & 1.00 & 1.12 & 1.55 \\
-31--50 & 6.1\% & 1.4\% & 40.9\% & 57.7\% & 1.00 & 1.14 & 1.76 \\
-51--100 & 7.3\% & 1.1\% & 39.3\% & 59.6\% & 1.00 & 1.19 & 1.83 \\
-101+ & 54.9\% & 1.1\% & 29.4\% & 69.5\% & 1.00 & 1.40 & 2.46\\
+\multicolumn{5}{l}{\textit{Informal workers}} \\
+Firm size: Solo & -0.341*** \sereg{0.020} & -0.309*** \sereg{0.020} & -0.292*** \sereg{0.020} & -0.315*** \sereg{0.019} \\
+Firm size: 2-3 & -0.138*** \sereg{0.018} & -0.127*** \sereg{0.017} & -0.110*** \sereg{0.016} & -0.203*** \sereg{0.016} \\
+Firm size: 4-5 & 0.011 \sereg{0.016} & 0.011 \sereg{0.016} & 0.024 \sereg{0.016} & -0.058*** \sereg{0.017} \\
+Firm size: 6-10 & 0.058*** \sereg{0.016} & 0.050*** \sereg{0.016} & 0.062*** \sereg{0.016} & 0.009 \sereg{0.017} \\
+Firm size: 11-19 & 0.074*** \sereg{0.016} & 0.066*** \sereg{0.016} & 0.077*** \sereg{0.016} & 0.040** \sereg{0.017} \\
+Firm size: 20-30 & 0.069*** \sereg{0.016} & 0.059*** \sereg{0.016} & 0.070*** \sereg{0.016} & 0.050*** \sereg{0.016} \\
+Firm size: 31-50 & 0.065*** \sereg{0.016} & 0.057*** \sereg{0.016} & 0.065*** \sereg{0.016} & 0.048*** \sereg{0.016} \\
+Firm size: 51-100 & 0.078*** \sereg{0.016} & 0.068*** \sereg{0.016} & 0.074*** \sereg{0.016} & 0.060*** \sereg{0.016} \\
+\midrule
+    Worker controls & Yes & Yes & Yes & Yes \\
+Status in employment & No & No & No & Yes \\
+Fixed effects & $s\times t$ & $s\times t$, $d\times t$ & $s\times d\times t$ & $s\times d\times t$ \\
+Observations & 5,426,314 & 5,426,314 & 5,426,172 & 5,426,172 \\
+$R^2$ & 0.394 & 0.412 & 0.422 & 0.437\\
 \bottomrule\end{tabular}

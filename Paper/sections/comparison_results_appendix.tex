@@ -1,14 +1,44 @@
-Appendix Table~\ref{tab:preferred-clustering-sensitivity} holds the sample
-fixed across three control sets. Its two inference columns use exactly the
-same coefficients and different clustering levels. In M0,
-the formal solo earnings shortfall is 14.7 percent relative to 101+. Its log-point standard error rises from 0.037 with activity--region clustering to 0.090 with clustering by economic activity.
-\input{Paper/sections/regression_preferred_clustering_table}
-\FloatBarrier
+\section{Additional Wage Specifications and Statistical Inference}
+\label{app:specifications}
 
-\input{Paper/sections/inference_robustness_appendix}
+\subsection{Common Gradient with Economic Activity by Year Fixed Effects}
+\label{subsec:sequential-results}
 
-The common-premium model in Equation~(\ref{eq:common-premium}) is estimated
-with sequential controls in Section~\ref{subsec:sequential-results}.
+Replacing the activity--region--year effects in Equation~(\ref{eq:common-premium-geography}) with activity--year effects and omitting status in employment gives
+
+\begin{equation}\label{eq:common-premium}
+  \ln(w_i) = \alpha
+  + \sum_{g\neq g_0} \beta_g D_{ig}
+  + X_i'\gamma + \phi F_i
+  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
+\end{equation}
+%All stages in this sequence use the same 5,426,314 complete observations and GEIH expansion weights. This sequence describes how the size coefficients change after accounting for observed differences between workers and industries. Even after adding \(F\), the model constrains each size coefficient \(\beta_g\) to be the same for formal and informal workers.
+
+%We next retain this common-premium restriction while adding geographic controls and status in employment. First, we add region-year fixed effects to Equation~(\ref{eq:common-premium}). We then replace the separate
+%industry-year and region-year effects with industry-region-year fixed effects, before adding fixed effects for status in employment.
+
+Table~\ref{tab:firm-size-wage-premium-regressions} compares workers in each
+size category with workers in firms with 101 or more workers (101+).
+Successive columns add controls, ending with Equation~(\ref{eq:common-premium}).
+For solo workers, the estimated gap is \(-1.028\) log points
+without controls, \(-0.832\) with activity--year effects,
+and \(-0.613\) after adding sex, age, age squared, and education.
+Adding formality brings the gap to \(-0.372\) log points. Solo workers thus
+earn an estimated 31.1 percent less per hour than comparable workers in 101+ firms.
+All four columns use the same sample. In column (4), all eight size groups
+below 101+ have lower estimated hourly earnings than the reference group
+(\(p<0.001\) for each comparison).
+
+\input{Paper/sections/regression_firm_size_table}
+
+Observed worker characteristics, activity--year conditions, and formality account
+for a substantial part of the raw association between size and pay. Solo workers still earn less per hour than workers in 101+ firms after adjustment. This pattern is consistent with evidence that worker
+composition accounts for part, but not all, of size-related wage differences
+\citep{BrownMedoff1989,troske1999evidence,Schaffner1998,
+SoderbomTealWambugu2005,reed2019large,iregui2012diferenciales}.
+Adding formality as a control allows a level difference between formal
+and informal workers, but does not allow their firm-size premiums to differ.
+
 Figure~\ref{fig:firm-size-wage-premium} expresses the final column of
 Table~\ref{tab:firm-size-wage-premium-regressions} as percentage earnings gaps relative to the 101+ category.
 
@@ -19,6 +49,37 @@ Table~\ref{tab:firm-size-wage-premium-regressions} as percentage earnings gaps r
   \label{fig:firm-size-wage-premium}
 \end{figure}
 \FloatBarrier
+
+\subsection{Firm Size and Formality under Alternative Controls}
+\label{app:alternative-formality}
+
+Table~\ref{tab:firm-size-local-geography-formality-robustness} relaxes the
+common-premium restriction by interacting each size indicator with formality.
+Its last two columns use the controls in columns (4) and (5) of
+Table~\ref{tab:firm-size-local-geography-robustness}, respectively.
+Column (4) of Table~\ref{tab:firm-size-local-geography-formality-robustness}
+is the M0 benchmark in Equation~(\ref{eq:main}).
+
+\input{Paper/sections/regression_local_geography_formality_robustness_table}
+
+Table~\ref{tab:preferred-formality-gap} reports formal-informal wage gaps
+from Equation~(\ref{eq:main}). Formal workers earn 59.6 percent more
+than informal workers within solo work, 32.4 percent more in 2--3 firms,
+and 36.6 percent more in 101+ firms. Across the 4--100 categories, the gaps
+range from 15.8 to 20.7 percent. All nine gaps remain significant under
+each alternative clustering procedure. These comparisons hold firm size fixed, whereas
+Figure~\ref{fig:preferred-formality-premium} holds formality fixed.
+
+\input{Paper/sections/regression_preferred_formality_gap_table}
+
+\citet{BalkanTumen2016} find a more pronounced firm-size wage gap among informal
+than formal jobs in Turkey. Their largest-to-smallest comparison is 500+ versus
+1--9 workers, so the comparison with our solo gap relative to 101+ is qualitative.
+In M0, solo earnings fall further below 101+ earnings among informal workers than among formal workers. Formal workers in all non-solo categories below 101+ also earn significantly less than formal workers in 101+ firms. This distinction complements evidence that firm
+size and formality are closely related in Colombia
+\citep{OteroCortesEtAl2025,DazaGamboa2013,GutierrezRodriguezLesmes2023} and the
+Ecuadorian evidence that controlling for firm size can eliminate an apparent
+formal-sector premium in wages net of taxes \citep{ElBadaouiStroblWalsh2010}.
 
 The simpler interacted comparison model includes worker characteristics and
 activity--year fixed effects but omits controls for status in employment and region. Write its formality coefficient as \(\widetilde\phi\), its informal
@@ -52,74 +113,136 @@ gaps, and the formal size gap for each category.
 \input{Paper/sections/regression_formality_gap_by_size_table}
 \FloatBarrier
 
-The dynamic comparison model interacts size with year but constrains the
-premium to be common across formality groups. Let \(\tau\) index survey
-years. The coefficient \(\beta_{g\tau}\) is the
-log-wage gap relative to 101+ for category \(g\) in that year. The model is
-\begin{equation}\label{eq:dynamic-benchmark}
-  \ln(w_i) = \alpha
-  + \sum_{\tau}\sum_{g\neq g_0} \beta_{g\tau}D_{ig}\mathbf{1}\{t(i)=\tau\}
-  + X_i'\gamma+\phi F_i
-  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
+\subsection{Gradients by Status in Employment and the Role of Pension Coverage}
+\label{app:pension-controls}
+
+Model M1 adds the interactions \(O_{ik}F_i\), allowing a separate
+formal-informal earnings difference in each category while retaining a common
+size gradient for its formal and informal workers.
+\begin{equation}\label{eq:status-size}
+  \begin{aligned}
+    \ln(w_i) ={}& \alpha + \sum_{k\ne k_0}\delta_k O_{ik}
+      + \sum_k\sum_{g\ne g_0}\beta_{gk} O_{ik}D_{ig} \\
+    &+ \sum_k\phi_k O_{ik}F_i + X_i'\gamma
+      + \lambda_{s(i)\times d(i)\times t(i)} + \varepsilon_i.
+  \end{aligned}
 \end{equation}
-For the linear-trend version, define \(\mathrm{Trend}_i=t(i)-2008\) and let \(\delta_g\)
-be the annual change in category \(g\)'s log-wage gap relative to 101+.
-This gives
-\begin{equation}\label{eq:trend-benchmark}
-  \ln(w_i) = \alpha
-  + \sum_{g\neq g_0}(\beta_g+\delta_g \mathrm{Trend}_i)D_{ig}
-  + X_i'\gamma+\phi F_i
-  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
-\end{equation}
-Table~\ref{tab:firm-size-premium-trend-test} tests \(H_0:\delta_g=0\) for
-each of the eight categories below 101+. The 20--30-to-101+ wage ratio
-declined by an estimated 4.0 percent between 2008 and
-2025 (\(p=0.020\)). The remaining individual trend tests
-are insignificant at 5 percent. These comparisons pool formal and informal
-workers and constrain the log-wage ratio to change at a constant annual rate.
+M0 and M1 relax different restrictions and are not nested.
 
-\begin{figure}[htbp]
+Table~\ref{tab:status-premiums} compares workers with the same status in employment
+across firm sizes. The first two columns estimate one
+size gradient per category. M1 adds a category-specific control for pension
+contributions to the specification in the first column. The last two columns
+let the gradient differ between formal and informal workers (M2). All columns
+use the same sample, worker controls, and activity--region--year fixed effects.
+Appendix Table~\ref{tab:status-cells} reports the observations supporting
+these comparisons.
+
+\input{Paper/sections/status_premiums_table}
+
+Private-sector employees who report working alone earn 26.6 percent less per
+hour than their counterparts in 101+ firms before we adjust for pension
+contributions. The gap narrows to 20.6 percent after the adjustment. For
+own-account workers, the same adjustment narrows the gap from 52.9 to
+35.1 percent. In the pooled sample, 5.7 percent of solo own-account workers
+contribute to a pension, compared with 82.0 percent of those who report
+working in units with 101 or more workers.
+
+In the third specification in the main text and in M1, we estimate the status and size terms with indicators for status-by-size cells. Private-sector employees in 101+ units are the reference. M2 nests both M0 and M1. Each specification shares worker-control coefficients and activity--region--year fixed effects across categories.
+
+\FloatBarrier
+
+\subsection{Cell Sizes and Estimates for All Seven Categories}
+\label{app:status-support}
+
+Tables~\ref{tab:status-cells}--\ref{tab:status-clustering} document the
+cell sizes and complete profiles behind Section~\ref{subsec:status-results}.
+The pooled sample contains observations in all 126 combinations of seven
+categories of status in employment, nine firm sizes, and two formality groups. The reporting
+thresholds flag small comparisons rather than establish sufficient overlap
+between workers. In particular, government and employer solo records require
+year-specific checking against questionnaire instructions. The estimation sample retains these records. The tables omit the corresponding solo contrasts.
+
+\input{Paper/sections/status_cells_table}
+\FloatBarrier
+\input{Paper/sections/status_profiles_101_table}
+
+For government employees and employers, we highlight earnings in units
+of 11--19 workers. The pooled data contain only 18 government employees and
+507 employers reporting solo work. These classifications warrant checking
+against the questionnaire instructions, so the tables omit their solo
+contrasts. Formal workers in units of 11--19 earn an estimated
+14.9 percent less than formal 101+ workers among government
+employees and 36.5 percent less among employers.
+Only 27 domestic workers report 101+ across the entire period. Neither
+formality group meets the tables' reporting threshold at the reference size.
+
+\input{Paper/sections/status_clustering_table}
+\FloatBarrier
+
+\begin{figure}[p]
   \centering
-  \includegraphics[width=0.95\textwidth]{fig59_101_\figurelang.png}
-  \caption{Common-profile wage gaps relative to 101+ over time}
-  \label{fig:firm-size-wage-premium-over-time}
+  \includegraphics[width=\textwidth]{m2_coefficients_formal.pdf}
+  \caption{Firm-size wage coefficients by status in employment among formal workers}
+  \label{fig:m2-coefficients-formal}
+  \begin{minipage}{0.97\textwidth}\footnotesize
+  Each panel compares formal workers who have the same status in employment across firm sizes, using 101+ as the reference. M2 is estimated on the pooled GEIH sample using
+  expansion weights. The intervals use activity--region clustering.
+  The domestic-work reference group contains 18 observations.
+  \end{minipage}
 \end{figure}
-\input{Paper/sections/regression_firm_size_trend_test}
-
-The next two figures estimate Equation~(\ref{eq:formality-interaction})
-separately by year, with fixed effects for economic activity in each year.
-They omit controls for status in employment and region and cluster standard
-errors by economic activity. In 2025 formal solo workers earned an estimated 10.6 percent less than their 101+ counterparts, with a confidence interval that includes zero. The corresponding informal shortfall was 35.2 percent.
-
-\begin{figure}[htbp]
+\begin{figure}[p]
   \centering
-  \includegraphics[width=0.95\textwidth]{fig76_101_\figurelang.png}
-  \caption{Wage gaps relative to 101+ by formality with controls for economic activity, 2008 and 2025}
-  \label{fig:adjusted-formality-endpoints}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.95\textwidth]{fig75_101_\figurelang.png}
-  \caption{Solo wage gaps relative to 101+ by formality over time, with controls for economic activity}
-  \label{fig:large-firm-formality-premium-over-time}
+  \includegraphics[width=\textwidth]{m2_coefficients_informal.pdf}
+  \caption{Firm-size wage coefficients by status in employment among informal workers}
+  \label{fig:m2-coefficients-informal}
+  \begin{minipage}{0.97\textwidth}\footnotesize
+  Each panel compares informal workers who have the same status in employment across firm sizes, using 101+ as the reference. M2 is estimated on the pooled GEIH sample using
+  expansion weights. The intervals use activity--region clustering.
+  The domestic-work reference group contains nine observations.
+  \end{minipage}
 \end{figure}
 \FloatBarrier
 
-The log-log comparison uses the same assigned sizes as the M0-based
-elasticity exercise but retains the simpler controls. Its coefficient
-\(\eta\) is a common elasticity across formality groups:
-\begin{equation}\label{eq:elasticity}
-  \ln(w_i) = \alpha+\eta\ln(\widetilde{Size}_i)
-  + X_i'\gamma+\phi F_i
-  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
-\end{equation}
-The raw model includes assigned log size only. The controlled model includes
-worker characteristics, formality, and activity--year effects. Formal and
-informal slopes in this comparison come from separate regressions,
-which omit the constant formality indicator. All use clustering by economic activity.
+\subsection{Standard Errors and Sensitivity to Clustering}
+\label{app:inference}
 
-\input{Paper/sections/regression_elasticity_benchmark_table}
+We use weighted least squares and cluster the standard errors by economic activity--region pair for the four main regressions and their time-interacted extensions. All columns of Table~\ref{tab:firm-size-wage-premium-regressions} and the first three columns of Table~\ref{tab:firm-size-local-geography-robustness} use 561 clusters. The specifications that absorb activity--region--year effects exclude singleton cells and use 559 clusters.
 
+For a log-earnings contrast \(c'\widehat b\), its standard error is
+\(\sqrt{c'\widehat V c}\), where \(\widehat V\) is the finite-sample-adjusted
+cluster covariance matrix. Under one-way clustering, we use two-sided
+\(t_{G-1}\) tests and pointwise 95 percent intervals, where \(G\) is the number
+of clusters. Percentage-gap
+intervals transform both endpoints of the log interval using \(100[\exp(x)-1]\).
+Joint tests of \(q\) restrictions use \(F_{q,G-1}\). Individual \(p\)-values
+are unadjusted for multiple comparisons. The appendix also clusters by
+activity and region separately and uses the smaller cluster count for
+two-way clustering. The replication data contain the expansion weights but
+lack the survey design identifiers needed for design-based standard errors.
+
+Appendix Table~\ref{tab:preferred-clustering-sensitivity} compares
+inference for columns (1), (3), and (4) of
+Table~\ref{tab:firm-size-local-geography-formality-robustness} on a common
+sample. The estimated shortfall for formal solo workers is 15.4
+percent with activity--year effects and 14.7 percent
+under M0. In M0, the standard error of the formal solo log-wage gap,
+\(\widehat\beta_{\mathrm{Solo}}+\widehat\theta_{\mathrm{Solo}}\), is 0.037
+with activity--region clustering and 0.090 with clustering by economic activity.
+The corresponding two-sided \(p\)-values are below 0.001 and 0.096.
+Appendix Table~\ref{tab:preferred-clustering-comparison} extends this
+comparison to region and two-way clustering. With two-way clustering,
+the formal solo contrast has \(p=0.074\). For the seven formal categories
+from 2--3 through 51--100, earnings are significantly below 101+ under all
+four clustering procedures.
+
+At 11--19 workers, the formal earnings shortfall is
+11.1 percent and remains significant with two-way
+clustering (\(p<0.001\)). The informal contrast points in the opposite direction.
+Its \(p\)-value is 0.151 with two-way clustering, although it is significant
+at 5 percent with activity--region clustering.
+
+\input{Paper/sections/regression_preferred_clustering_table}
 \FloatBarrier
-\input{Paper/sections/quadratic_preferred_appendix}
+
+\input{Paper/sections/inference_robustness_appendix}

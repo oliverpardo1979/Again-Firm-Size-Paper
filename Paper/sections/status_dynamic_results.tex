@@ -1,5 +1,67 @@
-\subsection{The Firm-Size Gradient over Time}
+\section{Changes in the Firm-Size Gradient over Time}
 \label{subsec:dynamic-results}
+
+\subsection{Time Interactions}
+
+We first let the common size gradient in Equation~(\ref{eq:common-premium-geography})
+vary by survey year. Write \(p(i)\) for the time period of observation \(i\)
+and \(\mathcal P\) for the set of periods.
+The size coefficients vary by period but are common to formal and informal
+workers in all seven categories of status in employment. The coefficients on worker
+characteristics, pension contributions, and status in employment are common
+across periods.
+\begin{equation}\label{eq:common-time}
+  \begin{aligned}
+    \ln(w_i) ={}& \sum_{p\in\mathcal P}\sum_{g\ne g_0}
+       \beta_{gp}\,\mathbf{1}\{p(i)=p\}D_{ig}\\
+    &+ X_i'\gamma+\phi F_i+\rho_{o(i)}
+       +\lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i .
+  \end{aligned}
+\end{equation}
+For the annual estimates, \(p(i)=t(i)\). We also estimate the model using
+two disjoint periods, 2008--2019 and 2021--2025. The reference is 101+
+within each period. The fixed effects absorb the period intercepts.
+We test changes in log gaps using their joint covariance across periods.
+For changes in percentage points, we apply the delta method to the
+difference between the two exponentiated log gaps.
+
+We next let the size gaps by status in employment in
+Equation~(\ref{eq:status-size-no-formality}) vary by survey year. Let
+\(\mathcal T\) denote the sample years and \(g(i)\) worker \(i\)'s reported
+size category. In one regression, we estimate an intercept \(b_{o,g,\tau}\)
+for each observed combination of status, size, and year. Pension contributors
+and noncontributors enter together, without a formality control. The coefficients on worker characteristics are common across
+categories of status in employment within each year.
+\begin{equation}\label{eq:status-size-year}
+  \ln(w_i) =
+  \sum_{\tau\in\mathcal T}\mathbf{1}\{t(i)=\tau\}
+  \left[b_{o(i),g(i),\tau}+X_i'\gamma_\tau\right]
+  +\lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i.
+\end{equation}
+The 2025 log earnings gap for workers in category \(o\) at size \(g\) is
+\(b_{o,g,2025}-b_{o,g_0,2025}\), where \(g_0\) denotes 101+.
+We normalize the intercept for private-sector employees in 101+ firms to zero
+in each year.
+
+Finally, we split each status--size--year cell by formality. The intercept
+\(a_{o,g,f,\tau}\) now varies with pension contribution status \(f\) as well.
+\begin{equation}\label{eq:preferred-dynamics}
+  \ln(w_i) =
+  \sum_{\tau\in\mathcal T}\mathbf{1}\{t(i)=\tau\}
+  \left[a_{o(i),g(i),F_i,\tau}+X_i'\gamma_\tau\right]
+  +\lambda_{s(i)\times d(i)\times t(i)}+\varepsilon_i.
+\end{equation}
+We report the 2025 contrasts \(a_{o,g,f,2025}-a_{o,g_0,f,2025}\).
+The comparison holds status in employment and formality fixed.
+For each model, the covariance comes from
+its joint fit over all 17 survey years, with scores summed within 559
+activity--region clusters. In 2025, 341,056 observations contribute to 539
+of those clusters. We report a 2025 gap when both the size group and its
+101+ reference have at least 30 observations in at least 10 clusters that
+year. We apply this rule within status in Equation~(\ref{eq:status-size-year})
+and within status and formality in Equation~(\ref{eq:preferred-dynamics}).
+
+\subsection{The Common Gradient and Within-Group Estimates for 2025}
 
 Figure~\ref{fig:common-time} shows the annual earnings gaps from the
 common-gradient model in Equation~(\ref{eq:common-time}). Workers who reported
@@ -99,4 +161,63 @@ Figures~\ref{fig:adjusted-formality-endpoints} and
 \ref{fig:large-firm-formality-premium-over-time} show formality-specific
 estimates with controls for economic activity. Unlike M2, these models do not distinguish
 size profiles by status in employment.
+\FloatBarrier
+
+\input{Paper/sections/four_way_2025_table}
+\FloatBarrier
+
+\subsection{Time Interactions with Economic Activity by Year Fixed Effects}
+
+The dynamic comparison model interacts size with year but constrains the
+premium to be common across formality groups. Let \(\tau\) index survey
+years. The coefficient \(\beta_{g\tau}\) is the
+log-wage gap relative to 101+ for category \(g\) in that year. The model is
+\begin{equation}\label{eq:dynamic-benchmark}
+  \ln(w_i) = \alpha
+  + \sum_{\tau}\sum_{g\neq g_0} \beta_{g\tau}D_{ig}\mathbf{1}\{t(i)=\tau\}
+  + X_i'\gamma+\phi F_i
+  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
+\end{equation}
+For the linear-trend version, define \(\mathrm{Trend}_i=t(i)-2008\) and let \(\delta_g\)
+be the annual change in category \(g\)'s log-wage gap relative to 101+.
+This gives
+\begin{equation}\label{eq:trend-benchmark}
+  \ln(w_i) = \alpha
+  + \sum_{g\neq g_0}(\beta_g+\delta_g \mathrm{Trend}_i)D_{ig}
+  + X_i'\gamma+\phi F_i
+  + \lambda_{s(i)\times t(i)}+\varepsilon_i.
+\end{equation}
+Table~\ref{tab:firm-size-premium-trend-test} tests \(H_0:\delta_g=0\) for
+each of the eight categories below 101+. The 20--30-to-101+ wage ratio
+declined by an estimated 4.0 percent between 2008 and
+2025 (\(p=0.020\)). The remaining individual trend tests
+are insignificant at 5 percent. These comparisons pool formal and informal
+workers and constrain the log-wage ratio to change at a constant annual rate.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig59_101_\figurelang.png}
+  \caption{Common-profile wage gaps relative to 101+ over time}
+  \label{fig:firm-size-wage-premium-over-time}
+\end{figure}
+\input{Paper/sections/regression_firm_size_trend_test}
+
+The next two figures estimate Equation~(\ref{eq:formality-interaction})
+separately by year, with fixed effects for economic activity in each year.
+They omit controls for status in employment and region and cluster standard
+errors by economic activity. In 2025 formal solo workers earned an estimated 10.6 percent less than their 101+ counterparts, with a confidence interval that includes zero. The corresponding informal shortfall was 35.2 percent.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig76_101_\figurelang.png}
+  \caption{Wage gaps relative to 101+ by formality with controls for economic activity, 2008 and 2025}
+  \label{fig:adjusted-formality-endpoints}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig75_101_\figurelang.png}
+  \caption{Solo wage gaps relative to 101+ by formality over time, with controls for economic activity}
+  \label{fig:large-firm-formality-premium-over-time}
+\end{figure}
 \FloatBarrier

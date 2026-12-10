@@ -10,13 +10,14 @@ Workers keep the same hours and status in employment in both scenarios. In the f
 We estimate how hourly earnings vary with firm size using data from Colombia's labor force survey, the Gran Encuesta Integrada de Hogares (GEIH), for 2008--2019 and 2021--2025.
 Our sample covers seven categories of status in employment and includes only workers who report positive income from their main job.
 We use \emph{wages} to mean hourly labor income, including earnings from self-employment, and classify workers as formal if they contribute to a pension.
-We compare log real hourly earnings across firm sizes within the same economic activity, region, and year, controlling for sex, age, education, formality, and status in employment.
-We first estimate a common set of firm-size wage gaps, then allow them to vary by formality or by status in employment.
-Our most flexible model estimates these gaps for each combination of the two.
+All four specifications compare log real hourly earnings across firm sizes within the same economic activity, region, and year, controlling for sex, age, and education.
+We first estimate a common gradient with controls for formality and status in employment, then allow the gradient to vary by formality. A third specification pools formal and informal workers and estimates a gradient for each category of status in employment.
+Our preferred specification estimates a separate size gradient for each combination of status in employment and formality.
 
 Workers who report working alone earn an estimated 29 percent less per hour than comparable workers in firms with more than 100 workers (101+).
 When we allow this gap to vary by formality, it is 27 percent among informal workers and 15 percent among formal workers.
-In our most flexible model, the gap is about 14 percent for both informal and formal private-sector employees.
+When we pool formal and informal workers within each category of status in employment, the solo gap is 27 percent for private-sector employees and 53 percent for own-account workers.
+In our preferred specification, the gap is about 14 percent for both informal and formal private-sector employees.
 Among own-account workers, the corresponding gaps are more than twice as large, at 32 percent for informal workers and 35 percent for formal workers.
 
 Workers in larger firms earn more in many countries \citep{BrownMedoff1989,reed2019large}.
@@ -32,6 +33,8 @@ Using a model developed by \citet{PulidoGonzalez2024}, Otero-Cortés and coautho
 In a model of Colombian firms, \citet{Rivera2026} estimates that more flexible labor contracts would lower the informality rate to about three-quarters of its initial level.
 We predict average weekly labor income if everyone worked in a firm with more than 100 workers in their current economic activity, first with observed pension coverage and then with all workers contributing.
 
+Using Colombia's 2023 GEIH, \citet[p.~27]{MaloneyEtAl2026} report that 64 percent of informal self-employed workers would prefer self-employment to a formal salaried job at the same pay. In one exercise we assign informal own-account workers to formal private-sector jobs in firms with two or three workers. The change in predicted pay captures one reason a worker might take such a job.
+
 % Comparing 2008 with 2025, we find little evidence of a change in the firm-size wage gaps we examine for private-sector employees and own-account workers.
 
 % Larger firms may hire workers with higher unmeasured skills, or employers may pay differently even for similar workers \citep{BrownMedoff1989,OiIdson1999,AbowdKramarzMargolis1999,CardHeiningKline2013,ElBadaouiStroblWalsh2010,BalkanTumen2016}. The remaining premium motivates investigating potential gains from firm growth or worker reallocation, but does not establish that either would raise workers' earnings or aggregate output.
@@ -39,9 +42,8 @@ We predict average weekly labor income if everyone worked in a firm with more th
 % In an illustrative scenario for 2025, all workers retain their status in employment and work formally in 101+ firms. Holding hours and worker characteristics fixed, our most flexible model predicts that average weekly labor income across all workers would be 44.9 percent higher than under the observed allocation.
 
 The paper has seven sections, including this introduction.
-Section~\ref{sec:data} describes the GEIH sample and how we measure hourly earnings, firm size, and formality.
-Section~\ref{sec:descriptive-statistics} documents employment shares and earnings by firm size and status in employment.
-Section~\ref{sec:methodology} presents the wage regressions and explains how we use them in the reallocation exercises.
-Section~\ref{sec:results} reports the estimated wage gaps and the changes in predicted labor income under alternative allocations of workers.
-Section~\ref{sec:discussion} discusses these findings in light of the gap in output per hour between Colombia and the United States.
-Section~\ref{sec:conclusion} concludes.
+Section~\ref{sec:data} describes the sample and compares earnings by firm size, formality, and status in employment.
+Sections~\ref{sec:methodology} and~\ref{sec:results} present the four specifications and their results in the same order.
+Section~\ref{sec:reallocation} uses the preferred estimates to reassign workers in 2025 and compares the predicted earnings gains with Colombia's productivity gap relative to the United States.
+Section~\ref{sec:discussion} discusses the interpretation and policy implications, and Section~\ref{sec:conclusion} concludes.
+The appendices report additional descriptive evidence and specification checks, changes in the premium over time (Appendix~\ref{subsec:dynamic-results}), firm-size elasticities (Appendix~\ref{subsec:elasticity-benchmark}), and comparisons between firms with 101--200 and 201 or more workers (Appendix~\ref{app:upper-tail}).

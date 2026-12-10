@@ -1,36 +1,18 @@
-\subsection{Firm Size, Status in Employment, and Formality}
-\label{subsec:status-results}
+\subsection{Firm-Size Gradients by Status in Employment}
+\label{subsec:result-status}
 
-Table~\ref{tab:status-premiums} compares workers with the same status in employment
-across firm sizes. The first two columns estimate one
-size gradient per category. M1 adds a category-specific control for pension
-contributions to the specification in the first column. The last two columns
-let the gradient differ between formal and informal workers (M2). All columns
-use the same sample, worker controls, and activity--region--year fixed effects.
-Appendix Table~\ref{tab:status-cells} reports the observations supporting
-these comparisons.
-
-\input{Paper/sections/status_premiums_table}
-
-Private-sector employees who report working alone earn 26.6 percent less per
-hour than their counterparts in 101+ firms before we adjust for pension
-contributions. The gap narrows to 20.6 percent after the adjustment. For
-own-account workers, the same adjustment narrows the gap from 52.9 to
-35.1 percent. In the pooled sample, 5.7 percent of solo own-account workers
-contribute to a pension, compared with 82.0 percent of those who report
-working in units with 101 or more workers.
+Pooling formal and informal workers, private-sector employees who report working alone earn 26.6 percent less per hour than private-sector employees in 101+ firms. Among own-account workers the solo shortfall is 52.9 percent. These comparisons include differences in pension coverage across firm sizes. In the pooled sample, 5.7 percent of solo own-account workers contribute to a pension, compared with 82.0 percent of those who report working in units with 101 or more workers.
 
 Figure~\ref{fig:status-size-no-formality} shows the hourly earnings gaps at
-each firm size before we adjust for pension contributions. Among private-sector
+each firm size in Equation~(\ref{eq:status-size-no-formality}). Among private-sector
 employees, the estimated shortfall is largest in firms with two or three workers
 (29.0 percent) and falls to 5.5 percent in firms with 51--100 workers. Among
 own-account workers, it narrows at each successive size, from 52.9 percent
 for those working alone to 13.8 percent in units with 51--100 workers.
 
-\FloatBarrier
-\begin{figure}[p]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{status_size_no_formality.pdf}
+  \includegraphics[width=0.93\textwidth]{status_size_no_formality.pdf}
   \caption{Firm-size coefficients by status in employment without a formality control}
   \label{fig:status-size-no-formality}
   \smallskip
@@ -38,13 +20,18 @@ for those working alone to 13.8 percent in units with 51--100 workers.
   Each estimate compares log hourly labor income with that of workers who have the
   same status in employment and report units with 101 or more workers. Estimates come
   from Equation~(\ref{eq:status-size-no-formality}), reported in the first column
-  of Table~\ref{tab:status-premiums}, and use GEIH expansion weights.
+  of Appendix Table~\ref{tab:status-premiums}, and use GEIH expansion weights.
   Standard errors are clustered by activity--region cell. Only 27
   domestic workers report units with 101 or more workers.
   \end{minipage}
 \end{figure}
 
-M2 allows the gaps to differ by formality.
+\FloatBarrier
+
+\subsection{Firm-Size Gradients by Status in Employment and Formality}
+\label{subsec:status-results}
+
+In our preferred specification, M2, we compare workers with the same status in employment and formality.
 Within private-sector employment, solo workers earn
 14.0 percent less in formal jobs and
 14.1 percent less in informal jobs than 101+ workers
@@ -60,9 +47,7 @@ gap within private-sector employment (\(p=0.944\)) or own-account work
 the solo shortfall is significantly larger for own-account workers than for
 private-sector employees under both clustering procedures.
 
-\begin{samepage}
-Table~\ref{tab:status-premiums} also reports M2 results for firms with 11--19 workers.
-Figure~\ref{fig:status-formality-premiums} shows the complete profiles.
+Figure~\ref{fig:status-formality-premiums} shows the gaps at each firm size for private-sector employees and own-account workers.
 In 11--19 firms, formal private-sector
 employees earn 11.6 percent less and informal employees
 earn 4.5 percent more than their own 101+ counterparts.
@@ -70,8 +55,7 @@ The informal contrast has \(p=0.055\) with clustering by economic activity.
 Own-account workers in units of 11--19 earn 19.6 percent
 less than 101+ workers within formal employment and 10.8
 percent less within informal employment. The latter contrast is significant
-with activity--region clustering and has \(p=0.073\) with clustering by economic activity.\par
-\end{samepage}
+with activity--region clustering and has \(p=0.073\) with clustering by economic activity.
 
 \begin{figure}[htbp]
   \centering
@@ -85,20 +69,6 @@ with activity--region clustering and has \(p=0.073\) with clustering by economic
   \end{minipage}
 \end{figure}
 
-For government employees and employers, we highlight earnings in units
-of 11--19 workers. The pooled data contain only 18 government employees and
-507 employers reporting solo work. These classifications warrant checking
-against the questionnaire instructions, so the tables omit their solo
-contrasts. Formal workers in units of 11--19 earn an estimated
-14.9 percent less than formal 101+ workers among government
-employees and 36.5 percent less among employers.
-Only 27 domestic workers report 101+ across the entire period. Neither
-formality group meets the tables' reporting threshold at the reference size.
+We use the 11--19 category for government employees and employers because few report solo work. Appendix Figures~\ref{fig:m2-coefficients-formal} and~\ref{fig:m2-coefficients-informal} show the estimates and confidence intervals for all seven categories. Appendix Table~\ref{tab:status-profiles-101} reports the corresponding percentage gaps where the data support the comparison.
 
-Appendix Figures~\ref{fig:m2-coefficients-formal} and~\ref{fig:m2-coefficients-informal}
-plot the firm-size coefficients and their confidence intervals for each of the seven
-categories of status in employment. Open symbols identify comparisons based on small cells.
-Appendix Table~\ref{tab:status-profiles-101} gives the corresponding percentage
-gaps for comparisons that meet the reporting criteria.
-M0 echoes the larger informal size gap in \citet{BalkanTumen2016}. In M2,
-the solo shortfall differs most by status in employment.
+\FloatBarrier
