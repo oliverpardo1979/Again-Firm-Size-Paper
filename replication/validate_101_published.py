@@ -16,7 +16,6 @@ import subprocess
 
 import numpy as np
 import pandas as pd
-from scipy.stats import t
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -477,6 +476,8 @@ def exact_contrasts(bundle, fits, checks):
     estimated relative to a third size. Printed marginal intervals alone do
     not contain it.
     """
+    from scipy.stats import t
+
     ep = bundle == "joint endpoints"
     b = {}
     for r in old_csv("status_output", "endpoint_coefficients.csv" if ep else "coefficients.csv"):
@@ -624,8 +625,10 @@ def current_descriptives(repo, checks):
             checks.printed((size, field), value, token, "Current descriptive size table")
     by_status = indexed(fit_csv(repo/"Paper/tables/descriptive_status_2008_2025.csv"), "status", "anio")
     expected = set(PAID_STATUS) | {"All workers"}
+    rows = tex("descriptive_status_2008_2025_table")
+    panel_b = next(i for i, line in enumerate(rows) if (panel(line) or "").startswith("Panel B."))
     seen = set()
-    for line in tex("descriptive_status_2008_2025_table"):
+    for line in rows[:panel_b]:
         label, *tokens = line.split(" & ")
         if label not in expected:
             if label in STATUS:
@@ -638,6 +641,31 @@ def current_descriptives(repo, checks):
             checks.printed((label, year, field), value, token, "Current descriptive employment-status table")
     if seen != expected or set(row[0] for row in by_status) != expected:
         raise ValueError("Descriptive sample must contain every included employment status and the all-worker total")
+
+    tables = repo/"Paper/tables"
+    formality = indexed(fit_csv(tables/"descriptive_wage_by_formality_year_size.csv"),
+                        "anio", "formal_worker", "tamano_empresa")
+    status = indexed(fit_csv(tables/"descriptive_wage_by_status_year_size.csv"),
+                     "anio", "status", "tamano_empresa")
+    joint = indexed(fit_csv(tables/"descriptive_wage_by_status_formality_year_size.csv"),
+                    "anio", "status", "formal_worker", "tamano_empresa")
+
+    def mean_income(label, formal, size):
+        if label == "All workers":
+            if formal is None:
+                return float(core[size,]["mean_income_2025"])
+            return float(formality["2025", formal, size]["mean_income"])
+        if formal is None:
+            return float(status["2025", label, size]["mean_income"])
+        return float(joint["2025", label, formal, size]["mean_income"])
+
+    gap_rows = [line.split(" & ") for line in rows[panel_b:] if line.split(" & ")[0] in expected]
+    if [row[0] for row in gap_rows] != ["All workers", "Private-sector employees", "Own-account workers"]:
+        raise ValueError("Unexpected status rows in Panel B of the descriptive employment-status table")
+    for label, *tokens in gap_rows:
+        for formal, token in zip((None, "1", "0"), tokens, strict=True):
+            gap = 100 * (1 - mean_income(label, formal, "Solo") / mean_income(label, formal, TOP))
+            checks.printed((label, formal), gap, token, "2025 unadjusted hourly earnings gaps")
 
 
 def current_profiles(out, checks):

@@ -703,22 +703,61 @@ status_rows <- with(status_table, paste0(
   ifelse(is.na(mean_income_2008), "---", format_money(mean_income_2008)), " & ",
   ifelse(is.na(mean_income_2025), "---", format_money(mean_income_2025)), " \\\\"
 ))
+# Panel B uses the unrounded, survey-weighted means for each group.
+solo_gap <- function(size, income) {
+  solo <- income[size == "Solo"]
+  large <- income[size == "101+"]
+  stopifnot(length(solo) == 1L, length(large) == 1L,
+            is.finite(solo), is.finite(large), large > 0)
+  100 * (1 - solo / large)
+}
+gap_row <- function(label, gaps) {
+  paste0("    ", label, " & ", paste(sprintf("%.1f", gaps), collapse = " & "), " \\\\")
+}
+all_gaps <- vapply(wage_groups_2025[c("all", "formal", "informal")],
+                   function(x) solo_gap(wage_groups_2025$firm_size, x), numeric(1))
+status_gap_row <- function(label) {
+  pooled <- subset(status_size, anio == 2025 & status == label)
+  by_formality <- subset(status_formality_size, anio == 2025 & status == label)
+  gap_at <- function(f) {
+    group <- by_formality[by_formality$formal_worker == f, ]
+    solo_gap(group$tamano_empresa, group$mean_income)
+  }
+  gap_row(label, c(solo_gap(pooled$tamano_empresa, pooled$mean_income), gap_at(1), gap_at(0)))
+}
+gap_rows <- c(gap_row("All workers", all_gaps),
+              vapply(status_labels$en[status_labels$code %in% c(1L, 4L)], status_gap_row, character(1)))
+
 write_latex_table(
   c(
-    "\\begin{table}[htbp]",
+    "\\begin{table}[!htb]",
     "  \\centering\\small",
-    "  \\caption{Status in employment, 2008 and 2025}",
+    "  \\caption{Employment and hourly earnings by status in employment}",
     "  \\label{tab:descriptive-status-2008-2025}",
-    "  \\begin{tabular}{lrrrrrr}",
+    "  \\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lrrrrrr@{}}",
     "    \\toprule",
+    "    \\multicolumn{7}{@{}l}{\\makebox[0pt][l]{\\textit{Panel A. Employment, pension contributions and hourly earnings, 2008 and 2025}}} \\\\",
+    "    \\addlinespace[0.35em]",
     "    & \\multicolumn{2}{c}{Employment share (\\%)} & \\multicolumn{2}{c}{Formal share (\\%)} & \\multicolumn{2}{c}{Mean hourly income} \\\\",
     "    \\cmidrule(lr){2-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-7}",
     "    Status in employment & 2008 & 2025 & 2008 & 2025 & 2008 & 2025 \\\\",
-    "    \\midrule", status_rows, "    \\bottomrule",
-    "  \\end{tabular}",
-    "  \\par\\vspace{0.3em}",
-    "  \\begin{minipage}{0.95\\textwidth}\\footnotesize",
-    "  Each year's employment shares use total employment in the seven included categories as the denominator. The formal share is the percentage of workers in each category who contribute to a pension. Hourly income from the main job is in 2025 Colombian pesos. All estimates use GEIH expansion weights.",
+    "    \\midrule",
+    status_rows,
+    "    \\bottomrule",
+    "  \\end{tabular*}",
+    "  \\par\\vspace{0.6em}",
+    "  \\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lrrr@{}}",
+    "    \\multicolumn{4}{@{}l}{\\makebox[0pt][l]{\\textit{Panel B. Hourly earnings gap between solo workers and workers in 101+ firms, 2025 (\\%)}}} \\\\",
+    "    \\addlinespace[0.35em]",
+    "    Status in employment & All & Formal & Informal \\\\",
+    "    \\midrule",
+    gap_rows,
+    "    \\bottomrule",
+    "  \\end{tabular*}",
+    "  \\par\\vspace{0.4em}",
+    "  \\begin{minipage}{\\linewidth}\\footnotesize",
+    "  All estimates use GEIH expansion weights. Panel~A reports each group's share of employment in the seven categories, the percentage contributing to a pension and mean hourly earnings from the main job in 2025 Colombian pesos.",
+    "  Panel~B reports the difference in mean hourly earnings between workers in firms with more than 100 workers and those who report working alone, as a percentage of the 101+ mean in each group. The first row includes all seven categories.",
     "  \\end{minipage}",
     "\\end{table}"
   ),
