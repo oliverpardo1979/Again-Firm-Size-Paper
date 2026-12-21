@@ -55,7 +55,7 @@ rows.extend([r"    \midrule", line([r"Implied solo/101+ gap (\%)"] + [
 table("regression_preferred_quadratic_table.tex", "Quadratic size profiles with M0 controls",
       "tab:polynomial-size-profile", "lcc", ["Term", "Formal workers", "Informal workers"], rows,
       r"Both columns come from Equation~(\ref{eq:polynomial-size-profile}) on the common estimation sample, with 101+ assigned "
-      r"150 workers. The last row reports percentage premiums of solo workers relative to 101+ workers within each formality group. "
+      r"150 workers. The last row reports the percentage earnings gap between solo workers and workers in 101+ firms within each formality group. "
       r"Parentheses give standard errors clustered by economic activity--region (559 clusters, 558 degrees of freedom). * $p<0.10$, ** $p<0.05$, *** $p<0.01$.")
 
 rows = []

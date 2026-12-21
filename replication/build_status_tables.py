@@ -107,7 +107,7 @@ for o in NAMES:
 table("status_cells_table","Observations by status in employment and endpoint cell","tab:status-cells",
       "p{0.31\\textwidth}rrrrr",["Status in employment","Total",r"\shortstack{Solo\\formal}",r"\shortstack{Solo\\informal}",r"\shortstack{101+\\formal}",r"\shortstack{101+\\informal}"],rows,
       r"Counts pool estimation observations over 2008--2019 and 2021--2025. "
-      r"The total covers all nine sizes. Estimating a premium requires observations in both comparison cells. "
+      r"The total covers all nine sizes. Estimating an earnings gap requires observations in both comparison cells. "
       r"Solo observations for government employees and employers enter estimation. Their solo contrasts are omitted from the size profiles.")
 
 def write_profiles():

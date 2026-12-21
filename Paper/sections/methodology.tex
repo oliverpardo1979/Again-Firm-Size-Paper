@@ -9,10 +9,12 @@ Write \(D_{ig}\) for the indicator that worker \(i\) reports size category \(g\)
 
 All four specifications pool survey years and use GEIH expansion weights. The fixed effects \(\lambda_{s(i)\times d(i)\times t(i)}\) compare workers in the same economic activity, region, and year. Dropping 142 observations that are alone in their activity--region--year cell leaves 5,426,172 observations. We cluster standard errors by activity--region pair. There are 559 clusters. Observations in the same pair belong to the same cluster across survey years, allowing earnings residuals to be correlated within a pair over time. We report pointwise 95 percent confidence intervals and convert a log earnings gap \(\Delta\) and its interval endpoints to percentages using \(100[\exp(\Delta)-1]\). Appendix~\ref{app:inference} gives the covariance calculations and compares clustering procedures.
 
-\subsection{A Common Firm-Size Gradient}
+\subsection{A Common Firm-Size Wage Premium}
 \label{subsec:method-common}
 
-In the first regression, a given firm-size gap is common to all workers. Pension contribution status and the seven categories of status in employment enter as level controls.
+In the first regression, the earnings gap relative to 101+ firms can vary by firm size.
+At each size, we assume the same gap for formal and informal workers in all seven categories of status in employment.
+Formality and status in employment enter as level controls.
 
 \begin{equation}\label{eq:common-premium-geography}
   \ln(w_i) = \alpha
@@ -24,7 +26,7 @@ In the first regression, a given firm-size gap is common to all workers. Pension
 
 The coefficient \(\beta_g\) compares hourly earnings in size category \(g\) with earnings in 101+ firms, holding the other regressors fixed.
 
-\subsection{Firm-Size Gradients by Formality}
+\subsection{The Premium by Formality}
 \label{subsec:method-formality}
 
 The formality-interacted benchmark, M0, allows each size coefficient to differ
@@ -54,7 +56,7 @@ log-wage gap within the 101+ category.
 %  \Delta^{I\to F}_{g} &= \phi+\theta_g. \nonumber
 %\end{align}
 
-\subsection{Firm-Size Gradients by Status in Employment}
+\subsection{The Premium by Status in Employment}
 \label{subsec:method-status}
 
 We estimate a single regression for all seven categories,
@@ -73,7 +75,7 @@ with the eight firm-size indicators below 101+.
 In 101+ units, \(\delta_k\) is the log hourly earnings gap relative to private-sector
 employees. Within category \(k\), \(\beta_{gk}\) is the gap between size \(g\) and 101+.
 
-\subsection{Firm-Size Gradients by Status in Employment and Formality}
+\subsection{The Premium by Status in Employment and Formality}
 \label{subsec:preferred-specification}
 
 Our preferred specification, M2, interacts firm size, status in employment,
